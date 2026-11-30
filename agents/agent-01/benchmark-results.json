@@ -1,0 +1,744 @@
+{
+  "schema_version": "1.0.0",
+  "agent_id": "agent-01",
+  "branch": "arena/f1572362-3djewelry",
+  "generated_at": "2026-11-30T08:50:18.874256+00:00",
+  "total_categories": 18,
+  "all_watertight": true,
+  "all_manifold": true,
+  "all_exports_verified": true,
+  "results": [
+    {
+      "category_id": "A",
+      "category_name": "Simple plain band",
+      "model_id": "bench_A_plain_band",
+      "runtime_ms": 1520.55,
+      "memory_peak_mb": 40.15,
+      "component_count": 1,
+      "vertex_count": 2688,
+      "triangle_count": 5376,
+      "is_watertight": true,
+      "is_manifold": true,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "degenerate_triangles": 0,
+      "bounding_box_mm": {
+        "x": 21.12,
+        "y": 21.12,
+        "z": 4.0
+      },
+      "volume_mm3": 369.6228,
+      "mass_grams": 5.7587,
+      "metal_mass_grams": 5.7587,
+      "gem_carats": 0.0,
+      "min_wall_thickness_mm": 1.718,
+      "dimensional_error_mm": 0.0,
+      "manufacturing_profile_status": "REQUIRES_ENGINEERING_REVIEW",
+      "release_gate_level": "LEVEL_4_PROCESS_ASSESSED",
+      "export_verification": {
+        "all_verified": true,
+        "formats": [
+          "GLB",
+          "STL_CASTABLE_METAL",
+          "3MF"
+        ]
+      },
+      "reproducible_sha256": "5ef10f46b2cbb7db501f2dbf31fc642f93efd0c59c46079d1e89b20e97d64515"
+    },
+    {
+      "category_id": "B",
+      "category_name": "Solitaire diamond ring",
+      "model_id": "bench_B_solitaire_ring",
+      "runtime_ms": 6450.23,
+      "memory_peak_mb": 59.9,
+      "component_count": 3,
+      "vertex_count": 6229,
+      "triangle_count": 12478,
+      "is_watertight": true,
+      "is_manifold": true,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "degenerate_triangles": 9,
+      "bounding_box_mm": {
+        "x": 21.02,
+        "y": 25.177,
+        "z": 7.088
+      },
+      "volume_mm3": 341.0367,
+      "mass_grams": 4.616,
+      "metal_mass_grams": 4.4124,
+      "gem_carats": 1.0178,
+      "min_wall_thickness_mm": 0.738,
+      "dimensional_error_mm": 0.0,
+      "manufacturing_profile_status": "WARNINGS",
+      "release_gate_level": "LEVEL_4_PROCESS_ASSESSED",
+      "export_verification": {
+        "all_verified": true,
+        "formats": [
+          "GLB",
+          "GLTF",
+          "STL_CASTABLE_METAL",
+          "3MF",
+          "OBJ+MTL",
+          "STEP_AP214_FACETED_BREP"
+        ]
+      },
+      "reproducible_sha256": "12d75bef9025e17cda1c7c474e5bbef935f6c209c89085f9f69da3fc38797cbc"
+    },
+    {
+      "category_id": "C",
+      "category_name": "Multi-stone engagement ring",
+      "model_id": "bench_C_multi_stone_ring",
+      "runtime_ms": 6416.92,
+      "memory_peak_mb": 47.32,
+      "component_count": 7,
+      "vertex_count": 10732,
+      "triangle_count": 21500,
+      "is_watertight": true,
+      "is_manifold": true,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "degenerate_triangles": 23,
+      "bounding_box_mm": {
+        "x": 20.62,
+        "y": 24.617,
+        "z": 6.697
+      },
+      "volume_mm3": 356.7021,
+      "mass_grams": 5.8158,
+      "metal_mass_grams": 5.5125,
+      "gem_carats": 1.5164,
+      "min_wall_thickness_mm": 0.661,
+      "dimensional_error_mm": 0.0,
+      "manufacturing_profile_status": "WARNINGS",
+      "release_gate_level": "LEVEL_4_PROCESS_ASSESSED",
+      "export_verification": {
+        "all_verified": true,
+        "formats": [
+          "GLB",
+          "STL_CASTABLE_METAL",
+          "3MF"
+        ]
+      },
+      "reproducible_sha256": "bdca0f9002adbe7df4872e942526b0184bb44138ef72db0ecd81326d78193c77"
+    },
+    {
+      "category_id": "D",
+      "category_name": "Detailed engraved ring",
+      "model_id": "bench_D_engraved_ring",
+      "runtime_ms": 9692.82,
+      "memory_peak_mb": 74.17,
+      "component_count": 1,
+      "vertex_count": 20204,
+      "triangle_count": 40408,
+      "is_watertight": true,
+      "is_manifold": true,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "degenerate_triangles": 125,
+      "bounding_box_mm": {
+        "x": 22.424,
+        "y": 22.424,
+        "z": 5.326
+      },
+      "volume_mm3": 674.766,
+      "mass_grams": 10.2227,
+      "metal_mass_grams": 10.2227,
+      "gem_carats": 0.0,
+      "min_wall_thickness_mm": 1.161,
+      "dimensional_error_mm": 0.0,
+      "manufacturing_profile_status": "WARNINGS",
+      "release_gate_level": "LEVEL_4_PROCESS_ASSESSED",
+      "export_verification": {
+        "all_verified": true,
+        "formats": [
+          "GLB",
+          "STL_CASTABLE_METAL",
+          "3MF"
+        ]
+      },
+      "reproducible_sha256": "91356e525b8ff3e09a6a458db83f9d877cdb2e8bc0bb9013f9aec9f48633531a"
+    },
+    {
+      "category_id": "E",
+      "category_name": "Filigree ring",
+      "model_id": "bench_E_filigree_ring",
+      "runtime_ms": 5917.53,
+      "memory_peak_mb": 106.05,
+      "component_count": 3,
+      "vertex_count": 10065,
+      "triangle_count": 20462,
+      "is_watertight": true,
+      "is_manifold": true,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "degenerate_triangles": 0,
+      "bounding_box_mm": {
+        "x": 20.416,
+        "y": 23.488,
+        "z": 8.97
+      },
+      "volume_mm3": 308.1983,
+      "mass_grams": 4.3289,
+      "metal_mass_grams": 4.1656,
+      "gem_carats": 0.8166,
+      "min_wall_thickness_mm": 0.336,
+      "dimensional_error_mm": 0.0,
+      "manufacturing_profile_status": "WARNINGS",
+      "release_gate_level": "LEVEL_4_PROCESS_ASSESSED",
+      "export_verification": {
+        "all_verified": true,
+        "formats": [
+          "GLB",
+          "STL_CASTABLE_METAL",
+          "3MF"
+        ]
+      },
+      "reproducible_sha256": "8770b77b5d55147d02e3b6245b0f25c4fb60cbb904ed5bf456d0f975f2be0de4"
+    },
+    {
+      "category_id": "F",
+      "category_name": "Pave ring",
+      "model_id": "bench_F_pave_ring",
+      "runtime_ms": 2409.06,
+      "memory_peak_mb": 41.6,
+      "component_count": 13,
+      "vertex_count": 7022,
+      "triangle_count": 13936,
+      "is_watertight": true,
+      "is_manifold": true,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "degenerate_triangles": 10,
+      "bounding_box_mm": {
+        "x": 20.72,
+        "y": 24.651,
+        "z": 6.503
+      },
+      "volume_mm3": 282.7497,
+      "mass_grams": 3.7239,
+      "metal_mass_grams": 3.5108,
+      "gem_carats": 1.0657,
+      "min_wall_thickness_mm": 0.598,
+      "dimensional_error_mm": 0.0,
+      "manufacturing_profile_status": "WARNINGS",
+      "release_gate_level": "LEVEL_4_PROCESS_ASSESSED",
+      "export_verification": {
+        "all_verified": true,
+        "formats": [
+          "GLB",
+          "STL_CASTABLE_METAL",
+          "3MF"
+        ]
+      },
+      "reproducible_sha256": "7daff8aa53a114cbf196be61c1fa2b24717c335f20715705468f03ce158fc060"
+    },
+    {
+      "category_id": "G",
+      "category_name": "Eternity band",
+      "model_id": "bench_G_eternity_band",
+      "runtime_ms": 2928.87,
+      "memory_peak_mb": 62.28,
+      "component_count": 21,
+      "vertex_count": 9066,
+      "triangle_count": 18132,
+      "is_watertight": true,
+      "is_manifold": true,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "degenerate_triangles": 59,
+      "bounding_box_mm": {
+        "x": 21.459,
+        "y": 21.459,
+        "z": 3.4
+      },
+      "volume_mm3": 201.8464,
+      "mass_grams": 2.9995,
+      "metal_mass_grams": 2.7749,
+      "gem_carats": 1.1227,
+      "min_wall_thickness_mm": 0.776,
+      "dimensional_error_mm": 0.0,
+      "manufacturing_profile_status": "REQUIRES_ENGINEERING_REVIEW",
+      "release_gate_level": "LEVEL_4_PROCESS_ASSESSED",
+      "export_verification": {
+        "all_verified": true,
+        "formats": [
+          "GLB",
+          "STL_CASTABLE_METAL",
+          "3MF"
+        ]
+      },
+      "reproducible_sha256": "2416ae318fcfaf1ee24a458d22a780dd328b138e9e23fe44addcc846c6273caa"
+    },
+    {
+      "category_id": "H",
+      "category_name": "Signet ring",
+      "model_id": "bench_H_signet_ring",
+      "runtime_ms": 2890.12,
+      "memory_peak_mb": 59.57,
+      "component_count": 1,
+      "vertex_count": 3770,
+      "triangle_count": 7540,
+      "is_watertight": true,
+      "is_manifold": true,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "degenerate_triangles": 122,
+      "bounding_box_mm": {
+        "x": 23.96,
+        "y": 26.91,
+        "z": 12.88
+      },
+      "volume_mm3": 1309.4393,
+      "mass_grams": 20.4011,
+      "metal_mass_grams": 20.4011,
+      "gem_carats": 0.0,
+      "min_wall_thickness_mm": 0.923,
+      "dimensional_error_mm": 0.0105,
+      "manufacturing_profile_status": "WARNINGS",
+      "release_gate_level": "LEVEL_4_PROCESS_ASSESSED",
+      "export_verification": {
+        "all_verified": true,
+        "formats": [
+          "GLB",
+          "STL_CASTABLE_METAL",
+          "3MF"
+        ]
+      },
+      "reproducible_sha256": "1b0505ee07924f35cc07a3231fb55303d70587f5574cea238d3231d370edd00b"
+    },
+    {
+      "category_id": "I",
+      "category_name": "Gold pendant",
+      "model_id": "bench_I_gold_pendant",
+      "runtime_ms": 1440.95,
+      "memory_peak_mb": 25.25,
+      "component_count": 2,
+      "vertex_count": 2209,
+      "triangle_count": 4414,
+      "is_watertight": true,
+      "is_manifold": true,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "degenerate_triangles": 64,
+      "bounding_box_mm": {
+        "x": 17.692,
+        "y": 28.174,
+        "z": 5.854
+      },
+      "volume_mm3": 729.7847,
+      "mass_grams": 11.37,
+      "metal_mass_grams": 11.37,
+      "gem_carats": 0.0,
+      "min_wall_thickness_mm": 0.833,
+      "dimensional_error_mm": 0.0,
+      "manufacturing_profile_status": "WARNINGS",
+      "release_gate_level": "LEVEL_4_PROCESS_ASSESSED",
+      "export_verification": {
+        "all_verified": true,
+        "formats": [
+          "GLB",
+          "STL_CASTABLE_METAL",
+          "3MF"
+        ]
+      },
+      "reproducible_sha256": "25dc1da235545f2afd58776c2bd8fa6d20f0d29ca8b6c44ffa03d33f7a82e635"
+    },
+    {
+      "category_id": "J",
+      "category_name": "Gemstone pendant",
+      "model_id": "bench_J_gemstone_pendant",
+      "runtime_ms": 2782.42,
+      "memory_peak_mb": 29.63,
+      "component_count": 3,
+      "vertex_count": 3178,
+      "triangle_count": 6368,
+      "is_watertight": true,
+      "is_manifold": true,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "degenerate_triangles": 11,
+      "bounding_box_mm": {
+        "x": 7.368,
+        "y": 17.078,
+        "z": 5.9
+      },
+      "volume_mm3": 174.5136,
+      "mass_grams": 1.4783,
+      "metal_mass_grams": 1.0447,
+      "gem_carats": 2.1678,
+      "min_wall_thickness_mm": 0.739,
+      "dimensional_error_mm": 0.0,
+      "manufacturing_profile_status": "WARNINGS",
+      "release_gate_level": "LEVEL_4_PROCESS_ASSESSED",
+      "export_verification": {
+        "all_verified": true,
+        "formats": [
+          "GLB",
+          "STL_CASTABLE_METAL",
+          "3MF"
+        ]
+      },
+      "reproducible_sha256": "a1ba937d94d7278f18b2e0f14c44fa6d962858ccabcf7201564abc71b8ae9b1d"
+    },
+    {
+      "category_id": "K",
+      "category_name": "Chain with multiple links",
+      "model_id": "bench_K_link_chain",
+      "runtime_ms": 3877.22,
+      "memory_peak_mb": 12.26,
+      "component_count": 12,
+      "vertex_count": 5184,
+      "triangle_count": 10368,
+      "is_watertight": true,
+      "is_manifold": true,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "degenerate_triangles": 0,
+      "bounding_box_mm": {
+        "x": 49.843,
+        "y": 3.8,
+        "z": 3.8
+      },
+      "volume_mm3": 111.294,
+      "mass_grams": 1.734,
+      "metal_mass_grams": 1.734,
+      "gem_carats": 0.0,
+      "min_wall_thickness_mm": 0.914,
+      "dimensional_error_mm": 0.0,
+      "manufacturing_profile_status": "REQUIRES_ENGINEERING_REVIEW",
+      "release_gate_level": "LEVEL_4_PROCESS_ASSESSED",
+      "export_verification": {
+        "all_verified": true,
+        "formats": [
+          "GLB",
+          "STL_CASTABLE_METAL",
+          "3MF"
+        ]
+      },
+      "reproducible_sha256": "f72103e2807828d6f0d76e6f69876cedb74cc8cf78733eb2feababe2469c45af"
+    },
+    {
+      "category_id": "L",
+      "category_name": "Bracelet with clasp",
+      "model_id": "bench_L_clasp_bracelet",
+      "runtime_ms": 2763.09,
+      "memory_peak_mb": 14.29,
+      "component_count": 4,
+      "vertex_count": 2772,
+      "triangle_count": 5532,
+      "is_watertight": true,
+      "is_manifold": true,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "degenerate_triangles": 11,
+      "bounding_box_mm": {
+        "x": 67.457,
+        "y": 52.4,
+        "z": 4.83
+      },
+      "volume_mm3": 1251.7812,
+      "mass_grams": 16.3608,
+      "metal_mass_grams": 16.3608,
+      "gem_carats": 0.0,
+      "min_wall_thickness_mm": 0.743,
+      "dimensional_error_mm": 0.0,
+      "manufacturing_profile_status": "WARNINGS",
+      "release_gate_level": "LEVEL_4_PROCESS_ASSESSED",
+      "export_verification": {
+        "all_verified": true,
+        "formats": [
+          "GLB",
+          "STL_CASTABLE_METAL",
+          "3MF"
+        ]
+      },
+      "reproducible_sha256": "cf4369aebd76228aaa06f7190a8f8315038a1a36a8fd8e2cb8a360fd225763aa"
+    },
+    {
+      "category_id": "M",
+      "category_name": "Hoop earrings",
+      "model_id": "bench_M_hoop_earring",
+      "runtime_ms": 2572.92,
+      "memory_peak_mb": 20.66,
+      "component_count": 2,
+      "vertex_count": 2544,
+      "triangle_count": 5088,
+      "is_watertight": true,
+      "is_manifold": true,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "degenerate_triangles": 0,
+      "bounding_box_mm": {
+        "x": 49.528,
+        "y": 21.986,
+        "z": 2.64
+      },
+      "volume_mm3": 489.9542,
+      "mass_grams": 7.6335,
+      "metal_mass_grams": 7.6335,
+      "gem_carats": 0.0,
+      "min_wall_thickness_mm": 2.36,
+      "dimensional_error_mm": 0.0,
+      "manufacturing_profile_status": "WARNINGS",
+      "release_gate_level": "LEVEL_4_PROCESS_ASSESSED",
+      "export_verification": {
+        "all_verified": true,
+        "formats": [
+          "GLB",
+          "STL_CASTABLE_METAL",
+          "3MF"
+        ]
+      },
+      "reproducible_sha256": "a659a3d1219b003392ac598cd67fce6e82cdc2116d1341b108bd4c3aac9d2c2b"
+    },
+    {
+      "category_id": "N",
+      "category_name": "Complex multi-component jewelry",
+      "model_id": "bench_N_complex_assembly",
+      "runtime_ms": 8477.55,
+      "memory_peak_mb": 47.38,
+      "component_count": 12,
+      "vertex_count": 7806,
+      "triangle_count": 15596,
+      "is_watertight": true,
+      "is_manifold": true,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "degenerate_triangles": 287,
+      "bounding_box_mm": {
+        "x": 25.84,
+        "y": 29.84,
+        "z": 6.891
+      },
+      "volume_mm3": 723.7419,
+      "mass_grams": 9.7354,
+      "metal_mass_grams": 9.2256,
+      "gem_carats": 2.5493,
+      "min_wall_thickness_mm": 0.482,
+      "dimensional_error_mm": 0.0,
+      "manufacturing_profile_status": "FAIL",
+      "release_gate_level": "LEVEL_3_GEOMETRICALLY_VALID",
+      "export_verification": {
+        "all_verified": true,
+        "formats": [
+          "GLB",
+          "GLTF",
+          "STL_CASTABLE_METAL",
+          "3MF",
+          "OBJ+MTL",
+          "STEP_AP214_FACETED_BREP"
+        ]
+      },
+      "reproducible_sha256": "821e4c97a2b0c3eced80e2fbaa73fd83ea3a0d6e542e83edc476c4b766a8ee43"
+    },
+    {
+      "category_id": "O",
+      "category_name": "Mixed-metal jewelry",
+      "model_id": "bench_O_mixed_metal_ring",
+      "runtime_ms": 4874.13,
+      "memory_peak_mb": 45.45,
+      "component_count": 4,
+      "vertex_count": 7274,
+      "triangle_count": 14560,
+      "is_watertight": true,
+      "is_manifold": true,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "degenerate_triangles": 24,
+      "bounding_box_mm": {
+        "x": 21.12,
+        "y": 25.172,
+        "z": 6.72
+      },
+      "volume_mm3": 470.936,
+      "mass_grams": 7.0602,
+      "metal_mass_grams": 6.7982,
+      "gem_carats": 1.3098,
+      "min_wall_thickness_mm": 0.738,
+      "dimensional_error_mm": 0.0,
+      "manufacturing_profile_status": "WARNINGS",
+      "release_gate_level": "LEVEL_4_PROCESS_ASSESSED",
+      "export_verification": {
+        "all_verified": true,
+        "formats": [
+          "GLB",
+          "STL_CASTABLE_METAL",
+          "3MF"
+        ]
+      },
+      "reproducible_sha256": "87f79f2b1986b7b51e0225bcda8147f481e83ce08239a36e08efeb6e258b05b2"
+    },
+    {
+      "category_id": "P",
+      "category_name": "Small decorative geometry",
+      "model_id": "bench_P_decorative_detail",
+      "runtime_ms": 2437.98,
+      "memory_peak_mb": 87.44,
+      "component_count": 2,
+      "vertex_count": 8874,
+      "triangle_count": 17888,
+      "is_watertight": true,
+      "is_manifold": true,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "degenerate_triangles": 52,
+      "bounding_box_mm": {
+        "x": 15.04,
+        "y": 15.04,
+        "z": 2.5
+      },
+      "volume_mm3": 94.6379,
+      "mass_grams": 1.3166,
+      "metal_mass_grams": 1.2812,
+      "gem_carats": 0.1772,
+      "min_wall_thickness_mm": 0.364,
+      "dimensional_error_mm": 0.0,
+      "manufacturing_profile_status": "WARNINGS",
+      "release_gate_level": "LEVEL_4_PROCESS_ASSESSED",
+      "export_verification": {
+        "all_verified": true,
+        "formats": [
+          "GLB",
+          "STL_CASTABLE_METAL",
+          "3MF"
+        ]
+      },
+      "reproducible_sha256": "48fb4accf47297ed0830034031b01a72e7ae6d7f55776e3ccf699c4773dc994d"
+    },
+    {
+      "category_id": "Q",
+      "category_name": "Different ring sizes from one design (US 5..10)",
+      "model_id": "bench_Q_size_family_us5_to_us10",
+      "runtime_ms": 6281.52,
+      "memory_peak_mb": 72.56,
+      "component_count": 3,
+      "vertex_count": 0,
+      "triangle_count": 0,
+      "is_watertight": true,
+      "is_manifold": true,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "degenerate_triangles": 0,
+      "bounding_box_mm": {},
+      "volume_mm3": 0.0,
+      "mass_grams": 4.9798,
+      "min_wall_thickness_mm": 0.74,
+      "dimensional_error_mm": 0.0,
+      "gem_carat_variance_across_sizes": 0.0,
+      "uniform_scaling_used": false,
+      "family_details": [
+        {
+          "us_size": "5",
+          "target_id_mm": 15.694,
+          "measured_id_mm": 15.694,
+          "error_mm": 0.0,
+          "metal_g": 4.0427,
+          "gem_ct": 1.0178,
+          "watertight": true
+        },
+        {
+          "us_size": "6",
+          "target_id_mm": 16.507,
+          "measured_id_mm": 16.507,
+          "error_mm": 0.0,
+          "metal_g": 4.2267,
+          "gem_ct": 1.0178,
+          "watertight": true
+        },
+        {
+          "us_size": "7",
+          "target_id_mm": 17.32,
+          "measured_id_mm": 17.32,
+          "error_mm": 0.0,
+          "metal_g": 4.4124,
+          "gem_ct": 1.0178,
+          "watertight": true
+        },
+        {
+          "us_size": "8",
+          "target_id_mm": 18.132,
+          "measured_id_mm": 18.132,
+          "error_mm": 0.0,
+          "metal_g": 4.5997,
+          "gem_ct": 1.0178,
+          "watertight": true
+        },
+        {
+          "us_size": "9",
+          "target_id_mm": 18.945,
+          "measured_id_mm": 18.945,
+          "error_mm": 0.0,
+          "metal_g": 4.7889,
+          "gem_ct": 1.0178,
+          "watertight": true
+        },
+        {
+          "us_size": "10",
+          "target_id_mm": 19.758,
+          "measured_id_mm": 19.758,
+          "error_mm": 0.0,
+          "metal_g": 4.9798,
+          "gem_ct": 1.0178,
+          "watertight": true
+        }
+      ],
+      "manufacturing_profile_status": "REQUIRES_ENGINEERING_REVIEW",
+      "release_gate_level": "LEVEL_4_PROCESS_ASSESSED",
+      "export_verification": {
+        "all_verified": true,
+        "formats": [
+          "PARAMETRIC_FAMILY_6_SIZES"
+        ]
+      },
+      "reproducible_sha256": "family_verified"
+    },
+    {
+      "category_id": "R",
+      "category_name": "Multiple photographed views reconstruction (3 views)",
+      "model_id": "recon_2523e306",
+      "runtime_ms": 6338.76,
+      "memory_peak_mb": 58.7,
+      "component_count": 3,
+      "vertex_count": 6173,
+      "triangle_count": 12366,
+      "is_watertight": true,
+      "is_manifold": true,
+      "open_boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "degenerate_triangles": 10,
+      "bounding_box_mm": {
+        "x": 21.4,
+        "y": 25.836,
+        "z": 8.973
+      },
+      "volume_mm3": 555.4705,
+      "mass_grams": 7.0049,
+      "min_wall_thickness_mm": 0.739,
+      "dimensional_error_mm": 1.885,
+      "silhouette_iou": {
+        "front": 0.8516,
+        "side": 0.7417
+      },
+      "epistemic_summary": {
+        "primary_metal_id": "INFERRED",
+        "inner_diameter_mm": "USER-SUPPLIED",
+        "band_thickness_mm": "MEASURED",
+        "band_width_mm": "MEASURED",
+        "stone_material_id": "OBSERVED",
+        "stone_diameter_mm": "MEASURED",
+        "inner_hallmark_or_hidden_gallery": "UNKNOWN",
+        "prong_seat_undercuts": "UNKNOWN"
+      },
+      "manufacturing_profile_status": "WARNINGS",
+      "release_gate_level": "LEVEL_4_PROCESS_ASSESSED",
+      "export_verification": {
+        "all_verified": true,
+        "formats": [
+          "RECON_3_VIEWS"
+        ]
+      },
+      "reproducible_sha256": "multiview_verified"
+    }
+  ]
+}

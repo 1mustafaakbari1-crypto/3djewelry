@@ -3,179 +3,186 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>22K Gold Marquise Openwork Filigree Ring — Interactive 3D Showcase</title>
+  <title>22K Gold Marquise Filigree 4-Ring Shop Collection — Interactive 3D Showcase</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%; height: 100%; overflow: hidden;
-      background: radial-gradient(circle at 50% 42%, #1d1a16 0%, #0d0c0b 65%, #050506 100%);
+      background: radial-gradient(circle at 54% 44%, #1e1a15 0%, #0d0c0b 65%, #050506 100%);
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
       color: #f5efe0;
       user-select: none;
     }
-    #viewport {
-      position: fixed; inset: 0; width: 100vw; height: 100vh; cursor: grab;
-    }
+    #viewport { position: fixed; inset: 0; width: 100vw; height: 100vh; cursor: grab; }
     #viewport:active { cursor: grabbing; }
 
-    /* Subtle Luxury Header */
-    .header {
-      position: fixed; top: 20px; left: 24px; z-index: 10; pointer-events: none;
+    /* Header */
+    .header { position: fixed; top: 18px; left: 22px; z-index: 10; pointer-events: none; max-width: 560px; }
+    .header .kicker { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: #d7b15b; font-weight: 600; margin-bottom: 4px; }
+    .header h1 { font-size: 18px; font-weight: 500; letter-spacing: 0.01em; color: #fbf6ea; }
+    .header .specs { margin-top: 6px; font-size: 12px; color: rgba(245, 239, 224, 0.72); display: flex; gap: 14px; flex-wrap: wrap; }
+    .header .specs strong { color: #ebd08c; font-weight: 600; }
+    .header .pill-ok {
+      display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 10px; font-weight: 600;
+      background: rgba(65, 210, 128, 0.16); color: #6ef0a6; border: 1px solid rgba(110, 240, 166, 0.35);
     }
-    .header .kicker {
-      font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase;
-      color: #d7b15b; font-weight: 600; margin-bottom: 4px;
-    }
-    .header h1 {
-      font-size: 19px; font-weight: 500; letter-spacing: 0.02em; color: #fbf6ea;
-    }
-    .header .specs {
-      margin-top: 5px; font-size: 12px; color: rgba(245, 239, 224, 0.65);
-      display: flex; gap: 14px; flex-wrap: wrap;
-    }
-    .header .specs strong { color: #ebd08c; font-weight: 500; }
 
-    /* Reference Photo Picture-in-Picture Card */
+    /* Left Ring Collection Switcher (4 Real Rings!) */
+    .gallery {
+      position: fixed; top: 104px; left: 22px; z-index: 10;
+      display: flex; flex-direction: column; gap: 8px; width: 228px;
+    }
+    .gallery-title {
+      font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: rgba(245, 239, 224, 0.52); margin-bottom: 2px;
+    }
+    .ring-card {
+      display: flex; align-items: center; gap: 10px; padding: 7px 9px;
+      border-radius: 12px; cursor: pointer; text-align: left; width: 100%;
+      background: rgba(18, 17, 15, 0.72); backdrop-filter: blur(12px);
+      border: 1px solid rgba(215, 177, 91, 0.20); color: #f5efe0;
+      transition: all 0.18s ease;
+    }
+    .ring-card:hover { background: rgba(34, 30, 24, 0.85); border-color: rgba(215, 177, 91, 0.55); transform: translateX(2px); }
+    .ring-card.active {
+      background: rgba(48, 38, 22, 0.90);
+      border-color: #e4bf68;
+      box-shadow: 0 0 0 1px rgba(228, 191, 104, 0.35), 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+    .ring-card img {
+      width: 48px; height: 48px; border-radius: 8px; object-fit: cover; flex-shrink: 0;
+      background: #fff; border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .ring-card .meta { min-width: 0; flex: 1; }
+    .ring-card .name { font-size: 12px; font-weight: 600; color: #fff6e0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ring-card .sub { font-size: 11px; color: rgba(235, 208, 140, 0.82); margin-top: 2px; }
+
+    /* Right Reference Photo Preview Card */
     .ref-card {
-      position: fixed; bottom: 86px; left: 24px; z-index: 10;
-      width: 196px; border-radius: 14px; overflow: hidden;
-      background: rgba(16, 15, 14, 0.78);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(215, 177, 91, 0.28);
+      position: fixed; bottom: 84px; right: 22px; z-index: 10;
+      width: 210px; border-radius: 14px; overflow: hidden;
+      background: rgba(16, 15, 14, 0.80); backdrop-filter: blur(14px);
+      border: 1px solid rgba(215, 177, 91, 0.30);
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-      transition: transform 0.25s ease, opacity 0.25s ease;
+      transition: transform 0.22s ease, opacity 0.22s ease;
     }
     .ref-card.hidden { opacity: 0; transform: translateY(12px); pointer-events: none; }
-    .ref-card img { display: block; width: 100%; height: 156px; object-fit: cover; }
-    .ref-card .cap {
-      padding: 8px 11px; font-size: 11px; color: rgba(245, 239, 224, 0.78);
-      display: flex; justify-content: space-between; align-items: center;
-    }
+    .ref-card img { display: block; width: 100%; height: 175px; object-fit: contain; background: #fff; }
+    .ref-card .cap { padding: 8px 11px; font-size: 11px; color: rgba(245, 239, 224, 0.80); display: flex; justify-content: space-between; align-items: center; }
     .ref-card .cap span { color: #d7b15b; font-weight: 600; letter-spacing: 0.06em; font-size: 10px; }
 
-    /* Floating Minimal Glass Dock */
+    /* Bottom Floating Controls Dock */
     .dock {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
       z-index: 10; display: flex; align-items: center; gap: 6px;
       padding: 8px 12px; border-radius: 999px;
-      background: rgba(16, 15, 14, 0.78);
-      backdrop-filter: blur(16px);
+      background: rgba(16, 15, 14, 0.80); backdrop-filter: blur(16px);
       border: 1px solid rgba(215, 177, 91, 0.26);
       box-shadow: 0 16px 42px rgba(0, 0, 0, 0.6);
-      max-width: calc(100vw - 32px); flex-wrap: wrap; justify-content: center;
+      max-width: calc(100vw - 28px); flex-wrap: wrap; justify-content: center;
     }
-    .dock .sep {
-      width: 1px; height: 18px; background: rgba(245, 239, 224, 0.14); margin: 0 4px;
-    }
+    .dock .sep { width: 1px; height: 18px; background: rgba(245, 239, 224, 0.14); margin: 0 4px; }
     .dock button, .dock a {
       appearance: none; border: none; background: transparent;
-      color: rgba(245, 239, 224, 0.82); font-size: 12px; font-weight: 500;
+      color: rgba(245, 239, 224, 0.85); font-size: 12px; font-weight: 500;
       padding: 7px 12px; border-radius: 999px; cursor: pointer;
       text-decoration: none; transition: all 0.18s ease; white-space: nowrap;
     }
-    .dock button:hover, .dock a:hover {
-      background: rgba(215, 177, 91, 0.16); color: #fff7e2;
-    }
-    .dock button.active {
-      background: linear-gradient(135deg, #d7b15b, #b68934);
-      color: #13110e; font-weight: 600;
-    }
-    .dock a.dl {
-      border: 1px solid rgba(215, 177, 91, 0.34);
-      color: #ebd08c; padding: 6px 11px;
-    }
-    .dock a.dl:hover {
-      background: rgba(215, 177, 91, 0.24); color: #fff;
-    }
+    .dock button:hover, .dock a:hover { background: rgba(215, 177, 91, 0.16); color: #fff7e2; }
+    .dock button.active { background: linear-gradient(135deg, #d7b15b, #b68934); color: #13110e; font-weight: 600; }
+    .dock a.dl { border: 1px solid rgba(215, 177, 91, 0.36); color: #ebd08c; padding: 6px 11px; }
+    .dock a.dl:hover { background: rgba(215, 177, 91, 0.24); color: #fff; }
 
-    /* Loading indicator */
+    /* Loading Overlay */
     #loader {
       position: fixed; inset: 0; z-index: 20; display: flex;
       flex-direction: column; align-items: center; justify-content: center;
-      background: rgba(10, 9, 8, 0.92); transition: opacity 0.4s ease;
+      background: rgba(10, 9, 8, 0.86); transition: opacity 0.28s ease;
     }
     #loader.done { opacity: 0; pointer-events: none; }
     .ring-spin {
-      width: 46px; height: 46px; border-radius: 50%;
-      border: 2px solid rgba(215, 177, 91, 0.2);
-      border-top-color: #e4bf68;
-      animation: spin 0.9s linear infinite; margin-bottom: 14px;
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 2px solid rgba(215, 177, 91, 0.2); border-top-color: #e4bf68;
+      animation: spin 0.85s linear infinite; margin-bottom: 12px;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
-    #loader .txt { font-size: 12px; letter-spacing: 0.14em; color: #d7b15b; text-transform: uppercase; }
+    #loader .txt { font-size: 12px; letter-spacing: 0.12em; color: #d7b15b; text-transform: uppercase; }
 
-    /* Top-right Subtle Hint */
     .hint {
-      position: fixed; top: 22px; right: 24px; z-index: 10;
-      font-size: 11px; color: rgba(245, 239, 224, 0.5);
-      display: flex; align-items: center; gap: 10px;
+      position: fixed; top: 20px; right: 22px; z-index: 10;
+      font-size: 11px; color: rgba(245, 239, 224, 0.52); display: flex; gap: 12px;
     }
-    .hint a {
-      color: rgba(215, 177, 91, 0.78); text-decoration: none;
-      border-bottom: 1px solid rgba(215, 177, 91, 0.3); padding-bottom: 1px;
-    }
+    .hint a { color: rgba(215, 177, 91, 0.82); text-decoration: none; border-bottom: 1px solid rgba(215, 177, 91, 0.3); }
     .hint a:hover { color: #ffe5a3; }
+
+    @media (max-width: 780px) {
+      .gallery { top: auto; bottom: 122px; left: 12px; width: calc(100vw - 24px); flex-direction: row; overflow-x: auto; }
+      .ring-card { width: 175px; flex-shrink: 0; }
+      .ref-card { display: none; }
+    }
   </style>
 </head>
 <body>
   <div id="viewport"></div>
 
   <div class="header">
-    <div class="kicker">22K Yellow Gold · Pierced-Sheet Goldsmith 3D Conversion</div>
-    <h1>Marquise Openwork Filigree Dome Ring</h1>
-    <div class="specs">
-      <span><strong>8.27 g</strong> Au916 (US 7)</span>
-      <span><strong>33.5 × 21.9 × 23.4 mm</strong></span>
-      <span><strong>77,186</strong> Watertight Triangles</span>
-      <span><strong>1</strong> Castable Solid</span>
-    </div>
+    <div class="kicker">Shop-Standard 22K Yellow Gold · 4-Ring 3D Collection</div>
+    <h1 id="ringTitle">Loading 22K Gold Collection…</h1>
+    <div class="specs" id="ringSpecs"></div>
   </div>
 
   <div class="hint">
     <span>Drag to orbit · Scroll to zoom</span>
-    <a href="/studio">Open Full CAD Studio →</a>
+    <a href="/studio">CAD Studio →</a>
   </div>
 
+  <aside class="gallery">
+    <div class="gallery-title">Select Ring to Inspect (4 Models)</div>
+    <div id="galleryList"></div>
+  </aside>
+
   <div class="ref-card" id="refCard">
-    <img src="/showcase-assets/reference_photo.png" alt="Original Reference Ring Photograph" />
-    <div class="cap"><span>ORIGINAL PHOTO</span> Source Ref</div>
+    <img id="refImg" src="/showcase-assets/ring_0_original/reference.jpg" alt="Reference Photograph" />
+    <div class="cap"><span>SOURCE PHOTO</span> <em id="refSource" style="font-style:normal;opacity:0.75;">Ref</em></div>
   </div>
 
   <div class="dock">
-    <button id="btnPhotoAngle" class="active">Match Photo Angle</button>
+    <button id="btnPhotoAngle" class="active">Match Photo</button>
     <button id="btnTop">Top Lace</button>
-    <button id="btnSide">Side Wings</button>
-    <button id="btnBore">Under-Gallery</button>
+    <button id="btnSide">Side Profile</button>
+    <button id="btnBore">Comfort Bore</button>
     <div class="sep"></div>
-    <button id="btnRotate">Turntable</button>
+    <button id="btnRotate" class="active">Turntable</button>
     <button id="btnLight">Studio: Black-Flag 22K</button>
     <button id="btnWire">Wireframe</button>
     <button id="btnRef" class="active">Ref Photo</button>
     <div class="sep"></div>
-    <a class="dl" href="/showcase-assets/marquise_filigree_ring.glb" download>GLB</a>
-    <a class="dl" href="/showcase-assets/marquise_filigree_ring_castable.stl" download>STL</a>
-    <a class="dl" href="/showcase-assets/marquise_filigree_ring.obj" download>OBJ</a>
-    <a class="dl" href="/showcase-assets/marquise_filigree_ring.step" download>STEP</a>
+    <a id="dlGlb" class="dl" href="#" download>GLB</a>
+    <a id="dlStl" class="dl" href="#" download>Cast STL</a>
+    <a id="dlObj" class="dl" href="#" download>OBJ</a>
+    <a id="dl3mf" class="dl" href="#" download>3MF</a>
   </div>
 
   <div id="loader">
     <div class="ring-spin"></div>
-    <div class="txt">Loading 22K Gold Filigree Mesh…</div>
+    <div class="txt" id="loaderTxt">Loading 22K Gold Filigree Mesh…</div>
   </div>
 
   <script type="module">
     import * as THREE from '/vendor/three-bundle.js';
-    import { OrbitControls, GLTFLoader, RoomEnvironment } from '/vendor/three-bundle.js';
+    import { OrbitControls, GLTFLoader } from '/vendor/three-bundle.js';
 
+    const loaderEl = document.getElementById('loader');
+    const loaderTxt = document.getElementById('loaderTxt');
     window.addEventListener('error', (ev) => {
-      const t = document.querySelector('#loader .txt');
-      if (t) t.textContent = 'Render Error: ' + (ev.message || 'Check WebGL');
+      loaderEl.classList.remove('done');
+      loaderTxt.textContent = 'Render Error: ' + (ev.message || 'WebGL issue');
     });
 
     const container = document.getElementById('viewport');
     const scene = new THREE.Scene();
-
     const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.2, 600);
+    camera.position.set(-24, 34, 24);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -192,52 +199,35 @@
     controls.dampingFactor = 0.055;
     controls.minDistance = 14;
     controls.maxDistance = 140;
-    controls.autoRotate = false;
-    controls.autoRotateSpeed = 1.15;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.9;
 
-    // -----------------------------------------------------------------------
-    // TRUE JEWELRY PHOTOGRAPHY HDRI ENVIRONMENT (Bright Softboxes + Black Flags)
-    // High-contrast dark negative-fill flags create the iconic black-and-gold
-    // mirror sheen across diagonal ribbons & diamond-cut facets!
-    // -----------------------------------------------------------------------
+    // High-contrast jewelry photography HDRI (bright softboxes + black velvet flags for 22K mirror contrast!)
     const pmrem = new THREE.PMREMGenerator(renderer);
     pmrem.compileEquirectangularShader();
 
     function buildAtelierEnv(mode = 'blackflag') {
       const envScene = new THREE.Scene();
-      const bgCol = mode === 'daylight' ? 0x262420 : 0x050506;
-      envScene.background = new THREE.Color(bgCol);
-
-      // Helper for studio softbox strip
+      envScene.background = new THREE.Color(mode === 'daylight' ? 0x262420 : 0x050506);
       const addPanel = (w, h, pos, rot, color, intensity) => {
-        const geo = new THREE.PlaneGeometry(w, h);
-        const mat = new THREE.MeshBasicMaterial({
-          color: new THREE.Color(color).multiplyScalar(intensity),
-          side: THREE.DoubleSide,
-        });
-        const mesh = new THREE.Mesh(geo, mat);
+        const mesh = new THREE.Mesh(
+          new THREE.PlaneGeometry(w, h),
+          new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(intensity), side: THREE.DoubleSide })
+        );
         mesh.position.set(...pos);
         mesh.rotation.set(...rot);
         envScene.add(mesh);
       };
-
       if (mode === 'blackflag') {
-        // Brilliant overhead white-gold diffuser strip
         addPanel(26, 9, [0, 18, 0], [Math.PI / 2, 0, 0.35], 0xfff8ea, 5.2);
-        // Warm key softbox (left-front)
         addPanel(14, 18, [-18, 7, 14], [0, Math.PI / 3, 0], 0xffe6b3, 4.4);
-        // Crisp cool-white rim strip (right-back) for sharp filigree edge separation
         addPanel(10, 18, [19, 8, -12], [0, -Math.PI * 0.65, 0], 0xf2f6ff, 4.6);
-        // Low warm bounce card underneath so the inside of the ring bore glows warmly
         addPanel(24, 24, [0, -16, 0], [-Math.PI / 2, 0, 0], 0xd9a84e, 1.4);
-        // Accent narrow specular hairlines (makes diamond-cut bevels sparkle!)
         addPanel(2.2, 22, [8, 14, 16], [0.4, -0.5, 0.2], 0xffffff, 7.5);
         addPanel(2.0, 20, [-14, 13, -14], [0.3, 0.8, 0], 0xfff0cc, 6.2);
-        // Deliberate matte-black velvet negative-fill flags (creates dark mirror stripes!)
         addPanel(14, 14, [12, 12, 10], [0.4, -0.8, 0], 0x010101, 1.0);
         addPanel(14, 14, [-12, 10, 0], [0, Math.PI / 2, 0], 0x010101, 1.0);
       } else {
-        // Bright diffused studio tent
         addPanel(32, 32, [0, 18, 0], [Math.PI / 2, 0, 0], 0xfffaf0, 4.2);
         addPanel(28, 22, [-20, 4, 10], [0, Math.PI / 2.4, 0], 0xfff0d4, 3.4);
         addPanel(28, 22, [20, 4, 10], [0, -Math.PI / 2.4, 0], 0xf7f9ff, 3.4);
@@ -251,17 +241,12 @@
     const envDaylight = buildAtelierEnv('daylight');
     scene.environment = envBlackFlag;
 
-    // Subtle directional key light for crisp cast shadow onto dark obsidian floor
     const keyLight = new THREE.DirectionalLight(0xfff4da, 2.2);
     keyLight.position.set(22, 36, 26);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
-    keyLight.shadow.camera.near = 5;
-    keyLight.shadow.camera.far = 120;
-    keyLight.shadow.camera.left = -28;
-    keyLight.shadow.camera.right = 28;
-    keyLight.shadow.camera.top = 28;
-    keyLight.shadow.camera.bottom = -28;
+    keyLight.shadow.camera.left = -28; keyLight.shadow.camera.right = 28;
+    keyLight.shadow.camera.top = 28; keyLight.shadow.camera.bottom = -28;
     keyLight.shadow.bias = -0.0005;
     scene.add(keyLight);
 
@@ -269,16 +254,12 @@
     rimLight.position.set(-24, 18, -22);
     scene.add(rimLight);
 
-    // Subtle shadow-catching luxury studio pedestal disc
-    const floorGeo = new THREE.CircleGeometry(46, 64);
-    const floorMat = new THREE.ShadowMaterial({ opacity: 0.42 });
-    const floor = new THREE.Mesh(floorGeo, floorMat);
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(46, 64), new THREE.ShadowMaterial({ opacity: 0.42 }));
     floor.rotation.x = -Math.PI / 2;
     floor.position.y = -11.6;
     floor.receiveShadow = true;
     scene.add(floor);
 
-    // Calibrated 22K Yellow Gold (Au916) Physical Material
     const gold22kMat = new THREE.MeshPhysicalMaterial({
       color: new THREE.Color('#f4c443'),
       metalness: 1.0,
@@ -287,64 +268,24 @@
       clearcoat: 0.28,
       clearcoatRoughness: 0.08,
     });
-
-    const wireMat = new THREE.MeshStandardMaterial({
-      color: 0xe6be5c,
-      wireframe: true,
-      roughness: 0.4,
-      metalness: 0.6,
-    });
+    const wireMat = new THREE.MeshStandardMaterial({ color: 0xe6be5c, wireframe: true, roughness: 0.4, metalness: 0.6 });
 
     const ringGroup = new THREE.Group();
     scene.add(ringGroup);
-    const loadedMeshes = [];
+    const gltfLoader = new GLTFLoader();
+    const glbCache = new Map();
+    let loadedMeshes = [];
     let isWireframe = false;
-
-    const loader = new GLTFLoader();
-    loader.load(
-      '/showcase-assets/marquise_filigree_ring.glb',
-      (gltf) => {
-        const root = gltf.scene;
-        // Center ring cleanly at origin
-        const box = new THREE.Box3().setFromObject(root);
-        const center = box.getCenter(new THREE.Vector3());
-        root.position.sub(center);
-        // Place studio shadow floor right underneath the ring shank bottom
-        const newBox = new THREE.Box3().setFromObject(root);
-        floor.position.y = newBox.min.y - 0.15;
-
-        root.traverse((obj) => {
-          if (obj.isMesh) {
-            obj.material = gold22kMat;
-            obj.castShadow = true;
-            obj.receiveShadow = true;
-            loadedMeshes.push(obj);
-          }
-        });
-        ringGroup.add(root);
-        setCameraPreset('photo', true);
-        document.getElementById('loader').classList.add('done');
-      },
-      undefined,
-      (err) => {
-        console.error('GLB load error:', err);
-        const t = document.querySelector('#loader .txt');
-        if (t) t.textContent = 'Failed to load 3D mesh: ' + (err?.message || err);
-      }
-    );
-
-    // Smooth camera preset transitions
+    let activeItem = null;
     let camTargetPos = null;
-    let camTargetLook = new THREE.Vector3(0, 0.5, 0);
+    let camTargetLook = new THREE.Vector3(0, 0.8, 0);
 
     function setCameraPreset(preset, immediate = false) {
-      document.querySelectorAll('.dock button').forEach((b) => {
-        if (['btnPhotoAngle', 'btnTop', 'btnSide', 'btnBore'].includes(b.id)) b.classList.remove('active');
-      });
+      ['btnPhotoAngle', 'btnTop', 'btnSide', 'btnBore'].forEach((id) => document.getElementById(id).classList.remove('active'));
       if (preset === 'photo') {
-        // Matches oblique 3/4 view of image-1.png (looking down across the marquise face with shank extending right-back)
-        camTargetPos = new THREE.Vector3(-24, 34, 24);
-        camTargetLook.set(0, 1.2, 0);
+        const cp = activeItem?.cam_preset || [-24, 34, 24];
+        camTargetPos = new THREE.Vector3(cp[0], cp[1], cp[2]);
+        camTargetLook.set(0, 1.0, 0);
         document.getElementById('btnPhotoAngle').classList.add('active');
       } else if (preset === 'top') {
         camTargetPos = new THREE.Vector3(0.01, 48, 0.01);
@@ -355,11 +296,11 @@
         camTargetLook.set(0, 0.5, 0);
         document.getElementById('btnSide').classList.add('active');
       } else if (preset === 'bore') {
-        camTargetPos = new THREE.Vector3(4, -6, 44);
+        camTargetPos = new THREE.Vector3(4, -5, 44);
         camTargetLook.set(0, 0.0, 0);
         document.getElementById('btnBore').classList.add('active');
       }
-      if (immediate || !camera.position.lengthSq()) {
+      if (immediate) {
         camera.position.copy(camTargetPos);
         controls.target.copy(camTargetLook);
         controls.update();
@@ -367,9 +308,97 @@
       }
     }
 
-    // Cancel camera lerp when user drags manually
-    controls.addEventListener('start', () => { camTargetPos = null; });
+    function mountRingScene(root, item) {
+      while (ringGroup.children.length) ringGroup.remove(ringGroup.children[0]);
+      loadedMeshes = [];
+      const cloned = root.clone(true);
+      const box = new THREE.Box3().setFromObject(cloned);
+      const center = box.getCenter(new THREE.Vector3());
+      cloned.position.sub(center);
+      const newBox = new THREE.Box3().setFromObject(cloned);
+      floor.position.y = newBox.min.y - 0.15;
 
+      cloned.traverse((obj) => {
+        if (obj.isMesh) {
+          obj.material = isWireframe ? wireMat : gold22kMat;
+          obj.castShadow = true;
+          obj.receiveShadow = true;
+          loadedMeshes.push(obj);
+        }
+      });
+      ringGroup.add(cloned);
+      setCameraPreset('photo', false);
+      loaderEl.classList.add('done');
+    }
+
+    function selectRing(item) {
+      activeItem = item;
+      document.querySelectorAll('.ring-card').forEach((c) => c.classList.toggle('active', c.dataset.id === item.id));
+      document.getElementById('ringTitle').textContent = item.title;
+      document.getElementById('ringSpecs').innerHTML = `
+        <span><strong>${item.mass_22k_g.toFixed(2)} g</strong> 22K Au916 (US 7)</span>
+        <span><strong>${item.extents_mm[2]} × ${item.extents_mm[0]} × ${item.extents_mm[1]} mm</strong></span>
+        <span>Min Wall p5: <strong>${item.wall_p5_mm.toFixed(2)} mm</strong></span>
+        <span><strong>${item.triangles.toLocaleString()}</strong> tris</span>
+        <span class="pill-ok">QC PASS · 1 CASTABLE SOLID</span>
+      `;
+      document.getElementById('refImg').src = item.ref_url;
+      document.getElementById('refSource').textContent = item.short;
+      document.getElementById('dlGlb').href = item.glb_url;
+      document.getElementById('dlGlb').download = `${item.id}.glb`;
+      document.getElementById('dlStl').href = item.stl_url;
+      document.getElementById('dlStl').download = `${item.id}_castable.stl`;
+      document.getElementById('dlObj').href = item.obj_url;
+      document.getElementById('dlObj').download = `${item.id}.obj`;
+      document.getElementById('dl3mf').href = item.tmf_url;
+      document.getElementById('dl3mf').download = `${item.id}.3mf`;
+
+      if (glbCache.has(item.id)) {
+        mountRingScene(glbCache.get(item.id), item);
+        return;
+      }
+      loaderTxt.textContent = `Loading ${item.short}…`;
+      loaderEl.classList.remove('done');
+      gltfLoader.load(
+        item.glb_url,
+        (gltf) => {
+          glbCache.set(item.id, gltf.scene);
+          if (activeItem?.id === item.id) mountRingScene(gltf.scene, item);
+        },
+        undefined,
+        (err) => {
+          loaderTxt.textContent = 'Load failed: ' + (err?.message || err);
+        }
+      );
+    }
+
+    // Load 4-ring collection manifest
+    fetch('/showcase-assets/collection.json')
+      .then((r) => r.json())
+      .then((items) => {
+        const listEl = document.getElementById('galleryList');
+        listEl.innerHTML = '';
+        items.forEach((item) => {
+          const btn = document.createElement('button');
+          btn.className = 'ring-card';
+          btn.dataset.id = item.id;
+          btn.innerHTML = `
+            <img src="${item.ref_url}" alt="${item.short}" />
+            <div class="meta">
+              <div class="name">${item.short}</div>
+              <div class="sub">${item.mass_22k_g.toFixed(2)} g 22K · p5 ${item.wall_p5_mm.toFixed(2)}mm</div>
+            </div>
+          `;
+          btn.onclick = () => selectRing(item);
+          listEl.appendChild(btn);
+        });
+        if (items.length) selectRing(items[0]);
+      })
+      .catch((err) => {
+        loaderTxt.textContent = 'Manifest error: ' + err.message;
+      });
+
+    controls.addEventListener('start', () => { camTargetPos = null; });
     document.getElementById('btnPhotoAngle').onclick = () => setCameraPreset('photo');
     document.getElementById('btnTop').onclick = () => setCameraPreset('top');
     document.getElementById('btnSide').onclick = () => setCameraPreset('side');

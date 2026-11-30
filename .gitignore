@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Node / Web
+node_modules/
+implementations/*/web/dist/
+implementations/*/web/.vite/
+*.tsbuildinfo
+
+# Runtime project artifacts / large scratch exports (keep git lean)
+implementations/agent-01/data/projects/
+implementations/agent-01/data/tmp/
+*.log
+.DS_Store

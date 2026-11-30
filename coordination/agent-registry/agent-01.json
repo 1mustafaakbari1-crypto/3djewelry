@@ -1,0 +1,18 @@
+{
+  "agent_id": "agent-01",
+  "branch": "arena/f1572362-3djewelry",
+  "base_commit": "31b92039a8491febbd5256655583478a27bf8654",
+  "competition_round": "ROUND_1_INDEPENDENT",
+  "registered_at": "2026-11-30T08:15:00Z",
+  "implementation_path": "implementations/agent-01",
+  "evidence_path": "agents/agent-01",
+  "status": "active",
+  "stack_summary": {
+    "cad_kernel": "manifold3d 3.5.5 (guaranteed 2-manifold C++ CSG) + shapely 2.2.0 + custom parametric jewelry modules + STEP AP214 FACETED_BREP exporter (OCCT adapter documented)",
+    "mesh_validation": "trimesh 5.2.2 + manifold3d + scipy spatial ray-cast wall thickness",
+    "physics_solver": "scipy 1.17.1 sparse matrix beam FEA + Castigliano/Winkler-Bach curved beam + analytical thermal/optical physics",
+    "computer_vision": "numpy + scipy.ndimage + Pillow silhouette/HSV/specular/ellipse analyzer",
+    "backend_api": "FastAPI 0.165.0 + Uvicorn 0.55.0 + Pydantic 2.14.4",
+    "web_viewer": "React + Vite + Three.js PBR Studio (PMREM HDRI, MeshPhysicalMaterial transmission/IOR/dispersion, clipping, 3D measurement)"
+  }
+}

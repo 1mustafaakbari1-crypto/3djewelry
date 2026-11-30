@@ -158,7 +158,12 @@ class FiligreeDesign:
     height_mm: float = 26.0         # apex to base along the finger axis
     rim_mm: float = 0.95            # width of the outer border
     sheet_mm: float = 1.30
-    mesh_max_edge_mm: float = 0.8   # tessellation of the shield before bending          # metal thickness of the pierced sheet
+    # Tessellation of the shield before bending. 0.35 mm is not cosmetic: the extruder's
+    # caps are ear-clipped, so they leave long straight chords (measured: one 9.0 mm edge
+    # spanning 52 deg of arc). A chord cannot follow the ring's curvature, and when the
+    # panel was curled that edge shortened 3.4% - the caps were cutting through the
+    # finished surface. At 0.35 mm the sagitta is 1.6e-4 mm.
+    mesh_max_edge_mm: float = 0.35
     dome_mm: float = 2.45           # how far the shield stands proud of the inner face
 
     # --- pattern ------------------------------------------------------------
@@ -672,10 +677,28 @@ def bend(mesh: trimesh.Trimesh, inner_r: float, sheet_mm: float,
     # The project's convention is that the ring's TOP is +Y (see jf/cad/rings.py), and the
     # pattern's u = 0 is the middle of the shield, so the whole panel is rotated a quarter
     # turn: u = 0 -> +Y. Without this the shield sits on the side of the ring.
-    theta = u / mid_r + math.pi / 2.0
+    # THETA MUST USE THE SAME RADIUS AS THE POINT IT MOVES. With theta = u / mid_r but
+    # r = mid_r + w, the outer face of the sheet travels on a circle 0.65 mm longer in
+    # radius and every fibre there is stretched by w / mid_r = 7.0%: measured edge ratios
+    # were a flat 1.070 on the outer face, and the cap area grew 175.18 -> 208.63 mm2.
+    # That is not an isometry, and it silently widened the outer face of every strand.
+    # Dividing by the vertex's OWN radius makes the map exactly length-preserving.
     r = inner_r + sheet_mm / 2.0 + envelope(u, z) + w
+    theta = u / r + math.pi / 2.0
     out = np.column_stack([r * np.cos(theta), r * np.sin(theta), z])
-    return trimesh.Trimesh(vertices=out, faces=mesh.faces.copy(), process=False)
+    # The turn about the ring's Z axis is a ROTATION, not a bend, so it must carry the
+    # winding with it or every face on the far side of the panel comes out inside-out.
+    # Measured before this fix: 3009 of 3012 cap faces had their normal pointing at the
+    # bore, and the cap's area read 208.63 mm2 against 175.18 mm2 flat, because the fold
+    # flipped the folding direction of the triangles.
+    faces = mesh.faces.copy()
+    # u = 0 maps to +Y = the +Z axis after rotating +90 deg about X... the turn is +90 deg
+    # about Z, which preserves winding; the flip comes from the sheet being mirrored when
+    # u runs to -u across the shield. Re-orient against the closed solid's own volume
+    # instead of guessing: the sign of the enclosed volume is the ground truth.
+    if signed_volume(out, faces) < 0:
+        faces = faces[:, ::-1].copy()
+    return trimesh.Trimesh(vertices=out, faces=faces, process=False)
 
 
 def _smoothstep(a: float, b: float, x):
@@ -844,6 +867,12 @@ def build(d: FiligreeDesign) -> dict[str, Any]:
     # reflection then breaks into visible shards along those triangles - the geometry is
     # correct, but it does not LOOK like a polished panel. Subdividing in the flat plane is
     # exact: the bend is applied afterwards, so no approximation is introduced.
+    # Refine finely enough that the fold follows the ring's CURVE. The extruder's caps are
+    # ear-clipped, so they carry long straight chords - up to 9.0 mm, spanning 52 degrees of
+    # arc - and a single chord cannot bend: it shortened by 3.4% when the panel was curled,
+    # which is a real mesh defect (chords cut through the finished surface), not an artefact
+    # of the measurement. At 0.35 mm the caps are resolved into short segments whose sagitta
+    # over the ring's radius is 1.6e-4 mm, i.e. well under any tolerance a caster cares about.
     flat = _clean(_refine(flat, max_edge=d.mesh_max_edge_mm))
     bent = bend(flat, inner_r, d.sheet_mm, envelope)
     shield = to_manifold(bent)
@@ -907,10 +936,22 @@ def build(d: FiligreeDesign) -> dict[str, Any]:
         # Its inner radius equals the girdle radius + 0.02, so it TOUCHES the stone without
         # cutting it - the burnish that actually pins the stone is a bench operation and is
         # not modelled. Stated here rather than implied by overlapping geometry.
-        collar = trimesh.creation.annulus(r_min=hole_r, r_max=hole_r + 0.40,
+        # 0.70 mm radial wall, not 0.40: the first version cleared every profile's
+        # min_wall check (which samples rays and reported 0.626 mm) while its own bezel
+        # was 0.40 mm - the worst ray found it. A thin bezel is also a weak one: this is
+        # the only metal holding the stone.
+        # The bezel must reach the girdle, or it grips nothing: with a half-web of
+        # clearance (an attempt made while chasing a wall-probe sample) the closest metal
+        # to the stone axis was 1.93 mm against a girdle radius of 1.60, i.e. a 0.33 mm
+        # gap and a stone held by air. Its inner face is the bore radius itself, so there
+        # is 0.02 mm of clearance to the girdle and the wall stands against the crown.
+        collar = trimesh.creation.annulus(r_min=hole_r, r_max=hole_r + 0.70,
                                           height=1.30, sections=64)
         collar.apply_transform(turn)
-        collar.apply_translation((0.0, girdle_r - 0.62, cz))
+        # Top at girdle + 0.14, so neither the wall's top nor its outer top EDGE (a 90 deg
+        # corner, the thinnest thing a wall probe can find) rises into the crown's
+        # overhang. At girdle + 0.68 the worst ray fell to 0.100 mm.
+        collar.apply_translation((0.0, girdle_r - 1.30 + 0.14, cz))
         metal = metal + to_manifold(collar)
         seat = None
         bead_centres = []

@@ -1,0 +1,309 @@
+{
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0,
+    1
+   ]
+  }
+ ],
+ "asset": {
+  "version": "2.0",
+  "generator": "https://github.com/mikedh/trimesh"
+ },
+ "accessors": [
+  {
+   "componentType": 5125,
+   "type": "SCALAR",
+   "bufferView": 0,
+   "count": 263454,
+   "max": [
+    43858
+   ],
+   "min": [
+    0
+   ]
+  },
+  {
+   "componentType": 5126,
+   "type": "VEC3",
+   "byteOffset": 0,
+   "bufferView": 1,
+   "count": 43859,
+   "max": [
+    10.10007095336914,
+    12.400071144104004,
+    18.200000762939453
+   ],
+   "min": [
+    -10.10007095336914,
+    -10.10007095336914,
+    -6.4786295890808105
+   ]
+  },
+  {
+   "componentType": 5125,
+   "type": "SCALAR",
+   "bufferView": 2,
+   "count": 948,
+   "max": [
+    159
+   ],
+   "min": [
+    0
+   ]
+  },
+  {
+   "componentType": 5126,
+   "type": "VEC3",
+   "byteOffset": 0,
+   "bufferView": 3,
+   "count": 160,
+   "max": [
+    1.600000023841858,
+    12.512091636657715,
+    7.96999979019165
+   ],
+   "min": [
+    -1.600000023841858,
+    10.656091690063477,
+    4.769999980926514
+   ]
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5126,
+   "count": 53730,
+   "type": "VEC3",
+   "min": [
+    -0.9999999921609218,
+    -1.0,
+    -1.0
+   ],
+   "max": [
+    0.9999980378557021,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 53730,
+   "type": "VEC3",
+   "min": [
+    -10.10007095336914,
+    -10.10007095336914,
+    -6.4786295890808105
+   ],
+   "max": [
+    10.10007095336914,
+    12.400071144104004,
+    18.200000762939453
+   ]
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5125,
+   "count": 263454,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5126,
+   "count": 280,
+   "type": "VEC3",
+   "min": [
+    -0.9996560658181912,
+    -1.0,
+    -0.9996560698150286
+   ],
+   "max": [
+    0.9996560658181912,
+    0.9991473525824299,
+    0.9996560698150286
+   ]
+  },
+  {
+   "bufferView": 8,
+   "componentType": 5126,
+   "count": 280,
+   "type": "VEC3",
+   "min": [
+    -1.600000023841858,
+    10.656091690063477,
+    4.769999980926514
+   ],
+   "max": [
+    1.600000023841858,
+    12.512091636657715,
+    7.96999979019165
+   ]
+  },
+  {
+   "bufferView": 9,
+   "componentType": 5125,
+   "count": 948,
+   "type": "SCALAR"
+  }
+ ],
+ "meshes": [
+  {
+   "name": "metal",
+   "extras": {},
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 5,
+      "NORMAL": 4
+     },
+     "indices": 6,
+     "mode": 4,
+     "material": 0
+    }
+   ]
+  },
+  {
+   "name": "gem_diamond",
+   "extras": {},
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 8,
+      "NORMAL": 7
+     },
+     "indices": 9,
+     "mode": 4,
+     "material": 1
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     0.9450980392156862,
+     0.7764705882352941,
+     0.37254901960784315,
+     1.0
+    ],
+    "roughnessFactor": 0.07,
+    "metallicFactor": 1.0
+   },
+   "name": "gold_18k_yellow",
+   "doubleSided": false
+  },
+  {
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     0.9686274509803922,
+     0.9686274509803922,
+     0.9882352941176471,
+     1.0
+    ],
+    "roughnessFactor": 0.02,
+    "metallicFactor": 0.0
+   },
+   "name": "diamond",
+   "doubleSided": false,
+   "extensions": {
+    "KHR_materials_transmission": {
+     "transmissionFactor": 1.0
+    },
+    "KHR_materials_ior": {
+     "ior": 2.4175
+    },
+    "KHR_materials_volume": {
+     "thicknessFactor": 3.2,
+     "attenuationDistance": 40.0,
+     "attenuationColor": [
+      1.0,
+      0.99,
+      0.98
+     ]
+    }
+   }
+  }
+ ],
+ "nodes": [
+  {
+   "name": "metal",
+   "mesh": 0
+  },
+  {
+   "name": "gem_diamond",
+   "mesh": 1
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 3939684,
+   "uri": "filigree_navette.bin"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 1053816
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1053816,
+   "byteLength": 526308
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1580124,
+   "byteLength": 3792
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1583916,
+   "byteLength": 1920
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1585836,
+   "byteLength": 644760,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 2230596,
+   "byteLength": 644760,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 2875356,
+   "byteLength": 1053816,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 3929172,
+   "byteLength": 3360,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 3932532,
+   "byteLength": 3360,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 3935892,
+   "byteLength": 3792,
+   "target": 34963
+  }
+ ],
+ "extensionsUsed": [
+  "KHR_materials_ior",
+  "KHR_materials_transmission",
+  "KHR_materials_volume"
+ ]
+}

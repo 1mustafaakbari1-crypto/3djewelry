@@ -3,212 +3,347 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>22K Gold Marquise Filigree 4-Ring Shop Collection — Interactive 3D Showcase</title>
+  <title>22K Gold Ring — Original Photo vs Converted 3D Comparison</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%; height: 100%; overflow: hidden;
-      background: radial-gradient(circle at 54% 44%, #1e1a15 0%, #0d0c0b 65%, #050506 100%);
+      background: #0b0a09;
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
       color: #f5efe0;
-      user-select: none;
+      display: flex; flex-direction: column;
     }
-    #viewport { position: fixed; inset: 0; width: 100vw; height: 100vh; cursor: grab; }
+
+    /* Compact Top Bar */
+    .topbar {
+      height: 54px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 0 16px;
+      background: #12100e;
+      border-bottom: 1px solid rgba(215, 177, 91, 0.24);
+      z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand .dot { width: 9px; height: 9px; border-radius: 50%; background: linear-gradient(135deg, #ffd76a, #b88424); flex-shrink: 0; }
+    .brand .title { font-size: 13px; font-weight: 600; color: #fbf4e3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Ring Switcher Tabs */
+    .tabs { display: flex; align-items: center; gap: 6px; overflow-x: auto; }
+    .tab {
+      appearance: none; border: 1px solid rgba(215, 177, 91, 0.22);
+      background: rgba(255, 255, 255, 0.03); color: rgba(245, 239, 224, 0.78);
+      font-size: 11.5px; font-weight: 500; padding: 6px 11px; border-radius: 999px;
+      cursor: pointer; white-space: nowrap; transition: all 0.16s ease;
+    }
+    .tab:hover { border-color: rgba(215, 177, 91, 0.55); color: #fff; }
+    .tab.active {
+      background: linear-gradient(135deg, #e5be5f, #b9892f);
+      border-color: #f0ce78; color: #12100e; font-weight: 600;
+    }
+
+    /* Downloads & Studio Link */
+    .actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .actions a {
+      text-decoration: none; font-size: 11px; font-weight: 600;
+      padding: 5px 10px; border-radius: 8px;
+      border: 1px solid rgba(215, 177, 91, 0.34); color: #ebd08c;
+      background: rgba(215, 177, 91, 0.08); transition: all 0.16s ease;
+    }
+    .actions a:hover { background: rgba(215, 177, 91, 0.22); color: #fff; }
+
+    /* TWO-WINDOW SPLIT WORKSPACE */
+    .split-wrap {
+      flex: 1; min-height: 0;
+      display: flex; width: 100%; position: relative;
+    }
+
+    .pane {
+      position: relative; height: 100%; min-width: 240px;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    #paneLeft {
+      width: 50%;
+      background: radial-gradient(circle at 50% 48%, #1d1b18 0%, #100f0d 100%);
+      border-right: 1px solid rgba(215, 177, 91, 0.28);
+    }
+    #paneRight {
+      flex: 1;
+      background: radial-gradient(circle at 50% 44%, #201c16 0%, #0e0d0c 68%, #070708 100%);
+    }
+
+    /* Draggable Center Divider */
+    .divider {
+      width: 6px; cursor: col-resize; flex-shrink: 0;
+      background: #171411;
+      border-left: 1px solid rgba(215, 177, 91, 0.22);
+      border-right: 1px solid rgba(215, 177, 91, 0.22);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 15; transition: background 0.15s ease;
+    }
+    .divider:hover, .divider.dragging { background: rgba(229, 190, 95, 0.38); }
+    .divider::after {
+      content: ""; width: 2px; height: 34px; border-radius: 2px;
+      background: rgba(229, 190, 95, 0.65);
+    }
+
+    /* Window Title Header Bars */
+    .pane-header {
+      height: 36px; flex-shrink: 0; padding: 0 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(15, 14, 12, 0.90);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+      z-index: 5;
+    }
+    .pane-header .label { color: #e6c36d; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .pane-header .badge {
+      padding: 2px 7px; border-radius: 99px; font-size: 9.5px; letter-spacing: 0.06em;
+      background: rgba(65, 210, 128, 0.14); color: #74f2ab; border: 1px solid rgba(116, 242, 171, 0.32);
+    }
+    .pane-tools { display: flex; align-items: center; gap: 5px; }
+    .pane-tools button {
+      appearance: none; border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05); color: rgba(245, 239, 224, 0.85);
+      font-size: 10.5px; padding: 3px 8px; border-radius: 6px; cursor: pointer;
+    }
+    .pane-tools button:hover { border-color: rgba(215, 177, 91, 0.6); color: #fff; }
+    .pane-tools button.active { background: #d7b15b; color: #12100e; border-color: #e6c36d; font-weight: 600; }
+
+    /* Left Window: Interactive Zoom/Pan Original Photograph Stage */
+    .photo-stage {
+      flex: 1; min-height: 0; position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      cursor: grab; user-select: none;
+    }
+    .photo-stage:active { cursor: grabbing; }
+    .photo-stage img {
+      max-width: 92%; max-height: 92%; object-fit: contain;
+      border-radius: 8px; box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65);
+      transform-origin: center center;
+      transition: transform 0.06s linear;
+      pointer-events: none;
+    }
+
+    /* Right Window: Live 3D WebGL Viewport */
+    #viewport {
+      flex: 1; min-height: 0; width: 100%; height: 100%;
+      position: relative; cursor: grab;
+    }
     #viewport:active { cursor: grabbing; }
 
-    /* Header */
-    .header { position: fixed; top: 18px; left: 22px; z-index: 10; pointer-events: none; max-width: 560px; }
-    .header .kicker { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: #d7b15b; font-weight: 600; margin-bottom: 4px; }
-    .header h1 { font-size: 18px; font-weight: 500; letter-spacing: 0.01em; color: #fbf6ea; }
-    .header .specs { margin-top: 6px; font-size: 12px; color: rgba(245, 239, 224, 0.72); display: flex; gap: 14px; flex-wrap: wrap; }
-    .header .specs strong { color: #ebd08c; font-weight: 600; }
-    .header .pill-ok {
-      display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 10px; font-weight: 600;
-      background: rgba(65, 210, 128, 0.16); color: #6ef0a6; border: 1px solid rgba(110, 240, 166, 0.35);
+    /* Bottom Specs + Camera Controls Strip inside Right Window */
+    .pane-footer {
+      height: 44px; flex-shrink: 0; padding: 0 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: rgba(14, 13, 12, 0.92);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 11.5px; color: rgba(245, 239, 224, 0.78);
+      overflow-x: auto;
     }
+    .specs-inline { display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+    .specs-inline strong { color: #f0cf7b; font-weight: 600; }
+    .cam-btns { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .cam-btns button {
+      appearance: none; border: 1px solid rgba(215, 177, 91, 0.24);
+      background: transparent; color: rgba(245, 239, 224, 0.84);
+      font-size: 11px; padding: 4px 9px; border-radius: 99px; cursor: pointer;
+    }
+    .cam-btns button:hover { background: rgba(215, 177, 91, 0.16); color: #fff; }
+    .cam-btns button.active { background: #d7b15b; color: #12100e; font-weight: 600; border-color: #e8c670; }
 
-    /* Left Ring Collection Switcher (4 Real Rings!) */
-    .gallery {
-      position: fixed; top: 104px; left: 22px; z-index: 10;
-      display: flex; flex-direction: column; gap: 8px; width: 228px;
-    }
-    .gallery-title {
-      font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
-      color: rgba(245, 239, 224, 0.52); margin-bottom: 2px;
-    }
-    .ring-card {
-      display: flex; align-items: center; gap: 10px; padding: 7px 9px;
-      border-radius: 12px; cursor: pointer; text-align: left; width: 100%;
-      background: rgba(18, 17, 15, 0.72); backdrop-filter: blur(12px);
-      border: 1px solid rgba(215, 177, 91, 0.20); color: #f5efe0;
-      transition: all 0.18s ease;
-    }
-    .ring-card:hover { background: rgba(34, 30, 24, 0.85); border-color: rgba(215, 177, 91, 0.55); transform: translateX(2px); }
-    .ring-card.active {
-      background: rgba(48, 38, 22, 0.90);
-      border-color: #e4bf68;
-      box-shadow: 0 0 0 1px rgba(228, 191, 104, 0.35), 0 10px 24px rgba(0, 0, 0, 0.45);
-    }
-    .ring-card img {
-      width: 48px; height: 48px; border-radius: 8px; object-fit: cover; flex-shrink: 0;
-      background: #fff; border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-    .ring-card .meta { min-width: 0; flex: 1; }
-    .ring-card .name { font-size: 12px; font-weight: 600; color: #fff6e0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ring-card .sub { font-size: 11px; color: rgba(235, 208, 140, 0.82); margin-top: 2px; }
-
-    /* Right Reference Photo Preview Card */
-    .ref-card {
-      position: fixed; bottom: 84px; right: 22px; z-index: 10;
-      width: 210px; border-radius: 14px; overflow: hidden;
-      background: rgba(16, 15, 14, 0.80); backdrop-filter: blur(14px);
-      border: 1px solid rgba(215, 177, 91, 0.30);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-      transition: transform 0.22s ease, opacity 0.22s ease;
-    }
-    .ref-card.hidden { opacity: 0; transform: translateY(12px); pointer-events: none; }
-    .ref-card img { display: block; width: 100%; height: 175px; object-fit: contain; background: #fff; }
-    .ref-card .cap { padding: 8px 11px; font-size: 11px; color: rgba(245, 239, 224, 0.80); display: flex; justify-content: space-between; align-items: center; }
-    .ref-card .cap span { color: #d7b15b; font-weight: 600; letter-spacing: 0.06em; font-size: 10px; }
-
-    /* Bottom Floating Controls Dock */
-    .dock {
-      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
-      z-index: 10; display: flex; align-items: center; gap: 6px;
-      padding: 8px 12px; border-radius: 999px;
-      background: rgba(16, 15, 14, 0.80); backdrop-filter: blur(16px);
-      border: 1px solid rgba(215, 177, 91, 0.26);
-      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.6);
-      max-width: calc(100vw - 28px); flex-wrap: wrap; justify-content: center;
-    }
-    .dock .sep { width: 1px; height: 18px; background: rgba(245, 239, 224, 0.14); margin: 0 4px; }
-    .dock button, .dock a {
-      appearance: none; border: none; background: transparent;
-      color: rgba(245, 239, 224, 0.85); font-size: 12px; font-weight: 500;
-      padding: 7px 12px; border-radius: 999px; cursor: pointer;
-      text-decoration: none; transition: all 0.18s ease; white-space: nowrap;
-    }
-    .dock button:hover, .dock a:hover { background: rgba(215, 177, 91, 0.16); color: #fff7e2; }
-    .dock button.active { background: linear-gradient(135deg, #d7b15b, #b68934); color: #13110e; font-weight: 600; }
-    .dock a.dl { border: 1px solid rgba(215, 177, 91, 0.36); color: #ebd08c; padding: 6px 11px; }
-    .dock a.dl:hover { background: rgba(215, 177, 91, 0.24); color: #fff; }
-
-    /* Loading Overlay */
+    /* Loader Overlay (Right Window Only!) */
     #loader {
-      position: fixed; inset: 0; z-index: 20; display: flex;
-      flex-direction: column; align-items: center; justify-content: center;
-      background: rgba(10, 9, 8, 0.86); transition: opacity 0.28s ease;
+      position: absolute; inset: 36px 0 44px 0; z-index: 12;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: rgba(12, 11, 10, 0.82); transition: opacity 0.22s ease;
     }
     #loader.done { opacity: 0; pointer-events: none; }
     .ring-spin {
-      width: 44px; height: 44px; border-radius: 50%;
-      border: 2px solid rgba(215, 177, 91, 0.2); border-top-color: #e4bf68;
-      animation: spin 0.85s linear infinite; margin-bottom: 12px;
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 2px solid rgba(215, 177, 91, 0.2); border-top-color: #e8c670;
+      animation: spin 0.8s linear infinite; margin-bottom: 10px;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
-    #loader .txt { font-size: 12px; letter-spacing: 0.12em; color: #d7b15b; text-transform: uppercase; }
+    #loader .txt { font-size: 11px; letter-spacing: 0.12em; color: #e4bf68; text-transform: uppercase; }
 
-    .hint {
-      position: fixed; top: 20px; right: 22px; z-index: 10;
-      font-size: 11px; color: rgba(245, 239, 224, 0.52); display: flex; gap: 12px;
-    }
-    .hint a { color: rgba(215, 177, 91, 0.82); text-decoration: none; border-bottom: 1px solid rgba(215, 177, 91, 0.3); }
-    .hint a:hover { color: #ffe5a3; }
-
-    @media (max-width: 780px) {
-      .gallery { top: auto; bottom: 122px; left: 12px; width: calc(100vw - 24px); flex-direction: row; overflow-x: auto; }
-      .ring-card { width: 175px; flex-shrink: 0; }
-      .ref-card { display: none; }
+    @media (max-width: 820px) {
+      .split-wrap { flex-direction: column; }
+      #paneLeft { width: 100% !important; height: 46%; border-right: none; border-bottom: 1px solid rgba(215, 177, 91, 0.3); }
+      .divider { display: none; }
     }
   </style>
 </head>
 <body>
-  <div id="viewport"></div>
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="dot"></div>
+      <div class="title" id="ringTitle">22K Gold Ring — Original vs Converted 3D</div>
+    </div>
 
-  <div class="header">
-    <div class="kicker">Shop-Standard 22K Yellow Gold · 4-Ring 3D Collection</div>
-    <h1 id="ringTitle">Loading 22K Gold Collection…</h1>
-    <div class="specs" id="ringSpecs"></div>
-  </div>
+    <div class="tabs" id="ringTabs"></div>
 
-  <div class="hint">
-    <span>Drag to orbit · Scroll to zoom</span>
-    <a href="/studio">CAD Studio →</a>
-  </div>
+    <div class="actions">
+      <a id="dlGlb" href="#" download>GLB</a>
+      <a id="dlStl" href="#" download>Cast STL</a>
+      <a id="dlObj" href="#" download>OBJ</a>
+      <a id="dl3mf" href="#" download>3MF</a>
+    </div>
+  </header>
 
-  <aside class="gallery">
-    <div class="gallery-title">Select Ring to Inspect (4 Models)</div>
-    <div id="galleryList"></div>
-  </aside>
+  <!-- TWO EQUAL SIDE-BY-SIDE WINDOWS -->
+  <main class="split-wrap" id="splitWrap">
+    <!-- WINDOW 1 (LEFT): ORIGINAL PHOTOGRAPH -->
+    <section class="pane" id="paneLeft">
+      <div class="pane-header">
+        <div class="label">WINDOW 1 · ORIGINAL IMAGE <span style="opacity:0.55;font-weight:400;" id="origCaption"></span></div>
+        <div class="pane-tools">
+          <button id="imgZoomOut" title="Zoom Out">−</button>
+          <button id="imgZoomReset" title="Reset Zoom">100%</button>
+          <button id="imgZoomIn" title="Zoom In">+</button>
+        </div>
+      </div>
+      <div class="photo-stage" id="photoStage">
+        <img id="origImg" src="/showcase-assets/ring_0_original/reference.jpg" alt="Original Ring Photograph" />
+      </div>
+      <div class="pane-footer">
+        <span style="opacity:0.72;">Scroll to zoom · Drag to pan original photo for 1:1 edge comparison</span>
+        <span id="photoZoomPct" style="color:#e6c36d;font-weight:600;">100%</span>
+      </div>
+    </section>
 
-  <div class="ref-card" id="refCard">
-    <img id="refImg" src="/showcase-assets/ring_0_original/reference.jpg" alt="Reference Photograph" />
-    <div class="cap"><span>SOURCE PHOTO</span> <em id="refSource" style="font-style:normal;opacity:0.75;">Ref</em></div>
-  </div>
+    <div class="divider" id="divider" title="Drag to resize windows"></div>
 
-  <div class="dock">
-    <button id="btnPhotoAngle" class="active">Match Photo</button>
-    <button id="btnTop">Top Lace</button>
-    <button id="btnSide">Side Profile</button>
-    <button id="btnBore">Comfort Bore</button>
-    <div class="sep"></div>
-    <button id="btnRotate" class="active">Turntable</button>
-    <button id="btnLight">Studio: Black-Flag 22K</button>
-    <button id="btnWire">Wireframe</button>
-    <button id="btnRef" class="active">Ref Photo</button>
-    <div class="sep"></div>
-    <a id="dlGlb" class="dl" href="#" download>GLB</a>
-    <a id="dlStl" class="dl" href="#" download>Cast STL</a>
-    <a id="dlObj" class="dl" href="#" download>OBJ</a>
-    <a id="dl3mf" class="dl" href="#" download>3MF</a>
-  </div>
+    <!-- WINDOW 2 (RIGHT): CONVERTED 3D MODEL -->
+    <section class="pane" id="paneRight">
+      <div class="pane-header">
+        <div class="label">WINDOW 2 · CONVERTED 3D VERSION <span class="badge">QC PASS · WATERTIGHT</span></div>
+        <div class="pane-tools">
+          <button id="btnRotate">Turntable</button>
+          <button id="btnLight">22K Black-Flag</button>
+          <button id="btnWire">Wireframe</button>
+        </div>
+      </div>
 
-  <div id="loader">
-    <div class="ring-spin"></div>
-    <div class="txt" id="loaderTxt">Loading 22K Gold Filigree Mesh…</div>
-  </div>
+      <div id="viewport"></div>
+
+      <div id="loader">
+        <div class="ring-spin"></div>
+        <div class="txt" id="loaderTxt">Loading Converted 22K Gold 3D Model…</div>
+      </div>
+
+      <div class="pane-footer">
+        <div class="specs-inline" id="ringSpecs"></div>
+        <div class="cam-btns">
+          <button id="btnPhotoAngle" class="active">Match Photo</button>
+          <button id="btnMacro">10× Macro</button>
+          <button id="btnTop">Top</button>
+          <button id="btnSide">Side</button>
+          <button id="btnBore">Bore</button>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <script type="module">
     import * as THREE from '/vendor/three-bundle.js';
     import { OrbitControls, GLTFLoader } from '/vendor/three-bundle.js';
 
-    const loaderEl = document.getElementById('loader');
-    const loaderTxt = document.getElementById('loaderTxt');
-    window.addEventListener('error', (ev) => {
-      loaderEl.classList.remove('done');
-      loaderTxt.textContent = 'Render Error: ' + (ev.message || 'WebGL issue');
+    // --- 1. Draggable 50/50 Split Divider ---
+    const splitWrap = document.getElementById('splitWrap');
+    const paneLeft = document.getElementById('paneLeft');
+    const divider = document.getElementById('divider');
+    let isDraggingSplit = false;
+
+    divider.addEventListener('mousedown', () => { isDraggingSplit = true; divider.classList.add('dragging'); });
+    window.addEventListener('mouseup', () => { isDraggingSplit = false; divider.classList.remove('dragging'); });
+    window.addEventListener('mousemove', (e) => {
+      if (!isDraggingSplit) return;
+      const rect = splitWrap.getBoundingClientRect();
+      const pct = Math.max(22, Math.min(78, ((e.clientX - rect.left) / rect.width) * 100));
+      paneLeft.style.width = pct + '%';
+      resizeRenderer();
     });
 
-    const container = document.getElementById('viewport');
+    // --- 2. Left Window: Interactive Zoom & Pan for Original Photo ---
+    const photoStage = document.getElementById('photoStage');
+    const origImg = document.getElementById('origImg');
+    const photoZoomPct = document.getElementById('photoZoomPct');
+    let imgScale = 1.0, imgX = 0, imgY = 0, panActive = false, panStartX = 0, panStartY = 0;
+
+    function updatePhotoTransform() {
+      origImg.style.transform = `translate(${imgX}px, ${imgY}px) scale(${imgScale})`;
+      photoZoomPct.textContent = Math.round(imgScale * 100) + '%';
+    }
+    function resetPhotoView() { imgScale = 1.0; imgX = 0; imgY = 0; updatePhotoTransform(); }
+
+    photoStage.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.14 : 0.88;
+      imgScale = Math.max(0.6, Math.min(6.0, imgScale * factor));
+      updatePhotoTransform();
+    }, { passive: false });
+    photoStage.addEventListener('mousedown', (e) => { panActive = true; panStartX = e.clientX - imgX; panStartY = e.clientY - imgY; });
+    window.addEventListener('mouseup', () => { panActive = false; });
+    window.addEventListener('mousemove', (e) => {
+      if (!panActive) return;
+      imgX = e.clientX - panStartX;
+      imgY = e.clientY - panStartY;
+      updatePhotoTransform();
+    });
+    document.getElementById('imgZoomIn').onclick = () => { imgScale = Math.min(6.0, imgScale * 1.25); updatePhotoTransform(); };
+    document.getElementById('imgZoomOut').onclick = () => { imgScale = Math.max(0.6, imgScale * 0.8); updatePhotoTransform(); };
+    document.getElementById('imgZoomReset').onclick = resetPhotoView;
+
+    // --- 3. Right Window: Three.js r187 Master 22K Gold PBR Studio ---
+    const viewport = document.getElementById('viewport');
+    const loaderEl = document.getElementById('loader');
+    const loaderTxt = document.getElementById('loaderTxt');
+
+    window.addEventListener('error', (ev) => {
+      loaderEl.classList.remove('done');
+      loaderTxt.textContent = 'WebGL Error: ' + (ev.message || 'init failed');
+    });
+
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.2, 600);
-    camera.position.set(-24, 34, 24);
+    const camera = new THREE.PerspectiveCamera(34, 1, 0.2, 600);
+    camera.position.set(-23, 30, 23);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.28;
+    renderer.toneMappingExposure = 1.24;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    container.appendChild(renderer.domElement);
+    viewport.appendChild(renderer.domElement);
+
+    function resizeRenderer() {
+      const w = Math.max(100, viewport.clientWidth);
+      const h = Math.max(100, viewport.clientHeight);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+    }
+    resizeRenderer();
+    window.addEventListener('resize', resizeRenderer);
+    new ResizeObserver(resizeRenderer).observe(viewport);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.055;
-    controls.minDistance = 14;
-    controls.maxDistance = 140;
-    controls.autoRotate = true;
-    controls.autoRotateSpeed = 0.9;
+    controls.minDistance = 10;
+    controls.maxDistance = 130;
+    controls.autoRotate = false; // Stationary by default so Left & Right windows compare cleanly!
+    controls.autoRotateSpeed = 0.85;
 
-    // High-contrast jewelry photography HDRI (bright softboxes + black velvet flags for 22K mirror contrast!)
+    // Authentic 22K Au916 Black-Flag Jewelry Photography Studio Environment
     const pmrem = new THREE.PMREMGenerator(renderer);
     pmrem.compileEquirectangularShader();
 
     function buildAtelierEnv(mode = 'blackflag') {
       const envScene = new THREE.Scene();
-      envScene.background = new THREE.Color(mode === 'daylight' ? 0x262420 : 0x050506);
+      envScene.background = new THREE.Color(mode === 'daylight' ? 0x26231d : 0x060504);
       const addPanel = (w, h, pos, rot, color, intensity) => {
         const mesh = new THREE.Mesh(
           new THREE.PlaneGeometry(w, h),
@@ -219,29 +354,30 @@
         envScene.add(mesh);
       };
       if (mode === 'blackflag') {
-        addPanel(26, 9, [0, 18, 0], [Math.PI / 2, 0, 0.35], 0xfff8ea, 5.2);
-        addPanel(14, 18, [-18, 7, 14], [0, Math.PI / 3, 0], 0xffe6b3, 4.4);
-        addPanel(10, 18, [19, 8, -12], [0, -Math.PI * 0.65, 0], 0xf2f6ff, 4.6);
-        addPanel(24, 24, [0, -16, 0], [-Math.PI / 2, 0, 0], 0xd9a84e, 1.4);
-        addPanel(2.2, 22, [8, 14, 16], [0.4, -0.5, 0.2], 0xffffff, 7.5);
-        addPanel(2.0, 20, [-14, 13, -14], [0.3, 0.8, 0], 0xfff0cc, 6.2);
+        addPanel(28, 10, [0, 18, 0], [Math.PI / 2, 0, 0.35], 0xfff5de, 4.8);
+        addPanel(14, 18, [-18, 7, 14], [0, Math.PI / 3, 0], 0xffdd94, 4.4);
+        addPanel(10, 18, [19, 8, -12], [0, -Math.PI * 0.65, 0], 0xf0f4ff, 4.2);
+        addPanel(26, 26, [0, -16, 0], [-Math.PI / 2, 0, 0], 0xc98926, 1.8);
+        addPanel(2.0, 22, [8, 14, 16], [0.4, -0.5, 0.2], 0xffffff, 7.2);
+        addPanel(1.8, 20, [-14, 13, -14], [0.3, 0.8, 0], 0xffe8b0, 5.8);
+        // True black velvet flags -> crisp dark contrast stripes across flat mirror ribbons!
         addPanel(14, 14, [12, 12, 10], [0.4, -0.8, 0], 0x010101, 1.0);
         addPanel(14, 14, [-12, 10, 0], [0, Math.PI / 2, 0], 0x010101, 1.0);
       } else {
-        addPanel(32, 32, [0, 18, 0], [Math.PI / 2, 0, 0], 0xfffaf0, 4.2);
-        addPanel(28, 22, [-20, 4, 10], [0, Math.PI / 2.4, 0], 0xfff0d4, 3.4);
-        addPanel(28, 22, [20, 4, 10], [0, -Math.PI / 2.4, 0], 0xf7f9ff, 3.4);
-        addPanel(28, 22, [0, 4, -20], [0, 0, 0], 0xfff5e0, 2.8);
-        addPanel(30, 30, [0, -16, 0], [-Math.PI / 2, 0, 0], 0xc9a04c, 1.8);
+        addPanel(32, 32, [0, 18, 0], [Math.PI / 2, 0, 0], 0xfff8ea, 4.0);
+        addPanel(28, 22, [-20, 4, 10], [0, Math.PI / 2.4, 0], 0xffe8ba, 3.2);
+        addPanel(28, 22, [20, 4, 10], [0, -Math.PI / 2.4, 0], 0xf6f8ff, 3.2);
+        addPanel(28, 22, [0, 4, -20], [0, 0, 0], 0xfff0d4, 2.8);
+        addPanel(30, 30, [0, -16, 0], [-Math.PI / 2, 0, 0], 0xb87e22, 1.9);
       }
-      return pmrem.fromScene(envScene, 0.015).texture;
+      return pmrem.fromScene(envScene, 0.014).texture;
     }
 
     const envBlackFlag = buildAtelierEnv('blackflag');
     const envDaylight = buildAtelierEnv('daylight');
     scene.environment = envBlackFlag;
 
-    const keyLight = new THREE.DirectionalLight(0xfff4da, 2.2);
+    const keyLight = new THREE.DirectionalLight(0xfff1cf, 2.1);
     keyLight.position.set(22, 36, 26);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
@@ -250,7 +386,7 @@
     keyLight.shadow.bias = -0.0005;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xdce8ff, 1.1);
+    const rimLight = new THREE.DirectionalLight(0xdce8ff, 1.05);
     rimLight.position.set(-24, 18, -22);
     scene.add(rimLight);
 
@@ -260,13 +396,14 @@
     floor.receiveShadow = true;
     scene.add(floor);
 
+    // Rich Authentic 22K Au916 Yellow Gold Material (honey-gold, NOT washed-out lemon!)
     const gold22kMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color('#f4c443'),
+      color: new THREE.Color('#f5ba2e'),
       metalness: 1.0,
-      roughness: 0.145,
-      envMapIntensity: 1.85,
-      clearcoat: 0.28,
-      clearcoatRoughness: 0.08,
+      roughness: 0.13,
+      envMapIntensity: 1.90,
+      clearcoat: 0.25,
+      clearcoatRoughness: 0.07,
     });
     const wireMat = new THREE.MeshStandardMaterial({ color: 0xe6be5c, wireframe: true, roughness: 0.4, metalness: 0.6 });
 
@@ -278,21 +415,25 @@
     let isWireframe = false;
     let activeItem = null;
     let camTargetPos = null;
-    let camTargetLook = new THREE.Vector3(0, 0.8, 0);
+    let camTargetLook = new THREE.Vector3(0, 1.0, 0);
 
     function setCameraPreset(preset, immediate = false) {
-      ['btnPhotoAngle', 'btnTop', 'btnSide', 'btnBore'].forEach((id) => document.getElementById(id).classList.remove('active'));
+      ['btnPhotoAngle', 'btnMacro', 'btnTop', 'btnSide', 'btnBore'].forEach((id) => document.getElementById(id).classList.remove('active'));
       if (preset === 'photo') {
-        const cp = activeItem?.cam_preset || [-24, 34, 24];
+        const cp = activeItem?.cam_preset || [-23, 30, 23];
         camTargetPos = new THREE.Vector3(cp[0], cp[1], cp[2]);
         camTargetLook.set(0, 1.0, 0);
         document.getElementById('btnPhotoAngle').classList.add('active');
+      } else if (preset === 'macro') {
+        camTargetPos = new THREE.Vector3(-9.5, 22, 9.0);
+        camTargetLook.set(0, 4.0, 0);
+        document.getElementById('btnMacro').classList.add('active');
       } else if (preset === 'top') {
         camTargetPos = new THREE.Vector3(0.01, 48, 0.01);
         camTargetLook.set(0, 2.0, 0);
         document.getElementById('btnTop').classList.add('active');
       } else if (preset === 'side') {
-        camTargetPos = new THREE.Vector3(44, 8, 12);
+        camTargetPos = new THREE.Vector3(44, 6, 11);
         camTargetLook.set(0, 0.5, 0);
         document.getElementById('btnSide').classList.add('active');
       } else if (preset === 'bore') {
@@ -327,23 +468,23 @@
         }
       });
       ringGroup.add(cloned);
-      setCameraPreset('photo', false);
+      setCameraPreset('photo', true);
       loaderEl.classList.add('done');
     }
 
     function selectRing(item) {
       activeItem = item;
-      document.querySelectorAll('.ring-card').forEach((c) => c.classList.toggle('active', c.dataset.id === item.id));
+      document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.id === item.id));
       document.getElementById('ringTitle').textContent = item.title;
+      document.getElementById('origCaption').textContent = '· ' + item.short;
+      origImg.src = item.ref_url + '?v=4';
+      resetPhotoView();
+
       document.getElementById('ringSpecs').innerHTML = `
-        <span><strong>${item.mass_22k_g.toFixed(2)} g</strong> 22K Au916 (US 7)</span>
-        <span><strong>${item.extents_mm[2]} × ${item.extents_mm[0]} × ${item.extents_mm[1]} mm</strong></span>
-        <span>Min Wall p5: <strong>${item.wall_p5_mm.toFixed(2)} mm</strong></span>
+        <span><strong>${item.mass_22k_g.toFixed(2)} g</strong> 22K</span>
+        <span>Wall p5: <strong>${item.wall_p5_mm.toFixed(2)} mm</strong></span>
         <span><strong>${item.triangles.toLocaleString()}</strong> tris</span>
-        <span class="pill-ok">QC PASS · 1 CASTABLE SOLID</span>
       `;
-      document.getElementById('refImg').src = item.ref_url;
-      document.getElementById('refSource').textContent = item.short;
       document.getElementById('dlGlb').href = item.glb_url;
       document.getElementById('dlGlb').download = `${item.id}.glb`;
       document.getElementById('dlStl').href = item.stl_url;
@@ -360,7 +501,7 @@
       loaderTxt.textContent = `Loading ${item.short}…`;
       loaderEl.classList.remove('done');
       gltfLoader.load(
-        item.glb_url,
+        item.glb_url + '?v=4',
         (gltf) => {
           glbCache.set(item.id, gltf.scene);
           if (activeItem?.id === item.id) mountRingScene(gltf.scene, item);
@@ -372,34 +513,26 @@
       );
     }
 
-    // Load 4-ring collection manifest
-    fetch('/showcase-assets/collection.json')
+    fetch('/showcase-assets/collection.json?v=4')
       .then((r) => r.json())
       .then((items) => {
-        const listEl = document.getElementById('galleryList');
-        listEl.innerHTML = '';
+        const tabsEl = document.getElementById('ringTabs');
+        tabsEl.innerHTML = '';
         items.forEach((item) => {
           const btn = document.createElement('button');
-          btn.className = 'ring-card';
+          btn.className = 'tab';
           btn.dataset.id = item.id;
-          btn.innerHTML = `
-            <img src="${item.ref_url}" alt="${item.short}" />
-            <div class="meta">
-              <div class="name">${item.short}</div>
-              <div class="sub">${item.mass_22k_g.toFixed(2)} g 22K · p5 ${item.wall_p5_mm.toFixed(2)}mm</div>
-            </div>
-          `;
+          btn.textContent = item.short;
           btn.onclick = () => selectRing(item);
-          listEl.appendChild(btn);
+          tabsEl.appendChild(btn);
         });
         if (items.length) selectRing(items[0]);
       })
-      .catch((err) => {
-        loaderTxt.textContent = 'Manifest error: ' + err.message;
-      });
+      .catch((err) => { loaderTxt.textContent = 'Manifest error: ' + err.message; });
 
     controls.addEventListener('start', () => { camTargetPos = null; });
     document.getElementById('btnPhotoAngle').onclick = () => setCameraPreset('photo');
+    document.getElementById('btnMacro').onclick = () => setCameraPreset('macro');
     document.getElementById('btnTop').onclick = () => setCameraPreset('top');
     document.getElementById('btnSide').onclick = () => setCameraPreset('side');
     document.getElementById('btnBore').onclick = () => setCameraPreset('bore');
@@ -415,8 +548,8 @@
     btnLight.onclick = () => {
       lightMode = lightMode === 'blackflag' ? 'daylight' : 'blackflag';
       scene.environment = lightMode === 'blackflag' ? envBlackFlag : envDaylight;
-      renderer.toneMappingExposure = lightMode === 'blackflag' ? 1.28 : 1.15;
-      btnLight.textContent = lightMode === 'blackflag' ? 'Studio: Black-Flag 22K' : 'Studio: Bright Tent';
+      renderer.toneMappingExposure = lightMode === 'blackflag' ? 1.24 : 1.15;
+      btnLight.textContent = lightMode === 'blackflag' ? '22K Black-Flag' : 'Bright Studio';
     };
 
     const btnWire = document.getElementById('btnWire');
@@ -426,25 +559,12 @@
       loadedMeshes.forEach((m) => { m.material = isWireframe ? wireMat : gold22kMat; });
     };
 
-    const btnRef = document.getElementById('btnRef');
-    const refCard = document.getElementById('refCard');
-    btnRef.onclick = () => {
-      const hidden = refCard.classList.toggle('hidden');
-      btnRef.classList.toggle('active', !hidden);
-    };
-
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    });
-
     function animate() {
       requestAnimationFrame(animate);
       if (camTargetPos) {
-        camera.position.lerp(camTargetPos, 0.09);
-        controls.target.lerp(camTargetLook, 0.09);
-        if (camera.position.distanceTo(camTargetPos) < 0.15) camTargetPos = null;
+        camera.position.lerp(camTargetPos, 0.10);
+        controls.target.lerp(camTargetLook, 0.10);
+        if (camera.position.distanceTo(camTargetPos) < 0.12) camTargetPos = null;
       }
       controls.update();
       renderer.render(scene, camera);

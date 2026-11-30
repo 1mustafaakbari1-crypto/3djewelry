@@ -52,6 +52,15 @@ def manifold_to_trimesh(solid: m3d.Manifold) -> trimesh.Trimesh:
     mesh = trimesh.Trimesh(vertices=verts, faces=faces, process=False)
     if mesh.volume < 0:
         mesh.invert()
+    # Strip sub-micron (< 1e-4 mm3) internal void-bubble boolean artifacts without touching real geometry
+    if len(faces) > 200:
+        shells = mesh.split(only_watertight=False)
+        if len(shells) > 1:
+            kept = [s for s in shells if abs(float(s.volume)) >= 1e-4]
+            if kept and len(kept) < len(shells):
+                mesh = kept[0] if len(kept) == 1 else trimesh.util.concatenate(kept)
+                if mesh.volume < 0:
+                    mesh.invert()
     return mesh
 
 

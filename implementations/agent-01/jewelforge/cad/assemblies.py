@@ -1451,6 +1451,462 @@ def build_earring_assembly(params: Dict[str, Any]) -> JewelryAssembly:
 
 
 # ---------------------------------------------------------------------------
+# 17. MARQUISE / NAVETTE OPENWORK FILIGREE SHIELD RING (22K Gold Lace Dome)
+# ---------------------------------------------------------------------------
+
+def build_marquise_filigree_ring(params: Dict[str, Any]) -> JewelryAssembly:
+    """Ergonomic curved Marquise/Navette openwork filigree statement shield ring.
+
+    Features ALL physical 3D geometry (zero normal-map fakes):
+    - Curved ergonomic marquise/navette dome wrapping across the finger and tapering north-south
+    - Continuous solid outer marquise frame with granulation/scallop edge trim
+    - Dense hexagonal lattice of fused 3D openwork filigree eyelet rings (real pierced circular holes)
+    - Diagonal crisscross diamond-cut gold ribs spanning the dome quadrants
+    - Raised central circular cabochon boss inside a bezel cup + 8-petal openwork floral rosette
+    - North & South pointed-tip teardrop leaf medallions with boolean-carved diamond-cut veins
+    - Symmetrical left & right flared diamond-cut wing shoulder panels joining the open-top shank
+    - Smooth comfort-fit gold shank sized accurately to target ISO/US/UK/mm finger bore
+    """
+    p = {
+        "size_system": "us",
+        "size_value": 7.0,
+        "band_width_mm": 2.4,
+        "band_thickness_mm": 1.25,
+        "shield_length_mm": 32.0,
+        "shield_width_mm": 17.2,
+        "dome_height_mm": 1.9,
+        "wire_diameter_mm": 0.64,
+        "eyelet_outer_radius_mm": 0.84,
+        "metal_material": "gold_22k_yellow_polished",
+    }
+    p.update(params)
+
+    rs = parse_ring_size(p["size_system"], p["size_value"])
+    r_in = rs.inner_radius_mm
+    bw = float(p["band_width_mm"])
+    bt = float(p["band_thickness_mm"])
+    half_L = float(p["shield_length_mm"]) * 0.5
+    half_W = float(p["shield_width_mm"]) * 0.5
+    dome_h = float(p["dome_height_mm"])
+    wire_r = max(0.26, float(p["wire_diameter_mm"]) * 0.5)
+    eyelet_R = float(p["eyelet_outer_radius_mm"])
+    mat_id = p["metal_material"]
+
+    # Dome arch radius wrapping ergonomically over the finger bore
+    R_arch = r_in + max(1.35, bt * 1.1)
+
+    def marquise_half_w(zf: float) -> float:
+        u = min(0.9999, abs(zf) / max(half_L, 1e-6))
+        return half_W * ((1.0 - u * u) ** 0.82)
+
+    def dome_pos(xf: float, zf: float, h_off: float = 0.0) -> np.ndarray:
+        u = max(-1.0, min(1.0, zf / max(half_L, 1e-6)))
+        lift = dome_h * (1.0 - u * u)
+        th = xf / R_arch
+        r_eff = R_arch + lift + h_off
+        return np.array([r_eff * math.sin(th), r_eff * math.cos(th), zf], dtype=np.float64)
+
+    def dome_frame(xf: float, zf: float) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+        eps = 0.05
+        p0 = dome_pos(xf, zf, 0.0)
+        tx = dome_pos(xf + eps, zf, 0.0) - dome_pos(xf - eps, zf, 0.0)
+        tz = dome_pos(xf, zf + eps, 0.0) - dome_pos(xf, zf - eps, 0.0)
+        tx = tx / max(np.linalg.norm(tx), 1e-12)
+        tz = tz / max(np.linalg.norm(tz), 1e-12)
+        # Ensure right-handed outward normal (+Y at top: tz x tx -> +Y since tz=(0,0,1), tx=(1,0,0) => (0,1,0))
+        n = np.cross(tz, tx)
+        n = n / max(np.linalg.norm(n), 1e-12)
+        tz = np.cross(tx, n)
+        tz = tz / max(np.linalg.norm(tz), 1e-12)
+        return p0, tx, tz, n
+
+    def make_dome_patch_solid(
+        x_grid: np.ndarray,
+        z_grid: np.ndarray,
+        h_bottom: float,
+        h_top: float,
+    ) -> trimesh.Trimesh:
+        """Build a guaranteed watertight curved 3D shell slab over a structured (nu, nv) parameter grid."""
+        nu, nv = x_grid.shape
+        top_v = np.zeros((nu, nv, 3), dtype=np.float64)
+        bot_v = np.zeros((nu, nv, 3), dtype=np.float64)
+        for i in range(nu):
+            for j in range(nv):
+                top_v[i, j] = dome_pos(float(x_grid[i, j]), float(z_grid[i, j]), h_top)
+                bot_v[i, j] = dome_pos(float(x_grid[i, j]), float(z_grid[i, j]), h_bottom)
+
+        n_surf = nu * nv
+        verts = np.vstack([top_v.reshape(-1, 3), bot_v.reshape(-1, 3)])
+        faces: List[List[int]] = []
+
+        def tid(i: int, j: int) -> int:
+            return i * nv + j
+
+        def bid(i: int, j: int) -> int:
+            return n_surf + i * nv + j
+
+        # Top & bottom faces
+        for i in range(nu - 1):
+            for j in range(nv - 1):
+                faces.append([tid(i, j), tid(i + 1, j), tid(i + 1, j + 1)])
+                faces.append([tid(i, j), tid(i + 1, j + 1), tid(i, j + 1)])
+                faces.append([bid(i, j), bid(i + 1, j + 1), bid(i + 1, j)])
+                faces.append([bid(i, j), bid(i, j + 1), bid(i + 1, j + 1)])
+
+        # 4 boundary walls
+        for i in range(nu - 1):
+            # j = 0 edge
+            faces.append([tid(i, 0), bid(i, 0), bid(i + 1, 0)])
+            faces.append([tid(i, 0), bid(i + 1, 0), tid(i + 1, 0)])
+            # j = nv - 1 edge
+            faces.append([tid(i, nv - 1), tid(i + 1, nv - 1), bid(i + 1, nv - 1)])
+            faces.append([tid(i, nv - 1), bid(i + 1, nv - 1), bid(i, nv - 1)])
+        for j in range(nv - 1):
+            # i = 0 edge
+            faces.append([tid(0, j), tid(0, j + 1), bid(0, j + 1)])
+            faces.append([tid(0, j), bid(0, j + 1), bid(0, j)])
+            # i = nu - 1 edge
+            faces.append([tid(nu - 1, j), bid(nu - 1, j), bid(nu - 1, j + 1)])
+            faces.append([tid(nu - 1, j), bid(nu - 1, j + 1), tid(nu - 1, j + 1)])
+
+        m = trimesh.Trimesh(vertices=verts, faces=np.asarray(faces, dtype=np.int64), process=True)
+        if m.volume < 0:
+            m.invert()
+        trimesh.repair.fix_normals(m)
+        return m
+
+    def make_dome_torus(xf: float, zf: float, maj_r: float, min_r: float, n_maj: int = 14, n_min: int = 8, h_off: float = 0.0) -> trimesh.Trimesh:
+        """Create a 3D gold eyelet ring lying flush on the curved dome surface."""
+        p0, tx, tz, n = dome_frame(xf, zf)
+        base = trimesh.creation.torus(major_radius=maj_r, minor_radius=min_r, major_sections=n_maj, minor_sections=n_min)
+        # Torus lies in XY with hole along Z -> map local (X->tx, Y->tz, Z->n)
+        T = np.eye(4)
+        T[:3, 0] = tx
+        T[:3, 1] = tz
+        T[:3, 2] = n
+        T[:3, 3] = p0 + n * h_off
+        base.apply_transform(T)
+        if base.volume < 0:
+            base.invert()
+        return base
+
+    shank_parts: List[trimesh.Trimesh] = []
+    shield_parts: List[trimesh.Trimesh] = []
+    rosette_parts: List[trimesh.Trimesh] = []
+
+    # 1. OPEN-TOP COMFORT-FIT RING SHANK (sweeping from left wing waist around bottom to right wing waist)
+    # In XY plane, +Y is theta = pi/2. Left wing waist is around theta = pi/2 + th_edge, right is pi/2 - th_edge.
+    th_edge = (half_W * 0.92) / R_arch
+    th_start = PI * 0.5 + th_edge * 0.78   # penetrates deeply into left wing shoulder bridge
+    th_end = PI * 2.5 - th_edge * 0.78     # sweeps counter-clockwise around bottom (-Y) to right wing shoulder
+    n_shank = 72
+    thetas = np.linspace(th_start, th_end, n_shank)
+    # Build smooth elliptical-profile comfort-fit arc by sweeping custom cross-section
+    from jewelforge.cad.primitives import _profile_section_2d
+    sec = _profile_section_2d("comfort_fit", 1.0, 1.0, n_pts=18)
+    area2d = 0.5 * np.sum(sec[:, 0] * np.roll(sec[:, 1], -1) - np.roll(sec[:, 0], -1) * sec[:, 1])
+    if area2d < 0:
+        sec = sec[::-1].copy()
+    n_prof = len(sec)
+    s_verts = np.zeros((n_shank * n_prof + 2, 3), dtype=np.float64)
+    for i, th in enumerate(thetas):
+        # Flare width & sweep radially outward slightly into the curved marquise wing shoulders
+        t_norm = i / (n_shank - 1)  # 0 at left wing, 0.5 at bottom, 1 at right wing
+        shoulder_flare = max(0.0, (abs(t_norm - 0.5) * 2.0 - 0.52) / 0.48) ** 1.4
+        w_loc = bw + 1.8 * shoulder_flare
+        t_loc = bt + 0.35 * shoulder_flare
+        dr_lift = (dome_h + 0.55) * (shoulder_flare ** 1.35)
+        ct, st = math.cos(th), math.sin(th)
+        r_vals = r_in + dr_lift + sec[:, 0] * t_loc
+        z_vals = sec[:, 1] * w_loc
+        off = i * n_prof
+        s_verts[off : off + n_prof, 0] = r_vals * ct
+        s_verts[off : off + n_prof, 1] = r_vals * st
+        s_verts[off : off + n_prof, 2] = z_vals
+    s_verts[-2] = np.mean(s_verts[0:n_prof], axis=0)
+    s_verts[-1] = np.mean(s_verts[(n_shank - 1) * n_prof : n_shank * n_prof], axis=0)
+    s_faces: List[List[int]] = []
+    for i in range(n_shank - 1):
+        o0, o1 = i * n_prof, (i + 1) * n_prof
+        for j in range(n_prof):
+            jn = (j + 1) % n_prof
+            s_faces.append([o0 + j, o1 + j, o1 + jn])
+            s_faces.append([o0 + j, o1 + jn, o0 + jn])
+    c_start, c_end = n_shank * n_prof, n_shank * n_prof + 1
+    for j in range(n_prof):
+        jn = (j + 1) % n_prof
+        s_faces.append([c_start, jn, j])
+        o_last = (n_shank - 1) * n_prof
+        s_faces.append([c_end, o_last + j, o_last + jn])
+    shank_mesh = trimesh.Trimesh(vertices=s_verts, faces=np.asarray(s_faces, dtype=np.int64), process=True)
+    if shank_mesh.volume < 0:
+        shank_mesh.invert()
+    trimesh.repair.fix_normals(shank_mesh)
+    shank_parts.append(shank_mesh)
+
+    # 2. CONTINUOUS OUTER MARQUISE BORDER FRAME + SCALLOP BEADING
+    n_edge = 56
+    z_up = np.linspace(-half_L * 0.995, half_L * 0.995, n_edge)
+    right_pts = [dome_pos(marquise_half_w(z), z, 0.0) for z in z_up]
+    left_pts = [dome_pos(-marquise_half_w(z), z, 0.0) for z in z_up[::-1]]
+    rim_loop = np.asarray(right_pts[:-1] + left_pts[:-1], dtype=np.float64)
+    shield_parts.append(build_curved_tube(rim_loop, radii=max(0.42, wire_r * 1.32), n_radial=12, closed_loop=True))
+
+    # Inner reinforcement border rail just inside the rim for extra filigree crispness
+    right_in = [dome_pos(marquise_half_w(z) * 0.91, z * 0.94, 0.0) for z in z_up[2:-2]]
+    left_in = [dome_pos(-marquise_half_w(z) * 0.91, z * 0.94, 0.0) for z in z_up[2:-2][::-1]]
+    inner_loop = np.asarray(right_in + left_in, dtype=np.float64)
+    shield_parts.append(build_curved_tube(inner_loop, radii=max(0.28, wire_r * 0.90), n_radial=10, closed_loop=True))
+
+    # 3. SYMMETRICAL LEFT & RIGHT FLARED DIAMOND-CUT WING SHOULDER PANELS
+    # Connect shank smoothly into the marquise waist, with diamond-cut X facets & beaded edge trim
+    for side in (-1.0, 1.0):
+        nu, nv = 10, 10
+        xg = np.zeros((nu, nv))
+        zg = np.zeros((nu, nv))
+        for i in range(nu):
+            s = i / (nu - 1)  # 0 at shank join (outer edge) -> 1 inside marquise waist
+            xf_val = side * (half_W * (1.06 - 0.28 * s))
+            # Fan flares gracefully from narrow shank width (1.45mm half-w) to marquise waist (3.9mm half-w)
+            z_span = 1.45 + 2.45 * (s ** 0.85)
+            for j in range(nv):
+                t = -1.0 + 2.0 * j / (nv - 1)
+                xg[i, j] = xf_val
+                zg[i, j] = t * z_span
+        wing_plate = make_dome_patch_solid(xg, zg, h_bottom=-0.52, h_top=0.41)
+
+        # Carve diamond-cut diagonal X bright-cut grooves into each wing panel
+        cutters_w: List[trimesh.Trimesh] = []
+        for diag_sign in (-1.0, 1.0):
+            pts_c = []
+            for k in range(10):
+                a = k / 9.0
+                xf_c = side * (half_W * (1.03 - 0.22 * a))
+                zf_c = diag_sign * (-2.3 + 4.6 * a)
+                pts_c.append(dome_pos(xf_c, zf_c, 0.43))
+            cutters_w.append(build_curved_tube(np.asarray(pts_c), radii=0.26, n_radial=6, closed_loop=False))
+        wing_carved = csg_difference(wing_plate, cutters_w)
+        shank_parts.append(wing_carved)
+
+        # Raised beaded wing edge wires
+        for z_sign in (-1.0, 1.0):
+            edge_pts = []
+            for k in range(12):
+                s = k / 11.0
+                xf_e = side * (half_W * (1.06 - 0.28 * s))
+                zf_e = z_sign * (1.45 + 2.45 * (s ** 0.85))
+                edge_pts.append(dome_pos(xf_e, zf_e, 0.10))
+            shank_parts.append(build_curved_tube(np.asarray(edge_pts), radii=0.32, n_radial=8, closed_loop=False))
+
+    # 4. NORTH & SOUTH POINTED TIP TEARDROP LEAF MEDALLIONS (with diamond-cut leaf veins!)
+    for z_dir in (-1.0, 1.0):
+        nu, nv = 12, 10
+        xg = np.zeros((nu, nv))
+        zg = np.zeros((nu, nv))
+        z0 = z_dir * (half_L * 0.65)
+        z1 = z_dir * (half_L * 0.985)
+        for i in range(nu):
+            s = i / (nu - 1)
+            zv = z0 + (z1 - z0) * s
+            # Teardrop contour inside marquise tip
+            mw = max(0.32, marquise_half_w(zv) * 0.92)
+            # Round bottom of teardrop near z0
+            if s < 0.25:
+                mw *= math.sin((s / 0.25) * (PI * 0.5)) * 0.55 + 0.45
+            for j in range(nv):
+                t = -1.0 + 2.0 * j / (nv - 1)
+                xg[i, j] = t * mw
+                zg[i, j] = zv
+        tip_plate = make_dome_patch_solid(xg, zg, h_bottom=-0.38, h_top=0.52)
+
+        # Carve diamond-cut central leaf vein & chevron V-flutes
+        tip_cutters: List[trimesh.Trimesh] = []
+        vein_pts = [dome_pos(0.0, z0 + (z1 - z0) * (0.14 + 0.72 * k / 8.0), 0.55) for k in range(9)]
+        tip_cutters.append(build_curved_tube(np.asarray(vein_pts), radii=0.28, n_radial=6, closed_loop=False))
+        for chev in (0.30, 0.52):
+            zc_base = z0 + (z1 - z0) * chev
+            zc_tip = z0 + (z1 - z0) * (chev + 0.22)
+            for sgn in (-1.0, 1.0):
+                p_a = dome_pos(0.0, zc_base, 0.55)
+                p_b = dome_pos(sgn * marquise_half_w(zc_tip) * 0.62, zc_tip, 0.55)
+                tip_cutters.append(build_curved_tube(np.asarray([p_a, p_b]), radii=0.24, n_radial=6, closed_loop=False))
+        shield_parts.append(csg_difference(tip_plate, tip_cutters))
+
+        # Raised rim wire framing the teardrop tip medallion
+        rim_tip_pts = []
+        for k in range(12):
+            s = k / 11.0
+            zv = z0 + (z1 - z0) * s
+            mw = max(0.28, marquise_half_w(zv) * 0.92)
+            if s < 0.25:
+                mw *= math.sin((s / 0.25) * (PI * 0.5)) * 0.55 + 0.45
+            rim_tip_pts.append(dome_pos(mw, zv, 0.36))
+        for k in range(11, -1, -1):
+            s = k / 11.0
+            zv = z0 + (z1 - z0) * s
+            mw = max(0.28, marquise_half_w(zv) * 0.92)
+            if s < 0.25:
+                mw *= math.sin((s / 0.25) * (PI * 0.5)) * 0.55 + 0.45
+            rim_tip_pts.append(dome_pos(-mw, zv, 0.36))
+        shield_parts.append(build_curved_tube(np.asarray(rim_tip_pts), radii=0.30, n_radial=8, closed_loop=True))
+
+    # 5. CENTRAL RAISED CIRCULAR CABOCHON BOSS + 8-PETAL FLORAL FILIGREE ROSETTE
+    rosette_r = min(4.35, half_W * 0.52)
+    p_ctr, tx_c, tz_c, n_c = dome_frame(0.0, 0.0)
+    T_ctr = np.eye(4)
+    T_ctr[:3, 0], T_ctr[:3, 1], T_ctr[:3, 2], T_ctr[:3, 3] = tx_c, tz_c, n_c, p_ctr
+
+    # Outer floral rosette structural ring
+    rosette_ring_pts = [
+        dome_pos(rosette_r * math.cos(a), rosette_r * math.sin(a), 0.14)
+        for a in np.linspace(0.0, TWO_PI, 36, endpoint=False)
+    ]
+    rosette_parts.append(build_curved_tube(np.asarray(rosette_ring_pts), radii=0.36, n_radial=10, closed_loop=True))
+
+    # Central raised bezel collar + domed gold cabochon button (characteristic circular eye in photo)
+    bezel_ring = make_dome_torus(0.0, 0.0, maj_r=1.58, min_r=0.44, n_maj=24, n_min=10, h_off=0.72)
+    rosette_parts.append(bezel_ring)
+    # Recessed cup floor + subtle domed cabochon boss inside bezel
+    boss_cyl = trimesh.creation.cylinder(radius=1.55, height=1.05, sections=24)
+    boss_cyl.apply_translation([0.0, 0.0, 0.22])
+    boss_cyl.apply_transform(T_ctr)
+    rosette_parts.append(boss_cyl)
+    boss_dome = trimesh.creation.icosphere(subdivisions=2, radius=1.18)
+    boss_dome.apply_scale([1.0, 1.0, 0.55])
+    boss_dome.apply_translation([0.0, 0.0, 0.65])
+    boss_dome.apply_transform(T_ctr)
+    rosette_parts.append(boss_dome)
+
+    # 8 delicate openwork floral filigree petal loops radiating from bezel to rosette ring
+    n_petals = 8
+    for k in range(n_petals):
+        a0 = k * TWO_PI / n_petals
+        petal_pts = []
+        for s in np.linspace(0.0, TWO_PI, 18, endpoint=False):
+            # Teardrop/oval petal loop spanning r=1.45 to r=rosette_r
+            rad_local = 1.45 + (rosette_r - 1.45) * (0.5 - 0.5 * math.cos(s))
+            ang_local = a0 + 0.30 * math.sin(s) * (0.4 + 0.6 * (0.5 - 0.5 * math.cos(s)))
+            lift_p = 0.25 + 0.30 * (1.0 - (rad_local - 1.45) / max(rosette_r - 1.45, 0.1))
+            petal_pts.append(dome_pos(rad_local * math.cos(ang_local), rad_local * math.sin(ang_local), lift_p))
+        rosette_parts.append(build_curved_tube(np.asarray(petal_pts), radii=0.30, n_radial=8, closed_loop=True))
+        # Granulation gold bead at outer petal crest
+        bx = (rosette_r - 0.15) * math.cos(a0)
+        bz = (rosette_r - 0.15) * math.sin(a0)
+        bead = trimesh.creation.icosphere(subdivisions=1, radius=0.40)
+        bead.apply_translation(dome_pos(bx, bz, 0.36))
+        rosette_parts.append(bead)
+
+    # 6. DIAGONAL CRISSCROSS DIAMOND-CUT GOLD RIBS (signature gleaming diagonal bars across the dome)
+    rib_spacing = 3.25
+    slope = 0.78
+    for sign in (-1.0, 1.0):
+        for offset in np.arange(-16.0, 16.5, rib_spacing):
+            # Line: xf = sign * slope * zf + offset -> sample segments inside marquise outside rosette & tip plates
+            z_samples = np.linspace(-half_L * 0.72, half_L * 0.72, 64)
+            seg_pts: List[np.ndarray] = []
+            for zf in z_samples:
+                xf = sign * slope * zf + offset
+                hw = marquise_half_w(zf)
+                inside_marquise = abs(xf) <= hw * 1.01
+                outside_rosette = (xf * xf + zf * zf) >= ((rosette_r - 0.25) ** 2)
+                if inside_marquise and outside_rosette:
+                    seg_pts.append(dome_pos(xf, zf, 0.18))
+                else:
+                    if len(seg_pts) >= 3:
+                        shield_parts.append(build_curved_tube(np.asarray(seg_pts), radii=0.32, n_radial=6, closed_loop=False))
+                    seg_pts = []
+            if len(seg_pts) >= 3:
+                shield_parts.append(build_curved_tube(np.asarray(seg_pts), radii=0.32, n_radial=6, closed_loop=False))
+
+    # 7. DENSE OPENWORK FILIGREE EYELET LACE LATTICE (real pierced circular gold rings!)
+    # Hexagonal lattice spacing so adjacent rings gently fuse (~0.18 mm overlap) into continuous lace
+    dx = eyelet_R * 2.04
+    dz = eyelet_R * 1.78
+    z_lim = half_L * 0.67
+    row_idx = 0
+    zf = -z_lim
+    while zf <= z_lim + 1e-6:
+        hw = marquise_half_w(zf)
+        x_shift = (dx * 0.5) if (row_idx % 2 == 1) else 0.0
+        n_cols = int(math.ceil(hw / dx)) + 1
+        for col in range(-n_cols, n_cols + 1):
+            xf = col * dx + x_shift
+            # Must sit inside marquise rim (with slight overlap into rim to guarantee structural fusion)
+            if abs(xf) + eyelet_R * 0.55 > hw:
+                continue
+            # Exclude central rosette interior so floral medallion stays open & proud
+            r_ctr = math.hypot(xf, zf)
+            if r_ctr < rosette_r + eyelet_R * 0.42:
+                continue
+            shield_parts.append(make_dome_torus(xf, zf, maj_r=eyelet_R, min_r=wire_r, n_maj=12, n_min=6, h_off=0.0))
+        zf += dz
+        row_idx += 1
+
+    # 8. BUILD 3 CLEAN WATERTIGHT EDITABLE COMPONENT NODES (WHOSE CASTABLE UNION IS 1 SINGLE SOLID)
+    shank_solid = csg_union(shank_parts)
+    shield_solid = csg_union(shield_parts)
+    rosette_solid = csg_union(rosette_parts)
+
+    # Keep only connected body on shield if any single eyelet sat detached near a corner
+    s_bodies = shield_solid.split(only_watertight=False)
+    if len(s_bodies) > 1:
+        s_bodies.sort(key=lambda m: abs(float(m.volume)), reverse=True)
+        shield_solid = s_bodies[0]
+
+    return JewelryAssembly(
+        jewelry_type="marquise_filigree_ring",
+        category="ring",
+        parameters=p,
+        ring_size=rs,
+        components=[
+            ComponentNode(
+                component_id="shank_and_wing_shoulders",
+                name="Comfort-Fit Shank & Diamond-Cut Wing Shoulders",
+                component_type="shank",
+                material_id=mat_id,
+                mesh=shank_solid,
+                parameters={
+                    "band_width_mm": bw,
+                    "band_thickness_mm": bt,
+                    "inner_diameter_mm": rs.inner_diameter_mm,
+                },
+            ),
+            ComponentNode(
+                component_id="marquise_openwork_shield",
+                name="Marquise Filigree Lace Dome, Diagonal Ribs & Carved Tip Leaves",
+                component_type="filigree",
+                material_id=mat_id,
+                mesh=shield_solid,
+                parent_id="shank_and_wing_shoulders",
+                parameters={
+                    "shield_length_mm": p["shield_length_mm"],
+                    "shield_width_mm": p["shield_width_mm"],
+                    "wire_diameter_mm": p["wire_diameter_mm"],
+                    "eyelet_outer_radius_mm": p["eyelet_outer_radius_mm"],
+                },
+            ),
+            ComponentNode(
+                component_id="center_floral_rosette",
+                name="Central Cabochon Boss & 8-Petal Floral Filigree Rosette",
+                component_type="medallion",
+                material_id=mat_id,
+                mesh=rosette_solid,
+                parent_id="marquise_openwork_shield",
+                parameters={
+                    "rosette_radius_mm": round(rosette_r, 3),
+                    "petals": n_petals,
+                },
+            ),
+        ],
+        design_notes=[
+            "Real physical 3D openwork filigree eyelet lattice, diagonal diamond-cut ribs, 8-petal floral rosette, and teardrop leaf tip medallions — zero fake normal maps.",
+            "Open-top curved marquise shield fused to flared diamond-cut wing shoulders and comfort-fit shank for ergonomic wear and unobstructed light transmission through lace perforations.",
+            "Fine filigree wire (0.64 mm nominal) requires careful resin support placement and investment casting sprue strategy.",
+        ],
+    )
+
+
+# ---------------------------------------------------------------------------
 # REGISTRY, DISPATCH & NON-UNIFORM RING RESIZING ENGINE (Section 8)
 # ---------------------------------------------------------------------------
 
@@ -1460,6 +1916,7 @@ BUILDERS = {
     "multi_stone_ring": build_multi_stone_ring,
     "engraved_ring": build_engraved_ring,
     "filigree_ring": build_filigree_ring,
+    "marquise_filigree_ring": build_marquise_filigree_ring,
     "pave_ring": build_pave_ring,
     "eternity_band": build_eternity_band,
     "signet_ring": build_signet_ring,
@@ -1475,8 +1932,8 @@ BUILDERS = {
 
 RING_TYPES = {
     "plain_band", "solitaire_ring", "multi_stone_ring", "engraved_ring",
-    "filigree_ring", "pave_ring", "eternity_band", "signet_ring",
-    "complex_halo_ring", "mixed_metal_ring", "micro_detail_ring",
+    "filigree_ring", "marquise_filigree_ring", "pave_ring", "eternity_band",
+    "signet_ring", "complex_halo_ring", "mixed_metal_ring", "micro_detail_ring",
 }
 
 

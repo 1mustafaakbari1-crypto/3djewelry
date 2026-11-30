@@ -52,7 +52,7 @@ def render_inspection_sheet(
     assembly: JewelryAssembly,
     out_path: Path,
     title: Optional[str] = None,
-    max_faces_per_comp: int = 8000,
+    max_faces_per_comp: int = 40000,
 ) -> Dict[str, Any]:
     """Render a 4-view engineering inspection sheet (Front, Side, Top, Isometric) of ACTUAL 3D geometry."""
     out_path.parent.mkdir(parents=True, exist_ok=True)

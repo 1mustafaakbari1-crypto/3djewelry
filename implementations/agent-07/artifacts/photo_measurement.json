@@ -1,0 +1,41 @@
+{
+  "image": "/tmp/arena-coding-uploads/image-1.png",
+  "image_px": [
+    557,
+    486
+  ],
+  "gold_fraction": 0.1595,
+  "silhouette_bbox_px": [
+    245,
+    311
+  ],
+  "principal_axis": [
+    -0.4987,
+    0.8668
+  ],
+  "principal_angle_deg": 119.91,
+  "length_px": 323.2,
+  "across_px": 219.9,
+  "bell_length_px": 288.1,
+  "bell_across_px": 219.7,
+  "bell_aspect": 1.311,
+  "shank_width_px": 16.0,
+  "openness": 0.1157,
+  "provenance": {
+    "measured": [
+      "silhouette extents",
+      "principal axis",
+      "aspect ratio",
+      "shank width in pixels",
+      "openness (metal-free fraction of the projected silhouette)"
+    ],
+    "unknown": [
+      "millimetres (no scale reference in the image)",
+      "inner diameter",
+      "wall thickness",
+      "hole pattern geometry",
+      "anything behind the visible surface"
+    ],
+    "note": "The bell is seen at an oblique angle, so the projected extents are lower bounds on the true 3D dimensions; the aspect ratio is the only proportion used downstream."
+  }
+}

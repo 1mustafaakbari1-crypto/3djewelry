@@ -170,6 +170,23 @@ class Assembly:
         return out
 
     def metal_mesh(self, deflection: float = 0.035) -> Mesh:
+        """The printable metal body.
+
+        If a fused metal mesh or B-rep exists it is returned, because that is what
+        is printed and cast. Measuring the un-unioned shells instead reports
+        near-zero thickness at every overlap seam (measured: 0.004 mm) - a false
+        alarm caused by rays slipping between two overlapping shells. The merged
+        component view stays available through ``_subset_mesh``/``merged_mesh``.
+        """
+        fused = getattr(self, "fused_metal_mesh", None)
+        if fused is not None and len(fused.faces):
+            return fused
+        if getattr(self, "fused_metal_brep", None) is not None:
+            try:
+                md = self.fused_metal_brep.to_mesh(deflection, 0.3)
+                return Mesh(md.vertices, md.faces, name="metal_fused")
+            except Exception:
+                pass
         return self._subset_mesh(lambda c: c.material_type == "metal", deflection, "metal")
 
     def gem_mesh(self, deflection: float = 0.035) -> Mesh:

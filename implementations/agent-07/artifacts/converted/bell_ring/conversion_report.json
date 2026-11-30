@@ -1,0 +1,516 @@
+{
+  "source_photo": "/tmp/upload_ring.png",
+  "generated_at": "2026-11-30T10:30:01Z",
+  "measurement": {
+    "image": "/tmp/upload_ring.png",
+    "image_px": [
+      557,
+      486
+    ],
+    "gold_fraction": 0.1595,
+    "silhouette_bbox_px": [
+      245,
+      311
+    ],
+    "principal_axis": [
+      -0.4987,
+      0.8668
+    ],
+    "principal_angle_deg": 119.91,
+    "length_px": 323.2,
+    "across_px": 219.9,
+    "bell_length_px": 288.1,
+    "bell_across_px": 219.7,
+    "bell_aspect": 1.311,
+    "shank_width_px": 16.0,
+    "openness": 0.1157,
+    "provenance": {
+      "measured": [
+        "silhouette extents",
+        "principal axis",
+        "aspect ratio",
+        "shank width in pixels",
+        "openness (metal-free fraction of the projected silhouette)"
+      ],
+      "unknown": [
+        "millimetres (no scale reference in the image)",
+        "inner diameter",
+        "wall thickness",
+        "hole pattern geometry",
+        "anything behind the visible surface"
+      ],
+      "note": "The bell is seen at an oblique angle, so the projected extents are lower bounds on the true 3D dimensions; the aspect ratio is the only proportion used downstream."
+    }
+  },
+  "derivation": {
+    "from_photograph": {
+      "bell_aspect": 1.311,
+      "openness_lower_bound": 0.1157,
+      "principal_angle_deg": 119.91,
+      "shank_width_px": 16.0,
+      "use": "bell height = aspect x max bell diameter - band width"
+    },
+    "from_declared_assumption": {
+      "ring_size": "us 7.0 (declared - not measurable here)",
+      "band_width_mm": 1.9,
+      "band_thickness_mm": 1.35,
+      "bell_wall_mm": 0.55,
+      "rib_width_mm": 0.55,
+      "hole_pattern": "7 bands x 20 columns, synthetic superellipse lattice (NOT the photograph's pattern)",
+      "mesh_quality": "standard"
+    },
+    "computed": {
+      "base_radius_mm": 10.006,
+      "max_radius_mm": 11.908,
+      "mouth_radius_mm": 10.507,
+      "max_diameter_mm": 23.815,
+      "bell_height_mm": 26.0,
+      "height_capped": true,
+      "uncapped_height_mm": 29.32
+    },
+    "not_inferred": [
+      "wall thickness",
+      "hole size and pattern",
+      "boss stand-off",
+      "metal alloy",
+      "surface finish",
+      "anything hidden behind the visible face"
+    ]
+  },
+  "spec": {
+    "size_system": "us",
+    "size_value": 7.0,
+    "band_width_mm": 1.9,
+    "band_thickness_mm": 1.35,
+    "bell_height_mm": 26.0,
+    "bell_flare": 1.05,
+    "bell_bulge": 0.19,
+    "bell_wall_mm": 0.55,
+    "rib_width_mm": 0.55,
+    "hole_bands": 7,
+    "hole_columns": 20,
+    "hole_exponent": 1.0,
+    "hole_row_offset": 0.0,
+    "rim_solid_mm": 1.4,
+    "base_solid_mm": 2.2,
+    "hood_span_deg": 252.0,
+    "hood_centre_deg": 90.0,
+    "scallop": 0.02,
+    "scallop_lobes": 9,
+    "solid_wedge_deg": 46.0,
+    "solid_wedge_centre_deg": 0.0,
+    "boss_mm": 2.3,
+    "boss_at_deg": 90.0,
+    "boss_at_t": 0.52,
+    "metal_id": "gold_18k_yellow",
+    "mesh_quality": "standard",
+    "seed": 20261130,
+    "notes": []
+  },
+  "build": {
+    "seconds": 232.68,
+    "mass_g": 11.2614,
+    "by_material": null,
+    "volume_mm3": 713.9335,
+    "faces": 63490,
+    "bbox_mm": [
+      24.326,
+      23.127,
+      27.45
+    ],
+    "fused": true,
+    "fuse_note": "manifold3d union of 3 solids"
+  },
+  "qc": {
+    "verdict": "PASS",
+    "summary": {
+      "total": 15,
+      "pass": 13,
+      "fail": 0,
+      "warn": 1,
+      "not_applicable": 1,
+      "blocking_failures": 0
+    },
+    "checks": [
+      {
+        "id": "watertight",
+        "status": "PASS",
+        "severity": "blocking",
+        "measured": true,
+        "limit": true,
+        "units": "",
+        "detail": "metal: every edge shared by exactly two triangles",
+        "evidence": {
+          "boundary_edges": 0
+        }
+      },
+      {
+        "id": "manifold_edges",
+        "status": "PASS",
+        "severity": "blocking",
+        "measured": 0,
+        "limit": 0,
+        "units": "edges",
+        "detail": "metal: no edge shared by more than two triangles",
+        "evidence": {}
+      },
+      {
+        "id": "open_boundaries",
+        "status": "PASS",
+        "severity": "blocking",
+        "measured": 0,
+        "limit": 0,
+        "units": "edges",
+        "detail": "metal: closed surface",
+        "evidence": {}
+      },
+      {
+        "id": "degenerate_faces",
+        "status": "PASS",
+        "severity": "major",
+        "measured": 0,
+        "limit": 0,
+        "units": "faces",
+        "detail": "metal: zero-area triangles",
+        "evidence": {
+          "first_indices": []
+        }
+      },
+      {
+        "id": "duplicate_faces",
+        "status": "PASS",
+        "severity": "minor",
+        "measured": 0,
+        "limit": 0,
+        "units": "faces",
+        "detail": "metal: identical vertex triples",
+        "evidence": {}
+      },
+      {
+        "id": "duplicate_vertices",
+        "status": "PASS",
+        "severity": "minor",
+        "measured": 0,
+        "limit": 0,
+        "units": "vertices",
+        "detail": "metal: coincident vertices within 1e-7 mm",
+        "evidence": {}
+      },
+      {
+        "id": "normal_orientation",
+        "status": "PASS",
+        "severity": "blocking",
+        "measured": 713.9335,
+        "limit": "> 0",
+        "units": "mm^3",
+        "detail": "metal: outward normals give positive signed volume",
+        "evidence": {}
+      },
+      {
+        "id": "component_count",
+        "status": "PASS",
+        "severity": "info",
+        "measured": 1,
+        "limit": 1,
+        "units": "shells",
+        "detail": "metal: number of disconnected shells",
+        "evidence": {}
+      },
+      {
+        "id": "euler_characteristic",
+        "status": "WARN",
+        "severity": "info",
+        "measured": -156,
+        "limit": 2,
+        "units": "",
+        "detail": "metal: 2 for a genus-0 closed surface; a ring-shaped body legitimately gives 0",
+        "evidence": {}
+      },
+      {
+        "id": "positive_volume",
+        "status": "PASS",
+        "severity": "major",
+        "measured": 713.9335,
+        "limit": "> 0.001",
+        "units": "mm^3",
+        "detail": "metal: non-degenerate solid",
+        "evidence": {}
+      },
+      {
+        "id": "model_scale",
+        "status": "PASS",
+        "severity": "blocking",
+        "measured": [
+          24.326,
+          23.127,
+          27.45
+        ],
+        "limit": "0.25..300",
+        "units": "mm",
+        "detail": "metal: bounding box within the plausible millimetre range (a unit error - e.g. metres or microns - would land outside it)",
+        "evidence": {}
+      },
+      {
+        "id": "wall_thickness",
+        "status": "PASS",
+        "severity": "blocking",
+        "measured": 0.5498,
+        "limit": 0.4,
+        "units": "mm",
+        "detail": "metal: 5th percentile inward ray thickness (min 0.5494 mm, median 0.5499 mm)",
+        "evidence": {
+          "available": true,
+          "samples": 400,
+          "min_mm": 0.5494,
+          "p01_mm": 0.5495,
+          "p05_mm": 0.5498,
+          "median_mm": 0.5499,
+          "p95_mm": 2.7714,
+          "thin_fraction_below_0_6": 0.7075,
+          "sample_triangles": [
+            30477,
+            30484,
+            42485,
+            23872,
+            10145,
+            37111,
+            55304,
+            9964,
+            58496,
+            38620,
+            23868,
+            23864
+          ],
+          "method": "inward ray from area-weighted face centroids (numpy Moller-Trumbore)"
+        }
+      },
+      {
+        "id": "self_intersection",
+        "status": "NA",
+        "severity": "info",
+        "measured": null,
+        "limit": 0,
+        "units": "pairs",
+        "detail": "metal: no pair API",
+        "evidence": {}
+      }
+    ],
+    "blocking": []
+  },
+  "wall_thickness": {
+    "available": true,
+    "samples": 400,
+    "min_mm": 0.5494,
+    "p01_mm": 0.5495,
+    "p05_mm": 0.5498,
+    "median_mm": 0.5499,
+    "p95_mm": 2.7714,
+    "thin_fraction_below_0_6": 0.7075,
+    "sample_triangles": [
+      30477,
+      30484,
+      42485,
+      23872,
+      10145,
+      37111,
+      55304,
+      9964,
+      58496,
+      38620,
+      23868,
+      23864
+    ],
+    "method": "inward ray from area-weighted face centroids (numpy Moller-Trumbore)"
+  },
+  "manufacturing": {
+    "castable_resin_lost_wax": {
+      "verdict": "PASS",
+      "cap": 4,
+      "fails": []
+    },
+    "dmls_metal": {
+      "verdict": "REQUIRES_ENGINEERING_REVIEW",
+      "cap": 4,
+      "fails": []
+    },
+    "cnc_machined_wax_or_metal": {
+      "verdict": "FAIL",
+      "cap": 4,
+      "fails": [
+        "min_wall_thickness"
+      ]
+    },
+    "traditional_casting": {
+      "verdict": "REQUIRES_ENGINEERING_REVIEW",
+      "cap": 4,
+      "fails": []
+    },
+    "wax_milling": {
+      "verdict": "FAIL",
+      "cap": 4,
+      "fails": [
+        "min_wall_thickness"
+      ]
+    }
+  },
+  "exports": {
+    "stl": {
+      "path": "artifacts/converted/bell_ring/openwork_metal.stl",
+      "verification": {
+        "ok": true,
+        "triangles": 63490,
+        "bytes": 3174584,
+        "expected_bytes": 3174584,
+        "bbox_min": [
+          -12.1628999710083,
+          -10.716400146484375,
+          0.0
+        ],
+        "bbox_max": [
+          12.1628999710083,
+          12.410599708557129,
+          27.45039939880371
+        ]
+      }
+    },
+    "obj": {
+      "path": "artifacts/converted/bell_ring/openwork.obj",
+      "mtl": "artifacts/converted/bell_ring/openwork.mtl"
+    },
+    "glb": {
+      "path": "artifacts/converted/bell_ring/openwork.glb",
+      "verification": {
+        "magic_ok": true,
+        "version": 2,
+        "declared_length": 1514484,
+        "actual_length": 1514484,
+        "length_ok": true,
+        "nodes": 4,
+        "meshes": 3,
+        "materials": [
+          "gold_18k_yellow"
+        ],
+        "extensions": [
+          "KHR_materials_transmission",
+          "KHR_materials_ior",
+          "KHR_materials_volume"
+        ],
+        "units": "millimetres",
+        "position_bounds_mismatches": 0,
+        "ok": true
+      }
+    },
+    "3mf": {
+      "path": "artifacts/converted/bell_ring/openwork.3mf",
+      "verification": {
+        "ok": true,
+        "error": null,
+        "parts": [
+          "[Content_Types].xml",
+          "_rels/.rels",
+          "3D/3dmodel.model"
+        ],
+        "unit": "millimeter",
+        "objects": 3,
+        "triangles": 63106,
+        "vertices": 31399,
+        "build_items": 3
+      }
+    },
+    "step": {
+      "error": "a sewn B-rep of 63490 faces would write a ~161 MB STEP file (limit 12000 faces); export 3MF or STL for this body"
+    }
+  },
+  "renders": [
+    {
+      "path": "artifacts/converted/bell_ring/renders/openwork_hero.png",
+      "width": 820,
+      "height": 680,
+      "bytes": 73081,
+      "view": "hero",
+      "azimuth": 38,
+      "elevation": 20,
+      "camera_distance_mm": 98
+    },
+    {
+      "path": "artifacts/converted/bell_ring/renders/openwork_front.png",
+      "width": 820,
+      "height": 680,
+      "bytes": 46284,
+      "view": "front",
+      "azimuth": 90,
+      "elevation": 6,
+      "camera_distance_mm": 98
+    },
+    {
+      "path": "artifacts/converted/bell_ring/renders/openwork_side.png",
+      "width": 820,
+      "height": 680,
+      "bytes": 58588,
+      "view": "side",
+      "azimuth": 0,
+      "elevation": 6,
+      "camera_distance_mm": 98
+    },
+    {
+      "path": "artifacts/converted/bell_ring/renders/openwork_top.png",
+      "width": 820,
+      "height": 680,
+      "bytes": 71601,
+      "view": "top",
+      "azimuth": 20,
+      "elevation": 78,
+      "camera_distance_mm": 98
+    },
+    {
+      "path": "artifacts/converted/bell_ring/renders/openwork_mouth.png",
+      "width": 820,
+      "height": 680,
+      "bytes": 79925,
+      "view": "mouth",
+      "azimuth": 150,
+      "elevation": -25,
+      "camera_distance_mm": 98
+    },
+    {
+      "path": "artifacts/converted/bell_ring/renders/openwork_detail.png",
+      "width": 820,
+      "height": 680,
+      "bytes": 66307,
+      "view": "detail",
+      "azimuth": 55,
+      "elevation": 12,
+      "camera_distance_mm": 98
+    }
+  ],
+  "openness_comparison": {
+    "photograph": 0.1157,
+    "model_render_front": 0.4972,
+    "verdict": "not matched by design",
+    "why": "Openness here is the fraction of the silhouette through which no metal is visible, measured the same way on both images. The photograph is an oblique view of a partly self-occluded, shaded piece; the model render is a front view in which many openings line up with the far wall's openings, so background shows through twice. The model's lattice is synthetic (superellipse, rib 0.55 mm, wall 0.55 mm - sized for castability) and was never fitted to this number. The two values are reported side by side, not tuned until they agree.",
+    "metric_caveat": "A 2D openness figure cannot be compared across viewing angles. It is recorded as a measurement, not as a target."
+  },
+  "honesty": {
+    "from_photo": [
+      "bell aspect ratio",
+      "silhouette extents",
+      "principal axis",
+      "openness (projected, lower bound: shadowed gold may be missed)"
+    ],
+    "declared": [
+      "ring size",
+      "band width",
+      "band thickness",
+      "wall thickness",
+      "rib width",
+      "hole pattern",
+      "boss size and position"
+    ],
+    "not_claimed": [
+      "that this is the photographed ring",
+      "that the lattice reproduces the photograph's pattern",
+      "manufacturability certification",
+      "hidden geometry of the original"
+    ]
+  }
+}

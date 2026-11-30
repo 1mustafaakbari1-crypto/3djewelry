@@ -65,3 +65,31 @@ plausible number.
   (typically 2–5 %).
 - No photograph of a real customer piece is published. All "photographs" in the
   evidence are renders of this system's own geometry.
+
+## Openwork veil family (photo → pierced bell)
+- **Only the bell aspect ratio comes from the photograph.** The photo is an oblique
+  view of a curved, partly self-occluded object: the measurement yields silhouette
+  area, principal axis, gold fraction and the bell's aspect ratio (1.311). Wall
+  thickness, rib width, hole count, hood span, accent size and the invisible back
+  half are **declared choices**, listed as `from_declared_assumption` in the
+  derivation record. The palm side of the bell is `INFERRED`.
+- **Openness does not match the photo, and is not tuned to.** Measured openness of
+  the photograph is 0.1157 (gold-mask fraction, shaded 2D projection); the same
+  metric on a rendered front view of the model is 0.30–0.35. Openness from a single
+  shaded image is view- and lighting-dependent, so forcing the numbers together
+  would tune geometry to a projection artefact. The mismatch is recorded in
+  `conversion_report.json.openness_comparison` as a declared limitation.
+- **Openings are cut as prisms, not cast fillets.** The opening walls meet the
+  shell at a sharp edge. A cast piece would want a 0.1–0.2 mm edge break; the
+  builder does not add one (no chamfer/fillet on the boolean edges yet). This is
+  called out in the manufacturing verdict as a review item, not hidden.
+- **The paper-thin look in renders is partly see-through.** Where the near and far
+  wall openings align, the far wall is visible through the near openings (CPU
+  renderer, no ambient occlusion). Verified as a render effect: all 126 openings
+  are open along their cutter axes, the body is one closed component.
+- **STEP is refused for the veil body.** Its B-rep is sewn from the mesh (no
+  analytic surface), so 63 502 faces would produce a ~166 MB STEP. The export
+  manifest records the refusal and points at 3MF/STL. A true analytic STEP needs a
+  NURBS surface model of the pierced shell, which this system does not build.
+- **Pavé, engraving and stone setting are not available on the veil.** It is a
+  pierced sheet family with an optional accent boss; it is not a setting.

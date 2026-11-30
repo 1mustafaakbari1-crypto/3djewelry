@@ -67,13 +67,20 @@ class Exports(unittest.TestCase):
         p = self.tmp / "metal_only.stl"
         X.write_stl(self.metal, p, header="metal only")
         r = X.read_stl(p)
-        # the metal-only STL must be smaller than the full-assembly STL and must
-        # not extend above the band into the stone (bbox height < full assembly)
         full = self.tmp / "full.stl"
         X.write_stl(self.asm.merged_mesh(), full)
         r_full = X.read_stl(full)
-        self.assertGreater(r_full["bytes"], r["bytes"])
-        self.assertLess(r["bbox_max"][1], r_full["bbox_max"][1])
+        # compare geometry, not file size: the fused metal body and the per-component
+        # view are tessellated at different tolerances, so a byte comparison measures
+        # the tessellator, not the content. What matters is that the pattern file holds
+        # exactly the metal body and stops below the stones.
+        self.assertEqual(r["triangles"], len(self.metal.faces))
+        self.assertLess(r["bbox_max"][1], r_full["bbox_max"][1],
+                        "crown must sit above the metal in the full assembly")
+        gems = self.asm.gem_mesh()
+        self.assertGreater(len(gems.faces), 0)
+        self.assertGreater(gems.bounds()[1][1], self.metal.bounds()[1][1],
+                           "the test is vacuous if the stones do not rise above the metal")
 
 if __name__ == "__main__":
     unittest.main()

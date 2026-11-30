@@ -70,3 +70,60 @@ and the valid parameters, accepts the documented aliases (`gem`, `metal`, `cut`,
 `size`, `stone_mm`) and unwraps a `{"ring_spec": ...}` payload. Two API tests pin
 both behaviours. Lesson: a defaults-dropping parser is a silent-failure generator;
 "200 OK" is only evidence if the response is compared with the request.
+
+## 10. QC measured shells, not the fused body (false 0.004 mm walls)
+The veil assembly is built as separate solids (pierced bell, shank, accent boss)
+and then fused. QC sampled the *unfused* component meshes: inward rays slipped
+between two overlapping shells and reported a minimum wall of 0.0039–0.02 mm on a
+body whose wall is 0.55 mm. The tell was that the reported minimum tracked the
+shell overlap depth, not the design.
+**Fix:** `Assembly.metal_mesh()` now prefers the fused manifold and only falls back
+to per-component meshing when fusion is unavailable, so every thickness number is
+measured on what would actually be printed. After the fix the same body reported
+median 0.5498 mm.
+
+## 11. Openings were cut by deleting grid cells → ragged, uncastable edges
+The first pierced bell removed whole cells of the (θ, z) grid. Every opening edge
+was therefore a one-cell staircase (~0.35 mm steps at 168 × 76) that looked torn in
+a render and is not a castable edge.
+**Fix:** the openings are now cut by real prisms — a superellipse cross-section
+extruded through the wall — and subtracted with `manifold3d` (`Mesh.difference`).
+The prism boundary is exact at any grid resolution, and the mesh was verified open
+along every cutter axis (126/126) with a single closed component afterwards.
+Two follow-on defects surfaced from the same change:
+- *One vertex pinch* where a cutter grazed a patch boundary made the welded result
+  non-manifold (2 non-manifold edges). Traced by welding at three tolerances;
+  fixed with a 0.01 mm cutter inset — a tangency has no business being exact.
+- *A 0.17 mm sliver* and a small cross-shaped defect in the narrow top bands. Cause:
+  the rib width was computed once at the maximum radius (`r_ref`) while the local
+  radius falls by 12 % towards the mouth, so neighbouring openings overlapped
+  there. **Fix:** rib width is now derived in millimetres of arc *at the local
+  radius* (`wx = r_c·(Δθ/2 − rib/(2r_c))`). Minimum wall went 0.17 → 0.55 mm.
+
+## 12. Radial prisms produced sawtooth openings over the shoulder
+Cutters were extruded along the radius. Over the shoulder the radius leaves the
+surface at a grazing angle, so the boolean intersected the wall obliquely and left
+sawtooth notches that also read as 0.19 mm "thin walls" in QC.
+**Fix:** the cutter axis is the **local surface normal** (from the profile
+tangent), with the cross-section mapped into the tangent plane. After the change
+QC reported min = 0.5487 mm and p05 = 0.5495 mm — the wall is uniform to 0.001 mm
+because it now genuinely is.
+
+## 13. Accent boss floated free of the ring
+The boss dome was built in the world Z frame while the barrel's surface normal at
+that point is roughly radial, so the dome was tangent to the shell: the union left
+it as a second body (caught by the single-component test, 624 stray faces at
+z ≈ 11 mm). Later, once it did intersect, the boss landed **inside an opening** and
+floated again.
+**Fix:** the boss is a sphere centred slightly *inside* the shell (0.45·wall
+penetration), and hole cutters within the boss footprint are suppressed so there is
+solid metal under the accent — which is how a real accent is made.
+
+## 14. A 166 MB STEP file from a sewn B-rep
+The veil's fused B-rep is sewn from its mesh, so it carries one trimmed surface per
+triangle: 63 502 faces produced a **166 MB** STEP (≈ 2.6 kB per face) — unusable in
+a shop and over the workspace budget.
+**Fix:** `export.step_feasibility()` refuses bodies over 12 000 faces and states the
+projected size and the alternative (3MF/STL). The export manifest records
+`verification.step` with that reason instead of silently shipping a monster file.
+A test pins the refusal so it cannot regress.

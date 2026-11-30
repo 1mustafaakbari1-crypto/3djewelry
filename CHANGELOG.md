@@ -1,5 +1,38 @@
 # Changelog
 
+## [Round 2 - photograph to manufactured openwork] 2026-11-30 - agent-07
+
+### Added
+- **Photograph → pierced openwork ring, end to end.** `jewelforge/reconstruction/bell.py`
+  measures the uploaded photo (silhouette, principal axis, bell box, gold fraction,
+  openness, shank width) and `spec_from_measurement()` derives an `OpenworkSpec`,
+  separating `from_photograph` / `from_declared_assumption` / `computed` /
+  `not_inferred`.
+- **`jewelforge/cad/openwork.py`** — a new ring family (pierced bell veil): profile
+  of revolution, 20 × 7 superellipse lattice, palm-side hood window, solid wedge,
+  accent boss, shank, optional rim scallop. `mesh_quality` = draft/standard/fine.
+- **Openings are cut as exact prisms** through the wall with `manifold3d`
+  (`Mesh.difference`, new), not by deleting grid cells; verified open along all 126
+  cutter axes.
+- `POST /api/projects/{pid}/openwork` (+ `OpenworkIn`), `tools/convert_photo.py`
+  (measure → derive → build → QC → 5 manufacturing profiles → STL/OBJ/GLB/3MF/STEP
+  → 6 renders → `conversion_report.json`), and a **"Build veil from photo"** button
+  in the viewer that shows the derivation next to the model.
+- `export.step_feasibility()` — refuses to write a STEP file whose sewn B-rep would
+  exceed the size budget, and says why.
+- `tests/test_openwork.py` (16 tests): watertight single solid, genus/openings,
+  wall thickness equals the declared wall, staggered lattice and sub-floor ribs
+  refused, fuse to one printable body, QC pass, provenance of inferred parts,
+  photo-derivation arithmetic, STEP budget refusal.
+
+### Measured
+- Veil, US 7, `standard`: 26.0 mm bell (capped from 29.32), max Ø 23.8 mm,
+  **12.234 g**, 63 502 faces, one fused solid, QC **PASS** (wall p05 0.5494,
+  min 0.5487 after the cutter fixes), castable resin PASS, DMLS + traditional
+  casting REQUIRES ENGINEERING REVIEW, CNC/wax-milling FAIL, STEP refused (166 MB
+  projected), GLB/3MF/OBJ/STL verified by independent read-back.
+- Full suite: **92 tests pass** in ~140 s.
+
 ## [Round 1 - independent baseline] 2026-11-30 - agent-07
 
 ### Added

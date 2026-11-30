@@ -255,6 +255,109 @@ class Mesh:
         except Exception as exc:
             return {"available": True, "count": None, "note": f"failed: {exc}"}
 
+    # ------------------------------------------------------------- topology
+    def orient_consistently(self) -> "Mesh":
+        """Flood-fill face winding so every shared edge is used in opposite
+        directions, then make the enclosed volume positive.
+
+        A shell built by hand (outer skin + inner skin + hole walls) is easy to
+        get *locally* wrong; this repairs the global orientation deterministically
+        and reports nothing it cannot verify - the caller still has to check
+        watertightness afterwards.
+        """
+        faces = self.faces.copy()
+        if len(faces) == 0:
+            return self
+        edge_use: dict[tuple[int, int], list[int]] = {}
+        for fi, f in enumerate(faces):
+            for a, b in ((f[0], f[1]), (f[1], f[2]), (f[2], f[0])):
+                edge_use.setdefault((min(a, b), max(a, b)), []).append(fi)
+        visited = np.zeros(len(faces), dtype=bool)
+        for start in range(len(faces)):
+            if visited[start]:
+                continue
+            visited[start] = True
+            stack = [start]
+            while stack:
+                fi = stack.pop()
+                f = faces[fi]
+                for a, b in ((f[0], f[1]), (f[1], f[2]), (f[2], f[0])):
+                    for other in edge_use.get((min(a, b), max(a, b)), ()):
+                        if other == fi or visited[other]:
+                            continue
+                        g = faces[other]
+                        # the neighbour must traverse this edge in reverse
+                        same_dir = any(g[k] == a and g[(k + 1) % 3] == b for k in range(3))
+                        if same_dir:
+                            faces[other] = g[::-1]
+                        visited[other] = True
+                        stack.append(other)
+        out = Mesh(self.vertices, faces, self.name, dict(self.metadata))
+        if out.volume() < 0:
+            out = Mesh(out.vertices, out.faces[:, ::-1].copy(), out.name, dict(out.metadata))
+        return out
+
+    def union(self, others, name: str | None = None) -> "Mesh":
+        """Exact boolean union through manifold3d (independent library).
+
+        Raises if manifold3d is unavailable or the result is not a single closed
+        body, so a failed union can never masquerade as a fused solid.
+        """
+        import manifold3d as m3d
+        group = [self] + ([others] if isinstance(others, Mesh) else list(others))
+        acc = None
+        for m in group:
+            mm = m.weld(1e-6)
+            man = m3d.Manifold(m3d.Mesh(
+                vert_properties=np.asarray(mm.vertices, dtype=np.float32),
+                tri_verts=np.asarray(mm.faces, dtype=np.uint32)))
+            acc = man if acc is None else (acc + man)
+        out = acc.to_mesh()
+        verts = np.asarray(out.vert_properties, dtype=np.float64)
+        faces = np.asarray(out.tri_verts, dtype=np.int64)
+        merged = Mesh(verts, faces, name or (self.name + "_union"), {"boolean": "manifold3d"})
+        merged = merged.weld(1e-7)
+        if not merged.is_watertight():
+            raise ValueError("union produced a non-watertight body")
+        if merged.volume() < 0:
+            merged = Mesh(merged.vertices, merged.faces[:, ::-1].copy(), merged.name)
+        return merged
+
+    def difference(self, cutter, name: str | None = None) -> "Mesh":
+        """Exact boolean subtraction through manifold3d.
+
+        Used to cut the openwork openings: removing grid cells instead leaves a
+        one-cell staircase on every edge (measured 0.35 mm steps), which is not a
+        manufacturing edge. A prism cutter produces the true superellipse boundary.
+        """
+        import manifold3d as m3d
+
+        def to_manifold(m):
+            mm = m.weld(1e-6)
+            return m3d.Manifold(m3d.Mesh(
+                vert_properties=np.asarray(mm.vertices, dtype=np.float32),
+                tri_verts=np.asarray(mm.faces, dtype=np.uint32)))
+
+        base = to_manifold(self)
+        if isinstance(cutter, Mesh):
+            cutter = [cutter]
+        acc = None
+        for c in cutter:
+            cm = to_manifold(c)
+            acc = cm if acc is None else (acc + cm)
+        if acc is None:
+            return self
+        out = (base - acc).to_mesh()
+        merged = Mesh(np.asarray(out.vert_properties, dtype=np.float64),
+                      np.asarray(out.tri_verts, dtype=np.int64),
+                      name or (self.name + "_cut"), {"boolean": "manifold3d difference"})
+        merged = merged.weld(1e-7)
+        if not merged.is_watertight():
+            raise ValueError("difference produced a non-watertight body")
+        if merged.volume() < 0:
+            merged = Mesh(merged.vertices, merged.faces[:, ::-1].copy(), merged.name)
+        return merged
+
     def to_trimesh(self):
         import trimesh
         return trimesh.Trimesh(vertices=self.vertices, faces=self.faces, process=False)

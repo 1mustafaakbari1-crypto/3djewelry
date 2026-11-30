@@ -48,3 +48,37 @@ Base URL when served locally: `http://localhost:8000`. The web app is mounted at
   The `{"ring_spec": {...}}` shape returned by `/analyse` is accepted directly.
 - `provenance` values: `MEASURED`, `OBSERVED`, `USER_SUPPLIED`, `INFERRED`,
   `UNKNOWN`; physics additionally uses `APPROXIMATE` / `NOT_IMPLEMENTED`.
+
+
+## `POST /api/projects/{pid}/openwork`
+
+Builds the pierced openwork veil family and stores it as a new version
+(`kind: "openwork"`), fused into one printable solid.
+
+```json
+{
+  "from_photo": true,
+  "size_system": "us", "size_value": 7,
+  "params": { "hole_columns": 20, "hole_bands": 7, "rib_width_mm": 0.55,
+              "bell_wall_mm": 0.55, "mesh_quality": "standard" }
+}
+```
+
+* `from_photo: true` reruns the measurement on the project's uploaded image and
+  derives the bell height from the measured aspect ratio; the response carries a
+  `derivation` block that separates `from_photograph` / `from_declared_assumption`
+  / `computed` / `not_inferred`. With `from_photo: false` the `params` are used
+  verbatim (validated by `OpenworkSpec`, unknown keys are a 422).
+* `mesh_quality` is `draft` (120×54 cells), `standard` (168×76) or `fine` (210×96).
+  Cell resolution no longer limits the opening edges — openings are cut by prisms —
+  so quality affects only the barrel's curvature.
+* Unknown/invalid parameters return **422**, never a silent default build.
+
+Measured on this machine (US 7, 20 × 7 lattice, rib 0.55 mm, wall 0.55 mm,
+`standard`): 63 502 faces, 12.234 g, 167 s, QC PASS (wall p05 0.5494 mm),
+castable resin PASS, DMLS/traditional casting REQUIRES ENGINEERING REVIEW, and
+STEP refused with a stated reason (see `docs/LIMITATIONS.md`).
+
+`POST /api/projects/{pid}/resize` now returns **422** for versions that have no
+`ring_spec` (an openwork version cannot be resized by the ring-sizing engine —
+that would be a false claim of parametric resize).

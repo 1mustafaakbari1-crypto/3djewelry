@@ -31,7 +31,8 @@ material/gem tables ────────────┘                     
 | `physics` | mass properties, screening stress/retention/thermal, casting modulus, FEA adapter (NOT_IMPLEMENTED) | materials |
 | `export` | STL/OBJ+MTL/GLB/3MF/STEP writers **with independent readers** | mesh, occt |
 | `render` | CPU z-buffer rasteriser + PNG writer for inspection evidence | numpy |
-| `reconstruction` | segmentation, silhouette metrics, classification, spec + provenance | numpy, skimage |
+| `reconstruction` | segmentation, silhouette metrics, classification, spec + provenance; `bell.measure()` + `spec_from_measurement()` turn a photograph into an openwork spec | numpy, skimage |
+| `cad/openwork` | pierced-bell family: profile of revolution, superellipse openings cut as prisms through the wall (`Mesh.difference`), palm-side hood, accent boss, shank; `OpenworkSpec` is strict and self-validating | mesh, sizing, materials |
 | `project/store` | projects, versions, files, hashes, history, package, compare | — |
 | `api/server` | 30 routes, GLB endpoint for the viewer, static app mount | all of the above |
 | `benchmarks` | category A–R protocol, JSON + Markdown results | all of the above |

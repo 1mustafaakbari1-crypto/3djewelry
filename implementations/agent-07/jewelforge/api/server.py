@@ -6,6 +6,7 @@ progress bar.
 """
 from __future__ import annotations
 
+import os
 import json
 import time
 import traceback
@@ -64,6 +65,16 @@ class ExportIn(BaseModel):
     formats: list[str] | None = None
     profiles: list[str] | None = None
     render: bool = True
+
+
+class OpenworkIn(BaseModel):
+    version: int | None = None
+    spec: dict | None = None
+    from_photo: bool = False
+    image: str | None = None
+    size_system: str = "us"
+    size_value: float | str = 7
+    params: dict | None = None
 
 
 class ReconstructIn(BaseModel):
@@ -230,6 +241,61 @@ def create_model(pid: str, body: RingSpecIn):
     return {"version": n, "summary": summary, "assembly": assembly.summary()}
 
 
+@app.post("/api/projects/{pid}/openwork")
+def build_openwork_endpoint(pid: str, body: OpenworkIn):
+    """Build a pierced openwork (bell/veil) ring, optionally from the uploaded photo.
+
+    This is the filigree family: real pierced sheet geometry, not a texture. When
+    ``from_photo`` is set, only the bell aspect ratio is taken from the image -
+    every other parameter is the caller's declared choice and is echoed back in
+    ``derivation``.
+    """
+    import time as _time
+    from ..cad.openwork import OpenworkSpec, build_openwork, spec_from_measurement
+    meta = store.load(pid)
+    derivation = None
+    if body.from_photo:
+        from ..reconstruction.bell import measure
+        names = [body.image] if body.image else [i["stored_as"] for i in meta["images"]]
+        if not names:
+            raise HTTPException(400, "upload a photograph first, or pass from_photo=false")
+        path = store.image_path(pid, names[-1])
+        meas = measure(str(path))
+        params = dict(body.params or {})
+        # the height cap is a design limit, not an optional extra: without it the
+        # same photograph produced a 29.3 mm bell over the API and a 26.0 mm bell
+        # from the CLI (11.26 g vs 12.23 g) - the same inputs must build one model
+        params.setdefault("height_cap_mm", 26.0)
+        spec, derivation = spec_from_measurement(
+            meas, size_system=body.size_system, size_value=body.size_value, **params)
+    else:
+        spec = OpenworkSpec.from_dict({**(body.spec or {}),
+                                       "size_system": body.size_system,
+                                       "size_value": body.size_value})
+    t0 = _time.time()
+    asm = build_openwork(spec)
+    build_s = _time.time() - t0
+    n, vdir = store.new_version(pid, {"kind": "openwork", "openwork_spec": spec.to_dict()})
+    _BUILD_CACHE[f"{pid}:{n}"] = asm
+    summary = {
+        "build_seconds": round(build_s, 2),
+        "category": asm.category,
+        "components": len(asm.components),
+        "mass_g": asm.mass_report()["total_mass_g"],
+        "fuse_ok": asm.fuse_report.get("ok"),
+        "faces": asm.fuse_report.get("faces"),
+        "bbox_mm": [round(float(x), 3) for x in asm.metal_mesh().dimensions()],
+        "size": spec.ring_size.as_dict(),
+        "spec": spec.to_dict(),
+        "warnings": asm.warnings,
+    }
+    store.finish_version(pid, n, [], summary)
+    store.log(pid, "openwork.built", f"v{n}", mass_g=summary["mass_g"],
+              from_photo=body.from_photo)
+    return {"version": n, "summary": summary, "derivation": derivation,
+            "assembly": asm.summary() if hasattr(asm, "summary") else None}
+
+
 @app.post("/api/projects/{pid}/resize")
 def resize_model(pid: str, body: ResizeIn):
     meta = store.load(pid)
@@ -237,6 +303,10 @@ def resize_model(pid: str, body: ResizeIn):
     entry = next((v for v in meta["versions"] if v["version"] == n_old), None)
     if not entry:
         raise HTTPException(404, "source version not found")
+    if "ring_spec" not in (entry.get("spec") or {}):
+        raise HTTPException(
+            422, f"version {n_old} is a '{entry['spec'].get('kind', 'unknown')}' build, not a "
+                 "parametric ring: resizing it would be a different design, not a resize")
     old, _ = _cache_get(pid, n_old)
     spec_dict = dict(entry["spec"]["ring_spec"])
     spec_dict.update(size_system=body.size_system, size_value=body.size_value)
@@ -351,10 +421,12 @@ def export_all(pid: str, body: ExportIn):
         info = write_stl(metal, p)
         info["frame"] = "authored (ring axis = +Z)"
         manifest.append({**info, "verification": read_stl(p)})
-        p2 = vdir / "full_with_stones.stl"
-        info2 = write_stl(full, p2)
-        manifest.append({**info2, "verification": read_stl(p2),
-                         "note": "for visualisation only - a casting pattern is metal-only"})
+        if assembly.gems:
+            p2 = vdir / "full_with_stones.stl"
+            info2 = write_stl(full, p2)
+            manifest.append({**info2, "verification": read_stl(p2),
+                             "note": "for visualisation only - a casting pattern is "
+                                     "metal-only"})
     if "obj" in formats:
         from ..materials import pbr_metal
         p = vdir / "metal.obj"
@@ -373,10 +445,15 @@ def export_all(pid: str, body: ExportIn):
             assembly.fuse_metal()
         if assembly.fused_metal_brep is not None:
             p = vdir / "metal.step"
-            info = assembly.fused_metal_brep.export_step(p)
-            info.update(format="STEP AP203/214 (OCCT writer)", frame="authored",
-                        brep_volume_mm3=round(assembly.fused_metal_brep.volume(), 4))
-            manifest.append({**info, "verification": import_step(p)})
+            from ..export import step_feasibility
+            feas = step_feasibility(assembly.fused_metal_brep)
+            if not feas["ok"]:
+                verification["step"] = feas["reason"]
+            else:
+                info = assembly.fused_metal_brep.export_step(p)
+                info.update(format="STEP AP203/214 (OCCT writer)", frame="authored",
+                            brep_volume_mm3=round(assembly.fused_metal_brep.volume(), 4))
+                manifest.append({**info, "verification": import_step(p)})
         else:
             verification["step"] = "skipped - metal fuse unavailable"
     if "step" in formats and not OCP_AVAILABLE:
@@ -391,6 +468,14 @@ def export_all(pid: str, body: ExportIn):
             _LAST_RENDER[pid] = views
         except Exception as exc:
             verification["render"] = f"render failed: {exc}"
+
+    # every file in the manifest must report its size on disk, not just the STL
+    for entry in manifest:
+        if entry.get("bytes") is None and entry.get("path"):
+            try:
+                entry["bytes"] = os.path.getsize(entry["path"])
+            except OSError:
+                entry["bytes"] = None
 
     # manufacturing profile assessments
     profiles = body.profiles or ["castable_resin_lost_wax", "dmls_metal", "traditional_casting"]

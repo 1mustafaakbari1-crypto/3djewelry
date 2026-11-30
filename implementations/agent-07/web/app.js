@@ -325,6 +325,7 @@ async function selectProject(pid) {
   state.projectId = pid;
   const meta = await api(`/api/projects/${pid}`);
   state.version = meta.current_version;
+  state.imageCount = (meta.images || []).length;
   $('projectMeta').textContent = `${meta.id} · ${meta.versions.length} version(s) · updated ${meta.updated_at}`;
   renderHistory(meta.history);
   ['btnUpload', 'btnAnalyse'].forEach((b) => ($(b).disabled = false));
@@ -335,6 +336,8 @@ async function selectProject(pid) {
 }
 
 function enableModelButtons(on) {
+  const veil = document.getElementById('btnOpenwork');
+  if (veil) veil.disabled = !on;
   ['btnBuild', 'btnResize', 'btnValidate', 'btnRepair', 'btnPhysics',
    'btnManufacture', 'btnExport', 'btnFamily'].forEach((b) => ($(b).disabled = !on));
 }
@@ -429,6 +432,46 @@ $('btnBuild').addEventListener('click', async () => {
            `${out.summary.components} components · ${out.summary.mass_g} g`);
   } catch (e) { fail(e); } finally { setBusy(btn, false); }
 });
+
+/* openwork veil: a different family - pierced sheet, built from the photo's
+   measured bell aspect + the declared size. Real geometry, not a texture. */
+$('btnOpenwork').addEventListener('click', async () => {
+  const btn = $('btnOpenwork');
+  const pid = state.projectId;
+  if (!pid) return;
+  setBusy(btn, true, 'Building veil...');
+  try {
+    const out = await api(`/api/projects/${pid}/openwork`, {
+      method: 'POST',
+      body: JSON.stringify({
+        from_photo: (state.imageCount || 0) > 0,
+        size_system: $('sizeSystem').value,
+        size_value: $('sizeValue').value,
+        params: { mesh_quality: 'standard' },
+      }),
+    });
+    state.lastBuild = out;
+    enableModelButtons(true);
+    renderModelSummary(out);
+    if (out.derivation) renderDerivation(out.derivation);
+    await loadVersion(out.version);
+    status(`Veil v${out.version}: ${out.summary.mass_g} g in ${out.summary.build_seconds}s` +
+           (out.derivation ? ` · bell aspect ${out.derivation.from_photograph.bell_aspect}` : ''));
+  } catch (e) { fail(e); } finally { setBusy(btn, false); }
+});
+
+function renderDerivation(d) {
+  const rows = [];
+  for (const [k, v] of Object.entries(d.from_photograph || {})) rows.push([`photo · ${k}`, v]);
+  for (const [k, v] of Object.entries(d.computed || {})) rows.push([`derived · ${k}`, v]);
+  for (const [k, v] of Object.entries(d.from_declared_assumption || {})) rows.push([`assumed · ${k}`, v]);
+  const host = $('provenance');
+  if (!host) return;
+  host.innerHTML = `<h4>Where the numbers came from</h4>` +
+    rows.map(([k, v]) => `<div class="kv"><span>${k}</span><b>${String(v)}</b></div>`).join('') +
+    `<p class="hint">Only the bell aspect ratio comes from the photograph. Everything
+     else is a declared choice and is listed as such.</p>`;
+}
 
 $('btnResize').addEventListener('click', async () => {
   const btn = $('btnResize');

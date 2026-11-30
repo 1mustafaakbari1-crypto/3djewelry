@@ -249,6 +249,9 @@ IMPLEMENTATION_STATUS = {
     "brooch": "NOT IMPLEMENTED",
     "locket": "NOT IMPLEMENTED",
     "cufflink": "NOT IMPLEMENTED",
-    "filigree": "NOT IMPLEMENTED",
+    "openwork_veil": ("implemented (pierced sheet veil: real wall thickness, punched "
+                      "openings, scalloped rim, hood opening, fused with shank)"),
+    "filigree": ("partial: pierced-sheet openwork is implemented as 'openwork_veil'; "
+                 "drawn-wire filigree lace (soldered wire loops) is NOT implemented"),
     "signet_ring": "partial (round plaque face instead of a flat oval; engraving missing)",
 }

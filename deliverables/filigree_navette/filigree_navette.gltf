@@ -17,9 +17,9 @@
    "componentType": 5125,
    "type": "SCALAR",
    "bufferView": 0,
-   "count": 263454,
+   "count": 717750,
    "max": [
-    43858
+    119574
    ],
    "min": [
     0
@@ -30,7 +30,7 @@
    "type": "VEC3",
    "byteOffset": 0,
    "bufferView": 1,
-   "count": 43859,
+   "count": 119575,
    "max": [
     10.10007095336914,
     12.400071144104004,
@@ -74,15 +74,15 @@
   {
    "bufferView": 4,
    "componentType": 5126,
-   "count": 53730,
+   "count": 135656,
    "type": "VEC3",
    "min": [
-    -0.9999999921609218,
+    -0.999999999983258,
     -1.0,
     -1.0
    ],
    "max": [
-    0.9999980378557021,
+    0.9999999999843039,
     1.0,
     1.0
    ]
@@ -90,7 +90,7 @@
   {
    "bufferView": 5,
    "componentType": 5126,
-   "count": 53730,
+   "count": 135656,
    "type": "VEC3",
    "min": [
     -10.10007095336914,
@@ -106,7 +106,7 @@
   {
    "bufferView": 6,
    "componentType": 5125,
-   "count": 263454,
+   "count": 717750,
    "type": "SCALAR"
   },
   {
@@ -239,7 +239,7 @@
  ],
  "buffers": [
   {
-   "byteLength": 3939684,
+   "byteLength": 10448868,
    "uri": "filigree_navette.bin"
   }
  ],
@@ -247,56 +247,56 @@
   {
    "buffer": 0,
    "byteOffset": 0,
-   "byteLength": 1053816
+   "byteLength": 2871000
   },
   {
    "buffer": 0,
-   "byteOffset": 1053816,
-   "byteLength": 526308
+   "byteOffset": 2871000,
+   "byteLength": 1434900
   },
   {
    "buffer": 0,
-   "byteOffset": 1580124,
+   "byteOffset": 4305900,
    "byteLength": 3792
   },
   {
    "buffer": 0,
-   "byteOffset": 1583916,
+   "byteOffset": 4309692,
    "byteLength": 1920
   },
   {
    "buffer": 0,
-   "byteOffset": 1585836,
-   "byteLength": 644760,
+   "byteOffset": 4311612,
+   "byteLength": 1627872,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 2230596,
-   "byteLength": 644760,
+   "byteOffset": 5939484,
+   "byteLength": 1627872,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 2875356,
-   "byteLength": 1053816,
+   "byteOffset": 7567356,
+   "byteLength": 2871000,
    "target": 34963
   },
   {
    "buffer": 0,
-   "byteOffset": 3929172,
+   "byteOffset": 10438356,
    "byteLength": 3360,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 3932532,
+   "byteOffset": 10441716,
    "byteLength": 3360,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 3935892,
+   "byteOffset": 10445076,
    "byteLength": 3792,
    "target": 34963
   }

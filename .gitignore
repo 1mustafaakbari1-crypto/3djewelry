@@ -19,3 +19,12 @@ out/
 *.bin
 *.ply
 *.fbx
+
+# deliverable geometry payloads stay in the workspace, not in Git (see .gitignore header)
+deliverables/**/*.glb
+deliverables/**/*.obj
+deliverables/**/*.bin
+deliverables/**/*.3mf
+deliverables/**/*.stl
+deliverables/**/*.gltf
+deliverables/**/*.mtl

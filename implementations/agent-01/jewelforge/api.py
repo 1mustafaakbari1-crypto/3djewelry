@@ -59,6 +59,9 @@ if (WEB_DIR / "vendor").exists():
     app.mount("/vendor", StaticFiles(directory=str(WEB_DIR / "vendor")), name="vendor")
 if (WEB_DIR / "static").exists():
     app.mount("/static", StaticFiles(directory=str(WEB_DIR / "static")), name="static")
+SHOWCASE_DIR = BASE_DIR / "data" / "showcase"
+SHOWCASE_DIR.mkdir(parents=True, exist_ok=True)
+app.mount("/showcase-assets", StaticFiles(directory=str(SHOWCASE_DIR)), name="showcase-assets")
 
 
 # ---------------------------------------------------------------------------
@@ -189,6 +192,17 @@ def _execute_and_persist_version(
 
 @app.get("/", response_class=HTMLResponse)
 def serve_index():
+    showcase = WEB_DIR / "showcase.html"
+    if showcase.exists() and (SHOWCASE_DIR / "marquise_filigree_ring.glb").exists():
+        return HTMLResponse(showcase.read_text(encoding="utf-8"))
+    idx = WEB_DIR / "index.html"
+    if not idx.exists():
+        return HTMLResponse("<h1>JEWELFORGE INDUSTRIAL API Running</h1>")
+    return HTMLResponse(idx.read_text(encoding="utf-8"))
+
+
+@app.get("/studio", response_class=HTMLResponse)
+def serve_studio():
     idx = WEB_DIR / "index.html"
     if not idx.exists():
         return HTMLResponse("<h1>JEWELFORGE INDUSTRIAL API Running</h1>")

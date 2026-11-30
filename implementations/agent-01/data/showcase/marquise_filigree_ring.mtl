@@ -1,0 +1,12 @@
+# JEWELFORGE INDUSTRIAL Calibrated Material Library
+# Physically grounded Ka/Kd/Ks/Ns/Ni/d parameters
+
+newmtl gold_22k_yellow_polished
+Ka 0.2402 0.1961 0.0745
+Kd 0.9608 0.7843 0.2980
+Ks 1.0000 0.8627 0.3278
+Ns 792.0
+d 1.0000
+illum 3
+Pm 1.000
+Pr 0.120

@@ -1,0 +1,116 @@
+{
+  "schema": "jewelforge.storage.manifest.v1",
+  "generated_at_utc": "2026-11-30T09:02:19.338150+00:00",
+  "artifact_count": 12,
+  "total_bytes": 4913586,
+  "artifacts": [
+    {
+      "filename": "model_parametric.jewelforge.json",
+      "role": "editable_parametric_source",
+      "size_bytes": 1252,
+      "sha256": "a7eb5f6c6efe4f5bfd649304685df49ae052396412e9bac9d79a36ab4ae2b37b",
+      "storage_uri": "cas://sha256/a7/a7eb5f6c6efe4f5bfd649304685df49ae052396412e9bac9d79a36ab4ae2b37b.json",
+      "backend_mode": "local_cas_manifest",
+      "recorded_at_utc": "2026-11-30T09:02:19.332612+00:00"
+    },
+    {
+      "filename": "reproduce_model.py",
+      "role": "reproducible_cad_script",
+      "size_bytes": 1716,
+      "sha256": "c10119ed3553cc24cd351ac98921bd3400780daa17ebc491cedc4dd408a3b5ec",
+      "storage_uri": "cas://sha256/c1/c10119ed3553cc24cd351ac98921bd3400780daa17ebc491cedc4dd408a3b5ec.py",
+      "backend_mode": "local_cas_manifest",
+      "recorded_at_utc": "2026-11-30T09:02:19.332655+00:00"
+    },
+    {
+      "filename": "model_cad.step",
+      "role": "cad_step_ap214",
+      "size_bytes": 237309,
+      "sha256": "a8fee5245310e077a9b7f5a14cfdfc8698d9c598a6433a661f2dd5ec7bdb5caa",
+      "storage_uri": "cas://sha256/a8/a8fee5245310e077a9b7f5a14cfdfc8698d9c598a6433a661f2dd5ec7bdb5caa.step",
+      "backend_mode": "local_cas_manifest",
+      "recorded_at_utc": "2026-11-30T09:02:19.332961+00:00"
+    },
+    {
+      "filename": "model_complete.stl",
+      "role": "stl_complete",
+      "size_bytes": 958084,
+      "sha256": "a3ac4c8f11dff7b503dbee38ef2226f4d1221b7ceba82d96eae9fe6700a61028",
+      "storage_uri": "cas://sha256/a3/a3ac4c8f11dff7b503dbee38ef2226f4d1221b7ceba82d96eae9fe6700a61028.stl",
+      "backend_mode": "local_cas_manifest",
+      "recorded_at_utc": "2026-11-30T09:02:19.334030+00:00"
+    },
+    {
+      "filename": "model_metal_casting.stl",
+      "role": "stl_metal_casting_pattern",
+      "size_bytes": 937484,
+      "sha256": "5ae2b915208912474c31271ee5e00c7e42bfe647a7f7b531ebfed8c4ed014f8a",
+      "storage_uri": "cas://sha256/5a/5ae2b915208912474c31271ee5e00c7e42bfe647a7f7b531ebfed8c4ed014f8a.stl",
+      "backend_mode": "local_cas_manifest",
+      "recorded_at_utc": "2026-11-30T09:02:19.335031+00:00"
+    },
+    {
+      "filename": "model_manufacturing.3mf",
+      "role": "manufacturing_3mf",
+      "size_bytes": 198881,
+      "sha256": "f57f7b42e66684b0fb094b39dac4fce9b12bdf1557c61164087e41cdddfabc64",
+      "storage_uri": "cas://sha256/f5/f57f7b42e66684b0fb094b39dac4fce9b12bdf1557c61164087e41cdddfabc64.3mf",
+      "backend_mode": "local_cas_manifest",
+      "recorded_at_utc": "2026-11-30T09:02:19.335261+00:00"
+    },
+    {
+      "filename": "model_interchange.obj",
+      "role": "interchange_obj",
+      "size_bytes": 1252153,
+      "sha256": "63e3d9426284e8eb394886d1dcba7c57299b310ebda39f94192a48f3dce581dc",
+      "storage_uri": "cas://sha256/63/63e3d9426284e8eb394886d1dcba7c57299b310ebda39f94192a48f3dce581dc.obj",
+      "backend_mode": "local_cas_manifest",
+      "recorded_at_utc": "2026-11-30T09:02:19.336510+00:00"
+    },
+    {
+      "filename": "model_interchange.mtl",
+      "role": "interchange_mtl",
+      "size_bytes": 417,
+      "sha256": "ad760c8f908483e48a042a58ba119753f03f88fd1102423aaa9688c2f6248810",
+      "storage_uri": "cas://sha256/ad/ad760c8f908483e48a042a58ba119753f03f88fd1102423aaa9688c2f6248810.mtl",
+      "backend_mode": "local_cas_manifest",
+      "recorded_at_utc": "2026-11-30T09:02:19.336563+00:00"
+    },
+    {
+      "filename": "model_preview.glb",
+      "role": "canonical_web_preview_glb",
+      "size_bytes": 490368,
+      "sha256": "f727abc28329e498dd5ea757fade6f027bb1999d41a4ca1181a378547d1c8dfb",
+      "storage_uri": "cas://sha256/f7/f727abc28329e498dd5ea757fade6f027bb1999d41a4ca1181a378547d1c8dfb.glb",
+      "backend_mode": "local_cas_manifest",
+      "recorded_at_utc": "2026-11-30T09:02:19.337081+00:00"
+    },
+    {
+      "filename": "model_preview.gltf",
+      "role": "interchange_gltf",
+      "size_bytes": 655501,
+      "sha256": "cdf2b30be7ab2d5707de5ac520a19181f98ea182729992d2701d9186c9be092d",
+      "storage_uri": "cas://sha256/cd/cdf2b30be7ab2d5707de5ac520a19181f98ea182729992d2701d9186c9be092d.gltf",
+      "backend_mode": "local_cas_manifest",
+      "recorded_at_utc": "2026-11-30T09:02:19.337809+00:00"
+    },
+    {
+      "filename": "inspection_sheet.png",
+      "role": "inspection_sheet_png",
+      "size_bytes": 154972,
+      "sha256": "f93ac61e87896452f979815a8867acab3e7198dbab5e246e7267480acefb02da",
+      "storage_uri": "cas://sha256/f9/f93ac61e87896452f979815a8867acab3e7198dbab5e246e7267480acefb02da.png",
+      "backend_mode": "local_cas_manifest",
+      "recorded_at_utc": "2026-11-30T09:02:19.338041+00:00"
+    },
+    {
+      "filename": "engineering_dossier.json",
+      "role": "engineering_dossier_json",
+      "size_bytes": 25449,
+      "sha256": "d32c160cb29d21ff294ef9f0fb06d0547f59ed06e69810ec05b3c20b1c280a83",
+      "storage_uri": "cas://sha256/d3/d32c160cb29d21ff294ef9f0fb06d0547f59ed06e69810ec05b3c20b1c280a83.json",
+      "backend_mode": "local_cas_manifest",
+      "recorded_at_utc": "2026-11-30T09:02:19.338105+00:00"
+    }
+  ]
+}

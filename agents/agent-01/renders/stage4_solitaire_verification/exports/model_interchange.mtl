@@ -1,0 +1,25 @@
+# JewelForge Industrial Multi-Material Library (.mtl)
+newmtl mat_ring_shank
+Ka 0.1809 0.1104 0.0152
+Kd 0.9047 0.5520 0.0762
+Ks 0.9047 0.5520 0.0762
+Ns 470.0
+d 1.0000
+illum 3
+
+newmtl mat_center_head_setting
+Ka 0.1809 0.1104 0.0152
+Kd 0.9047 0.5520 0.0762
+Ks 0.9047 0.5520 0.0762
+Ns 470.0
+d 1.0000
+illum 3
+
+newmtl mat_center_gemstone
+Kd 1.0000 1.0000 1.0000
+Ks 0.9500 0.9500 0.9500
+Ns 600.0
+Ni 2.4170
+d 0.2944
+illum 7
+

@@ -1,0 +1,26 @@
+{
+  "agent_id": "agent-07",
+  "branch": "arena/f9364522-3djewelry",
+  "competition_round": "ROUND 1 - INDEPENDENT",
+  "implementation_path": "implementations/agent-07",
+  "evidence_path": "agents/agent-07",
+  "started_from_commit": "31b92039a8491febbd5256655583478a27bf8654",
+  "stack": {
+    "language": "Python 3.11",
+    "cad_kernel": "OpenCascade Technology 8.0.1 (raw OCP bindings, no CadQuery)",
+    "mesh_kernel": "in-house numpy analytic builders",
+    "mesh_boolean_crosscheck": "manifold3d",
+    "independent_mesh_checks": "trimesh",
+    "web": "FastAPI + three.js r169 (vendored)",
+    "renderer": "in-house numpy z-buffer rasteriser + browser PBR"
+  },
+  "capabilities_verified": [
+    "OCCT B-rep modelling and STEP round-trip",
+    "parametric ring construction and resize without scaling",
+    "faceted gemstone solids with density-based carat",
+    "QC suite with ray-cast thickness",
+    "manufacturing assessment with sourced limits",
+    "STL/OBJ/GLB/3MF/STEP export verified by independent readers"
+  ],
+  "known_gaps": "see docs/LIMITATIONS.md"
+}

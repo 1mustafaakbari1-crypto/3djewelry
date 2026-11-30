@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>JEWELFORGE INDUSTRIAL</title>
+<style>
+  :root {
+    --bg: #0d0f12; --panel: #14181d; --panel2: #1a1f26; --line: #262d36;
+    --text: #dfe4ea; --muted: #8b95a3; --gold: #d8b25e; --gold-dim: #8a7038;
+    --ok: #4fbf7f; --warn: #e0a84a; --fail: #e0605a; --info: #5aa6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 13px/1.5 ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial;
+    height: 100vh; overflow: hidden;
+  }
+  #app { display: grid; grid-template-columns: 340px 1fr 380px; height: 100vh; }
+  .col { overflow-y: auto; background: var(--panel); border-right: 1px solid var(--line); }
+  .col:last-child { border-right: none; border-left: 1px solid var(--line); }
+  h1 { font-size: 15px; letter-spacing: .14em; margin: 0; color: var(--gold); font-weight: 600; }
+  h2 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+       margin: 18px 0 8px; font-weight: 600; }
+  .brand { padding: 14px 16px; border-bottom: 1px solid var(--line); display:flex;
+           align-items: baseline; gap: 8px; }
+  .brand small { color: var(--muted); font-size: 10px; letter-spacing: .1em; }
+  section { padding: 0 16px 14px; border-bottom: 1px solid var(--line); }
+  label { display: block; font-size: 11px; color: var(--muted); margin: 8px 0 3px; }
+  input, select, button, textarea { font: inherit; }
+  input[type=text], input[type=number], select {
+    width: 100%; background: var(--panel2); border: 1px solid var(--line);
+    color: var(--text); border-radius: 4px; padding: 5px 7px;
+  }
+  button {
+    background: var(--panel2); color: var(--text); border: 1px solid var(--line);
+    border-radius: 4px; padding: 6px 10px; cursor: pointer;
+  }
+  button:hover { border-color: var(--gold-dim); color: var(--gold); }
+  button.primary { background: linear-gradient(#2a2317, #1d1a12); border-color: var(--gold-dim);
+                   color: var(--gold); font-weight: 600; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .btnrow { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  #viewport { position: relative; background: #0a0c0f; }
+  #canvasHost { position: absolute; inset: 0; }
+  canvas { display: block; }
+  #viewbar {
+    position: absolute; left: 12px; top: 12px; z-index: 5; display: flex; gap: 5px;
+    flex-wrap: wrap; max-width: calc(100% - 24px);
+  }
+  #viewbar button { background: rgba(20,24,29,.85); backdrop-filter: blur(6px); font-size: 11px;
+                    padding: 4px 8px; }
+  #status {
+    position: absolute; left: 12px; bottom: 12px; right: 12px; z-index: 5;
+    background: rgba(20,24,29,.9); border: 1px solid var(--line); border-radius: 5px;
+    padding: 6px 10px; font-size: 11px; color: var(--muted); display: none;
+    max-height: 130px; overflow: auto; white-space: pre-wrap;
+  }
+  #hud {
+    position: absolute; right: 12px; top: 12px; z-index: 5; text-align: right;
+    font-size: 11px; color: var(--muted); background: rgba(20,24,29,.8);
+    border: 1px solid var(--line); border-radius: 5px; padding: 6px 9px; display: none;
+    line-height: 1.45;
+  }
+  .pill { display: inline-block; padding: 1px 6px; border-radius: 9px; font-size: 10px;
+          letter-spacing: .04em; border: 1px solid var(--line); }
+  .OK, .PASS, .MEASURED { color: var(--ok); border-color: #2c5f43; }
+  .WARN, .REQUIRES_ENGINEERING_REVIEW, .INFERRED { color: var(--warn); border-color: #6a5325; }
+  .FAIL, .blocking { color: var(--fail); border-color: #6b2f2c; }
+  .NA, .UNKNOWN, .OBSERVED, .info { color: var(--info); border-color: #2b4a63; }
+  .USER_SUPPLIED { color: #b48ee0; border-color: #4a3a63; }
+  table { width: 100%; border-collapse: collapse; font-size: 11px; }
+  th, td { text-align: left; padding: 3px 5px; border-bottom: 1px solid var(--line);
+           vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; }
+  .kv { display: grid; grid-template-columns: 130px 1fr; gap: 2px 8px; font-size: 11.5px; }
+  .kv div:nth-child(odd) { color: var(--muted); }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+  .comp { display: flex; align-items: center; gap: 6px; padding: 2px 0; font-size: 11.5px; }
+  .comp input { width: auto; }
+  .swatch { width: 10px; height: 10px; border-radius: 2px; border: 1px solid #000; }
+  .scroll { max-height: 210px; overflow-y: auto; }
+  a { color: var(--gold); }
+  .hint { color: var(--muted); font-size: 10.5px; margin-top: 4px; }
+  .badge { font-size: 10px; padding: 1px 5px; border-radius: 3px; background: var(--panel2);
+           border: 1px solid var(--line); color: var(--muted); }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="col" id="left">
+    <div class="brand"><h1>JEWELFORGE</h1><small>INDUSTRIAL</small></div>
+
+    <section>
+      <h2>Project</h2>
+      <input type="text" id="projectName" placeholder="Project name" value="Solitaire 1ct" />
+      <div class="btnrow">
+        <button id="btnCreate" class="primary">Create project</button>
+        <button id="btnRefresh">Refresh list</button>
+      </div>
+      <select id="projectList" style="margin-top:8px"></select>
+      <div class="hint" id="projectMeta"></div>
+    </section>
+
+    <section>
+      <h2>Reference photographs</h2>
+      <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" multiple />
+      <div class="row" style="margin-top:8px">
+        <div><label>Ring size system</label>
+          <select id="refSizeSystem">
+            <option value="us">US</option><option value="uk">UK</option>
+            <option value="eu">EU / ISO</option><option value="mm_diameter">mm Ø</option>
+          </select></div>
+        <div><label>Known size</label><input type="text" id="refSizeValue" value="7" /></div>
+      </div>
+      <div class="btnrow">
+        <button id="btnUpload" disabled>Upload</button>
+        <button id="btnAnalyse" disabled>Analyse photographs</button>
+      </div>
+      <div id="analysisOut"></div>
+    </section>
+
+    <section>
+      <h2>Design parameters</h2>
+      <div class="row">
+        <div><label>Size system</label>
+          <select id="sizeSystem">
+            <option value="us">US</option><option value="uk">UK</option>
+            <option value="eu">EU / ISO</option>
+            <option value="mm_diameter">Inner Ø mm</option>
+            <option value="mm_circumference">Inner circumference mm</option>
+          </select></div>
+        <div><label>Size value</label><input type="text" id="sizeValue" value="7" /></div>
+      </div>
+      <div class="row">
+        <div><label>Band profile</label>
+          <select id="bandProfile">
+            <option>domed</option><option>flat</option><option>comfort_fit</option>
+            <option>knife_edge</option><option>d_shape</option><option>wide_flat</option>
+            <option>cathedral</option>
+          </select></div>
+        <div><label>Head style</label>
+          <select id="headStyle">
+            <option>solitaire</option><option>bezel</option><option>halo</option>
+            <option>pave</option><option>eternity</option><option>three_stone</option>
+            <option>none</option>
+          </select></div>
+      </div>
+      <div class="row3">
+        <div><label>Width mm</label><input type="number" id="bandWidth" value="2.2" step="0.1" /></div>
+        <div><label>Thick mm</label><input type="number" id="bandThick" value="1.7" step="0.1" /></div>
+        <div><label>Prongs</label>
+          <select id="prongCount"><option>4</option><option>6</option><option>3</option>
+          <option>8</option><option>0</option></select></div>
+      </div>
+      <div class="row">
+        <div><label>Metal</label><select id="metalSelect"></select></div>
+        <div><label>Gem</label><select id="gemSelect"></select></div>
+      </div>
+      <div class="row">
+        <div><label>Cut</label><select id="cutSelect"></select></div>
+        <div><label>Carat</label><input type="number" id="carat" value="1.0" step="0.05" /></div>
+      </div>
+      <div class="btnrow">
+        <button id="btnBuild" class="primary" disabled>Build model</button>
+        <button id="btnResize" disabled>Resize</button>
+        <button id="btnFamily" disabled>Size family</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Quality &amp; manufacturing</h2>
+      <div class="btnrow" style="margin-top:0">
+        <button id="btnValidate" disabled>Validate</button>
+        <button id="btnRepair" disabled>Repair mesh</button>
+        <button id="btnPhysics" disabled>Engineering</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <div><label>Profile</label><select id="mfgProfile"></select></div>
+        <div><label>&nbsp;</label><button id="btnManufacture" disabled style="width:100%">Assess</button></div>
+      </div>
+      <div id="qcOut"></div>
+    </section>
+
+    <section>
+      <h2>Delivery</h2>
+      <div class="btnrow" style="margin-top:0">
+        <button id="btnExport" class="primary" disabled>Export all + verify</button>
+        <button id="btnCompare" disabled>Compare versions</button>
+      </div>
+      <div id="exportOut"></div>
+    </section>
+  </div>
+
+  <div id="viewport">
+    <div id="viewbar">
+      <button data-view="front">Front</button>
+      <button data-view="back">Back</button>
+      <button data-view="left">Left</button>
+      <button data-view="right">Right</button>
+      <button data-view="top">Top</button>
+      <button data-view="bottom">Bottom</button>
+      <button data-view="iso">Iso</button>
+      <button id="btnReset">Reset</button>
+      <button id="btnWire">Wireframe</button>
+      <button id="btnMaterial">Material</button>
+      <button id="btnBBox">Bounding box</button>
+      <button id="btnMeasure">Measure</button>
+      <button id="btnShot">Screenshot</button>
+      <button id="btnFull">Fullscreen</button>
+      <input type="range" id="clipSlider" min="0" max="100" value="100" title="Cross-section"
+             style="width:90px;vertical-align:middle" />
+      <button id="btnImport">Import file</button>
+    </div>
+    <div id="canvasHost"></div>
+    <div id="hud"></div>
+    <div id="status"></div>
+    <input type="file" id="importInput" accept=".glb,.gltf,.obj,.stl" style="display:none" />
+  </div>
+
+  <div class="col" id="right">
+    <div class="brand"><h1>ENGINEERING</h1><small id="capabilityBadge"></small></div>
+    <section>
+      <h2>Model</h2>
+      <div id="modelSummary" class="kv"><div>status</div><div>no model built</div></div>
+    </section>
+    <section>
+      <h2>Components</h2>
+      <div id="componentList" class="scroll hint">Build a model to list components.</div>
+    </section>
+    <section>
+      <h2>Quality control</h2>
+      <div id="qcReport" class="hint">Not validated yet.</div>
+    </section>
+    <section>
+      <h2>Manufacturing</h2>
+      <div id="mfgReport" class="hint">No assessment yet.</div>
+    </section>
+    <section>
+      <h2>Engineering</h2>
+      <div id="engReport" class="hint">No physics run yet.</div>
+    </section>
+    <section>
+      <h2>Exports</h2>
+      <div id="filesReport" class="hint">No exports yet.</div>
+    </section>
+    <section>
+      <h2>History</h2>
+      <div id="history" class="hint"></div>
+    </section>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js",
+    "three/addons/": "./vendor/addons/"
+  }
+}
+</script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

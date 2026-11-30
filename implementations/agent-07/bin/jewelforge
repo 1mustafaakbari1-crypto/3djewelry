@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# JEWELFORGE launcher.
+# OCCT 8 (OCP wheel) links libGL even for solid modelling; LD_LIBRARY_PATH is
+# only honoured at process start, so the inert GL stub is prepared and injected
+# here instead of from inside Python.
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export PYTHONPATH="$HERE:${PYTHONPATH:-}"
+STUB="$HERE/.runtime/glstub"
+if [ ! -f "$STUB/libGL.so.1" ]; then
+  python3 -c "from jewelforge.config import ensure_headless_gl_stub as f; print('glstub:', f())" || true
+fi
+export LD_LIBRARY_PATH="$STUB:${LD_LIBRARY_PATH:-}"
+exec python3 -m jewelforge "$@"

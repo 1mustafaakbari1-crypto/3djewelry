@@ -78,7 +78,9 @@ class ReconstructIn(BaseModel):
 # helpers
 # ---------------------------------------------------------------------------
 def _build(pid: str, spec_dict: dict, parent: int | None = None):
-    spec = ring_mod.RingSpec.from_dict(spec_dict)
+    # strict: a misspelt or nested parameter must fail loudly, never fall back to
+    # defaults (see RingSpec.from_dict docstring)
+    spec = ring_mod.RingSpec.from_dict(spec_dict, strict=True)
     t0 = time.time()
     assembly = ring_mod.build_ring(spec)
     build_s = time.time() - t0

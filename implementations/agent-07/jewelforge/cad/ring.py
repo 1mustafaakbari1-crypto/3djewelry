@@ -72,9 +72,35 @@ class RingSpec:
         return asdict(self)
 
     @classmethod
-    def from_dict(cls, data: dict) -> "RingSpec":
+    def from_dict(cls, data: dict, strict: bool = True) -> "RingSpec":
+        """Build a spec from a dict.
+
+        ``strict`` is the default: an unknown key raises instead of being dropped.
+        Silently ignoring keys is how a misspelt parameter becomes a default ring
+        that looks like a success (this happened with a nested {"ring_spec": ...}
+        payload, which built a 1.0 ct solitaire instead of the 0.5 ct analysed
+        design). A nested ``ring_spec`` wrapper from the reconstruction endpoint is
+        unwrapped, because that is a shape the API itself emits.
+        """
+        data = dict(data or {})
+        if set(data) == {"ring_spec"} and isinstance(data["ring_spec"], dict):
+            data = dict(data["ring_spec"])
+        # documented aliases (the shorter names appear in reports and examples)
+        aliases = {"gem": "gem_id", "metal": "metal_id", "cut": "gem_cut",
+                   "size": "size_value", "stone_mm": "gem_width_mm"}
+        for src, dst in aliases.items():
+            if src in data and dst not in data:
+                data[dst] = data.pop(src)
         allowed = {f for f in cls.__dataclass_fields__}
-        clean = {k: v for k, v in (data or {}).items() if k in allowed}
+        # 'category' is informational and carried by several callers; it is not a
+        # parameter. Everything else that is unknown is an error.
+        informational = {"category", "kind", "description", "name"}
+        unknown = sorted(set(data) - allowed - informational)
+        if unknown and strict:
+            raise ValueError(
+                f"unknown ring parameters {unknown}; valid parameters are "
+                f"{sorted(allowed)}")
+        clean = {k: v for k, v in data.items() if k in allowed}
         spec = cls(**clean)
         spec.validate()
         return spec

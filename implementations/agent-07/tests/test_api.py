@@ -121,6 +121,24 @@ class Api(unittest.TestCase):
         rep = self.c.get(f"/api/projects/{self.pid}/report/1").json()
         self.assertIn("reports", rep)
 
+    def test_09b_bad_spec_is_rejected_not_defaulted(self):
+        r = self.c.post(f"/api/projects/{self.pid}/model",
+                        json={"spec": {"band_width_mm": 2.4, "typo_parameter": 1}})
+        self.assertEqual(r.status_code, 422, r.text)
+        self.assertIn("typo_parameter", str(r.json()))
+
+    def test_09c_nested_ring_spec_is_accepted(self):
+        # the reconstruction endpoint emits {"ring_spec": {...}}; posting that
+        # shape back must build the *analysed* design, not silently a default
+        r = self.c.post(f"/api/projects/{self.pid}/model",
+                        json={"spec": {"ring_spec": {"head": "solitaire", "carat": 0.5,
+                                                     "size_system": "mm_diameter",
+                                                     "size_value": 17.313}}})
+        self.assertEqual(r.status_code, 200, r.text)
+        s = r.json()["summary"]
+        self.assertAlmostEqual(s["size"]["inner_diameter_mm"], 17.313, delta=0.01)
+        self.assertLess(s["mass_g"], 3.3918, "0.5 ct build should be lighter than 1.0 ct")
+
     def test_10_unknown_project_is_404(self):
         self.assertEqual(self.c.get("/api/projects/nope").status_code, 404)
 

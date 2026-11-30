@@ -41,7 +41,7 @@
 - `model_scale` QC limit rejected legitimate 1 mm pavé stones.
 
 ### Verified in this session
-- 74 automated tests pass (`./bin/jewelforge test`), including six that inject
+- 76 automated tests pass (`./bin/jewelforge test`), including six that inject
   defects and require the validators to fail.
 - Live server exercised over HTTP: project creation, model build (3.3918 g),
   export manifest with per-file verification, GLB served to the viewer

@@ -46,7 +46,7 @@ Measured on this branch (2 vCPUs, no GPU):
 | Resize US 7 → US 10 | +11 % mass (a uniform scale would give +49 %) |
 | Reconstruction on known-truth render | inner Ø exact, outer Ø +1.79 % |
 | Exports verified (STL/OBJ/GLB/3MF/STEP) | 5/5 re-read successfully |
-| Tests | 74 passing |
+| Tests | 76 passing |
 | Honest failures | engraved ring and pavé ring fail the 0.4 mm wall floor; recorded, not hidden |
 
 Full narrative with every number: `agents/agent-07/FINAL-REPORT.md`..

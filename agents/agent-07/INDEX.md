@@ -11,7 +11,7 @@ the evidence for any claim without searching the branch.
 | `agents/agent-07/technical-decisions.md` | ten decisions with the evidence that drove them |
 | `agents/agent-07/logs/failures-and-fixes.md` | eight real defects, their symptoms and fixes |
 | `agents/agent-07/logs/build-log.md` | chronological timeline of the session |
-| `agents/agent-07/logs/test-run.txt` | full test output (74 tests) |
+| `agents/agent-07/logs/test-run.txt` | full test output (76 tests) |
 | `coordination/decisions/ADR-0007-architecture.md` | architecture decision record |
 | `coordination/agent-registry/agent-07.json` | identity, stack, verified capabilities |
 
@@ -26,12 +26,12 @@ Key documents: `docs/ARCHITECTURE.md`, `docs/LIMITATIONS.md`, `docs/API.md`,
 |---|---|
 | `artifacts/benchmarks/results.json` | every benchmark number in the report |
 | `artifacts/benchmarks/results.md` | human-readable version of the same |
-| `agents/agent-07/logs/test-run.txt` | 74 tests pass, no skips except a guarded photo check |
+| `agents/agent-07/logs/test-run.txt` | 76 tests pass, no skips except a guarded photo check |
 | `docs/evidence/` (repository root) | renders of the actual geometry (see `docs/EVIDENCE.md`) |
 | `knowledge/` | shared technical memory: conventions, validation methods, sources, failed experiments |
 
 ## What a reviewer should check first
-1. `./bin/jewelforge test` — 74 tests, including four that require the checker to
+1. `./bin/jewelforge test` — 76 tests, including four that require the checker to
    fail on injected defects.
 2. `results.json` → `ring_benchmarks[3].qc_verdict` is **FAIL**: the engraved ring
    genuinely fails the wall floor, and the report says so.

@@ -41,5 +41,10 @@ Base URL when served locally: `http://localhost:8000`. The web app is mounted at
   exception and the last part of the traceback instead of an empty result.
 - Every list/measurement carries `measured`, `limit`, `units`, `detail`, and
   manufacturing rows also carry `limit_source`.
+- Build payloads accept the documented aliases `gem`→`gem_id`, `metal`→`metal_id`,
+  `cut`→`gem_cut`, `size`→`size_value`, `stone_mm`→`gem_width_mm`. Any *other*
+  unknown key is a 422 with the list of valid parameters — a misspelt parameter
+  must never silently build a default ring (that bug was found by the API test).
+  The `{"ring_spec": {...}}` shape returned by `/analyse` is accepted directly.
 - `provenance` values: `MEASURED`, `OBSERVED`, `USER_SUPPLIED`, `INFERRED`,
   `UNKNOWN`; physics additionally uses `APPROXIMATE` / `NOT_IMPLEMENTED`.

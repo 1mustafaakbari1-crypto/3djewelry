@@ -21,3 +21,5 @@
 | 08:50 | Web application + API smoke-tested over HTTP (index, vendored modules, build, export, GLB) | `docs/API.md`, PR |
 | 08:58 | Documentation audit found a stale claim: prongs were documented as 45/135/225/315 degrees. Measured azimuths are 0/90/180/270 (prong_0..3), so the claim was wrong and was corrected in docs/LIMITATIONS.md and locked by a test | `tests/test_ring_details.py` |
 | 09:02 | 68 -> 72 tests after adding ring-detail and UI-contract checks | `logs/test-run.txt` |
+| 09:12 | Photo→build chain verified over HTTP: upload render, analyse with US 7 reference (inner Ø 17.313 mm measured, scale 0.047272 mm/px), then build from the analysed spec | project history + `results.json` R |
+| 09:14 | That test exposed defect #9: a wrongly-shaped build payload returned 200 with a default ring. Builder is now strict, accepts documented aliases and the `ring_spec` shape; two API tests added | `logs/failures-and-fixes.md` |

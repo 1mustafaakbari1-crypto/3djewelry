@@ -22,7 +22,7 @@ Overall: **INCOMPLETE for production, COMPLETE for the implemented scope**, with
 
 ## B. Scope that was built, and scope that was not
 
-Built and executed: ring engine (7 band profiles, 6 head styles), 12 gemstone cuts with real facets, ring sizing with standard conformance, parametric resize and size families, 20-check QC, audited repair, 5 manufacturing profiles, engineering screening, STL/OBJ/GLB/3MF/STEP export with verification, photograph reconstruction, browser viewer, project traceability, 8 ring benchmarks plus 5 category benchmarks and 6 special benchmarks, and a 74-test automated suite.
+Built and executed: ring engine (7 band profiles, 6 head styles), 12 gemstone cuts with real facets, ring sizing with standard conformance, parametric resize and size families, 20-check QC, audited repair, 5 manufacturing profiles, engineering screening, STL/OBJ/GLB/3MF/STEP export with verification, photograph reconstruction, browser viewer, project traceability, 8 ring benchmarks plus 5 category benchmarks and 6 special benchmarks, and a 76-test automated suite.
 
 Not built, stated explicitly in the product itself:
 
@@ -207,7 +207,7 @@ Known limitations are enumerated in `docs/LIMITATIONS.md`; the most important ar
 cd implementations/agent-07
 ./bin/jewelforge --version    # capabilities + kernel status
 ./bin/jewelforge selftest     # analytic volume checks against OCCT
-./bin/jewelforge test         # 74 tests
+./bin/jewelforge test         # 76 tests
 ./bin/jewelforge benchmarks   # ~2 min, writes artifacts/benchmarks/results.{json,md}
 python3 tools/make_report.py  # regenerate this report from those results
 ./bin/jewelforge serve        # http://localhost:8000

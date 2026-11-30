@@ -57,3 +57,16 @@ A pavé ring with 8 spherical seats on a 1.7 mm band fails the 0.4 mm wall floor
 (p05 0.31 mm, minimum 0.02 mm). The corrected design (2.4 mm band, 1.0 mm stones)
 passes at p05 0.58 mm. Both states are recorded in benchmark F2 — the failure is
 part of the deliverable.
+
+## 9. Wrong payload silently built a default ring
+`POST /api/projects/{pid}/model` with `{"spec": {"ring_spec": {...}}}` (the exact
+shape `/analyse` returns) returned **HTTP 200** and a 3.3918 g, 1.0 ct solitaire —
+the defaults — although the request described the 0.5 ct analysed design.
+Cause: `RingSpec.from_dict()` dropped unknown keys, so a wrongly-shaped payload
+became a valid request for a default ring.
+
+**Fix:** `from_dict(..., strict=True)` now raises a 422 listing the unknown keys
+and the valid parameters, accepts the documented aliases (`gem`, `metal`, `cut`,
+`size`, `stone_mm`) and unwraps a `{"ring_spec": ...}` payload. Two API tests pin
+both behaviours. Lesson: a defaults-dropping parser is a silent-failure generator;
+"200 OK" is only evidence if the response is compared with the request.

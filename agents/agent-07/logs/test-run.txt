@@ -13,6 +13,8 @@ test_06_export_is_verified (test_api.Api.test_06_export_is_verified) ... ok
 test_07_glb_for_viewer (test_api.Api.test_07_glb_for_viewer) ... ok
 test_08_resize_and_compare (test_api.Api.test_08_resize_and_compare) ... ok
 test_09_package_and_report (test_api.Api.test_09_package_and_report) ... ok
+test_09b_bad_spec_is_rejected_not_defaulted (test_api.Api.test_09b_bad_spec_is_rejected_not_defaulted) ... ok
+test_09c_nested_ring_spec_is_accepted (test_api.Api.test_09c_nested_ring_spec_is_accepted) ... ok
 test_10_unknown_project_is_404 (test_api.Api.test_10_unknown_project_is_404) ... ok
 test_cut_specs_are_physically_possible (test_data_integrity.GemCutTable.test_cut_specs_are_physically_possible) ... ok
 test_alloy_is_not_confused_with_pure_metal (test_data_integrity.Materials.test_alloy_is_not_confused_with_pure_metal) ... ok
@@ -79,6 +81,6 @@ test_pages_reference_only_local_assets (test_ui_contract.UiContract.test_pages_r
 test_vendored_libraries_are_present_with_licence (test_ui_contract.UiContract.test_vendored_libraries_are_present_with_licence) ... ok
 
 ----------------------------------------------------------------------
-Ran 74 tests in 58.167s
+Ran 76 tests in 61.690s
 
 OK

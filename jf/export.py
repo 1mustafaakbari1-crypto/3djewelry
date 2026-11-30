@@ -129,6 +129,26 @@ def _merge(parts: list[trimesh.Trimesh]) -> trimesh.Trimesh:
     return trimesh.util.concatenate(parts)
 
 
+def _split_glb(data: bytes) -> tuple[dict, bytes]:
+    """Split a binary glTF into its JSON object and its binary chunk."""
+    magic, version, _length = struct.unpack("<III", data[:12])
+    if magic != 0x46546C67:
+        raise ValueError("not a GLB file")
+    off = 12
+    json_obj, bin_chunk = None, b""
+    while off < len(data):
+        clen, ctype = struct.unpack("<II", data[off:off + 8])
+        chunk = data[off + 8:off + 8 + clen]
+        if ctype == 0x4E4F534A:
+            json_obj = json.loads(chunk.decode("utf-8"))
+        elif ctype == 0x004E4942:
+            bin_chunk = chunk
+        off += 8 + clen + (-clen % 4)
+    if json_obj is None:
+        raise ValueError("GLB has no JSON chunk")
+    return json_obj, bin_chunk
+
+
 @dataclass
 class ExportResult:
     files: list[dict]
@@ -196,6 +216,48 @@ def export_all(metal: trimesh.Trimesh, stones: dict[str, list[trimesh.Trimesh]],
         "gem_optical_extensions": gem_ext,
         "node_count": len(gltf_json.get("nodes", [])),
     })
+
+    # ---------------- glTF (separate .gltf + .bin) ----------------
+    # The spec asks for BOTH glb and gltf. They are not the same file with a different
+    # extension: .gltf is JSON plus a side-car .bin, and a viewer that is handed only the
+    # .gltf will silently load no geometry if the buffer URI is wrong. So the pair is
+    # written explicitly and the .gltf is re-parsed with its buffer resolved.
+    gltf_path = out / f"{stem}.gltf"
+    bin_path = out / f"{stem}.bin"
+    try:
+        glb_bytes = glb_path.read_bytes()
+        gltf_obj, glb_bin = _split_glb(glb_bytes)
+        # point the single buffer at the side-car file
+        for buf in gltf_obj.get("buffers", []):
+            buf.pop("uri", None)
+            buf["uri"] = bin_path.name
+        bin_path.write_bytes(glb_bin)
+        gltf_path.write_text(json.dumps(gltf_obj, indent=1), encoding="utf-8")
+        # independent re-read: the JSON must parse and every buffer must resolve
+        check = json.loads(gltf_path.read_text(encoding="utf-8"))
+        bufs = check.get("buffers", [])
+        resolved = all((out / b.get("uri", "")).exists() for b in bufs)
+        byte_len_ok = all((out / b.get("uri", "")).stat().st_size == b.get("byteLength")
+                          for b in bufs if (out / b.get("uri", "")).exists())
+        files.append({"path": str(gltf_path), "format": "gltf",
+                      "bytes": gltf_path.stat().st_size,
+                      "sidecar": str(bin_path), "sidecar_bytes": bin_path.stat().st_size,
+                      "note": "JSON + side-car .bin (the glb's binary chunk, written out)"})
+        files.append({"path": str(bin_path), "format": "bin",
+                      "bytes": bin_path.stat().st_size,
+                      "note": "geometry buffer referenced by the .gltf"})
+        verification["sha256"][gltf_path.name] = sha256_file(gltf_path)
+        verification["sha256"][bin_path.name] = sha256_file(bin_path)
+        verification["checked"].append({
+            "format": "gltf", "reopened": True,
+            "reader": "json parse + side-car buffer resolution",
+            "buffers_resolve": resolved,
+            "buffer_byteLength_matches": byte_len_ok,
+            "nodes": len(check.get("nodes", [])),
+            "materials_in_file": [m.get("name") for m in check.get("materials", [])],
+        })
+    except Exception as exc:                       # never claim a format we did not write
+        verification.setdefault("errors", []).append({"format": "gltf", "error": str(exc)})
 
     # ---------------- STL (one per material) ----------------
     stl_entries = []

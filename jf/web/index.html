@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>JewelForge Industrial — viewer</title>
+<style>
+  :root{
+    --bg:#0d0f13; --panel:#151920; --panel2:#1c222b; --line:#2b333f;
+    --ink:#e8edf5; --muted:#93a1b5; --accent:#d9b26a; --ok:#4ec08a; --warn:#e0a94a;
+    --fail:#e2665f; --info:#6aa9d9;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+    font:13px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  #app{display:grid;grid-template-columns:280px 1fr 340px;grid-template-rows:44px 1fr 190px;
+    height:100%;gap:1px;background:var(--line)}
+  header{grid-column:1/4;display:flex;align-items:center;gap:14px;padding:0 14px;
+    background:var(--panel)}
+  header b{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  header .tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:99px;
+    padding:2px 8px}
+  header .spacer{flex:1}
+  #status{font-size:12px;color:var(--muted)}
+  #status.busy{color:var(--warn)}
+  #status.err{color:var(--fail)}
+  aside,main,section{background:var(--panel);overflow:auto}
+  aside{padding:12px}
+  main{position:relative;overflow:hidden;background:
+    radial-gradient(120% 90% at 50% 0%,#1b2129 0%,#0b0d11 70%)}
+  #canvasWrap{position:absolute;inset:0}
+  canvas{display:block;width:100%;height:100%}
+  #hud{position:absolute;left:10px;bottom:10px;font-size:11px;color:var(--muted);
+    background:#0b0d11cc;border:1px solid var(--line);border-radius:6px;padding:6px 8px;
+    pointer-events:none;max-width:60%}
+  section{grid-column:1/4;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line)}
+  .card{background:var(--panel);padding:10px 12px;overflow:auto}
+  .card h3{margin:0 0 8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);font-weight:600}
+  h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    margin:14px 0 8px;font-weight:600}
+  h2:first-child{margin-top:0}
+  label{display:block;margin:8px 0 3px;font-size:11px;color:var(--muted)}
+  select,input[type=text],input[type=number]{width:100%;background:var(--panel2);
+    color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:5px 7px;font:inherit}
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  .row{display:flex;gap:8px}
+  .row>*{flex:1}
+  .check{display:flex;align-items:center;gap:7px;margin:7px 0;font-size:12px;color:var(--ink)}
+  .check input{accent-color:var(--accent)}
+  button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);
+    border-radius:6px;padding:7px 10px;font:inherit;cursor:pointer}
+  button.primary{background:linear-gradient(#e6c47c,#cfa34f);color:#20180a;
+    border-color:#cfa34f;font-weight:600}
+  button:hover{border-color:var(--accent)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:12px}
+  .kv span:nth-child(odd){color:var(--muted)}
+  .kv span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums}
+  .pill{display:inline-block;padding:1px 7px;border-radius:99px;font-size:11px;
+    border:1px solid currentColor}
+  .pass{color:var(--ok)} .warn{color:var(--warn)} .fail{color:var(--fail)}
+  .info{color:var(--info)} .not_run,.skipped{color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:11.5px}
+  th,td{text-align:left;padding:3px 4px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .note{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5}
+  .swatches{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .sw{width:22px;height:22px;border-radius:5px;border:1px solid var(--line);cursor:pointer}
+  .sw.on{outline:2px solid var(--accent);outline-offset:1px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px}
+  .tabs{display:flex;gap:4px;margin-bottom:8px}
+  .tabs button{padding:4px 8px;font-size:11px}
+  .tabs button.on{background:#2a3240;border-color:var(--accent);color:var(--accent)}
+  #log{font-family:ui-monospace,monospace;font-size:11px;color:var(--muted);
+    white-space:pre-wrap;max-height:150px;overflow:auto}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <b>JewelForge</b>
+    <span class="tag">industrial · parametric</span>
+    <span id="engine" class="tag">engine…</span>
+    <span class="spacer"></span>
+    <span id="status">ready</span>
+  </header>
+
+  <aside>
+    <h2>Category</h2>
+    <select id="category">
+      <option value="ring">Ring</option>
+      <option value="earring">Earring (pair)</option>
+      <option value="chain">Chain</option>
+      <option value="bracelet">Bracelet</option>
+      <option value="brooch">Brooch</option>
+    </select>
+
+    <div id="formRing" class="cat">
+      <h2>Ring</h2>
+      <label>Size system</label>
+      <select id="size_system">
+        <option value="us">US</option><option value="uk">UK</option>
+        <option value="iso">ISO (circumference mm)</option>
+        <option value="diameter">Inner Ø (mm)</option>
+      </select>
+      <label>Size</label>
+      <input id="size" type="text" value="7" />
+      <label>Profile</label>
+      <select id="profile">
+        <option>flat</option><option>comfort_fit</option><option>knife_edge</option>
+        <option>domed</option><option>wide_band</option>
+      </select>
+      <label>Stone setting</label>
+      <select id="head">
+        <option value="prong4">4 prongs</option><option value="prong6">6 prongs</option>
+        <option value="bezel">Bezel</option><option value="halo">Halo</option>
+        <option value="three_stone">Three stone</option><option value="none">No stone</option>
+      </select>
+      <label>Stone cut</label>
+      <select id="stone_cut">
+        <option value="round_brilliant">Round brilliant</option>
+        <option value="oval">Oval</option><option value="princess">Princess</option>
+        <option value="emerald">Emerald</option><option value="pear">Pear</option>
+        <option value="marquise">Marquise</option>
+      </select>
+      <label>Stone material</label>
+      <select id="stone_material">
+        <option value="diamond">Diamond</option><option value="sapphire">Sapphire</option>
+        <option value="ruby">Ruby</option><option value="emerald">Emerald</option>
+        <option value="moissanite">Moissanite</option>
+        <option value="cubic_zirconia">Cubic zirconia</option>
+      </select>
+      <label>Stone Ø <span id="stoneLenVal" class="mono">6.5 mm</span></label>
+      <input id="stone_length_mm" type="range" min="1" max="12" step="0.1" value="6.5" />
+      <label>Band width <span id="bwVal" class="mono">6.0 mm</span></label>
+      <input id="band_width_mm" type="range" min="2" max="12" step="0.1" value="6" />
+      <label>Band thickness <span id="btVal" class="mono">2.0 mm</span></label>
+      <input id="band_thickness_mm" type="range" min="1.2" max="3.5" step="0.05" value="2" />
+      <div class="check"><input id="pave" type="checkbox" /><span>Pavé shoulders</span></div>
+      <label>Pavé stone Ø <span id="pvVal" class="mono">1.3 mm</span></label>
+      <input id="pave_stone_mm" type="range" min="0.8" max="2.4" step="0.05" value="1.3" />
+    </div>
+
+    <div id="formEarring" class="cat" hidden>
+      <h2>Earring</h2>
+      <label>Style</label>
+      <select id="e_style"><option>hoop</option><option>huggie</option>
+        <option>stud</option><option>drop</option></select>
+      <label>Diameter / drop length <span id="e_dVal" class="mono">20 mm</span></label>
+      <input id="e_diameter" type="range" min="5" max="50" step="1" value="20" />
+      <label>Wire Ø <span id="e_wVal" class="mono">1.6 mm</span></label>
+      <input id="e_wire" type="range" min="0.8" max="3.5" step="0.1" value="1.6" />
+      <label>Stone Ø (stud) <span id="e_sVal" class="mono">4.0 mm</span></label>
+      <input id="e_stone" type="range" min="0" max="8" step="0.5" value="4" />
+    </div>
+
+    <div id="formChain" class="cat" hidden>
+      <h2>Chain</h2>
+      <label>Link style</label>
+      <select id="c_style"><option>cable</option><option>curb</option><option>figaro</option></select>
+      <label>Links <span id="c_nVal" class="mono">12</span></label>
+      <input id="c_links" type="range" min="3" max="40" step="1" value="12" />
+      <label>Link length <span id="c_lVal" class="mono">5.6 mm</span></label>
+      <input id="c_len" type="range" min="2.5" max="12" step="0.2" value="5.6" />
+      <label>Wire Ø <span id="c_wVal" class="mono">1.2 mm</span></label>
+      <input id="c_wire" type="range" min="0.6" max="2.5" step="0.1" value="1.2" />
+      <div class="check"><input id="c_clasp" type="checkbox" checked /><span>Clasp (finding)</span></div>
+    </div>
+
+    <div id="formBracelet" class="cat" hidden>
+      <h2>Bracelet</h2>
+      <label>Style</label>
+      <select id="b_style"><option>bangle</option><option>cuff</option><option>link</option></select>
+      <label>Inner Ø <span id="b_dVal" class="mono">60 mm</span></label>
+      <input id="b_dia" type="range" min="45" max="78" step="1" value="60" />
+      <label>Band width <span id="b_wVal" class="mono">4.0 mm</span></label>
+      <input id="b_width" type="range" min="2" max="16" step="0.5" value="4" />
+      <label>Thickness <span id="b_tVal" class="mono">2.2 mm</span></label>
+      <input id="b_thick" type="range" min="1.2" max="5" step="0.1" value="2.2" />
+    </div>
+
+    <div id="formBrooch" class="cat" hidden>
+      <h2>Brooch</h2>
+      <label>Width <span id="br_wVal" class="mono">42 mm</span></label>
+      <input id="br_width" type="range" min="16" max="80" step="1" value="42" />
+      <label>Height <span id="br_hVal" class="mono">26 mm</span></label>
+      <input id="br_height" type="range" min="10" max="50" step="1" value="26" />
+      <label>Stones <span id="br_nVal" class="mono">7</span></label>
+      <input id="br_stones" type="range" min="0" max="13" step="1" value="7" />
+      <label>Stone Ø <span id="br_sVal" class="mono">2.6 mm</span></label>
+      <input id="br_stone" type="range" min="1.2" max="4.5" step="0.1" value="2.6" />
+    </div>
+
+    <h2>Metal</h2>
+    <select id="metal">
+      <option value="gold_18k_yellow">18K yellow gold</option>
+      <option value="gold_18k_rose">18K rose gold</option>
+      <option value="gold_18k_white_rhodium">18K white gold (Rh)</option>
+      <option value="platinum_pt950">Platinum Pt950</option>
+      <option value="sterling_silver">Sterling silver</option>
+      <option value="palladium_pd950">Palladium Pd950</option>
+    </select>
+    <div class="swatches" id="metalSwatches"></div>
+
+    <h2>Resize (non-uniform)</h2>
+    <div class="row">
+      <select id="resize_system">
+        <option value="us">US</option><option value="uk">UK</option>
+        <option value="iso">ISO mm</option><option value="diameter">Inner Ø mm</option>
+      </select>
+      <input id="resize_value" type="text" value="8" />
+    </div>
+    <button id="btnResize" style="margin-top:8px;width:100%">Resize &amp; measure</button>
+    <div class="note">Rebuilds the ring at the new size. Stone, prongs and faceting are
+      preserved — the band is re-swept, never scaled uniformly.</div>
+  </aside>
+
+  <main>
+    <div id="canvasWrap"><canvas id="c"></canvas></div>
+    <div id="hud">drag = orbit · wheel = zoom · right-drag = pan</div>
+  </main>
+
+  <aside id="right">
+    <h2>Viewer</h2>
+    <div class="check"><input id="v_wire" type="checkbox" /><span>Wireframe</span></div>
+    <div class="check"><input id="v_edges" type="checkbox" /><span>Show edges</span></div>
+    <div class="check"><input id="v_stones" type="checkbox" checked /><span>Show stones</span></div>
+    <div class="check"><input id="v_spin" type="checkbox" /><span>Auto-rotate</span></div>
+    <label>Exposure <span id="v_expVal" class="mono">1.00</span></label>
+    <input id="v_exp" type="range" min="0.2" max="2.5" step="0.05" value="1" />
+    <label>Roughness <span id="v_roughVal" class="mono">0.15</span></label>
+    <input id="v_rough" type="range" min="0.02" max="0.9" step="0.01" value="0.15" />
+    <label>Environment</label>
+    <select id="v_env"><option value="studio">Studio</option><option value="soft">Soft</option>
+      <option value="dark">Dark</option></select>
+    <div class="row" style="margin-top:8px">
+      <button id="btnFit">Fit</button>
+      <button id="btnFront">Front</button>
+      <button id="btnTop">Top</button>
+    </div>
+
+    <h2>Export</h2>
+    <div class="row">
+      <select id="exp_fmt"><option>stl</option><option>glb</option><option>gltf</option>
+        <option>obj</option><option>3mf</option></select>
+      <button id="btnExport">Download</button>
+    </div>
+    <div class="note" id="expNote">Each export is written by the CAD engine and re-opened to
+      verify it loads.</div>
+
+    <h2>Materials</h2>
+    <div class="kv" id="matKv"></div>
+  </aside>
+
+  <section>
+    <div class="card"><h3>Geometry &amp; QC</h3><div class="kv" id="geoKv"></div></div>
+    <div class="card"><h3>Manufacturing</h3><div id="mfgBox"></div></div>
+    <div class="card"><h3>Physics</h3><div class="kv" id="physKv"></div></div>
+    <div class="card"><h3>Log</h3><div id="log"></div></div>
+  </section>
+</div>
+
+<script type="importmap">
+{ "imports": { "three": "/vendor/three.module.min.js" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from '/vendor/OrbitControls.js';
+import { GLTFLoader } from '/vendor/GLTFLoader.js';
+
+const $ = (id) => document.getElementById(id);
+const logEl = $('log');
+function log(msg, cls) {
+  const t = new Date().toISOString().slice(11, 19);
+  logEl.textContent = `[${t}] ${msg}\n` + logEl.textContent;
+  if (logEl.textContent.length > 6000) logEl.textContent = logEl.textContent.slice(0, 6000);
+}
+function setStatus(msg, cls) {
+  const s = $('status');
+  s.textContent = msg;
+  s.className = cls || '';
+}
+
+// ---------------------------------------------------------------- three.js scene
+const canvas = $('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b0d11);
+const camera = new THREE.PerspectiveCamera(35, 1, 0.05, 5000);
+camera.position.set(0, 18, 46);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.target.set(0, 0, 0);
+
+// three-point lighting: a key spot, a fill hemisphere and a rim, so metal reads as metal
+const key = new THREE.DirectionalLight(0xffffff, 3.2);
+key.position.set(28, 44, 30);
+const fill = new THREE.HemisphereLight(0xbfd4ff, 0x1a1d22, 1.1);
+const rim = new THREE.DirectionalLight(0xdfe9ff, 1.6);
+rim.position.set(-30, 12, -26);
+scene.add(key, fill, rim);
+
+const groundGeo = new THREE.CircleGeometry(120, 64);
+const groundMat = new THREE.MeshStandardMaterial({ color: 0x14181e, roughness: 0.85, metalness: 0.1 });
+const ground = new THREE.Mesh(groundGeo, groundMat);
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = -14;
+scene.add(ground);
+
+const group = new THREE.Group();
+scene.add(group);
+
+let edges = null, currentMaterials = [], meshesByName = {};
+
+function resize() {
+  const r = canvas.getBoundingClientRect();
+  renderer.setSize(r.width, r.height, false);
+  camera.aspect = r.width / r.height;
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe($('canvasWrap'));
+addEventListener('resize', resize);
+
+let spinning = false;
+function tick() {
+  requestAnimationFrame(tick);
+  if (spinning) group.rotation.y += 0.006;
+  controls.update();
+  renderer.render(scene, camera);
+}
+tick();
+
+function fit() {
+  const box = new THREE.Box3().setFromObject(group);
+  if (box.isEmpty()) return;
+  const size = box.getSize(new THREE.Vector3());
+  const centre = box.getCenter(new THREE.Vector3());
+  const radius = Math.max(size.x, size.y, size.z) * 0.5;
+  const fov = THREE.MathUtils.degToRad(camera.fov);
+  const dist = (radius / Math.sin(fov / 2)) * 1.45;
+  controls.target.copy(centre);
+  camera.position.copy(centre).add(new THREE.Vector3(dist * 0.55, dist * 0.42, dist * 0.85));
+  camera.near = Math.max(0.01, dist / 200);
+  camera.far = dist * 60;
+  camera.updateProjectionMatrix();
+  ground.position.y = box.min.y - radius * 0.9;
+  controls.update();
+}
+
+function applyViewerControls() {
+  const exp = parseFloat($('v_exp').value);
+  renderer.toneMappingExposure = exp;
+  $('v_expVal').textContent = exp.toFixed(2);
+  const rough = parseFloat($('v_rough').value);
+  $('v_roughVal').textContent = rough.toFixed(2);
+  currentMaterials.forEach((mat) => {
+    if (mat.__isStone) return;
+    mat.roughness = rough;
+    mat.wireframe = $('v_wire').checked;
+  });
+  const env = $('v_env').value;
+  const bg = env === 'dark' ? 0x07080a : env === 'soft' ? 0x171b21 : 0x0b0d11;
+  scene.background = new THREE.Color(bg);
+  key.intensity = env === 'dark' ? 2.0 : env === 'soft' ? 2.4 : 3.2;
+  fill.intensity = env === 'dark' ? 0.5 : env === 'soft' ? 1.6 : 1.1;
+  rim.intensity = env === 'dark' ? 2.4 : 1.2;
+  if (edges) edges.visible = $('v_edges').checked;
+  meshesByName['__stones__']?.forEach((m) => { m.visible = $('v_stones').checked; });
+}
+['v_exp', 'v_rough', 'v_wire', 'v_edges', 'v_env', 'v_stones'].forEach((id) =>
+  $(id).addEventListener('input', applyViewerControls));
+$('v_spin').addEventListener('change', (e) => { spinning = e.target.checked; });
+$('btnFit').onclick = fit;
+$('btnFront').onclick = () => {
+  const t = controls.target;
+  camera.position.set(t.x, t.y, t.z + Math.max(40, camera.position.distanceTo(t)));
+  camera.up.set(0, 1, 0); controls.update();
+};
+$('btnTop').onclick = () => {
+  const t = controls.target;
+  camera.position.set(t.x, t.y + Math.max(40, camera.position.distanceTo(t)), t.z + 0.01);
+  camera.up.set(0, 1, 0); controls.update();
+};
+
+// ---------------------------------------------------------------- load geometry
+const gltfLoader = new GLTFLoader();
+const statusClass = (s) => (s === 'pass' ? 'pass' : s === 'fail' ? 'fail' :
+  s === 'warn' ? 'warn' : s === 'info' ? 'info' : 'not_run');
+
+function clearGroup() {
+  while (group.children.length) {
+    const c = group.children.pop();
+    c.geometry?.dispose?.();
+  }
+  currentMaterials = [];
+  meshesByName = {};
+  if (edges) { scene.remove(edges); edges = null; }
+}
+
+async function loadGlb(url) {
+  const gltf = await new Promise((res, rej) => gltfLoader.load(url, res, undefined, rej));
+  clearGroup();
+  const stoneNames = new Set();
+  const stoneMats = new Set();
+  gltf.scene.traverse((o) => {
+    if (!o.isMesh) return;
+    o.castShadow = true;
+    const mat = o.material;
+    mat.envMapIntensity = 1.2;
+    mat.side = THREE.FrontSide;
+    const isStone = /diamond|sapphire|ruby|emerald|moissanite|zirconia|amethyst|topaz|opal|pearl|tanzanite|aquamarine/i
+      .test(mat.name || '');
+    if (isStone) {
+      mat.__isStone = true;
+      mat.metalness = 0.0;
+      mat.roughness = 0.05;
+      mat.transmission = 0.92;
+      mat.ior = mat.ior || 2.417;
+      mat.thickness = 2.0;
+      mat.transparent = true;
+      stoneMats.add(mat);
+      stoneNames.add(o.name);
+    } else {
+      mat.metalness = 1.0;
+      mat.roughness = parseFloat($('v_rough').value);
+    }
+    currentMaterials.push(mat);
+    (meshesByName[o.name] ||= []).push(o);
+    group.add(o.clone());
+  });
+  group.children.forEach((c) => { if (!c.parent) group.add(c); });
+  meshesByName['__stones__'] = [...group.children].filter((o) =>
+    o.isMesh && stoneMats.has(o.material));
+  // weld-free edge overlay for the metal only
+  const metalMeshes = [...group.children].filter((o) => o.isMesh && !stoneMats.has(o.material));
+  if (metalMeshes.length) {
+    const merged = new THREE.Group();
+    metalMeshes.forEach((m) => merged.add(m.clone()));
+    edges = new THREE.LineSegments(
+      new THREE.EdgesGeometry(merged.children[0].geometry, 32),
+      new THREE.LineBasicMaterial({ color: 0x8fa6c4, transparent: true, opacity: 0.35 }));
+    edges.visible = $('v_edges').checked;
+    merged.children[0].add(edges);
+  }
+  applyViewerControls();
+  fit();
+  log(`loaded ${group.children.filter((o) => o.isMesh).length} meshes from GLB`);
+}
+
+// ---------------------------------------------------------------- design spec
+const CATS = ['Ring', 'Earring', 'Chain', 'Bracelet', 'Brooch'];
+function spec() {
+  const cat = $('category').value;
+  if (cat === 'ring') return {
+    category: 'ring', size_system: $('size_system').value, size: $('size').value,
+    profile: $('profile').value, head: $('head').value,
+    stone_cut: $('stone_cut').value, stone_material: $('stone_material').value,
+    stone_length_mm: parseFloat($('stone_length_mm').value),
+    band_width_mm: parseFloat($('band_width_mm').value),
+    band_thickness_mm: parseFloat($('band_thickness_mm').value),
+    metal: $('metal').value, pave: $('pave').checked,
+    pave_stone_mm: parseFloat($('pave_stone_mm').value),
+  };
+  if (cat === 'earring') return {
+    category: 'earring', style: $('e_style').value,
+    diameter_mm: parseFloat($('e_diameter').value), wire_mm: parseFloat($('e_wire').value),
+    stone_mm: parseFloat($('e_stone').value) || null, metal: $('metal').value,
+  };
+  if (cat === 'chain') return {
+    category: 'chain', link_style: $('c_style').value, links: parseInt($('c_links').value),
+    link_length_mm: parseFloat($('c_len').value), wire_mm: parseFloat($('c_wire').value),
+    clasp: $('c_clasp').checked, metal: $('metal').value,
+  };
+  if (cat === 'bracelet') return {
+    category: 'bracelet', style: $('b_style').value,
+    inner_diameter_mm: parseFloat($('b_dia').value),
+    band_width_mm: parseFloat($('b_width').value),
+    thickness_mm: parseFloat($('b_thick').value), metal: $('metal').value,
+  };
+  return {
+    category: 'brooch', width_mm: parseFloat($('br_width').value),
+    height_mm: parseFloat($('br_height').value), stones: parseInt($('br_stones').value),
+    stone_mm: parseFloat($('br_stone').value), metal: $('metal').value,
+  };
+}
+
+let buildTimer = null, lastPayload = null;
+function scheduleRebuild(delay = 220) {
+  clearTimeout(buildTimer);
+  buildTimer = setTimeout(rebuild, delay);
+}
+
+async function rebuild() {
+  setStatus('building…', 'busy');
+  const t0 = performance.now();
+  try {
+    const res = await fetch('/api/design', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(spec()),
+    });
+    if (!res.ok) {
+      const txt = await res.text();
+      throw new Error(`HTTP ${res.status}: ${txt.slice(0, 300)}`);
+    }
+    const data = await res.json();
+    lastPayload = data;
+    renderPanels(data);
+    await loadGlb(data.glb_url);
+    setStatus(`built in ${(performance.now() - t0).toFixed(0)} ms`);
+    log(`design ok: ${data.mesh_names.join(', ')} · ${data.validation?.status}`);
+  } catch (err) {
+    setStatus('build failed', 'err');
+    log('ERROR ' + err.message);
+    $('geoKv').innerHTML = `<span>error</span><span class="fail">${err.message}</span>`;
+  }
+}
+
+function kv(el, rows) {
+  el.innerHTML = rows.map(([k, v, cls]) =>
+    `<span>${k}</span><span class="${cls || ''}">${v}</span>`).join('');
+}
+
+function renderPanels(d) {
+  const m = d.measure || {};
+  const mass = d.mass || {};
+  const wall = d.wall || {};
+  const v = d.validation || {};
+  kv($('geoKv'), [
+    ['status', `<span class="pill ${statusClass(v.status)}">${v.status}</span>`],
+    ['volume', `${m.volume_mm3 ?? '—'} mm³`],
+    ['triangles', d.mesh_stats ? Object.values(d.mesh_stats).reduce((a, b) => a + b.triangles, 0) : '—'],
+    ['watertight', m.watertight === true ? 'yes' : m.watertight === false ? 'NO' : '—',
+      m.watertight ? 'pass' : 'fail'],
+    ['components', m.components ?? '—'],
+    ['inner Ø', m.inner_diameter_mm != null ? `${m.inner_diameter_mm} mm` : 'n/a'],
+    ['outer Ø', m.outer_diameter_mm != null ? `${m.outer_diameter_mm} mm` : 'n/a'],
+    ['min wall', wall.min_mm != null ? `${wall.min_mm} mm` : '—'],
+    ['p2 wall', wall.p2_mm != null ? `${wall.p2_mm} mm` : '—'],
+    ['mass', `${(mass.total_mass_g ?? 0).toFixed(3)} g`],
+    ['stone', mass.stone_carat_total ? `${mass.stone_carat_total.toFixed(3)} ct` : '—'],
+  ]);
+
+  // manufacturing: one row per profile, worst status
+  const mfg = d.manufacturing || {};
+  const rows = Object.entries(mfg).map(([pid, a]) => {
+    const failing = a.checks.filter((c) => c.status === 'fail').map((c) => c.check);
+    return `<tr><td>${pid}</td>
+      <td><span class="pill ${statusClass(a.status)}">${a.status}</span></td>
+      <td class="num">${a.limits_status || ''}</td>
+      <td class="mono">${failing.join(', ') || '—'}</td></tr>`;
+  }).join('');
+  $('mfgBox').innerHTML = `<table><thead><tr><th>profile</th><th>verdict</th>
+    <th>limits</th><th>failing checks</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="note">A profile that cannot meet a limit FAILS; unverified limits are marked
+    configurable. Nothing here is a production certificate.</div>`;
+
+  const b = d.bending || {};
+  kv($('physKv'), [
+    ['metal mass', `${(mass.metal_mass_g ?? 0).toFixed(3)} g`],
+    ['dwt', mass.total_mass_dwt ? mass.total_mass_dwt.toFixed(2) : '—'],
+    ['assembly', d.assembly ? `<span class="pill ${statusClass(d.assembly.status === 'seated' ? 'pass' : d.assembly.status === 'buried' ? 'fail' : 'info')}">${d.assembly.status}</span>` : '—'],
+    ['interference', d.assembly ? `${d.assembly.total_interference_mm3} mm³` : '—'],
+    ['bending 1.2mm', b.loads ? `${(b.loads.find(l => Math.abs(l.thickness_mm - 1.2) < 0.01)?.stress_mpa ?? '—')} MPa` : '—'],
+    ['yield margin', b.verdict || '—'],
+    ['pavé', d.build?.pave?.laid != null ? `${d.build.pave.laid} stones, web ${d.build.pave.metal_web_mm} mm` : '—'],
+  ]);
+
+  const mats = d.materials || {};
+  const metalM = mats.metal || {};
+  kv($('matKv'), [
+    ['alloy', $('metal').value],
+    ['density', metalM.density_g_cm3 ? `${metalM.density_g_cm3} g/cm³` : '—'],
+    ['parts', (d.parts || []).length],
+    ['findings', (d.parts || []).filter((p) => p.role === 'finding').length],
+    ['not modelled', (d.build?.not_modelled || []).length
+      ? `${(d.build.not_modelled || []).length} items` : 'none reported'],
+  ]);
+  if (d.build?.not_modelled?.length) {
+    $('matKv').insertAdjacentHTML('afterend', '');
+    log('not modelled: ' + d.build.not_modelled.join(' | '));
+  }
+}
+
+// ---------------------------------------------------------------- controls wiring
+$('category').addEventListener('change', () => {
+  CATS.forEach((c) => { $('form' + c).hidden = (c.toLowerCase() !== $('category').value); });
+  scheduleRebuild(0);
+});
+const BIND = {
+  size_system: null, size: null, profile: null, head: null, stone_cut: null,
+  stone_material: null, metal: null,
+  stone_length_mm: ['stoneLenVal', ' mm'],
+  band_width_mm: ['bwVal', ' mm'], band_thickness_mm: ['btVal', ' mm'],
+  pave_stone_mm: ['pvVal', ' mm'], pave: null,
+  e_style: null, e_diameter: ['e_dVal', ' mm'], e_wire: ['e_wVal', ' mm'],
+  e_stone: ['e_sVal', ' mm'],
+  c_style: null, c_links: ['c_nVal', ''], c_len: ['c_lVal', ' mm'],
+  c_wire: ['c_wVal', ' mm'], c_clasp: null,
+  b_style: null, b_dia: ['b_dVal', ' mm'], b_width: ['b_wVal', ' mm'],
+  b_thick: ['b_tVal', ' mm'],
+  br_width: ['br_wVal', ' mm'], br_height: ['br_hVal', ' mm'],
+  br_stones: ['br_nVal', ''], br_stone: ['br_sVal', ' mm'],
+  resize_system: null, resize_value: null,
+};
+Object.entries(BIND).forEach(([id, label]) => {
+  const el = $(id);
+  if (!el) return;
+  const ev = el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input';
+  el.addEventListener(ev, () => {
+    if (label) $(label[0]).textContent = el.value + label[1];
+    scheduleRebuild();
+  });
+});
+
+$('metal').addEventListener('change', () => {
+  document.querySelectorAll('#metalSwatches .sw').forEach((s) =>
+    s.classList.toggle('on', s.dataset.id === $('metal').value));
+});
+const SWATCH = {
+  gold_18k_yellow: '#e6c47c', gold_18k_rose: '#e2a08c',
+  gold_18k_white_rhodium: '#e4e7ec', platinum_pt950: '#d9dce0',
+  sterling_silver: '#e8eaee', palladium_pd950: '#cfd3d8',
+};
+$('metalSwatches').innerHTML = Object.entries(SWATCH).map(([id, hex]) =>
+  `<div class="sw" data-id="${id}" style="background:${hex}" title="${id}"></div>`).join('');
+document.querySelectorAll('#metalSwatches .sw').forEach((s) => {
+  s.onclick = () => {
+    $('metal').value = s.dataset.id;
+    document.querySelectorAll('#metalSwatches .sw').forEach((x) =>
+      x.classList.toggle('on', x === s));
+    scheduleRebuild(0);
+  };
+});
+
+$('btnResize').onclick = async () => {
+  if ($('category').value !== 'ring') { log('resize applies to rings'); return; }
+  setStatus('resizing…', 'busy');
+  try {
+    const res = await fetch('/api/resize', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ design: spec(), target: {
+        system: $('resize_system').value, value: $('resize_value').value } }),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
+    const r = await res.json();
+    const c = r.checks || {};
+    log(`resize -> target inner Ø ${r.target?.inner_diameter_mm} mm, measured ` +
+        `${c.inner_diameter_measured_mm} mm (error ${c.inner_diameter_error_mm} mm), ` +
+        `wall ${r.wall_thickness_after_mm} mm, watertight ${c.geometry_watertight_after}, ` +
+        `uniform scale used: ${r.uniform_scale_used}`);
+    await loadGlb(r.glb_url);
+    setStatus('resized');
+    $('size_system').value = $('resize_system').value;
+    $('size').value = $('resize_value').value;
+  } catch (e) {
+    setStatus('resize failed', 'err'); log('ERROR ' + e.message);
+  }
+};
+
+$('btnExport').onclick = () => {
+  const fmt = $('exp_fmt').value;
+  const url = `/api/export?category=${$('category').value}&fmt=${fmt}&spec_json=` +
+    encodeURIComponent(JSON.stringify(spec()));
+  log(`export ${fmt}: ` + url.slice(0, 90) + '…');
+  $('expNote').textContent = `requesting ${fmt.toUpperCase()}…`;
+  window.location.href = url;
+  setTimeout(() => { $('expNote').textContent =
+    `Each export is written by the CAD engine and re-opened to verify it loads.`; }, 1500);
+};
+
+// boot
+(async () => {
+  try {
+    const h = await (await fetch('/api/health')).json();
+    $('engine').textContent = h.engine;
+    log(`engine ${h.engine} · profiles ${h.profiles.length} · cats ${h.capabilities.length}`);
+  } catch (e) { log('health failed: ' + e.message); }
+  document.querySelector('#metalSwatches .sw')?.classList.add('on');
+  resize();
+  rebuild();
+})();
+</script>
+</body>
+</html>

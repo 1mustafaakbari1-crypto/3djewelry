@@ -1,0 +1,7 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {ring,inspect,stl} from '../geometry.js';
+const p={diameter:17.3,width:2.4,thickness:1.6,stone:6,prong:0.8};
+test('closed indexed components and positive volumes',()=>{for(const m of ring(p)){const q=inspect(m);assert.equal(q.boundaryEdges,0);assert.equal(q.nonManifoldEdges,0);assert.equal(q.degenerate,0);assert.ok(q.volumeMm3>0)}});
+test('resizing changes shank without scaling stone',()=>{let a=ring(p),b=ring({...p,diameter:20});assert.equal(inspect(a[1]).volumeMm3.toFixed(6),inspect(b[1]).volumeMm3.toFixed(6));assert.ok(inspect(b[0]).volumeMm3>inspect(a[0]).volumeMm3);});
+test('STL has correct length and independently read facet count',()=>{let m=ring(p).filter(x=>x.material==='metal'), b=stl(m),v=new DataView(b),n=v.getUint32(80,true);assert.equal(n,m.reduce((s,x)=>s+x.faces.length,0));assert.equal(b.byteLength,84+50*n);assert.ok(Number.isFinite(v.getFloat32(96,true)));});
+test('reject invalid dimensions',()=>assert.throws(()=>ring({...p,diameter:NaN})));
+test('STL reloads with Three.js independent loader',async()=>{const {STLLoader}=await import('three/addons/loaders/STLLoader.js');const m=ring(p).filter(x=>x.material==='metal');const mesh=new STLLoader().parse(stl(m));assert.equal(mesh.getAttribute('position').count,m.reduce((s,x)=>s+x.faces.length,0)*3);mesh.computeBoundingBox();assert.ok(mesh.boundingBox.max.x>p.diameter/2);});

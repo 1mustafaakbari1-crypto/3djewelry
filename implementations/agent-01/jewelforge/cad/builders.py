@@ -791,9 +791,18 @@ def build_jewelry_assembly(design: JewelryDesignSpec) -> BuiltAssembly:
         if cat == JewelryCategory.PENDANT_GOLD:
             disc = m3d.Manifold.cylinder(t_pend, r_pend, r_pend, 48, center=True)
             rim = m3d.CrossSection.circle(t_pend * 0.52, 16).translate((r_pend - 0.3, 0.0)).revolve(48)
-            relief_star = m3d.Manifold.cylinder(0.65, r_pend * 0.55, r_pend * 0.45, 6, center=True).translate((0.0, 0.0, t_pend * 0.48))
-            pendant_mf = disc + rim + relief_star + bail
-            parts.append(_part_from_manifold("pendant_medallion", "pendant", None, pendant_mf, design.metal_id, "metal", {"diameter_mm": design.pendant_diameter_mm, "thickness_mm": t_pend}))
+            if design.custom_relief_contours:
+                try:
+                    cs = m3d.CrossSection(design.custom_relief_contours)
+                    relief = cs.extrude(1.10).translate((0.0, 0.0, t_pend * 0.38))
+                    if relief.is_empty():
+                        raise ValueError("Empty contour extrusion")
+                except Exception:
+                    relief = m3d.Manifold.cylinder(0.65, r_pend * 0.55, r_pend * 0.45, 6, center=True).translate((0.0, 0.0, t_pend * 0.48))
+            else:
+                relief = m3d.Manifold.cylinder(0.65, r_pend * 0.55, r_pend * 0.45, 6, center=True).translate((0.0, 0.0, t_pend * 0.48))
+            pendant_mf = disc + rim + relief + bail
+            parts.append(_part_from_manifold("pendant_medallion", "pendant", None, pendant_mf, design.metal_id, "metal", {"diameter_mm": design.pendant_diameter_mm, "thickness_mm": t_pend, "custom_contours": len(design.custom_relief_contours)}))
         else:
             gem_mf, gem_dims = generate_gemstone(design.gemstone_cut.value, design.stone_diameter_mm * 1.3, design.stone_aspect_ratio)
             bezel_outer = m3d.Manifold.cylinder(gem_dims["total_depth_mm"] * 0.85, design.stone_diameter_mm * 0.65 + design.bezel_wall_mm, design.stone_diameter_mm * 0.65 + design.bezel_wall_mm, 40, center=True)

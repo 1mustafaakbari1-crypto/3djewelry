@@ -699,8 +699,17 @@ document.getElementById('btnAnalyzePhoto').addEventListener('click', async () =>
     const res = await fetch(`/api/projects/${state.projectId}/upload-photo`, { method: 'POST', body: fd });
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || 'Upload failed');
-    applyDesignToForm(data.analysis.recommended_spec);
-    await triggerBuild('Reconstructed from uploaded photo', data.analysis.recommended_spec);
+    const a = data.analysis;
+    if (a.reconstructable === false) {
+      await refreshHistoryAndPhotoOnly();
+      out.style.display = 'block';
+      out.innerHTML = `<div class="micro-title" style="color:var(--fail);">Cannot Reconstruct Jewelry</div>
+        <div style="color:var(--warn);font-size:11.5px;line-height:1.45;">${a.rejection_reason}</div>`;
+      setHud('Photo rejected: non-jewelry / cluttered hand-held scene (no fabricated model generated).', true);
+      return;
+    }
+    applyDesignToForm(a.recommended_spec);
+    await triggerBuild('Reconstructed from uploaded photo', a.recommended_spec);
   } catch (err) {
     out.textContent = `Photo analysis error: ${err.message}`;
   }

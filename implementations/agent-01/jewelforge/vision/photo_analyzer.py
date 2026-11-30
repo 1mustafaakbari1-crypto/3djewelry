@@ -48,6 +48,9 @@ class PhotoAnalysisResult:
     unknown_dimensions: List[str]
     warnings: List[str]
     silhouette_mask_128: List[List[int]]
+    reconstructable: bool = True
+    rejection_reason: Optional[str] = None
+    is_monochrome_emblem: bool = False
 
     def to_dict(self) -> Dict:
         return asdict(self)
@@ -210,6 +213,102 @@ def _find_inner_hole(mask: np.ndarray) -> Tuple[bool, Optional[float]]:
     return False, None
 
 
+def _extract_emblem_contours(mask: np.ndarray, target_size_mm: float = 12.5) -> List[List[List[float]]]:
+    """Extract smoothed closed 2D contours from a binary logo/emblem mask for 3D relief extrusion."""
+    # Downsample mask to ~160px max side for fast, smooth contours
+    im = Image.fromarray((mask.astype(np.uint8) * 255), mode="L")
+    im.thumbnail((160, 160), Image.BILINEAR)
+    fg = np.asarray(im) > 127
+    pad = np.pad(fg.astype(np.uint8), 1, mode="constant", constant_values=0)
+    ph, pw = pad.shape
+    segs: Dict[Tuple[int, int], List[Tuple[int, int]]] = {}
+    for y in range(ph - 1):
+        for x in range(pw - 1):
+            code = (int(pad[y, x]) << 3) | (int(pad[y, x + 1]) << 2) | (int(pad[y + 1, x + 1]) << 1) | int(pad[y + 1, x])
+            if code == 0 or code == 15:
+                continue
+            T = (x * 2 + 1, y * 2)
+            R = (x * 2 + 2, y * 2 + 1)
+            B = (x * 2 + 1, y * 2 + 2)
+            L = (x * 2, y * 2 + 1)
+            pairs = {
+                1: [(B, L)], 2: [(R, B)], 3: [(R, L)], 4: [(T, R)],
+                5: [(T, L), (R, B)], 6: [(T, B)], 7: [(T, L)], 8: [(L, T)],
+                9: [(B, T)], 10: [(L, B), (T, R)], 11: [(R, T)], 12: [(L, R)],
+                13: [(B, R)], 14: [(L, B)],
+            }.get(code, [])
+            for a, b in pairs:
+                segs.setdefault(a, []).append(b)
+
+    polys = []
+    while segs:
+        start = next(iter(segs))
+        cur = start
+        poly = [start]
+        for _ in range(40000):
+            nxts = segs.get(cur)
+            if not nxts:
+                break
+            nxt = nxts.pop(0)
+            if not nxts:
+                del segs[cur]
+            if nxt == start:
+                break
+            poly.append(nxt)
+            cur = nxt
+        if len(poly) >= 6:
+            pts = np.asarray(poly, dtype=np.float64) * 0.5
+            for _ in range(3):
+                pts = 0.5 * pts + 0.25 * np.roll(pts, 1, axis=0) + 0.25 * np.roll(pts, -1, axis=0)
+            kept = [pts[0]]
+            for p in pts[1:]:
+                if np.linalg.norm(p - kept[-1]) > 0.65:
+                    kept.append(p)
+            if len(kept) >= 5:
+                polys.append(np.asarray(kept))
+
+    if not polys:
+        return []
+    all_pts = np.vstack(polys)
+    mn, mx = all_pts.min(axis=0), all_pts.max(axis=0)
+    ctr = 0.5 * (mn + mx)
+    scale = target_size_mm / max(float((mx - mn).max()), 1e-6)
+    out: List[List[List[float]]] = []
+    for p in polys:
+        q = np.column_stack([
+            np.round((p[:, 0] - ctr[0]) * scale, 3),
+            np.round(-(p[:, 1] - ctr[1]) * scale, 3),
+        ])
+        out.append(q.tolist())
+    return out
+
+
+def _detect_scene_flags(rgb: np.ndarray, mask: np.ndarray) -> Tuple[float, float, bool]:
+    """Return (skin_pct, border_touch_pct, is_monochrome_emblem)."""
+    arr = rgb.astype(np.float64)
+    r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
+    maxc = np.maximum(np.maximum(r, g), b)
+    minc = np.minimum(np.minimum(r, g), b)
+    sat = np.where(maxc > 1e-3, (maxc - minc) / np.maximum(maxc, 1e-3), 0.0)
+
+    skin = (
+        (r > 95) & (g > 40) & (b > 20)
+        & ((maxc - minc) > 15) & (np.abs(r - g) > 15)
+        & (r > g) & (r > b) & (sat < 0.52)
+        & (r / np.maximum(g, 1.0) < 1.8)
+    )
+    skin_pct = float(skin.mean() * 100.0)
+
+    h, w = mask.shape
+    ring_band = np.concatenate([mask[1, :], mask[-2, :], mask[:, 1], mask[:, -2]])
+    border_touch_pct = float(ring_band.mean() * 100.0)
+
+    pure_bw = np.mean((sat < 0.06) & ((maxc < 35) | (minc > 220)))
+    midtone = np.mean((maxc >= 45) & (minc <= 210))
+    is_monochrome_emblem = bool(pure_bw > 0.80 and midtone < 0.14 and skin_pct < 3.0)
+    return skin_pct, border_touch_pct, is_monochrome_emblem
+
+
 def _classify_metal_and_gem(rgb: np.ndarray, mask: np.ndarray) -> Tuple[str, float, bool, str, float, float]:
     fg = rgb[mask].astype(np.float64)
     if len(fg) < 10:
@@ -309,6 +408,7 @@ def analyze_jewelry_images(
 
     bore_detected, bore_ratio = _find_inner_hole(primary_mask)
     pierced_marquise, marquise_score = _detect_pierced_marquise_pattern(primary_mask)
+    skin_pct, border_touch_pct, is_emblem = _detect_scene_flags(primary_rgb, primary_mask)
     metal_guess, metal_conf, gem_det, gem_guess, gem_conf, glare_pct = _classify_metal_and_gem(primary_rgb, primary_mask)
     if pierced_marquise and not gem_det:
         # Pierced gold openwork shows bright white background through holes — don't confuse holes with diamond sparkle
@@ -317,6 +417,9 @@ def analyze_jewelry_images(
 
     warnings: List[str] = []
     glare_warning: Optional[str] = None
+    reconstructable = True
+    rejection_reason: Optional[str] = None
+
     if glare_pct > 14.0:
         glare_warning = (
             f"High specular reflection detected ({glare_pct:.1f}% saturated pixels). "
@@ -333,10 +436,35 @@ def analyze_jewelry_images(
             f"Multi-view sequence ({len(image_paths)} images) analyzed. Transparent gemstone internal facets cannot be directly triangulated and use parametric priors."
         )
 
-    # Category inference
+    custom_contours: List[List[List[float]]] = []
+
+    # Category inference with explicit honesty check for non-jewelry / cluttered scenes & 2D logos
     if user_category_override:
         inferred_cat = user_category_override
         cat_conf = 0.99
+    elif is_emblem:
+        custom_contours = _extract_emblem_contours(primary_mask, target_size_mm=12.5)
+        inferred_cat = JewelryCategory.PENDANT_GOLD.value
+        cat_conf = 0.86 if custom_contours else 0.45
+        metal_guess = "gold_18k_yellow"
+        metal_conf = 0.35
+        gem_det = False
+        gem_guess = "none (2D emblem relief)"
+        warnings.insert(
+            0,
+            f"2D monochrome graphic/logo detected ({len(custom_contours)} closed contour(s) extracted). "
+            "Converted into a raised 3D relief gold pendant medallion; alloy, thickness & scale are INFERRED.",
+        )
+    elif skin_pct > 22.0 or fg_cov < 1.2:
+        reconstructable = False
+        inferred_cat = JewelryCategory.PENDANT_GOLD.value
+        cat_conf = 0.12
+        rejection_reason = (
+            f"Cluttered or non-jewelry scene detected (skin/hand coverage {skin_pct:.1f}%, isolated object coverage {fg_cov:.1f}%). "
+            "JewelForge refuses to hallucinate a ring or pendant from an unisolated photo. "
+            "Please upload a clear jewelry photograph on a plain background or a 2D logo/emblem."
+        )
+        warnings.insert(0, rejection_reason)
     elif pierced_marquise:
         inferred_cat = JewelryCategory.RING_MARQUISE_FILIGREE.value
         cat_conf = max(0.76, min(0.90, 0.55 + marquise_score * 0.35))
@@ -438,6 +566,7 @@ def analyze_jewelry_images(
         band_width_mm=spec_bw,
         band_thickness_mm=spec_bt,
         stone_diameter_mm=float(known_stone_diameter_mm if known_stone_diameter_mm is not None else 6.5),
+        custom_relief_contours=custom_contours,
         assumptions=warnings,
     )
 
@@ -469,4 +598,7 @@ def analyze_jewelry_images(
         unknown_dimensions=sorted(set(unknown_dims)),
         warnings=warnings,
         silhouette_mask_128=mask_128,
+        reconstructable=reconstructable,
+        rejection_reason=rejection_reason,
+        is_monochrome_emblem=is_emblem,
     )

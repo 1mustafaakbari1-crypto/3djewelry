@@ -150,6 +150,8 @@ class JewelryDesignSpec(BaseModel):
     bracelet_inner_width_mm: float = Field(default=58.0, ge=40.0, le=80.0)
     bracelet_inner_height_mm: float = Field(default=48.0, ge=32.0, le=70.0)
     bracelet_thickness_mm: float = Field(default=2.6, ge=0.8, le=8.0)
+    # Optional 2D logo/emblem contours (normalized mm polygons) for raised 3D relief pendants
+    custom_relief_contours: List[List[List[float]]] = Field(default_factory=list)
     # Provenance tracking
     parameter_provenance: Dict[str, ParameterRecord] = Field(default_factory=dict)
     assumptions: List[str] = Field(default_factory=list)

@@ -1,0 +1,506 @@
+{
+  "suite_id": "jewelforge-shared-benchmark-v1",
+  "agent_id": "agent-01",
+  "timestamp_utc": "2026-11-30T00:00:00Z",
+  "total_categories": 18,
+  "passed_categories": 18,
+  "pass_rate": 1.0,
+  "total_wall_seconds": 69.27,
+  "results": [
+    {
+      "code": "A",
+      "name": "Simple plain band ring (Comfort Fit 18K Gold)",
+      "passed": true,
+      "elapsed_ms": 995.68,
+      "release_gate": "LEVEL 4 \u2014 PROCESS-ASSESSED MODEL",
+      "watertight": true,
+      "manifold": true,
+      "p10_wall_mm": 1.7897,
+      "unintended_interpenetration_mm3": 0.0,
+      "metal_mass_g": 3.266,
+      "gem_carats": 0.0,
+      "fea_von_mises_p99_mpa": 62.59,
+      "fea_safety_factor": 3.195,
+      "fea_tet_elements": 5546
+    },
+    {
+      "code": "B",
+      "name": "Solitaire engagement ring (6-Prong Cathedral, 6.5 mm Diamond)",
+      "passed": true,
+      "elapsed_ms": 1884.21,
+      "release_gate": "LEVEL 4 \u2014 PROCESS-ASSESSED MODEL",
+      "watertight": true,
+      "manifold": true,
+      "p10_wall_mm": 0.7472,
+      "unintended_interpenetration_mm3": 0.0,
+      "metal_mass_g": 4.1209,
+      "gem_carats": 1.055,
+      "fea_von_mises_p99_mpa": 62.59,
+      "fea_safety_factor": 3.195,
+      "fea_tet_elements": 5546
+    },
+    {
+      "code": "C",
+      "name": "Three-stone past-present-future ring (Emerald + Round Diamonds)",
+      "passed": true,
+      "elapsed_ms": 2532.62,
+      "release_gate": "LEVEL 4 \u2014 PROCESS-ASSESSED MODEL",
+      "watertight": true,
+      "manifold": true,
+      "p10_wall_mm": 0.6718,
+      "unintended_interpenetration_mm3": 0.0,
+      "metal_mass_g": 4.4506,
+      "gem_carats": 1.512,
+      "fea_von_mises_p99_mpa": 62.59,
+      "fea_safety_factor": 3.195,
+      "fea_tet_elements": 5546
+    },
+    {
+      "code": "D",
+      "name": "Pt950 Cushion Halo ring with Ruby & melee Diamonds",
+      "passed": true,
+      "elapsed_ms": 2313.2,
+      "release_gate": "LEVEL 4 \u2014 PROCESS-ASSESSED MODEL",
+      "watertight": true,
+      "manifold": true,
+      "p10_wall_mm": 1.0551,
+      "unintended_interpenetration_mm3": 0.0,
+      "metal_mass_g": 9.6212,
+      "gem_carats": 1.381,
+      "fea_von_mises_p99_mpa": 63.71,
+      "fea_safety_factor": 2.904,
+      "fea_tet_elements": 5546
+    },
+    {
+      "code": "E",
+      "name": "Engraved band with carved 3D relief glyphs & milgrain",
+      "passed": true,
+      "elapsed_ms": 2978.04,
+      "release_gate": "LEVEL 4 \u2014 PROCESS-ASSESSED MODEL",
+      "watertight": true,
+      "manifold": true,
+      "p10_wall_mm": 0.6873,
+      "unintended_interpenetration_mm3": 0.0,
+      "metal_mass_g": 3.6262,
+      "gem_carats": 0.0,
+      "fea_von_mises_p99_mpa": 62.59,
+      "fea_safety_factor": 3.195,
+      "fea_tet_elements": 5546
+    },
+    {
+      "code": "F",
+      "name": "Filigree & micropav\u00e9 detailed rings (F1 Filigree + F2 Micropav\u00e9)",
+      "passed": true,
+      "elapsed_ms": 6229.45,
+      "subcases": [
+        {
+          "code": "F1",
+          "name": "Openwork S-scroll Filigree gallery ring",
+          "passed": true,
+          "elapsed_ms": 4074.81,
+          "release_gate": "LEVEL 4 \u2014 PROCESS-ASSESSED MODEL",
+          "watertight": true,
+          "manifold": true,
+          "p10_wall_mm": 0.6945,
+          "unintended_interpenetration_mm3": 0.0,
+          "metal_mass_g": 3.4268,
+          "gem_carats": 0.394,
+          "fea_von_mises_p99_mpa": 62.59,
+          "fea_safety_factor": 3.195,
+          "fea_tet_elements": 5546
+        },
+        {
+          "code": "F2",
+          "name": "Micropave diamond shoulder ring",
+          "passed": true,
+          "elapsed_ms": 2154.64,
+          "release_gate": "LEVEL 4 \u2014 PROCESS-ASSESSED MODEL",
+          "watertight": true,
+          "manifold": true,
+          "p10_wall_mm": 0.7472,
+          "unintended_interpenetration_mm3": 0.0,
+          "metal_mass_g": 3.7632,
+          "gem_carats": 1.144,
+          "fea_von_mises_p99_mpa": 62.59,
+          "fea_safety_factor": 3.195,
+          "fea_tet_elements": 5546
+        }
+      ]
+    },
+    {
+      "code": "G",
+      "name": "Earring family (Stud, Hinged Hoop, Articulated Drop)",
+      "passed": true,
+      "elapsed_ms": 2983.68,
+      "subcases": [
+        {
+          "code": "G_stud",
+          "name": "4-Prong Stud Earring + friction clutch",
+          "passed": true,
+          "elapsed_ms": 1022.11,
+          "release_gate": "LEVEL 4 \u2014 PROCESS-ASSESSED MODEL",
+          "watertight": true,
+          "manifold": true,
+          "p10_wall_mm": 0.7892,
+          "unintended_interpenetration_mm3": 0.0,
+          "metal_mass_g": 1.0016,
+          "gem_carats": 1.055,
+          "fea_von_mises_p99_mpa": 62.59,
+          "fea_safety_factor": 3.195,
+          "fea_tet_elements": 5546
+        },
+        {
+          "code": "G_hoop",
+          "name": "Hinged Huggie Hoop Earring",
+          "passed": true,
+          "elapsed_ms": 626.97,
+          "release_gate": "LEVEL 4 \u2014 PROCESS-ASSESSED MODEL",
+          "watertight": true,
+          "manifold": true,
+          "p10_wall_mm": 0.7475,
+          "unintended_interpenetration_mm3": 0.0,
+          "metal_mass_g": 3.9401,
+          "gem_carats": 0.0,
+          "fea_von_mises_p99_mpa": 62.59,
+          "fea_safety_factor": 3.195,
+          "fea_tet_elements": 5546
+        },
+        {
+          "code": "G_drop",
+          "name": "Articulated Pear Drop Earring",
+          "passed": true,
+          "elapsed_ms": 1334.6,
+          "release_gate": "LEVEL 4 \u2014 PROCESS-ASSESSED MODEL",
+          "watertight": true,
+          "manifold": true,
+          "p10_wall_mm": 0.8817,
+          "unintended_interpenetration_mm3": 0.0,
+          "metal_mass_g": 3.6134,
+          "gem_carats": 1.64,
+          "fea_von_mises_p99_mpa": 290.16,
+          "fea_safety_factor": 0.689,
+          "fea_tet_elements": 6537
+        }
+      ]
+    },
+    {
+      "code": "H",
+      "name": "Pendant family (Gold Medallion + Gemstone Collet)",
+      "passed": true,
+      "elapsed_ms": 3873.86,
+      "subcases": [
+        {
+          "code": "H_gold",
+          "name": "Sculpted Sunburst Gold Medallion Pendant + bail",
+          "passed": true,
+          "elapsed_ms": 1226.71,
+          "release_gate": "LEVEL 4 \u2014 PROCESS-ASSESSED MODEL",
+          "watertight": true,
+          "manifold": true,
+          "p10_wall_mm": 1.0201,
+          "unintended_interpenetration_mm3": 0.0,
+          "metal_mass_g": 5.7812,
+          "gem_carats": 0.0,
+          "fea_von_mises_p99_mpa": 173.08,
+          "fea_safety_factor": 1.156,
+          "fea_tet_elements": 12795
+        },
+        {
+          "code": "H_gem",
+          "name": "Gemstone Collet Solitaire Pendant + bail",
+          "passed": true,
+          "elapsed_ms": 2647.15,
+          "release_gate": "LEVEL 4 \u2014 PROCESS-ASSESSED MODEL",
+          "watertight": true,
+          "manifold": true,
+          "p10_wall_mm": 0.8217,
+          "unintended_interpenetration_mm3": 0.0,
+          "metal_mass_g": 0.8096,
+          "gem_carats": 1.055,
+          "fea_von_mises_p99_mpa": 292.19,
+          "fea_safety_factor": 0.684,
+          "fea_tet_elements": 18427
+        }
+      ]
+    },
+    {
+      "code": "I",
+      "name": "Articulated non-fused Chain / Link structures (Cable + Figaro)",
+      "passed": true,
+      "elapsed_ms": 22524.52,
+      "subcases": [
+        {
+          "code": "I_cable",
+          "name": "Articulated Cable Chain + Lobster Clasp",
+          "passed": true,
+          "elapsed_ms": 11140.67,
+          "release_gate": "LEVEL 4 \u2014 PROCESS-ASSESSED MODEL",
+          "watertight": true,
+          "manifold": true,
+          "p10_wall_mm": 1.1689,
+          "unintended_interpenetration_mm3": 0.0,
+          "metal_mass_g": 3.9604,
+          "gem_carats": 0.0,
+          "fea_von_mises_p99_mpa": 99.43,
+          "fea_safety_factor": 2.011,
+          "fea_tet_elements": 34404
+        },
+        {
+          "code": "I_figaro",
+          "name": "Articulated Figaro Chain + Lobster Clasp",
+          "passed": true,
+          "elapsed_ms": 11383.85,
+          "release_gate": "LEVEL 4 \u2014 PROCESS-ASSESSED MODEL",
+          "watertight": true,
+          "manifold": true,
+          "p10_wall_mm": 1.1689,
+          "unintended_interpenetration_mm3": 0.0,
+          "metal_mass_g": 4.2343,
+          "gem_carats": 0.0,
+          "fea_von_mises_p99_mpa": 99.43,
+          "fea_safety_factor": 2.011,
+          "fea_tet_elements": 34404
+        }
+      ]
+    },
+    {
+      "code": "J",
+      "name": "Bracelet Box Clasp & Hinged Oval Bangle",
+      "passed": true,
+      "elapsed_ms": 6284.83,
+      "subcases": [
+        {
+          "code": "J_clasp",
+          "name": "Box Tongue Bracelet Clasp (`0.20 mm` clearance)",
+          "passed": true,
+          "elapsed_ms": 2489.75,
+          "release_gate": "LEVEL 4 \u2014 PROCESS-ASSESSED MODEL",
+          "watertight": true,
+          "manifold": true,
+          "p10_wall_mm": 1.0896,
+          "unintended_interpenetration_mm3": 0.0,
+          "metal_mass_g": 20.0663,
+          "gem_carats": 0.0,
+          "fea_von_mises_p99_mpa": 21.95,
+          "fea_safety_factor": 9.111,
+          "fea_tet_elements": 22618
+        },
+        {
+          "code": "J_bangle",
+          "name": "Hinged Oval Wrist Bangle",
+          "passed": true,
+          "elapsed_ms": 3795.08,
+          "release_gate": "LEVEL 4 \u2014 PROCESS-ASSESSED MODEL",
+          "watertight": true,
+          "manifold": true,
+          "p10_wall_mm": 1.884,
+          "unintended_interpenetration_mm3": 0.0,
+          "metal_mass_g": 20.0699,
+          "gem_carats": 0.0,
+          "fea_von_mises_p99_mpa": 41.15,
+          "fea_safety_factor": 4.86,
+          "fea_tet_elements": 32675
+        }
+      ]
+    },
+    {
+      "code": "K",
+      "name": "Brooch & Cufflink mechanical jewelry",
+      "passed": true,
+      "elapsed_ms": 2423.91,
+      "subcases": [
+        {
+          "code": "K_brooch",
+          "name": "8-Petal Rosette Gemstone Brooch + Pin/Catch",
+          "passed": true,
+          "elapsed_ms": 1884.97,
+          "release_gate": "LEVEL 4 \u2014 PROCESS-ASSESSED MODEL",
+          "watertight": true,
+          "manifold": true,
+          "p10_wall_mm": 0.7444,
+          "unintended_interpenetration_mm3": 0.0,
+          "metal_mass_g": 7.6383,
+          "gem_carats": 1.12,
+          "fea_von_mises_p99_mpa": 51.94,
+          "fea_safety_factor": 3.85,
+          "fea_tet_elements": 13929
+        },
+        {
+          "code": "K_cufflink",
+          "name": "Cushion Signet Cufflink + Articulated Whale-Tail Toggle",
+          "passed": true,
+          "elapsed_ms": 538.94,
+          "release_gate": "LEVEL 4 \u2014 PROCESS-ASSESSED MODEL",
+          "watertight": true,
+          "manifold": true,
+          "p10_wall_mm": 0.949,
+          "unintended_interpenetration_mm3": 0.0,
+          "metal_mass_g": 8.252,
+          "gem_carats": 0.0,
+          "fea_von_mises_p99_mpa": 2.34,
+          "fea_safety_factor": 85.452,
+          "fea_tet_elements": 6035
+        }
+      ]
+    },
+    {
+      "code": "L",
+      "name": "Mixed-Metal Two-Tone Ring (18K Yellow Gold Shank + Pt950 Head)",
+      "passed": true,
+      "elapsed_ms": 1672.91,
+      "release_gate": "LEVEL 4 \u2014 PROCESS-ASSESSED MODEL",
+      "watertight": true,
+      "manifold": true,
+      "p10_wall_mm": 0.7472,
+      "unintended_interpenetration_mm3": 0.0,
+      "metal_mass_g": 3.9894,
+      "gem_carats": 1.055,
+      "fea_von_mises_p99_mpa": 62.59,
+      "fea_safety_factor": 3.195,
+      "fea_tet_elements": 5546
+    },
+    {
+      "code": "M",
+      "name": "Single-photo uncalibrated reconstruction (honest provenance)",
+      "passed": true,
+      "elapsed_ms": 1256.15,
+      "mode": "SINGLE_PHOTO_CONFIDENCE_AWARE",
+      "provenance_counts": {
+        "OBSERVED": 4,
+        "MEASURED": 0,
+        "USER-SUPPLIED": 0,
+        "INFERRED": 2,
+        "UNKNOWN": 1
+      },
+      "release_gate": "LEVEL 3 \u2014 GEOMETRICALLY VALID MODEL"
+    },
+    {
+      "code": "N",
+      "name": "Multi-view calibrated reconstruction (front + side + US 7 scale)",
+      "passed": true,
+      "elapsed_ms": 1228.41,
+      "mode": "MULTI_VIEW_PARAMETRIC_FUSION",
+      "provenance_counts": {
+        "OBSERVED": 2,
+        "MEASURED": 3,
+        "USER-SUPPLIED": 1,
+        "INFERRED": 0,
+        "UNKNOWN": 1
+      },
+      "release_gate": "LEVEL 4 \u2014 PROCESS-ASSESSED MODEL"
+    },
+    {
+      "code": "O",
+      "name": "Non-uniform ring resizing across US 4.5\u201311.5 (3-stone ring)",
+      "passed": true,
+      "elapsed_ms": 2140.23,
+      "max_bore_error_mm": 0.0,
+      "max_gem_volume_drift_mm3": 0.0,
+      "size_sweep": [
+        {
+          "us_size": 4.5,
+          "target_bore_mm": 15.288,
+          "measured_bore_mm": 15.288,
+          "bore_error_mm": 0.0,
+          "gem_volume_mm3": 72.3281
+        },
+        {
+          "us_size": 6.0,
+          "target_bore_mm": 16.507,
+          "measured_bore_mm": 16.507,
+          "bore_error_mm": 0.0,
+          "gem_volume_mm3": 72.3281
+        },
+        {
+          "us_size": 7.5,
+          "target_bore_mm": 17.726,
+          "measured_bore_mm": 17.726,
+          "bore_error_mm": 0.0,
+          "gem_volume_mm3": 72.3281
+        },
+        {
+          "us_size": 9.0,
+          "target_bore_mm": 18.945,
+          "measured_bore_mm": 18.945,
+          "bore_error_mm": 0.0,
+          "gem_volume_mm3": 72.3281
+        },
+        {
+          "us_size": 10.5,
+          "target_bore_mm": 20.164,
+          "measured_bore_mm": 20.164,
+          "bore_error_mm": 0.0,
+          "gem_volume_mm3": 72.3281
+        },
+        {
+          "us_size": 11.5,
+          "target_bore_mm": 20.977,
+          "measured_bore_mm": 20.977,
+          "bore_error_mm": 0.0,
+          "gem_volume_mm3": 72.3281
+        }
+      ]
+    },
+    {
+      "code": "P",
+      "name": "Multi-material gemstone Snell/Fresnel/TIR optics (Diamond vs Moissanite vs Ruby vs Emerald)",
+      "passed": true,
+      "elapsed_ms": 1563.32,
+      "species_comparison": {
+        "diamond": {
+          "ior": 2.417,
+          "critical_angle_deg": 24.44,
+          "crown_light_return_pct": 97.5,
+          "pavilion_leakage_pct": 1.9
+        },
+        "moissanite": {
+          "ior": 2.6695,
+          "critical_angle_deg": 22.0,
+          "crown_light_return_pct": 93.8,
+          "pavilion_leakage_pct": 5.0
+        },
+        "ruby": {
+          "ior": 1.766,
+          "critical_angle_deg": 34.49,
+          "crown_light_return_pct": 86.2,
+          "pavilion_leakage_pct": 13.8
+        },
+        "emerald": {
+          "ior": 1.5835,
+          "critical_angle_deg": 39.16,
+          "crown_light_return_pct": 73.1,
+          "pavilion_leakage_pct": 26.9
+        }
+      }
+    },
+    {
+      "code": "Q",
+      "name": "Manufacturing profile matrix (6 processes + negative defect-detection proof)",
+      "passed": true,
+      "elapsed_ms": 1005.91,
+      "compliant_on_valid_model": {
+        "formlabs_castable_wax_40_sla": true,
+        "dmls_eos_m100_precious_metal": true,
+        "cnc_5axis_micro_mill": true,
+        "traditional_lost_wax_gold_silver": true,
+        "platinum_high_temp_investment_casting": true,
+        "wax_jetting_and_bench_setting": true
+      },
+      "defective_042mm_prong_rejected": true
+    },
+    {
+      "code": "R",
+      "name": "STEP AP214 / STL / Metal-STL / 3MF / OBJ+MTL / GLB / GLTF independent reload verification",
+      "passed": true,
+      "elapsed_ms": 4975.2,
+      "verified_formats": [
+        "step",
+        "stl",
+        "3mf",
+        "obj_mtl",
+        "glb_gltf",
+        "inspection_png_verified"
+      ]
+    }
+  ]
+}

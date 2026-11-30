@@ -19,6 +19,7 @@ build/
 # Ephemeral runtime project uploads & external CAS blobs
 implementations/*/runtime_data/
 implementations/*/external_cas_blobs/
+_skipped.*
 *.tmp
 *.bak
 .DS_Store

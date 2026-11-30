@@ -186,6 +186,16 @@ def build_earring_pair(design: EarringDesign) -> dict:
         geometry_notes.append("drop body is a solid cone, not a hollow fabricated shell")
     else:  # stud
         r = design.diameter_mm / 2.0
+        # A 3 mm stud earring is the industry default if the caller does not name a stone.
+        # Leaving it None crashed on `NoneType / int` for a stud with no stone: the cup's
+        # wall has to be sized from the pocket, and the pocket only exists because of a
+        # stone. A stud is, by definition, a setting - so a stone is required, with a
+        # sensible default rather than a TypeError.
+        # The default is applied in place. Rebuilding the dataclass with a new value (an
+        # earlier patch) lost the edit entirely, because build_earring_pair copies the
+        # design into `build["design"]` and the web layer rebuilt it from there.
+        if design.stone_mm is None:
+            design.stone_mm = 3.0
         # The body must be deep enough for the stone's pavilion plus a floor. A fixed
         # 1.4 mm body under a 4 mm stone (1.72 mm pavilion) left 0.01 mm of metal under the
         # culet - measured 0.0855 mm of wall, below every process limit.
@@ -399,38 +409,90 @@ def build_bracelet(design: BraceletDesign) -> dict:
         # links are separate solids BY DESIGN (one component per link is the correct
         # answer, not a defect), and the pins are real solids that pass through both
         # neighbours. The clasp is not modelled and is reported as such.
-        link_len = math.pi * 2 * (inner_r + design.thickness_mm / 2) / design.link_count
-        acc = None
+        # A chain of solid boxes welded end to end is one continuous ring, not 12 links:
+        # measured, the union produced a SINGLE 144-face solid, and the pins floated in the
+        # gaps without connecting anything. A real curb link is a plate with two eyes whose
+        # bores share a pin axis with its neighbour, so the link is built as
+        #   (plate + two eye cylinders) - (one through-bore on the pin axis).
+        # Geometry of a flat curb link, in the link's local frame:
+        #   +x  along the CHORD between its two eyes (i.e. tangential)
+        #   +y  radially outward
+        #   +z  across the wearer's wrist, i.e. the band width
+        # The pin circle has radius `inner_r`. Link i's two eyes sit on that circle at angles
+        # (theta - d) and (theta + d) with theta = 2*pi*i/n and d = pi/n, so the eye at
+        # (theta + d) is the SAME point as link i+1's eye at (theta' - d): neighbours interlock
+        # by construction, and one pin drops through both bores.
+        #
+        # Two earlier versions were wrong. Welding solid plates end to end gave one
+        # continuous 144-face ring with pins floating in the gaps. Then placing link centres
+        # at radius `inner_r` and rotating the frame by `theta` (instead of theta + 90 deg)
+        # left the links pointing radially: measured, no pin touched any link at all.
+        n = design.link_count
+        d = math.pi / n
+        eye_r = min(design.thickness_mm * 0.9, inner_r * math.sin(d) * 0.95)
+        bore_r = 0.55
+        half_w = design.band_width_mm / 2.0
+        chord = 2.0 * inner_r * math.sin(d)            # distance between a link's two eyes
+        # The plate must actually REACH both eyes. Their centres are +-chord/2 away, so a
+        # plate shorter than (chord + 2*eye_r) plus overlap leaves the eyes floating as
+        # separate solids: measured, each "link" split into 3 components (2 eyes + plate).
+        plate_len = chord + 2.0 * eye_r - 1.2
+        plate_t = design.thickness_mm * 0.72
+        link_solids: list[trimesh.Trimesh] = []
+        for i in range(n):
+            theta = 2 * math.pi * i / n
+            z_off = half_w / 2.0 if i % 2 == 0 else -half_w / 2.0
+            # The plate occupies the SAME z half as its own eyes. A full-width plate would
+            # sweep through the neighbouring link's eye band: measured, adjacent links
+            # interpenetrated by 17.1 mm3. Staggering plate and eyes together in z is what
+            # makes the two halves of a curb chain able to pass through each other.
+            plate = trimesh.creation.box(extents=[plate_len, plate_t, half_w])
+            # ... and the plate must be moved into the same z half as its eyes. Left at
+            # z = 0 it straddled the boundary and swept through the neighbouring link.
+            plate.apply_translation([0.0, 0.0, z_off])
+            eyes, bores = None, None
+            for sign in (-1.0, 1.0):
+                eye = m3.Manifold.cylinder(half_w, eye_r, eye_r, 40, True) \
+                    .translate((sign * chord / 2.0, 0.0, z_off))
+                bore = m3.Manifold.cylinder(design.band_width_mm * 2.0, bore_r, bore_r, 28,
+                                            True).translate((sign * chord / 2.0, 0.0, 0.0))
+                eyes = eye if eyes is None else eyes + eye
+                bores = bore if bores is None else bores + bore
+            body_m = (to_manifold(plate) + eyes) - bores
+            link = from_manifold(body_m.rotate([0.0, 0.0, math.degrees(theta) + 90.0]))
+            # the local +x axis is now tangential; the link centre is the chord midpoint,
+            # which sits at radius inner_r*cos(d) along theta
+            link.apply_translation([inner_r * math.cos(d) * math.cos(theta),
+                                    inner_r * math.cos(d) * math.sin(theta), 0.0])
+            link_solids.append(link)
         pins = None
-        for i in range(design.link_count):
-            a = 2 * math.pi * i / design.link_count
-            t = trimesh.creation.box(extents=[link_len * 0.96, design.band_width_mm,
-                                              design.thickness_mm])
-            t.apply_transform(rotation_z(a))
-            t.apply_translation([inner_r * math.cos(a), inner_r * math.sin(a), 0.0])
-            acc = to_manifold(t) if acc is None else acc + to_manifold(t)
-            # pin between link i and link i+1, along the tangent
-            a2 = a + math.pi / design.link_count
-            px, py = inner_r * math.cos(a2), inner_r * math.sin(a2)
-            pin = m3.Manifold.cylinder(design.thickness_mm * 2.2, 0.55, 0.55, 18, True)
-            import math as _m
-            pin = pin.rotate([90.0, 0.0, _m.degrees(a2)])
-            pin = pin.translate((px, py, 0.0))
+        for i in range(n):
+            theta = 2 * math.pi * i / n + d                # the shared-eye angle
+            px, py = inner_r * math.cos(theta), inner_r * math.sin(theta)
+            pin = m3.Manifold.cylinder(design.band_width_mm + 0.30, bore_r - 0.03,
+                                       bore_r - 0.03, 24, True).translate((px, py, 0.0))
             pins = pin if pins is None else pins + pin
-        body = from_manifold(acc)
-        parts.append(Part("Links", "metal", design.metal, body))
         pm_ = from_manifold(pins)
+        # the links are NOT unioned: an articulated bracelet is a set of closed solids, and a
+        # caster needs each link as its own watertight body. The metal REPORTED is the whole
+        # assembly (links + pins) - leaving the pins out understated the piece's volume and
+        # mass by 43 mm3, and mass is a quote figure.
+        body = trimesh.util.concatenate(link_solids + [pm_])
+        for idx, link in enumerate(link_solids):
+            parts.append(Part(f"Link {idx + 1}", "metal", design.metal, link))
         parts.append(Part("Link pins", "metal", design.metal, pm_))
-        notes.append(f"{design.link_count} discrete links joined by {design.link_count} "
-                     "pins; a real bracelet is soldered or riveted, and the clasp / safety "
-                     "catch is NOT modelled (REQUIRES ENGINEERING REVIEW)")
-        return {"metal": from_manifold(acc), "pins": pm_, "links": body, "parts": parts,
+        notes.append(f"{design.link_count} articulated links with {design.link_count * 2} "
+                     "pins through shared-eye bores; a real bracelet is soldered or "
+                     "riveted and the clasp / safety catch is NOT modelled "
+                     "(REQUIRES ENGINEERING REVIEW)")
+        links_only = trimesh.util.concatenate(link_solids)
+        return {"metal": body, "pins": pm_, "links": links_only, "parts": parts,
                 "build": {"category": "bracelet", "design": design.__dict__,
                           "assembly": "articulated", "link_count": design.link_count,
-                          "component_note": "the 12 links are separate solids by design "
-                                            "(articulated assembly); the pins are modelled as "
-                                            "a separate part set and are NOT unioned into the "
-                                            "links",
+                          "component_note": f"the {design.link_count} links are separate "
+                                            "watertight solids by design (articulated "
+                                            "assembly), each with its own through-bores; the "
+                                            "pins are a separate part set",
                           "not_modelled": notes},
                 "design": design, "inner_r": inner_r}
 

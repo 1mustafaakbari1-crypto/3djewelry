@@ -1,6 +1,6 @@
 # Release gates (LEVEL 1-5)
 
-Source: `benchmarks/results/results.json` (benchmark run 2026-11-30T09:32:50Z)
+Source: `benchmarks/results/results.json` (benchmark run 2026-11-30T09:48:50Z)
 
 **Highest level passed: 5 / 5**
 
@@ -31,7 +31,7 @@ _Manufacturing claim is honest: every case is assessed against all five process 
 ## LEVEL 4 - PASS
 _Data and traceability: materials/gemstones come from cited sources, exports reopen, and hashes are recorded._
 
-- `exports_reopen` -> **pass** {"formats_checked": ["case_A.3mf", "case_A.glb", "case_A.obj", "case_A_diamond.stl", "case_A_metal.stl", "case_B.3mf", "case_B.glb", "case_B.obj", "case_B_diamond.stl", "case_B_metal.stl", "case_C.3mf", "case_C.glb", "case_C.obj", "case_C_diamond.stl", "case_C_metal.stl", "case_D.3mf", "case_D.glb", "case_D.obj", "case_D_diamond.stl", "case_D_metal.stl", "case_E.3mf", "case_E.glb", "case_E.obj", "...
+- `exports_reopen` -> **pass** {"formats_checked": ["case_A.3mf", "case_A.bin", "case_A.glb", "case_A.gltf", "case_A.obj", "case_A_diamond.stl", "case_A_metal.stl", "case_B.3mf", "case_B.bin", "case_B.glb", "case_B.gltf", "case_B.obj", "case_B_diamond.stl", "case_B_metal.stl", "case_C.3mf", "case_C.bin", "case_C.glb", "case_C.gltf", "case_C.obj", "case_C_diamond.stl", "case_C_metal.stl", "case_D.3mf", "case_D.bin", "case_D.glb"...
 - `geometry_hashes_recorded` -> **pass** {"note": "sha256 per geometry-bearing format; 3MF excluded from byte-equality because OPC timestamps vary"}
 
 ## LEVEL 5 - PASS

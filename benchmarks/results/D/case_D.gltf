@@ -1,0 +1,106 @@
+{
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0,
+    1
+   ]
+  }
+ ],
+ "asset": {
+  "version": "2.0",
+  "generator": "https://github.com/mikedh/trimesh"
+ },
+ "accessors": [
+  {
+   "componentType": 5125,
+   "type": "SCALAR",
+   "bufferView": 0,
+   "count": 4608,
+   "max": [
+    767
+   ],
+   "min": [
+    0
+   ]
+  },
+  {
+   "componentType": 5126,
+   "type": "VEC3",
+   "byteOffset": 0,
+   "bufferView": 1,
+   "count": 768,
+   "max": [
+    10.650071144104004,
+    10.650071144104004,
+    2.75
+   ],
+   "min": [
+    -10.650071144104004,
+    -10.650071144104004,
+    -2.75
+   ]
+  }
+ ],
+ "meshes": [
+  {
+   "name": "metal",
+   "extras": {},
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 1
+     },
+     "indices": 0,
+     "mode": 4,
+     "material": 0
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     0.9450980392156862,
+     0.7764705882352941,
+     0.37254901960784315,
+     1.0
+    ],
+    "roughnessFactor": 0.07,
+    "metallicFactor": 1.0
+   },
+   "name": "gold_18k_yellow",
+   "doubleSided": false
+  }
+ ],
+ "nodes": [
+  {
+   "name": "metal",
+   "mesh": 0
+  },
+  {
+   "name": "gem_diamond"
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 27648,
+   "uri": "case_D.bin"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 18432
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 18432,
+   "byteLength": 9216
+  }
+ ],
+ "extensionsUsed": []
+}

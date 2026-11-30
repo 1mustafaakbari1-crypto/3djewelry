@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-11-30T09:32:50Z",
+ "generated_at_utc": "2026-11-30T09:48:50Z",
  "environment": {
   "python": "3.11.2",
   "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
@@ -15,7 +15,7 @@
     "band_width_mm": 6.0,
     "band_thickness_mm": 2.0
    },
-   "build_seconds": 0.02,
+   "build_seconds": 0.019,
    "triangles": 1536,
    "vertices": 768,
    "volume_mm3": 727.468,
@@ -123,6 +123,14 @@
       28632
      ],
      [
+      "case_A.gltf",
+      1419
+     ],
+     [
+      "case_A.bin",
+      27648
+     ],
+     [
       "case_A_metal.stl",
       76884
      ],
@@ -132,7 +140,7 @@
      ],
      [
       "case_A.3mf",
-      16324
+      16325
      ],
      [
       "case_A.obj",
@@ -141,13 +149,15 @@
     ],
     "sha256": {
      "case_A.glb": "9b050641dc0a8e8d78f198867afceb8e702ba8fecb72f155d8740d6d4cf32d88",
+     "case_A.gltf": "1c8f175869a9b95312562ebb778d20809f19ce1cb2ecf294bd9a0f40daa383f3",
+     "case_A.bin": "2cec8f61a67e0c0b8e5183b78d165494557f647f742551003fab8d598754a624",
      "case_A_metal.stl": "de0217801b9290114bd743774346024b2f6016dd921a1c427d4ebed91968663f",
      "case_A_diamond.stl": "4fea5e6a3ec5f5474a26d858bc77b6d7bd3ab864ea02d988683fdc648602b248",
      "case_A.obj": "9975535fc148fc0395197c63a82eb27f93d26c6ea52d6258c586d83b0ec76f6b"
     }
    },
    "status": "ok",
-   "wall_seconds": 0.611
+   "wall_seconds": 0.589
   },
   {
    "id": "B",
@@ -157,7 +167,7 @@
     "stone_ct": 1.0,
     "prong_count": 4
    },
-   "build_seconds": 0.075,
+   "build_seconds": 0.072,
    "triangles": 4456,
    "vertices": 2228,
    "volume_mm3": 761.663,
@@ -335,6 +345,14 @@
       89028
      ],
      [
+      "case_B.gltf",
+      2837
+     ],
+     [
+      "case_B.bin",
+      87072
+     ],
+     [
       "case_B_metal.stl",
       222884
      ],
@@ -344,7 +362,7 @@
      ],
      [
       "case_B.3mf",
-      59356
+      59355
      ],
      [
       "case_B.obj",
@@ -353,13 +371,15 @@
     ],
     "sha256": {
      "case_B.glb": "ee3387e565603d9a49992794b56f11661f0ea194d35f46c027dfa27f25113273",
+     "case_B.gltf": "e2167fea1dccbea4251dfff9e996925063a9fca6947c80cfd9e6f0cf8769dec1",
+     "case_B.bin": "74225b1a1f83ad038c4bcc8d6a5664c3b01f598af4be3bddb8dc0033c5d6403b",
      "case_B_metal.stl": "eea75ea92af11e983dd444596dfcefd513a176b1e00dd2fd37758743a1c9a81c",
      "case_B_diamond.stl": "4be885773f55ca05b798bb27e0aa6a8facc9c4f2a81efa9b218bfa1e4ec85c70",
      "case_B.obj": "3cfde7def57540e802fedf91bb59528c3268398a6b620c2a2a24094ca30524d2"
     }
    },
    "status": "ok",
-   "wall_seconds": 1.304
+   "wall_seconds": 1.387
   },
   {
    "id": "C",
@@ -368,7 +388,7 @@
    "ground_truth": {
     "stone_count": 3
    },
-   "build_seconds": 0.033,
+   "build_seconds": 0.032,
    "triangles": 1880,
    "vertices": 940,
    "volume_mm3": 738.684,
@@ -520,6 +540,14 @@
       51776
      ],
      [
+      "case_C.gltf",
+      2834
+     ],
+     [
+      "case_C.bin",
+      49824
+     ],
+     [
       "case_C_metal.stl",
       94084
      ],
@@ -529,7 +557,7 @@
      ],
      [
       "case_C.3mf",
-      28858
+      28854
      ],
      [
       "case_C.obj",
@@ -538,13 +566,15 @@
     ],
     "sha256": {
      "case_C.glb": "48b16ac164938aebae2c12b15f6634e32ce47e6f3e1380fba1239d7c22d6eb05",
+     "case_C.gltf": "521f57a327ae83a66096fff6578626a3a099b3589ef0734ce42c1a9b61f14514",
+     "case_C.bin": "3fa3e315e39c5a33dd0d27dd752d9fd512d2cdebe91c93989dda9998f318baaf",
      "case_C_metal.stl": "402e4e49d2ac5680c244648572eac9eb9018d51da092fd41e6689161003664aa",
      "case_C_diamond.stl": "90397bf97ea76a986a8079d0e4e24e969dfefc7160eda3ae147ecbaece3c7354",
      "case_C.obj": "fe1d68377c4c56a201636f3de7dae8f66839e30708288e023cc66d9985ece8d3"
     }
    },
    "status": "ok",
-   "wall_seconds": 0.699
+   "wall_seconds": 0.745
   },
   {
    "id": "D",
@@ -553,7 +583,7 @@
    "ground_truth": {
     "profile": "knife_edge"
    },
-   "build_seconds": 0.021,
+   "build_seconds": 0.022,
    "triangles": 1536,
    "vertices": 768,
    "volume_mm3": 666.846,
@@ -661,6 +691,14 @@
       28632
      ],
      [
+      "case_D.gltf",
+      1421
+     ],
+     [
+      "case_D.bin",
+      27648
+     ],
+     [
       "case_D_metal.stl",
       76884
      ],
@@ -670,7 +708,7 @@
      ],
      [
       "case_D.3mf",
-      16329
+      16334
      ],
      [
       "case_D.obj",
@@ -679,13 +717,15 @@
     ],
     "sha256": {
      "case_D.glb": "4c88a899e59b5d8e572e8739388a1f0ae854d3708bdcdc37b8fd5b766cb45873",
+     "case_D.gltf": "b478be4cd9da9ca395e317f55e47a049195fc57074957528a02fe38788170a16",
+     "case_D.bin": "530da8a77a61d0d8bdd1ae070fb776ac7112d2a03bd625e63a81c98ff79923a2",
      "case_D_metal.stl": "9d2e419b6fb2a899502c019b12c28511a4bd56bec89628937dc4831ea11e370d",
      "case_D_diamond.stl": "4fea5e6a3ec5f5474a26d858bc77b6d7bd3ab864ea02d988683fdc648602b248",
      "case_D.obj": "f5bc60e98346ba277ccf9364ed46fc444956bdc9b10a76ec98b036e816199542"
     }
    },
    "status": "ok",
-   "wall_seconds": 0.551
+   "wall_seconds": 0.628
   },
   {
    "id": "E",
@@ -694,7 +734,7 @@
    "ground_truth": {
     "head": "halo"
    },
-   "build_seconds": 0.128,
+   "build_seconds": 0.102,
    "triangles": 4768,
    "vertices": 2384,
    "volume_mm3": 768.949,
@@ -916,6 +956,14 @@
       94644
      ],
      [
+      "case_E.gltf",
+      2837
+     ],
+     [
+      "case_E.bin",
+      92688
+     ],
+     [
       "case_E_metal.stl",
       238484
      ],
@@ -925,7 +973,7 @@
      ],
      [
       "case_E.3mf",
-      65647
+      65643
      ],
      [
       "case_E.obj",
@@ -934,13 +982,15 @@
     ],
     "sha256": {
      "case_E.glb": "9114c91545b4471cb1343d0033dd4e6d2e5779facf5393e658ec524b8f24ab61",
+     "case_E.gltf": "c7a015cdad7e0c0301b4f14b63e9e0ac1a5fa69667dd24db69fa3c24e3323291",
+     "case_E.bin": "006be4d9a7f6f1f8dcdf91fcada2d32debcde31f0395bc90f524e2f728fb0a9d",
      "case_E_metal.stl": "977734864a3cbe3ef5d577f887e7f4e127edefdf0d09ca72b14167818e2c3d8f",
      "case_E_diamond.stl": "4be885773f55ca05b798bb27e0aa6a8facc9c4f2a81efa9b218bfa1e4ec85c70",
      "case_E.obj": "4a5029c20c5b9cf66ac25c6751260ec2696dba3636ac86693216e26bd6095b29"
     }
    },
    "status": "ok",
-   "wall_seconds": 1.403
+   "wall_seconds": 1.424
   },
   {
    "id": "F",
@@ -949,7 +999,7 @@
    "ground_truth": {
     "pave_stones": 12
    },
-   "build_seconds": 0.096,
+   "build_seconds": 0.101,
    "triangles": 5112,
    "vertices": 2556,
    "volume_mm3": 758.012,
@@ -1193,6 +1243,14 @@
       117856
      ],
      [
+      "case_F.gltf",
+      2865
+     ],
+     [
+      "case_F.bin",
+      115872
+     ],
+     [
       "case_F_metal.stl",
       255684
      ],
@@ -1202,7 +1260,7 @@
      ],
      [
       "case_F.3mf",
-      82782
+      82786
      ],
      [
       "case_F.obj",
@@ -1211,13 +1269,15 @@
     ],
     "sha256": {
      "case_F.glb": "7108eeca368fc2bf58077032d116e65342d9331ec6e04663107bef7c7ace7fc5",
+     "case_F.gltf": "6e66160521e508404c416b6df70bafdbae75bab4fbd3c20b696c71bd6181f798",
+     "case_F.bin": "4c0a85ab854040ca3b49e3a87ce02a2fdfd0d0df00f3ed0e92468650314305c5",
      "case_F_metal.stl": "f516030889127ce03c27a582cc5e445573a941bac673edf33d7fc047166fc38f",
      "case_F_diamond.stl": "a42aa96be11d7e8a2b375fd1a2495aaa5aa2c7a1a3d056739019f6b066fd1c81",
      "case_F.obj": "95ac6b9e3211f0075f959eb33a65e3f4168c95879899ec61622ba916a4dad045"
     }
    },
    "status": "ok",
-   "wall_seconds": 1.612
+   "wall_seconds": 1.697
   },
   {
    "id": "G",
@@ -1226,7 +1286,7 @@
    "ground_truth": {
     "stones": 18
    },
-   "build_seconds": 0.053,
+   "build_seconds": 0.055,
    "triangles": 2596,
    "vertices": 1298,
    "volume_mm3": 719.507,
@@ -1433,6 +1493,14 @@
       74192
      ],
      [
+      "case_G.gltf",
+      2858
+     ],
+     [
+      "case_G.bin",
+      72216
+     ],
+     [
       "case_G_metal.stl",
       129884
      ],
@@ -1442,7 +1510,7 @@
      ],
      [
       "case_G.3mf",
-      48448
+      48438
      ],
      [
       "case_G.obj",
@@ -1451,13 +1519,15 @@
     ],
     "sha256": {
      "case_G.glb": "20063fff861e3ad1ccb51ff345da98a1028d73c32a9a3851b6121896b050dd3e",
+     "case_G.gltf": "d5f8e2a0c9725f5e574c4258ac44f7e2b28d61fda6979b626fdbb71f467a1944",
+     "case_G.bin": "fba05a8959252870a001b09c78ec10ec0d120336c78d32a908ec75b77caebbb7",
      "case_G_metal.stl": "5b7f054b30001c437244aef8831ad8b874c20cfd4d4d8b7ed08253299b81012d",
      "case_G_diamond.stl": "5e11b3781b4efc5679dd3f90d08e45f5c961aa7317455b31bc25c6a975963330",
      "case_G.obj": "9bf2714221b8e8d2603bb171abc289f474d9203eeecc13ad6ed59a1c2a8da7bc"
     }
    },
    "status": "ok",
-   "wall_seconds": 0.938
+   "wall_seconds": 0.952
   },
   {
    "id": "H",
@@ -1466,7 +1536,7 @@
    "ground_truth": {
     "band_width_mm": 12.0
    },
-   "build_seconds": 0.017,
+   "build_seconds": 0.016,
    "triangles": 1536,
    "vertices": 768,
    "volume_mm3": 1950.218,
@@ -1574,6 +1644,14 @@
       28628
      ],
      [
+      "case_H.gltf",
+      1415
+     ],
+     [
+      "case_H.bin",
+      27648
+     ],
+     [
       "case_H_metal.stl",
       76884
      ],
@@ -1583,7 +1661,7 @@
      ],
      [
       "case_H.3mf",
-      16407
+      16406
      ],
      [
       "case_H.obj",
@@ -1592,6 +1670,8 @@
     ],
     "sha256": {
      "case_H.glb": "00185171bad31833d488da9126cfd27bf35ffbed89e81ad00b5832e0498e1279",
+     "case_H.gltf": "17c76e83460708bed0166df12c5dd58b08ebfab5e238f7bbfa5037c8f4a5b78b",
+     "case_H.bin": "704f4ea88e57687da57e432a72d87d23b7f77083ee8a3067c522aa8b6da1c4f4",
      "case_H_metal.stl": "5c5605db1ea3a23f8c60c8ff4fa072f8edb9215750cc021e4782f48b3433bebd",
      "case_H_diamond.stl": "4fea5e6a3ec5f5474a26d858bc77b6d7bd3ab864ea02d988683fdc648602b248",
      "case_H.obj": "ecd5b24c32ed919f702df8c58d562b5af4402335a083963912eb2440a29edbf4"
@@ -1653,7 +1733,7 @@
     }
    },
    "status": "ok",
-   "wall_seconds": 0.243
+   "wall_seconds": 0.242
   },
   {
    "id": "J",
@@ -1662,7 +1742,7 @@
    "ground_truth": {
     "head": "bezel"
    },
-   "build_seconds": 0.033,
+   "build_seconds": 0.032,
    "triangles": 2980,
    "vertices": 1482,
    "volume_mm3": 786.629,
@@ -1781,6 +1861,14 @@
       62364
      ],
      [
+      "case_J.gltf",
+      2836
+     ],
+     [
+      "case_J.bin",
+      60408
+     ],
+     [
       "case_J_metal.stl",
       149084
      ],
@@ -1790,7 +1878,7 @@
      ],
      [
       "case_J.3mf",
-      35330
+      35325
      ],
      [
       "case_J.obj",
@@ -1799,13 +1887,15 @@
     ],
     "sha256": {
      "case_J.glb": "5bb7ef715d47c799349964d4b2cba72806c85cffab8d7c901d14cae9abfcb832",
+     "case_J.gltf": "d0d24fdaf635cb3c4306cbda35d503cb24c0d528dd3d5b905ac98ac5e90b7d7f",
+     "case_J.bin": "a102b17bb4a517be33519af1077a75036d29646c11e6de094db1bee28a89ac3c",
      "case_J_metal.stl": "675246cc3ae3684a73b8cd1ebac70d2691777b5f8d9e3601d191a9ed64365cc5",
      "case_J_diamond.stl": "4be885773f55ca05b798bb27e0aa6a8facc9c4f2a81efa9b218bfa1e4ec85c70",
      "case_J.obj": "f43d2a4e1d65e4407171a420c33ff6ae8c3996bcf2c67f6b89f9b93d1c923b95"
     }
    },
    "status": "ok",
-   "wall_seconds": 0.919
+   "wall_seconds": 0.867
   },
   {
    "id": "K",
@@ -1814,7 +1904,7 @@
    "ground_truth": {
     "links": 12
    },
-   "build_seconds": 0.064,
+   "build_seconds": 0.08,
    "triangles": 28272,
    "vertices": 14114,
    "volume_mm3": 171.839,
@@ -1900,12 +1990,20 @@
       509624
      ],
      [
+      "case_K.gltf",
+      1412
+     ],
+     [
+      "case_K.bin",
+      508632
+     ],
+     [
       "case_K_metal.stl",
       1413684
      ],
      [
       "case_K.3mf",
-      392731
+      392726
      ],
      [
       "case_K.obj",
@@ -1914,12 +2012,14 @@
     ],
     "sha256": {
      "case_K.glb": "b125a361a621dd0611b20d20a500bd9dee06841a55a033d8341e96da346c18de",
+     "case_K.gltf": "4a9751b1494a7cf3ffad7746fd89ecf343cbd221723c2b52e0965f1c51485d57",
+     "case_K.bin": "1478cedece25c1c2e56aa481e0063cf8f49434e10917973089a4233771d43015",
      "case_K_metal.stl": "7ebb420287c887db5aced609128f5a78d64326c12faadc1a67c85483566743eb",
      "case_K.obj": "f565689a387d066c2ce03fc18be8715647c6ca94c96cb8c834b89d7661e4d41c"
     }
    },
    "status": "ok",
-   "wall_seconds": 2.741
+   "wall_seconds": 2.645
   },
   {
    "id": "L",
@@ -1929,54 +2029,175 @@
     "links": 12,
     "assembly": "articulated"
    },
-   "build_seconds": 0.006,
-   "triangles": 144,
-   "vertices": 96,
-   "volume_mm3": 1650.799,
-   "surface_area_mm2": 2537.33,
+   "build_seconds": 0.038,
+   "triangles": 7656,
+   "vertices": 3828,
+   "volume_mm3": 1031.11,
+   "surface_area_mm2": 2431.52,
    "bbox_mm": [
-    75.633,
-    75.633,
-    2.2
+    61.916,
+    61.916,
+    4.3
    ],
    "watertight": true,
    "winding_consistent": true,
-   "components": 12,
-   "euler_number": 24,
+   "components": 24,
+   "euler_number": 0,
    "validation_status": "info",
    "validation_failures": [],
-   "min_wall_mm": 2.1999,
+   "min_wall_mm": 1.031,
    "wall_measured": true,
    "mass": {
     "components": [
      {
-      "name": "Links",
+      "name": "Link 1",
       "role": "metal",
       "material": "gold_18k_rose",
-      "volume_mm3": 1650.7992,
+      "volume_mm3": 82.3146,
       "density_g_cm3": 15.2,
       "density_source": "18K rose/crown gold alloy family; density ~15.2 g/cm3, optical colour is an artistic approximation",
       "density_flag": "typical",
-      "mass_g": 25.09215,
+      "mass_g": 1.25118,
+      "carat": null
+     },
+     {
+      "name": "Link 2",
+      "role": "metal",
+      "material": "gold_18k_rose",
+      "volume_mm3": 82.3146,
+      "density_g_cm3": 15.2,
+      "density_source": "18K rose/crown gold alloy family; density ~15.2 g/cm3, optical colour is an artistic approximation",
+      "density_flag": "typical",
+      "mass_g": 1.25118,
+      "carat": null
+     },
+     {
+      "name": "Link 3",
+      "role": "metal",
+      "material": "gold_18k_rose",
+      "volume_mm3": 82.3146,
+      "density_g_cm3": 15.2,
+      "density_source": "18K rose/crown gold alloy family; density ~15.2 g/cm3, optical colour is an artistic approximation",
+      "density_flag": "typical",
+      "mass_g": 1.25118,
+      "carat": null
+     },
+     {
+      "name": "Link 4",
+      "role": "metal",
+      "material": "gold_18k_rose",
+      "volume_mm3": 82.3146,
+      "density_g_cm3": 15.2,
+      "density_source": "18K rose/crown gold alloy family; density ~15.2 g/cm3, optical colour is an artistic approximation",
+      "density_flag": "typical",
+      "mass_g": 1.25118,
+      "carat": null
+     },
+     {
+      "name": "Link 5",
+      "role": "metal",
+      "material": "gold_18k_rose",
+      "volume_mm3": 82.3146,
+      "density_g_cm3": 15.2,
+      "density_source": "18K rose/crown gold alloy family; density ~15.2 g/cm3, optical colour is an artistic approximation",
+      "density_flag": "typical",
+      "mass_g": 1.25118,
+      "carat": null
+     },
+     {
+      "name": "Link 6",
+      "role": "metal",
+      "material": "gold_18k_rose",
+      "volume_mm3": 82.3146,
+      "density_g_cm3": 15.2,
+      "density_source": "18K rose/crown gold alloy family; density ~15.2 g/cm3, optical colour is an artistic approximation",
+      "density_flag": "typical",
+      "mass_g": 1.25118,
+      "carat": null
+     },
+     {
+      "name": "Link 7",
+      "role": "metal",
+      "material": "gold_18k_rose",
+      "volume_mm3": 82.3146,
+      "density_g_cm3": 15.2,
+      "density_source": "18K rose/crown gold alloy family; density ~15.2 g/cm3, optical colour is an artistic approximation",
+      "density_flag": "typical",
+      "mass_g": 1.25118,
+      "carat": null
+     },
+     {
+      "name": "Link 8",
+      "role": "metal",
+      "material": "gold_18k_rose",
+      "volume_mm3": 82.3146,
+      "density_g_cm3": 15.2,
+      "density_source": "18K rose/crown gold alloy family; density ~15.2 g/cm3, optical colour is an artistic approximation",
+      "density_flag": "typical",
+      "mass_g": 1.25118,
+      "carat": null
+     },
+     {
+      "name": "Link 9",
+      "role": "metal",
+      "material": "gold_18k_rose",
+      "volume_mm3": 82.3146,
+      "density_g_cm3": 15.2,
+      "density_source": "18K rose/crown gold alloy family; density ~15.2 g/cm3, optical colour is an artistic approximation",
+      "density_flag": "typical",
+      "mass_g": 1.25118,
+      "carat": null
+     },
+     {
+      "name": "Link 10",
+      "role": "metal",
+      "material": "gold_18k_rose",
+      "volume_mm3": 82.3146,
+      "density_g_cm3": 15.2,
+      "density_source": "18K rose/crown gold alloy family; density ~15.2 g/cm3, optical colour is an artistic approximation",
+      "density_flag": "typical",
+      "mass_g": 1.25118,
+      "carat": null
+     },
+     {
+      "name": "Link 11",
+      "role": "metal",
+      "material": "gold_18k_rose",
+      "volume_mm3": 82.3146,
+      "density_g_cm3": 15.2,
+      "density_source": "18K rose/crown gold alloy family; density ~15.2 g/cm3, optical colour is an artistic approximation",
+      "density_flag": "typical",
+      "mass_g": 1.25118,
+      "carat": null
+     },
+     {
+      "name": "Link 12",
+      "role": "metal",
+      "material": "gold_18k_rose",
+      "volume_mm3": 82.3146,
+      "density_g_cm3": 15.2,
+      "density_source": "18K rose/crown gold alloy family; density ~15.2 g/cm3, optical colour is an artistic approximation",
+      "density_flag": "typical",
+      "mass_g": 1.25118,
       "carat": null
      },
      {
       "name": "Link pins",
       "role": "metal",
       "material": "gold_18k_rose",
-      "volume_mm3": 54.0812,
+      "volume_mm3": 43.3345,
       "density_g_cm3": 15.2,
       "density_source": "18K rose/crown gold alloy family; density ~15.2 g/cm3, optical colour is an artistic approximation",
       "density_flag": "typical",
-      "mass_g": 0.82203,
+      "mass_g": 0.65868,
       "carat": null
      }
     ],
-    "metal_mass_g": 25.9142,
+    "metal_mass_g": 15.6728,
     "stone_mass_g": 0,
     "stone_carat_total": 0,
-    "total_mass_g": 25.9142,
-    "total_mass_dwt": 16.6632,
+    "total_mass_g": 15.6728,
+    "total_mass_dwt": 10.0779,
     "method": "sum of measured component volumes x sourced density",
     "caveat": "density values are alloy-family typical values, not a measurement of the customer's specific alloy; a melt-specific density would change the mass."
    },
@@ -2012,29 +2233,39 @@
     "files": [
      [
       "case_L.glb",
-      3848
+      138796
+     ],
+     [
+      "case_L.gltf",
+      1409
+     ],
+     [
+      "case_L.bin",
+      137808
      ],
      [
       "case_L_metal.stl",
-      7284
+      382884
      ],
      [
       "case_L.3mf",
-      2592
+      83315
      ],
      [
       "case_L.obj",
-      5269
+      267534
      ]
     ],
     "sha256": {
-     "case_L.glb": "9ea3f48206b19fa99c00b4e74d213c3eed3358ca9f1fbb58f7646df1e40639b0",
-     "case_L_metal.stl": "abbeb8127f1bdcaefba36025038c59abcc2d139a80a5cefc75acf9c7eb6bcf1c",
-     "case_L.obj": "a6cc823743725af6fdfc795397ecebc200216731ce27037372b0a31c68aa4081"
+     "case_L.glb": "12f2d5de1f53a0f6e5e79b057db15a06912cc78962d6919ca126cf57692ccc9a",
+     "case_L.gltf": "f161f4286e565303ece95c1e1d0cb284b4218f35865c6ee91d3f140a4c17aaa1",
+     "case_L.bin": "0d0acf33c2c8f7e03186c22bd237f3df884e9c7057e18c0017c3644e0384656f",
+     "case_L_metal.stl": "a013bba5b555b5d3a54fca8895dbc0eb481f41b9f057c6019acd50ddee0f785f",
+     "case_L.obj": "46da59e6de0d404a32258a2fee7e41c19f1704ceb63139423c7eecddea8da50b"
     }
    },
    "status": "ok",
-   "wall_seconds": 0.227
+   "wall_seconds": 2.238
   },
   {
    "id": "M",
@@ -2043,7 +2274,7 @@
    "ground_truth": {
     "diameter_mm": 20.0
    },
-   "build_seconds": 0.023,
+   "build_seconds": 0.019,
    "triangles": 7102,
    "vertices": 3553,
    "volume_mm3": 114.321,
@@ -2140,12 +2371,20 @@
       128800
      ],
      [
+      "case_M.gltf",
+      1360
+     ],
+     [
+      "case_M.bin",
+      127860
+     ],
+     [
       "case_M_metal.stl",
       355184
      ],
      [
       "case_M.3mf",
-      83278
+      83279
      ],
      [
       "case_M.obj",
@@ -2154,12 +2393,14 @@
     ],
     "sha256": {
      "case_M.glb": "a4e014caf3cc976536be74d5761399ba5d8fe13677b2e66af59701ed12bd6156",
+     "case_M.gltf": "839a365e425fc0aa47d073f894dd20b4b99a1f2d8b2d40e1dfe7ea253598b362",
+     "case_M.bin": "a18e56d2a1444b7be96c5347f452f6e0c6e0854b6c304aabadf9bc4399a90e3f",
      "case_M_metal.stl": "8667ee4d59f841282613f77f71b1f768ab3cc88ca4fdfe2d4688d0d3f4acd874",
      "case_M.obj": "4d53b6874f5aa250c0904e6b8843b8bebaa0ee6463f2a825e8e23d961a2b3c76"
     }
    },
    "status": "ok",
-   "wall_seconds": 0.728
+   "wall_seconds": 0.733
   },
   {
    "id": "N",
@@ -2168,7 +2409,7 @@
    "ground_truth": {
     "components": "band+head+prongs+stones"
    },
-   "build_seconds": 0.099,
+   "build_seconds": 0.103,
    "triangles": 5100,
    "vertices": 2550,
    "volume_mm3": 762.852,
@@ -2412,6 +2653,14 @@
       111976
      ],
      [
+      "case_N.gltf",
+      2865
+     ],
+     [
+      "case_N.bin",
+      109992
+     ],
+     [
       "case_N_metal.stl",
       255084
      ],
@@ -2430,13 +2679,15 @@
     ],
     "sha256": {
      "case_N.glb": "1053357eaab6f054c22efbbfdd37a24d0f6fdd58f49c5f2edbc9bd52ff8c3566",
+     "case_N.gltf": "712b70635331494f2fdc268f766dfb704e0012e4adbdb1e592a6163c6207e686",
+     "case_N.bin": "0e8368e8abd703a53a82e6d0b4b7f9d2d4816d7f112b439c1194749e6895405c",
      "case_N_metal.stl": "eaed157c3706453f5710af3f29e30081b8e9d9186df9d95e8b8b92455bb57d73",
      "case_N_diamond.stl": "b4710766e28ce14ad528f94885a5fb229ebe60ecb579b1a1961bbcb84a61f502",
      "case_N.obj": "ea9b865400af8c670827070cdb373c7c18d54dd4ee4749dfe32365b4e0e3282d"
     }
    },
    "status": "ok",
-   "wall_seconds": 1.63
+   "wall_seconds": 1.554
   },
   {
    "id": "O",
@@ -2445,7 +2696,7 @@
    "ground_truth": {
     "metals": 1
    },
-   "build_seconds": 0.075,
+   "build_seconds": 0.074,
    "triangles": 4456,
    "vertices": 2228,
    "volume_mm3": 761.663,
@@ -2623,6 +2874,14 @@
       89028
      ],
      [
+      "case_O.gltf",
+      2837
+     ],
+     [
+      "case_O.bin",
+      87072
+     ],
+     [
       "case_O_metal.stl",
       222884
      ],
@@ -2632,7 +2891,7 @@
      ],
      [
       "case_O.3mf",
-      59355
+      59351
      ],
      [
       "case_O.obj",
@@ -2641,13 +2900,15 @@
     ],
     "sha256": {
      "case_O.glb": "ee3387e565603d9a49992794b56f11661f0ea194d35f46c027dfa27f25113273",
+     "case_O.gltf": "a92dcf368febc418e5b9200d6c5f49b80b3f1e3c0d9c08f55f46c9a4fdfbcc9a",
+     "case_O.bin": "74225b1a1f83ad038c4bcc8d6a5664c3b01f598af4be3bddb8dc0033c5d6403b",
      "case_O_metal.stl": "eea75ea92af11e983dd444596dfcefd513a176b1e00dd2fd37758743a1c9a81c",
      "case_O_diamond.stl": "4be885773f55ca05b798bb27e0aa6a8facc9c4f2a81efa9b218bfa1e4ec85c70",
      "case_O.obj": "3cfde7def57540e802fedf91bb59528c3268398a6b620c2a2a24094ca30524d2"
     }
    },
    "status": "ok",
-   "wall_seconds": 1.438
+   "wall_seconds": 1.314
   },
   {
    "id": "P",
@@ -2656,7 +2917,7 @@
    "ground_truth": {
     "stone_mm": 4.0
    },
-   "build_seconds": 0.01,
+   "build_seconds": 0.009,
    "triangles": 732,
    "vertices": 368,
    "volume_mm3": 761.454,
@@ -2764,6 +3025,14 @@
       24204
      ],
      [
+      "case_P.gltf",
+      2764
+     ],
+     [
+      "case_P.bin",
+      22320
+     ],
+     [
       "case_P_metal.stl",
       36684
      ],
@@ -2773,7 +3042,7 @@
      ],
      [
       "case_P.3mf",
-      13055
+      13054
      ],
      [
       "case_P.obj",
@@ -2782,13 +3051,15 @@
     ],
     "sha256": {
      "case_P.glb": "493b29050f0e56c5d92b3fe0220a772c5206a51fddecf4a8fe7974e5868b1477",
+     "case_P.gltf": "c169a1d4c935992f2a40b8e2b59edac137b529f20063c2e90bf117d590ac647e",
+     "case_P.bin": "ed4c43ceeafa0610ccf58baad8f0f593252c89c917af56b21303dabc4404f837",
      "case_P_metal.stl": "184cc19421e921c3f666990005df8981ae0224f38bf4ba08be176b79511bfcd5",
      "case_P_diamond.stl": "181f771830ec62234012b0a4fee2e0c9332c9833d653c3abe993460e6482ae5b",
      "case_P.obj": "33cdaa5889186260e1aa2de9d130964d178cd18efccb75bcd0144bad71435494"
     }
    },
    "status": "ok",
-   "wall_seconds": 0.331
+   "wall_seconds": 0.295
   },
   {
    "id": "R2",
@@ -2797,7 +3068,7 @@
    "ground_truth": {
     "links": 12
    },
-   "build_seconds": 0.088,
+   "build_seconds": 0.072,
    "triangles": 27548,
    "vertices": 13752,
    "volume_mm3": 102.247,
@@ -2883,12 +3154,20 @@
       496596
      ],
      [
+      "case_R2.gltf",
+      1417
+     ],
+     [
+      "case_R2.bin",
+      495600
+     ],
+     [
       "case_R2_metal.stl",
       1377484
      ],
      [
       "case_R2.3mf",
-      392913
+      392897
      ],
      [
       "case_R2.obj",
@@ -2897,12 +3176,14 @@
     ],
     "sha256": {
      "case_R2.glb": "eb772ba02c6e2a18855e984d61da256204c4053880d619f9ce61ab19b5d867d4",
+     "case_R2.gltf": "21a5032ad03f6cf61ace360e75622825fe52c6fd7ac9d1d178791e157b7fa829",
+     "case_R2.bin": "52505b46b4fb5407ee1d782ad3a1b5faf031460649011c69ec56fe11e21a6d9c",
      "case_R2_metal.stl": "081a2d8349ed5e6812ccb898ab14856781f75cbf76fd397f5b33adad016b4278",
      "case_R2.obj": "858ccf51856a50b08c20a223d8fb942024c53ef804055467df9fa97437bb264f"
     }
    },
    "status": "ok",
-   "wall_seconds": 2.493
+   "wall_seconds": 2.345
   },
   {
    "id": "S",
@@ -2911,7 +3192,7 @@
    "ground_truth": {
     "style": "cuff"
    },
-   "build_seconds": 0.007,
+   "build_seconds": 0.008,
    "triangles": 1036,
    "vertices": 520,
    "volume_mm3": 859.705,
@@ -2986,12 +3267,20 @@
       19624
      ],
      [
+      "case_S.gltf",
+      1371
+     ],
+     [
+      "case_S.bin",
+      18672
+     ],
+     [
       "case_S_metal.stl",
       51884
      ],
      [
       "case_S.3mf",
-      12210
+      12213
      ],
      [
       "case_S.obj",
@@ -3000,12 +3289,14 @@
     ],
     "sha256": {
      "case_S.glb": "cbb86868a96b5443ceb9ce1b4748c5bffed87e061c935387207f73fe0e441604",
+     "case_S.gltf": "c97adda20c04b05689f0d8b7b52bdd8a1b9e85280eb89c845b73c511c7c72dde",
+     "case_S.bin": "a59ffaa4bf8ba9d82ac2efd34bdb7e5fa48f35b45b7f1e68b3cae0532c478668",
      "case_S_metal.stl": "00cb48e33fe62c018bffc5f3fd510ba1e22356da03804e84d5bb35ee5fb6285b",
      "case_S.obj": "c5a5d8fa5caacd05e7005e1e134be3c70d30f08417ae06d234ab5d28842c4dc6"
     }
    },
    "status": "ok",
-   "wall_seconds": 0.439
+   "wall_seconds": 0.41
   },
   {
    "id": "T",
@@ -3177,6 +3468,14 @@
       67864
      ],
      [
+      "case_T.gltf",
+      2890
+     ],
+     [
+      "case_T.bin",
+      65856
+     ],
+     [
       "case_T_metal.stl",
       116884
      ],
@@ -3186,7 +3485,7 @@
      ],
      [
       "case_T.3mf",
-      39525
+      39523
      ],
      [
       "case_T.obj",
@@ -3195,13 +3494,15 @@
     ],
     "sha256": {
      "case_T.glb": "12f1d5f222cc5b250f20af759971edec1bfa2227387bafbd34da5514fbbe8bdc",
+     "case_T.gltf": "0e8046d98dadc3c0b77cc9cbb83eae2a946a7d57a3c21d356baa83deaa6d8213",
+     "case_T.bin": "ff53d0c1354251b7f95e09815531cd8f4beefae087c39da340dfc07c9f7e412c",
      "case_T_metal.stl": "1144e5d7c197f99329c115708cefc4d77531ae14550daa402eb044240c487de0",
      "case_T_diamond.stl": "42134ca7ba5f71607c0ea96f4fa606a3dbb1ef49d6a307ff8ef170df2d3be00e",
      "case_T.obj": "abb7e141bc4141520d61d8885c5f2dd9556103f03c56ea2f492d2da884962f30"
     }
    },
    "status": "ok",
-   "wall_seconds": 0.586
+   "wall_seconds": 0.594
   }
  ],
  "size_ladder": {
@@ -3218,7 +3519,7 @@
     "stone_diameter_mm": 6.5,
     "uniform_scale_used": false,
     "watertight": true,
-    "seconds": 0.103
+    "seconds": 0.106
    },
    {
     "system": "us",
@@ -3231,7 +3532,7 @@
     "stone_diameter_mm": 6.5,
     "uniform_scale_used": false,
     "watertight": true,
-    "seconds": 0.172
+    "seconds": 0.212
    },
    {
     "system": "us",
@@ -3244,7 +3545,7 @@
     "stone_diameter_mm": 6.5,
     "uniform_scale_used": false,
     "watertight": true,
-    "seconds": 0.198
+    "seconds": 0.177
    },
    {
     "system": "us",
@@ -3257,7 +3558,7 @@
     "stone_diameter_mm": 6.5,
     "uniform_scale_used": false,
     "watertight": true,
-    "seconds": 0.18
+    "seconds": 0.206
    },
    {
     "system": "us",
@@ -3283,7 +3584,7 @@
     "stone_diameter_mm": 6.5,
     "uniform_scale_used": false,
     "watertight": true,
-    "seconds": 0.177
+    "seconds": 0.206
    },
    {
     "system": "us",
@@ -3296,7 +3597,7 @@
     "stone_diameter_mm": 6.5,
     "uniform_scale_used": false,
     "watertight": true,
-    "seconds": 0.207
+    "seconds": 0.224
    },
    {
     "system": "iso",
@@ -3309,7 +3610,7 @@
     "stone_diameter_mm": 6.5,
     "uniform_scale_used": false,
     "watertight": true,
-    "seconds": 0.238
+    "seconds": 0.182
    },
    {
     "system": "diameter",
@@ -3322,14 +3623,14 @@
     "stone_diameter_mm": 6.5,
     "uniform_scale_used": false,
     "watertight": true,
-    "seconds": 0.178
+    "seconds": 0.184
    }
   ],
   "max_error_mm": 0.0,
   "mean_error_mm": 0.0,
   "all_watertight": true,
   "uniform_scale_used_anywhere": false,
-  "total_seconds": 1.63
+  "total_seconds": 1.67
  },
  "vision": {
   "category": "R",
@@ -3354,7 +3655,7 @@
     "stone_radius_error_px": 0.3,
     "reconstructed_head": "prong4",
     "reconstructed_stone_mm": 3.22,
-    "seconds": 0.04
+    "seconds": 0.042
    },
    {
     "variant": "rose",
@@ -3367,7 +3668,7 @@
     "stone_radius_error_px": 0.3,
     "reconstructed_head": "prong4",
     "reconstructed_stone_mm": 3.22,
-    "seconds": 0.032
+    "seconds": 0.033
    },
    {
     "variant": "white",
@@ -3380,7 +3681,7 @@
     "stone_radius_error_px": null,
     "reconstructed_head": "none",
     "reconstructed_stone_mm": 6.5,
-    "seconds": 0.021
+    "seconds": 0.032
    }
   ],
   "stone_detection_rate": "2/3",
@@ -3396,7 +3697,7 @@
   "errors": 0,
   "watertight": 19
  },
- "wall_seconds": 21.41,
+ "wall_seconds": 23.23,
  "honesty": [
   "Ground truth for parametric cases is exact (we generated the parameters).",
   "Categories D (engraving), E (filigree), L (hinged bracelet with clasp) and O (mixed metal) are NOT implemented as described; see each case's note.",

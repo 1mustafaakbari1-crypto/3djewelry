@@ -1,0 +1,195 @@
+{
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0,
+    1
+   ]
+  }
+ ],
+ "asset": {
+  "version": "2.0",
+  "generator": "https://github.com/mikedh/trimesh"
+ },
+ "accessors": [
+  {
+   "componentType": 5125,
+   "type": "SCALAR",
+   "bufferView": 0,
+   "count": 15336,
+   "max": [
+    2555
+   ],
+   "min": [
+    0
+   ]
+  },
+  {
+   "componentType": 5126,
+   "type": "VEC3",
+   "byteOffset": 0,
+   "bufferView": 1,
+   "count": 2556,
+   "max": [
+    10.650071144104004,
+    13.853919982910156,
+    3.694826364517212
+   ],
+   "min": [
+    -10.650071144104004,
+    -10.650071144104004,
+    -3.694826364517212
+   ]
+  },
+  {
+   "componentType": 5125,
+   "type": "SCALAR",
+   "bufferView": 2,
+   "count": 3948,
+   "max": [
+    671
+   ],
+   "min": [
+    0
+   ]
+  },
+  {
+   "componentType": 5126,
+   "type": "VEC3",
+   "byteOffset": 0,
+   "bufferView": 3,
+   "count": 672,
+   "max": [
+    8.334617614746094,
+    14.751570701599121,
+    3.25
+   ],
+   "min": [
+    -8.334617614746094,
+    6.549566268920898,
+    -3.25
+   ]
+  }
+ ],
+ "meshes": [
+  {
+   "name": "metal",
+   "extras": {},
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 1
+     },
+     "indices": 0,
+     "mode": 4,
+     "material": 0
+    }
+   ]
+  },
+  {
+   "name": "gem_diamond",
+   "extras": {},
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 3
+     },
+     "indices": 2,
+     "mode": 4,
+     "material": 1
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     0.9450980392156862,
+     0.7764705882352941,
+     0.37254901960784315,
+     1.0
+    ],
+    "roughnessFactor": 0.07,
+    "metallicFactor": 1.0
+   },
+   "name": "gold_18k_yellow",
+   "doubleSided": false
+  },
+  {
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     0.9686274509803922,
+     0.9686274509803922,
+     0.9882352941176471,
+     1.0
+    ],
+    "roughnessFactor": 0.02,
+    "metallicFactor": 0.0
+   },
+   "name": "diamond",
+   "doubleSided": false,
+   "extensions": {
+    "KHR_materials_transmission": {
+     "transmissionFactor": 1.0
+    },
+    "KHR_materials_ior": {
+     "ior": 2.4175
+    },
+    "KHR_materials_volume": {
+     "thicknessFactor": 3.2,
+     "attenuationDistance": 40.0,
+     "attenuationColor": [
+      1.0,
+      0.99,
+      0.98
+     ]
+    }
+   }
+  }
+ ],
+ "nodes": [
+  {
+   "name": "metal",
+   "mesh": 0
+  },
+  {
+   "name": "gem_diamond",
+   "mesh": 1
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 115872,
+   "uri": "case_F.bin"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 61344
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 61344,
+   "byteLength": 30672
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 92016,
+   "byteLength": 15792
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 107808,
+   "byteLength": 8064
+  }
+ ],
+ "extensionsUsed": [
+  "KHR_materials_ior",
+  "KHR_materials_transmission",
+  "KHR_materials_volume"
+ ]
+}

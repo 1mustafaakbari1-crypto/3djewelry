@@ -106,6 +106,8 @@ def test_link_bracelet_is_an_articulated_assembly():
     assert obj["build"]["assembly"] == "articulated"
     assert len(obj["links"].split(only_watertight=False)) == 10
     assert len(obj["pins"].split(only_watertight=False)) == 10
+    # metal = links + pins, so the assembly is 20 bodies; "links" stays links-only
+    assert len(obj["metal"].split(only_watertight=False)) == 20
     assert "clasp" in " ".join(obj["build"]["not_modelled"]).lower()
 
 
@@ -163,3 +165,71 @@ def test_extrude_polygon_normalises_winding():
         vols.append(signed_volume(v, t))
     assert vols[0] > 0 and abs(vols[0] - vols[1]) < 1e-9
     assert abs(vols[0] - 128.0) < 1e-6      # 10x4x2 + 4x6x2
+
+
+# ---------------------------------------------------------------------------
+# articulated link bracelet
+#
+# The first version welded solid plates end to end: 12 "links" fused into ONE 144-face
+# solid and the pins floated in the gaps touching nothing. A description that says
+# "12 discrete links joined by pins" has to be checkable, so these tests check the actual
+# assembly: separate watertight bodies, and every pin on an eye axis shared by two links.
+# ---------------------------------------------------------------------------
+def test_link_bracelet_links_are_separate_watertight_bodies():
+    from jf.cad.other import BraceletDesign, build_bracelet
+    out = build_bracelet(BraceletDesign(style="link"))
+    links = [p for p in out["parts"] if p.name.startswith("Link ") and p.name != "Link pins"]
+    assert len(links) == 12
+    for p in links:
+        assert p.mesh.is_watertight, f"{p.name} is not watertight"
+    # the collection really is 12 separate bodies, not one welded ring
+    assert len(out["links"].split(only_watertight=False)) == 12
+    # ... and the reported metal is the WHOLE assembly: 12 links + 12 pins. Dropping the
+    # pins understated the volume (and therefore the mass and the quote) by 43 mm3.
+    assert len(out["metal"].split(only_watertight=False)) == 24
+    part_volume = sum(abs(p.mesh.volume) for p in out["parts"])
+    assert abs(abs(out["metal"].volume) - part_volume) < 1e-6
+
+
+def test_every_link_pin_joins_two_links():
+    import math
+    from jf.cad.other import BraceletDesign, build_bracelet
+    out = build_bracelet(BraceletDesign(style="link"))
+    d, n = out["design"], 12
+    inner_r = d.inner_diameter_mm / 2.0
+    step = math.pi / n
+    pins = [p for p in out["parts"] if p.name == "Link pins"][0].mesh
+    bodies = pins.split(only_watertight=False)
+    assert len(bodies) == 12
+    for pin in bodies:
+        cx, cy = pin.centroid[:2]
+        r = math.hypot(cx, cy)
+        ang = math.atan2(cy, cx) % (2 * math.pi)
+        assert abs(r - inner_r) < 0.05, "pin is not on the pin circle"
+        # an eye axis is theta_i +- step; each axis is shared by exactly two links
+        shared = sum(1 for i in range(n) for s in (-1, 1)
+                     if abs((ang - (2 * math.pi * i / n + s * step) + math.pi)
+                            % (2 * math.pi) - math.pi) < 1e-6)
+        assert shared == 2, "pin does not sit on an axis shared by two links"
+
+
+def test_adjacent_links_do_not_collide():
+    import trimesh
+    from jf.cad.other import BraceletDesign, build_bracelet
+    out = build_bracelet(BraceletDesign(style="link"))
+    links = [p.mesh for p in out["parts"]
+             if p.name.startswith("Link ") and p.name != "Link pins"]
+    for i in range(len(links)):
+        inter = trimesh.boolean.intersection([links[i], links[(i + 1) % len(links)]],
+                                             engine="manifold")
+        vol = 0.0 if inter is None or len(inter.faces) == 0 else abs(inter.volume)
+        assert vol < 1e-6, f"links {i} and {i + 1} collide ({vol:.4f} mm3)"
+
+
+@pytest.mark.parametrize("style", ["stud", "hoop", "huggie", "drop"])
+def test_every_earring_style_builds_without_a_named_stone(style):
+    # a stud with no stone_mm used to raise TypeError: 'NoneType' / 'int'
+    from jf.cad.other import EarringDesign, build_earring_pair
+    out = build_earring_pair(EarringDesign(style=style))
+    assert out["metal"].is_watertight
+    assert len(out["metal"].split(only_watertight=False)) == 1

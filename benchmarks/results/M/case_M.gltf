@@ -1,0 +1,102 @@
+{
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "asset": {
+  "version": "2.0",
+  "generator": "https://github.com/mikedh/trimesh"
+ },
+ "accessors": [
+  {
+   "componentType": 5125,
+   "type": "SCALAR",
+   "bufferView": 0,
+   "count": 21306,
+   "max": [
+    3552
+   ],
+   "min": [
+    0
+   ]
+  },
+  {
+   "componentType": 5126,
+   "type": "VEC3",
+   "byteOffset": 0,
+   "bufferView": 1,
+   "count": 3553,
+   "max": [
+    10.0,
+    10.0,
+    9.0
+   ],
+   "min": [
+    -10.0,
+    -9.934600830078125,
+    -0.800000011920929
+   ]
+  }
+ ],
+ "meshes": [
+  {
+   "name": "metal",
+   "extras": {},
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 1
+     },
+     "indices": 0,
+     "mode": 4,
+     "material": 0
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     0.9058823529411765,
+     0.9137254901960784,
+     0.9254901960784314,
+     1.0
+    ],
+    "roughnessFactor": 0.05,
+    "metallicFactor": 1.0
+   },
+   "name": "gold_18k_white_rhodium",
+   "doubleSided": false
+  }
+ ],
+ "nodes": [
+  {
+   "name": "metal",
+   "mesh": 0
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 127860,
+   "uri": "case_M.bin"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 85224
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 85224,
+   "byteLength": 42636
+  }
+ ],
+ "extensionsUsed": []
+}

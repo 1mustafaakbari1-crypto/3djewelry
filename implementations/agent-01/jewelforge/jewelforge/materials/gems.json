@@ -1,0 +1,145 @@
+{
+  "version": "jf-materials-1.0",
+  "gemstones": {
+    "diamond": {
+      "display_name": "Diamond",
+      "mineral": "carbon",
+      "density_g_cm3": 3.52,
+      "mohs_hardness": 10,
+      "optical": {
+        "ri_avg": 2.417,
+        "dispersion_bbe": 0.044,
+        "transmission": true,
+        "absorption": "colorless to faint yellow; modeled as clear",
+        "roughness": 0.0,
+        "note": "Becke-Bbe dispersion 0.044 (standard gemological value)"
+      },
+      "source": "GIA gemological reference: n=2.417, dispersion 0.044, density 3.52 g/cm3",
+      "confidence": "high",
+      "data_version": "GIA-ref"
+    },
+    "ruby": {
+      "display_name": "Ruby (corundum)",
+      "mineral": "Al2O3:Cr",
+      "density_g_cm3": 4.00,
+      "mohs_hardness": 9,
+      "optical": {"ri_avg": 1.762, "ri_birefringence": 0.008, "dispersion_bbe": 0.018, "transmission": true, "color_hex": "#9B111E", "absorption": "Cr3+ red absorption bands"},
+      "source": "GIA: corundum n 1.762-1.770, dispersion 0.018, density 4.00",
+      "confidence": "high",
+      "data_version": "GIA-ref"
+    },
+    "sapphire": {
+      "display_name": "Sapphire (corundum)",
+      "mineral": "Al2O3:Fe,Ti",
+      "density_g_cm3": 4.00,
+      "mohs_hardness": 9,
+      "optical": {"ri_avg": 1.762, "ri_birefringence": 0.008, "dispersion_bbe": 0.018, "transmission": true, "color_hex": "#0F52BA", "absorption": "Fe-Ti intervalence charge transfer blue"},
+      "source": "GIA: corundum n 1.762-1.770, dispersion 0.018, density 4.00",
+      "confidence": "high",
+      "data_version": "GIA-ref"
+    },
+    "emerald": {
+      "display_name": "Emerald (beryl)",
+      "mineral": "Be3Al2Si6O18:Cr,V",
+      "density_g_cm3": 2.72,
+      "mohs_hardness": 7.5,
+      "optical": {"ri_avg": 1.577, "ri_birefringence": 0.005, "dispersion_bbe": 0.014, "transmission": true, "color_hex": "#50C878", "absorption": "Cr/V green; typical jardin inclusions not modelled"},
+      "source": "GIA: beryl n 1.577-1.583, dispersion 0.014, density 2.72",
+      "confidence": "high",
+      "data_version": "GIA-ref"
+    },
+    "aquamarine": {
+      "display_name": "Aquamarine (beryl)",
+      "mineral": "Be3Al2Si6O18:Fe",
+      "density_g_cm3": 2.72,
+      "mohs_hardness": 7.5,
+      "optical": {"ri_avg": 1.577, "ri_birefringence": 0.005, "dispersion_bbe": 0.014, "transmission": true, "color_hex": "#7FFFD4"},
+      "source": "GIA: beryl family values",
+      "confidence": "high",
+      "data_version": "GIA-ref"
+    },
+    "amethyst": {
+      "display_name": "Amethyst (quartz)",
+      "mineral": "SiO2:Fe",
+      "density_g_cm3": 2.65,
+      "mohs_hardness": 7,
+      "optical": {"ri_avg": 1.544, "ri_birefringence": 0.009, "dispersion_bbe": 0.013, "transmission": true, "color_hex": "#9966CC"},
+      "source": "GIA: quartz n 1.544-1.553, dispersion 0.013, density 2.65",
+      "confidence": "high",
+      "data_version": "GIA-ref"
+    },
+    "topaz": {
+      "display_name": "Topaz",
+      "mineral": "Al2SiO4(F,OH)2",
+      "density_g_cm3": 3.53,
+      "mohs_hardness": 8,
+      "optical": {"ri_avg": 1.624, "ri_birefringence": 0.008, "dispersion_bbe": 0.014, "transmission": true, "color_hex": "#FFC87C"},
+      "source": "GIA: topaz n 1.619-1.627, dispersion 0.014, density 3.53",
+      "confidence": "high",
+      "data_version": "GIA-ref"
+    },
+    "tanzanite": {
+      "display_name": "Tanzanite (zoisite)",
+      "mineral": "Ca2Al3(SiO4)(Si2O7)O(OH)",
+      "density_g_cm3": 3.35,
+      "mohs_hardness": 6.5,
+      "optical": {"ri_avg": 1.691, "ri_birefringence": 0.006, "dispersion_bbe": 0.006, "transmission": true, "color_hex": "#6A5ACD"},
+      "source": "GIA: zoisite n ~1.691-1.700, density 3.35; trichroism not modelled in single-RI PBR",
+      "confidence": "medium",
+      "data_version": "GIA-ref"
+    },
+    "moissanite": {
+      "display_name": "Moissanite (SiC)",
+      "mineral": "SiC",
+      "density_g_cm3": 3.21,
+      "mohs_hardness": 9.25,
+      "optical": {"ri_avg": 2.65, "dispersion_bbe": 0.104, "transmission": true, "note": "higher dispersion than diamond — visible fire"},
+      "source": "Published gemological literature: n ~2.65-2.69, dispersion 0.104",
+      "confidence": "high",
+      "data_version": "lit-ref"
+    },
+    "cubic_zirconia": {
+      "display_name": "Cubic Zirconia (CZ)",
+      "mineral": "ZrO2 (cubic)",
+      "density_g_cm3": 5.65,
+      "mohs_hardness": 8.5,
+      "optical": {"ri_avg": 2.16, "dispersion_bbe": 0.058, "transmission": true},
+      "source": "Standard CZ properties: n 2.15-2.18, dispersion 0.058, density 5.6-5.9",
+      "confidence": "high",
+      "data_version": "lit-ref"
+    },
+    "opal": {
+      "display_name": "Opal (common/precious)",
+      "mineral": "SiO2·nH2O",
+      "density_g_cm3": 2.15,
+      "mohs_hardness": 5.5,
+      "optical": {"ri_avg": 1.45, "dispersion_bbe": 0.009, "transmission": true, "note": "play-of-color is diffraction — NOT modelled; appearance approximated as translucent white body color"},
+      "source": "GIA: opal n ~1.44-1.46, density 2.15 (common opal)",
+      "confidence": "medium",
+      "data_version": "GIA-ref"
+    },
+    "pearl": {
+      "display_name": "Pearl",
+      "mineral": "organic (nacre)",
+      "density_g_cm3": 2.66,
+      "mohs_hardness": 2.5,
+      "optical": {"ri_avg": 1.530, "dispersion_bbe": 0.012, "transmission": false, "note": "subsurface scattering approximated with high roughness + sheen; not full BSSRDF"},
+      "source": "GIA: pearl n ~1.530-1.685 (avg 1.530), density 2.66",
+      "confidence": "medium",
+      "data_version": "GIA-ref"
+    }
+  },
+  "cuts": {
+    "round_brilliant": {"default_diameter_mm": 6.5, "typical_depth_pct": 61.0, "table_pct": 56.0, "source": "GIA ideal ranges: table 54-58%, depth 59-62.5% (defaults used when user gives carat only)", "confidence": "high"},
+    "princess": {"default_diameter_mm": 5.5, "typical_depth_pct": 70.0, "source": "common commercial princess proportions", "confidence": "medium"},
+    "emerald": {"default_diameter_mm": 6.0, "typical_depth_pct": 65.0, "source": "step-cut commercial proportions", "confidence": "medium"},
+    "oval": {"default_diameter_mm": 7.0, "typical_depth_pct": 62.0, "source": "typical oval L:W 1.4:1", "confidence": "medium"},
+    "pear": {"default_diameter_mm": 7.0, "typical_depth_pct": 62.0, "source": "typical pear L:W 1.5:1", "confidence": "medium"},
+    "marquise": {"default_diameter_mm": 8.0, "typical_depth_pct": 60.0, "source": "typical marquise L:W 2:1", "confidence": "medium"},
+    "cushion": {"default_diameter_mm": 6.5, "typical_depth_pct": 65.0, "source": "typical cushion square-ish", "confidence": "medium"},
+    "radiant": {"default_diameter_mm": 6.5, "typical_depth_pct": 66.0, "source": "typical radiant proportions", "confidence": "medium"},
+    "asscher": {"default_diameter_mm": 6.0, "typical_depth_pct": 66.0, "source": "typical asscher step cut", "confidence": "medium"},
+    "heart": {"default_diameter_mm": 6.5, "typical_depth_pct": 62.0, "source": "typical heart proportions", "confidence": "medium"},
+    "baguette": {"default_diameter_mm": 5.0, "typical_depth_pct": 60.0, "source": "step cut, L:W 2:1-3:1", "confidence": "medium"}
+  }
+}

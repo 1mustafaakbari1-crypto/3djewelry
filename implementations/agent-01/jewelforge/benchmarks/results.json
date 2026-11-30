@@ -1,0 +1,513 @@
+{
+  "generated_at": "2026-11-30T10:28:53",
+  "n_benchmarks": 29,
+  "n_passed": 29,
+  "n_failed": 0,
+  "results": [
+    {
+      "category": "A",
+      "name": "A1 watertight ring",
+      "passed": "True",
+      "duration_s": 0.4965215470001567,
+      "metrics": {
+        "build_s": 0.02,
+        "faces": 7168,
+        "watertight": true,
+        "volume_mm3": 337.39
+      },
+      "notes": "",
+      "error": ""
+    },
+    {
+      "category": "A",
+      "name": "A2 solitaire full build",
+      "passed": true,
+      "duration_s": 0.13355642699934833,
+      "metrics": {
+        "build_s": 0.133,
+        "components": 7,
+        "all_watertight": true
+      },
+      "notes": "",
+      "error": ""
+    },
+    {
+      "category": "A",
+      "name": "A3 boolean union stress",
+      "passed": true,
+      "duration_s": 0.02455151400044997,
+      "metrics": {
+        "union_s": 0.012,
+        "result_faces": 1800,
+        "watertight": true,
+        "components": 1
+      },
+      "notes": "",
+      "error": ""
+    },
+    {
+      "category": "B",
+      "name": "B1 resize no scaling",
+      "passed": "True",
+      "duration_s": 0.25767377899956045,
+      "metrics": {
+        "resize_s": 0.139,
+        "scale_factor": 1.0,
+        "stone_preserved": true,
+        "diameter_change_mm": 1.97,
+        "stone_volume_delta_pct": 0.0
+      },
+      "notes": "resize rebuilds shank; never uniform-scales",
+      "error": ""
+    },
+    {
+      "category": "B",
+      "name": "B2 size family",
+      "passed": true,
+      "duration_s": 0.5996493349994125,
+      "metrics": {
+        "family_s": 0.6,
+        "sizes_tested": 5,
+        "all_scale_1.0": true,
+        "diameters_mm": [
+          15.7,
+          16.51,
+          17.35,
+          18.19,
+          18.89
+        ],
+        "monotonic": true
+      },
+      "notes": "",
+      "error": ""
+    },
+    {
+      "category": "C",
+      "name": "C1 validation speed",
+      "passed": true,
+      "duration_s": 1.7294574550005564,
+      "metrics": {
+        "validate_s": 1.611,
+        "faces": 6668,
+        "passed": true,
+        "n_checks": 12
+      },
+      "notes": "",
+      "error": ""
+    },
+    {
+      "category": "C",
+      "name": "C2 repair loop",
+      "passed": true,
+      "duration_s": 0.26410875900000974,
+      "metrics": {
+        "repair_s": 0.259,
+        "broken_faces": 376,
+        "fixed_faces": 380,
+        "now_watertight": true
+      },
+      "notes": "hole-fill repair on intentionally damaged mesh",
+      "error": ""
+    },
+    {
+      "category": "D",
+      "name": "D1 mesh export formats",
+      "passed": true,
+      "duration_s": 0.1392738790000294,
+      "metrics": {
+        "export_s": 0.101,
+        "formats": {
+          "stl": {
+            "ok": true,
+            "bytes": 358484
+          },
+          "obj": {
+            "ok": true,
+            "bytes": 246496
+          },
+          "glb": {
+            "ok": true,
+            "bytes": 129944
+          },
+          "gltf": {
+            "ok": true,
+            "bytes": 766
+          },
+          "3mf": {
+            "ok": true,
+            "bytes": 84330
+          }
+        },
+        "all_verified": true
+      },
+      "notes": "",
+      "error": ""
+    },
+    {
+      "category": "D",
+      "name": "D2 STEP B-rep",
+      "passed": true,
+      "duration_s": 1.8242200429995137,
+      "metrics": {
+        "step_s": 0.237,
+        "band_volume_mm3": 337.6,
+        "solitaire_volume_mm3": 188.0,
+        "both_reimported": true
+      },
+      "notes": "B-rep rebuilt from same parametric spec as mesh",
+      "error": ""
+    },
+    {
+      "category": "E",
+      "name": "E1 materials DB",
+      "passed": true,
+      "duration_s": 3.03959996017511e-05,
+      "metrics": {
+        "metals": 13,
+        "gems": 12,
+        "all_have_density": true,
+        "all_have_optics": false
+      },
+      "notes": "",
+      "error": ""
+    },
+    {
+      "category": "E",
+      "name": "E2 gem cut catalog",
+      "passed": true,
+      "duration_s": 0.17797305900057836,
+      "metrics": {
+        "built": [
+          "round_brilliant",
+          "princess",
+          "emerald",
+          "oval",
+          "pear",
+          "marquise",
+          "cushion",
+          "radiant",
+          "heart",
+          "asscher",
+          "baguette"
+        ],
+        "failed": [],
+        "success_rate": 1.0
+      },
+      "notes": "catalog cuts that build watertight solids",
+      "error": ""
+    },
+    {
+      "category": "F",
+      "name": "F1 mass properties",
+      "passed": true,
+      "duration_s": 0.12745599199934077,
+      "metrics": {
+        "compute_s": 0.005,
+        "mass_g": 3.968,
+        "volume_mm3": 297.4,
+        "com": [
+          0.0,
+          -0.0,
+          2.48
+        ]
+      },
+      "notes": "18k gold density; geometric integration",
+      "error": ""
+    },
+    {
+      "category": "F",
+      "name": "F2 collisions",
+      "passed": true,
+      "duration_s": 0.1442428079999445,
+      "metrics": {
+        "check_s": 0.021,
+        "keys": [
+          "checked_pairs",
+          "collisions",
+          "contacts",
+          "margin_mm",
+          "method",
+          "passed"
+        ],
+        "passed": true,
+        "n_contacts": 1
+      },
+      "notes": "",
+      "error": ""
+    },
+    {
+      "category": "F",
+      "name": "F3 engineering estimates",
+      "passed": true,
+      "duration_s": 0.00010425899927213322,
+      "metrics": {
+        "prong": "MechanicalEstimate(method='Euler-Bernoulli cantilever prong', fidelity='APPROXIMATE (closed-form, no FEA, no stone contact)', results={'lateral_load_N': 0.5, 'tip_deflection_mm': 0.00092, 'root_bendin",
+        "hoop": "MechanicalEstimate(method='thin-ring bending (Roark-order closed form)', fidelity='APPROXIMATE (ideal full ring; ignores head opening)', results={'applied_diametral_load_N': 10.0, 'max_bending_stress_"
+      },
+      "notes": "closed-form cantilever + hoop; APPROXIMATE (no FEA)",
+      "error": ""
+    },
+    {
+      "category": "G",
+      "name": "G1 manufacturing profiles",
+      "passed": true,
+      "duration_s": 4.330457659999411,
+      "metrics": {
+        "assess_s": 4.208,
+        "profiles": {
+          "castable_resin_lost_wax": {
+            "fails": [],
+            "n_checks": 4,
+            "sourced": 7
+          },
+          "direct_metal_print": {
+            "fails": [],
+            "n_checks": 3,
+            "sourced": 0
+          },
+          "cnc": {
+            "fails": [],
+            "n_checks": 3,
+            "sourced": 0
+          },
+          "traditional_casting": {
+            "fails": [],
+            "n_checks": 4,
+            "sourced": 0
+          },
+          "wax_milling_bench": {
+            "fails": [],
+            "n_checks": 2,
+            "sourced": 0
+          }
+        },
+        "n_profiles": 5,
+        "castable_sourced": true
+      },
+      "notes": "",
+      "error": ""
+    },
+    {
+      "category": "H",
+      "name": "H1 image analyze",
+      "passed": true,
+      "duration_s": 0.07362946600005671,
+      "metrics": {
+        "analyze_s": 0.033,
+        "category": "ring",
+        "confidence": 1.0,
+        "fg_fraction": 0.206
+      },
+      "notes": "",
+      "error": ""
+    },
+    {
+      "category": "H",
+      "name": "H2 silhouette extrusion",
+      "passed": "True",
+      "duration_s": 0.007208036000520224,
+      "metrics": {
+        "extrude_s": 0.006,
+        "watertight": true,
+        "volume_mm3": 1633.33,
+        "faces": 896
+      },
+      "notes": "",
+      "error": ""
+    },
+    {
+      "category": "H",
+      "name": "H3 visual hull",
+      "passed": true,
+      "duration_s": 0.0035639019997688592,
+      "metrics": {
+        "hull_s": 0.003,
+        "voxels_filled": 8776,
+        "voxel_mm": 1.0,
+        "bbox_mm": [
+          90.0,
+          90.0,
+          2.0
+        ],
+        "method": "visual_hull (Laurentini) from binary silhouettes"
+      },
+      "notes": "classical visual hull \u2192 voxel occupancy (mesh extraction: separate step)",
+      "error": ""
+    },
+    {
+      "category": "I",
+      "name": "I1 software render",
+      "passed": true,
+      "duration_s": 3.084122152999953,
+      "metrics": {
+        "render_s": 2.955,
+        "views": 4,
+        "all_png": true
+      },
+      "notes": "z-buffer rasterizer, 4 views",
+      "error": ""
+    },
+    {
+      "category": "J",
+      "name": "J1 API health",
+      "passed": true,
+      "duration_s": 0.018446577999384317,
+      "metrics": {
+        "health_s": 0.008,
+        "status": "ok",
+        "metals": 13,
+        "gems": 12
+      },
+      "notes": "requires running server on :8400",
+      "error": ""
+    },
+    {
+      "category": "J",
+      "name": "J2 E2E workflow",
+      "passed": true,
+      "duration_s": 27.030862382000123,
+      "metrics": {
+        "e2e_s": 27.031,
+        "gate": 2,
+        "validate_passed": true,
+        "exports": {
+          "stl": true,
+          "glb": true,
+          "STEP": true
+        }
+      },
+      "notes": "requires running server on :8400",
+      "error": ""
+    },
+    {
+      "category": "K",
+      "name": "K1 gate ladder honesty",
+      "passed": true,
+      "duration_s": 1.696500021353131e-05,
+      "metrics": {
+        "ladder_ok": true
+      },
+      "notes": "gate 5 requires explicit human review",
+      "error": ""
+    },
+    {
+      "category": "L",
+      "name": "L1 build throughput",
+      "passed": true,
+      "duration_s": 0.08551823299967509,
+      "metrics": {
+        "runs": 5,
+        "mean_s": 0.017,
+        "min_s": 0.015,
+        "max_s": 0.019
+      },
+      "notes": "plain band rebuild throughput",
+      "error": ""
+    },
+    {
+      "category": "L",
+      "name": "L2 validation throughput",
+      "passed": true,
+      "duration_s": 0.194488893000198,
+      "metrics": {
+        "mean_s": 0.026,
+        "faces": 6668
+      },
+      "notes": "",
+      "error": ""
+    },
+    {
+      "category": "N",
+      "name": "N1 web assets",
+      "passed": true,
+      "duration_s": 6.860900066385511e-05,
+      "metrics": {
+        "sizes": {
+          "index.html": 7732,
+          "style.css": 3621,
+          "app.js": 23284,
+          "vendor/three/build/three.module.js": 1314681
+        },
+        "all_present": true,
+        "three_kb": 1283.9
+      },
+      "notes": "",
+      "error": ""
+    },
+    {
+      "category": "O",
+      "name": "O1 size standards",
+      "passed": true,
+      "duration_s": 9.23449997571879e-05,
+      "metrics": {
+        "n_sizes": 24,
+        "monotonic": true,
+        "us6_5_dia": 16.92,
+        "us6_5_eu": 53.1,
+        "matches_doc": true
+      },
+      "notes": "",
+      "error": ""
+    },
+    {
+      "category": "P",
+      "name": "P1 hash traceability",
+      "passed": true,
+      "duration_s": 0.040132553999683296,
+      "metrics": {
+        "hash_stable": true,
+        "hash_len": 64
+      },
+      "notes": "deterministic STL bytes \u2192 stable sha256",
+      "error": ""
+    },
+    {
+      "category": "Q",
+      "name": "Q1 no placeholders",
+      "passed": true,
+      "duration_s": 0.005908596999688598,
+      "metrics": {
+        "placeholder_hits": []
+      },
+      "notes": "scans for forbidden placeholder markers",
+      "error": ""
+    },
+    {
+      "category": "R",
+      "name": "R1 all categories",
+      "passed": true,
+      "duration_s": 0.1704819350006801,
+      "metrics": {
+        "all_s": 0.17,
+        "categories": {
+          "band": {
+            "ok": true,
+            "comps": 1
+          },
+          "solitaire": {
+            "ok": true,
+            "comps": 3
+          },
+          "chain": {
+            "ok": true,
+            "comps": 8
+          },
+          "earrings": {
+            "ok": true,
+            "comps": 2
+          },
+          "pendant": {
+            "ok": true,
+            "comps": 2
+          },
+          "bracelet": {
+            "ok": true,
+            "comps": 1
+          }
+        }
+      },
+      "notes": "",
+      "error": ""
+    }
+  ]
+}

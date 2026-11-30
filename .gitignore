@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+
+# Virtual environments (never commit; venv lives outside the repo)
+.venv/
+venv/
+env/
+
+# Runtime server data (uploads, generated projects, exports, renders)
+implementations/*/jewelforge/data/
+
+# Node (web vendor is vendored manually — no node_modules)
+node_modules/
+package-lock.json
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Logs
+*.log

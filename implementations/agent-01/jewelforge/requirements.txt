@@ -1,0 +1,14 @@
+numpy>=1.26
+scipy>=1.11
+trimesh>=4.0
+manifold3d>=2.0
+networkx>=3.0
+pillow>=10.0
+pyyaml>=6.0
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pytest>=8.0
+# Optional B-rep kernel for STEP export (large wheel ~140 MB, installed
+# outside the repository workspace). The package degrades gracefully to
+# mesh-only exports when cadquery is absent.
+cadquery>=2.4 ; python_version >= "3.10"

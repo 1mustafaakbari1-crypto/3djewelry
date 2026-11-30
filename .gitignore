@@ -1,0 +1,32 @@
+# ---------------------------------------------------------------------------
+# JEWELFORGE INDUSTRIAL - repository hygiene
+# ---------------------------------------------------------------------------
+# Runtime state (projects, caches, generated stubs) is never committed.
+implementation*/../.runtime/
+**/.runtime/
+**/node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# Large generated artefacts: builds, meshes, renders are reproducible from the
+# source + spec. What IS committed: benchmark results.json / results.md (small,
+# evidence) and a handful of small inspection renders in docs/evidence/.
+implementations/*/artifacts/projects/
+implementations/*/artifacts/benchmarks/exports/
+implementations/*/artifacts/benchmarks/photos/
+implementations/*/artifacts/renders/
+*.step
+*.stl
+*.3mf
+*.glb
+*.obj
+*.mtl
+!docs/evidence/*.png
+
+# Big model files / datasets are never stored in git; use the external storage
+# manifest in docs/EXTERNAL-STORAGE.md if a model must be shared.
+*.blend
+*.obj.zip
+*.hdr

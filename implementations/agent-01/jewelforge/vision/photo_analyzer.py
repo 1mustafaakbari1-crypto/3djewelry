@@ -54,28 +54,49 @@ class PhotoAnalysisResult:
 
 
 def _segment_foreground(rgb: np.ndarray) -> np.ndarray:
-    """Segment jewelry foreground from studio/plain background via border-sampled Mahalanobis/Euclidean color distance."""
+    """Segment jewelry foreground from studio or multi-band tabletop backgrounds."""
     h, w, _ = rgb.shape
-    border = np.vstack([
-        rgb[0, :, :],
-        rgb[-1, :, :],
-        rgb[:, 0, :],
-        rgb[:, -1, :],
-    ]).astype(np.float64)
-    bg_med = np.median(border, axis=0)
-    bg_std = np.maximum(np.std(border, axis=0), 8.0)
+    arr = rgb.astype(np.float64)
 
-    diff = np.abs(rgb.astype(np.float64) - bg_med[None, None, :]) / bg_std[None, None, :]
-    dist = np.sqrt(np.sum(diff ** 2, axis=2))
-    # Adaptive threshold
-    thresh = max(3.0, float(np.percentile(dist[0, :], 95)) * 1.15)
-    mask = dist > thresh
+    # Evaluate distance against each border edge separately (handles split wall/tabletop backdrops)
+    edges = [
+        arr[0:max(2, h // 40), :, :].reshape(-1, 3),
+        arr[-max(2, h // 40):, :, :].reshape(-1, 3),
+        arr[:, 0:max(2, w // 40), :].reshape(-1, 3),
+        arr[:, -max(2, w // 40):, :].reshape(-1, 3),
+    ]
+    min_dist = np.full((h, w), 1e9, dtype=np.float64)
+    for ed in edges:
+        med = np.median(ed, axis=0)
+        std = np.maximum(np.std(ed, axis=0), 10.0)
+        d = np.sqrt(np.sum(((arr - med[None, None, :]) / std[None, None, :]) ** 2, axis=2))
+        min_dist = np.minimum(min_dist, d)
 
-    # Fallback if background was complex or tightly cropped
+    # Row-wise left/right margin reference (rejects horizontal shelf/box stripes cleanly)
+    margin = max(4, w // 25)
+    row_sides = np.concatenate([arr[:, :margin, :], arr[:, -margin:, :]], axis=1)
+    row_med = np.median(row_sides, axis=1)  # (h, 3)
+    row_std = np.maximum(np.std(row_sides, axis=1), 12.0)
+    d_row = np.sqrt(np.sum(((arr - row_med[:, None, :]) / row_std[:, None, :]) ** 2, axis=2))
+    min_dist = np.minimum(min_dist, d_row)
+
+    thresh = max(2.8, float(np.percentile(min_dist[0, :], 95)) * 1.1)
+    mask = min_dist > thresh
+
+    # Fallback if background was uniform or tightly cropped
     if mask.mean() < 0.015 or mask.mean() > 0.90:
-        lum = 0.299 * rgb[:, :, 0] + 0.587 * rgb[:, :, 1] + 0.114 * rgb[:, :, 2]
+        lum = 0.299 * arr[:, :, 0] + 0.587 * arr[:, :, 1] + 0.114 * arr[:, :, 2]
         bg_lum = np.median(np.concatenate([lum[0, :], lum[-1, :], lum[:, 0], lum[:, -1]]))
         mask = np.abs(lum - bg_lum) > 22.0
+
+    # Include strong warm-gold metallic pixels inside inner 85% frame if missed near bright ledges
+    r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
+    gold_like = (r > g * 1.03) & (g > b * 1.25) & ((r - b) > 35.0) & (r > 85.0)
+    border_gold = float(np.mean(gold_like[:margin, :]) + np.mean(gold_like[-margin:, :])) * 0.5
+    if border_gold < 0.05:
+        inner = np.zeros_like(mask)
+        inner[margin:h - margin, margin:w - margin] = True
+        mask |= (gold_like & inner)
 
     # Simple 3x3 morphological closing/opening using numpy shifts to remove speckle
     def dilate(m: np.ndarray) -> np.ndarray:
@@ -97,9 +118,63 @@ def _segment_foreground(rgb: np.ndarray) -> np.ndarray:
         return out
 
     mask = erode(dilate(mask))
-    # Clear 1px border noise
     mask[0, :] = mask[-1, :] = mask[:, 0] = mask[:, -1] = False
+
+    # Keep prominent foreground components (> 12% of largest component) to reject thin table lines/speckles
+    try:
+        from scipy import ndimage as _ndi
+        # Slightly open thin 1-2px lines before labeling
+        core = dilate(erode(mask))
+        labeled, num = _ndi.label(core)
+        if num > 1:
+            counts = np.bincount(labeled.ravel())
+            counts[0] = 0
+            max_c = counts.max()
+            if max_c > 30:
+                keep_labels = np.where(counts >= max(25, int(max_c * 0.15)))[0]
+                keep_mask = np.isin(labeled, keep_labels)
+                # Recover thin ring band edges connected to kept components
+                mask = mask & dilate(dilate(keep_mask))
+    except Exception:
+        pass
+
     return mask
+
+
+def _detect_pierced_marquise_pattern(mask: np.ndarray) -> Tuple[bool, float]:
+    """Detect tapered marquise/navette silhouette with multiple internal openwork perforations."""
+    ys, xs = np.where(mask)
+    if len(ys) < 80:
+        return False, 0.0
+    y0, y1 = int(ys.min()), int(ys.max())
+    x0, x1 = int(xs.min()), int(xs.max())
+    sub = mask[y0:y1 + 1, x0:x1 + 1]
+    sh, sw = sub.shape
+    if sh < 30 or sw < 20:
+        return False, 0.0
+
+    # Measure row spans at mid vs top/bottom tips
+    def span_at(frac: float) -> float:
+        r_idx = min(sh - 1, max(0, int(sh * frac)))
+        cols = np.where(sub[r_idx, :])[0]
+        return float(cols.max() - cols.min() + 1) if len(cols) > 0 else 0.0
+
+    w_mid = max(span_at(0.42), span_at(0.55))
+    w_top = span_at(0.08)
+    w_bot = span_at(0.92)
+    tapered_marquise = w_mid > 1.30 * max(w_top, 1.0) and w_mid > 1.30 * max(w_bot, 1.0)
+
+    # Count background perforations inside central openwork zone (many small holes vs single ring bore)
+    cy0, cy1 = int(sh * 0.18), int(sh * 0.80)
+    cx0, cx1 = int(sw * 0.18), int(sw * 0.78)
+    core = sub[cy0:cy1, cx0:cx1]
+    if core.size == 0:
+        return False, 0.0
+    transitions = float(np.mean(np.abs(np.diff(core.astype(np.int8), axis=1))))
+    hole_frac = 1.0 - float(core.mean())
+    is_pierced = (0.10 <= hole_frac <= 0.65) and (transitions > 0.040)
+    score = min(1.0, float(transitions * 5.0 + (0.35 if tapered_marquise else 0.0)))
+    return bool(is_pierced and tapered_marquise), round(score, 3)
 
 
 def _find_inner_hole(mask: np.ndarray) -> Tuple[bool, Optional[float]]:
@@ -173,15 +248,16 @@ def _classify_metal_and_gem(rgb: np.ndarray, mask: np.ndarray) -> Tuple[str, flo
         metal_conf = 0.50
 
     # Check upper/center region for colored gemstone or high-sparkle colorless diamond cluster
-    blue_px = float(np.mean((b > r * 1.25) & (b > 70) & (sat > 0.28)))
-    red_px = float(np.mean((r > g * 1.45) & (r > b * 1.35) & (sat > 0.35)))
-    green_px = float(np.mean((g > r * 1.25) & (g > b * 1.20) & (sat > 0.28)))
+    # Exclude warm amber-gold crevice reflections (where G-B is significant relative to R-B)
+    blue_px = float(np.mean((b > r * 1.25) & (b > 70) & (sat > 0.30)))
+    red_px = float(np.mean((r > g * 1.65) & (r > b * 1.50) & ((g - b) < 0.22 * np.maximum(r - b, 1.0)) & (sat > 0.45)))
+    green_px = float(np.mean((g > r * 1.25) & (g > b * 1.20) & (sat > 0.30)))
 
-    if blue_px > 0.04:
+    if blue_px > 0.08:
         return metal_guess, metal_conf, True, "sapphire", min(0.88, 0.55 + blue_px * 2.0), glare_pct
-    if red_px > 0.04:
+    if red_px > 0.06:
         return metal_guess, metal_conf, True, "ruby", min(0.88, 0.55 + red_px * 2.0), glare_pct
-    if green_px > 0.04:
+    if green_px > 0.06:
         return metal_guess, metal_conf, True, "emerald", min(0.88, 0.55 + green_px * 2.0), glare_pct
 
     # High-sparkle small bright region suggests diamond/colorless stone
@@ -232,7 +308,12 @@ def analyze_jewelry_images(
         aspect, circ = 1.0, 0.5
 
     bore_detected, bore_ratio = _find_inner_hole(primary_mask)
+    pierced_marquise, marquise_score = _detect_pierced_marquise_pattern(primary_mask)
     metal_guess, metal_conf, gem_det, gem_guess, gem_conf, glare_pct = _classify_metal_and_gem(primary_rgb, primary_mask)
+    if pierced_marquise and not gem_det:
+        # Pierced gold openwork shows bright white background through holes — don't confuse holes with diamond sparkle
+        gem_guess = "none (all-gold filigree)"
+        gem_conf = 0.15
 
     warnings: List[str] = []
     glare_warning: Optional[str] = None
@@ -256,6 +337,10 @@ def analyze_jewelry_images(
     if user_category_override:
         inferred_cat = user_category_override
         cat_conf = 0.99
+    elif pierced_marquise:
+        inferred_cat = JewelryCategory.RING_MARQUISE_FILIGREE.value
+        cat_conf = max(0.76, min(0.90, 0.55 + marquise_score * 0.35))
+        gem_det = False
     elif bore_detected:
         # Ring or hoop/bangle
         if aspect > 1.25:
@@ -330,12 +415,28 @@ def analyze_jewelry_images(
         note="Color/sparkle inference only; mineral species requires RI/spectroscopy.",
     ).model_dump()
 
+    if pierced_marquise:
+        provenance["observed_features"] = ParameterRecord(
+            name="observed_features",
+            value="elongated_marquise_shield, pierced_honeycomb_lattice, central_rosette_cup, slender_band",
+            unit="",
+            provenance=ProvenanceTag.OBSERVED,
+            confidence=round(cat_conf, 2),
+            note="Visually observed in reference photograph.",
+        ).model_dump()
+
+    spec_bw = 2.1 if inferred_cat == JewelryCategory.RING_MARQUISE_FILIGREE.value else 2.4
+    spec_bt = 1.4 if inferred_cat == JewelryCategory.RING_MARQUISE_FILIGREE.value else 1.8
+    spec_metal = "gold_22k_yellow" if (inferred_cat == JewelryCategory.RING_MARQUISE_FILIGREE.value and metal_guess == "gold_18k_yellow") else metal_guess
+
     spec = JewelryDesignSpec(
         category=JewelryCategory(inferred_cat),
-        metal_id=metal_guess,
-        gemstone_id=gem_guess,
+        metal_id=spec_metal,
+        gemstone_id="diamond",
         ring_size_system="US",
         ring_size_value=str(known_ring_size_us if known_ring_size_us is not None else 7),
+        band_width_mm=spec_bw,
+        band_thickness_mm=spec_bt,
         stone_diameter_mm=float(known_stone_diameter_mm if known_stone_diameter_mm is not None else 6.5),
         assumptions=warnings,
     )

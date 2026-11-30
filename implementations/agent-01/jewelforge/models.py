@@ -39,6 +39,7 @@ class JewelryCategory(str, Enum):
     RING_MULTI_STONE = "ring_multi_stone"
     RING_ENGRAVED = "ring_engraved"
     RING_FILIGREE = "ring_filigree"
+    RING_MARQUISE_FILIGREE = "ring_marquise_filigree"
     RING_PAVE = "ring_pave"
     RING_ETERNITY = "ring_eternity"
     RING_SIGNET = "ring_signet"

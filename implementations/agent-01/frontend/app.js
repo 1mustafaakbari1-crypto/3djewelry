@@ -555,7 +555,69 @@ function renderBuildPanels(data) {
   }
 }
 
+function renderPhotoAnalysisCard(meta) {
+  const card = document.getElementById('refPhotoCard');
+  const out = document.getElementById('photoResults');
+  if (meta.uploaded_images && meta.uploaded_images.length > 0 && meta.photo_analysis) {
+    const a = meta.photo_analysis;
+    state.lastAnalysis = a;
+    const imgUrl = `/api/projects/${meta.project_id}/uploads/${encodeURIComponent(meta.uploaded_images[0])}`;
+    document.getElementById('refPhotoImg').src = imgUrl;
+    const tag = document.getElementById('refPhotoTag');
+    tag.textContent = a.scale_calibrated ? 'CALIBRATED' : 'INFERRED SCALE';
+    tag.className = `pill ${a.scale_calibrated ? 'pill-PASS' : 'pill-WARN'}`;
+    document.getElementById('refPhotoMeta').textContent =
+      `Detected: ${a.inferred_category.replaceAll('_', ' ')} (${Math.round(a.category_confidence * 100)}%) · ${a.dominant_metal_guess.replaceAll('_', ' ')}`;
+    card.style.display = 'block';
+
+    out.innerHTML = `
+      <div class="micro-title">Photo Analysis (${a.image_count} image(s))</div>
+      ${kvRow('Inferred Category', `${a.inferred_category} (${Math.round(a.category_confidence * 100)}%)`)}
+      ${kvRow('Metal Appearance', `${a.dominant_metal_guess} (${Math.round(a.metal_confidence * 100)}%)`)}
+      ${kvRow('Gemstone Guess', `${a.gemstone_guess} (${Math.round(a.gemstone_confidence * 100)}%)`)}
+      ${kvRow('Specular Glare', `${a.specular_glare_pct}%`)}
+      ${kvRow('Scale Calibrated', a.scale_calibrated ? `YES (${a.mm_per_pixel} mm/px)` : 'NO (INFERRED)')}
+      <div style="margin-top:6px;color:var(--warn);font-size:11px;">${a.warnings.join('<br/>')}</div>
+      <div style="margin-top:6px;color:var(--muted);font-size:10.5px;"><b>UNKNOWN dimensions:</b> ${a.unknown_dimensions.join(', ') || 'None'}</div>
+    `;
+    document.getElementById('btnApplyInferred').style.display = 'block';
+  } else {
+    card.style.display = 'none';
+  }
+}
+
+document.getElementById('btnToggleRefPhoto').addEventListener('click', () => {
+  document.getElementById('refPhotoCard').style.display = 'none';
+});
+
 async function refreshProjectMeta() {
+  if (!state.projectId) return false;
+  const meta = await apiJson(`/api/projects/${state.projectId}`);
+  const vh = document.getElementById('versionHistory');
+  vh.innerHTML = meta.versions
+    .slice()
+    .reverse()
+    .map((v) => kvRow(`v${v.version} (${v.category})`, `${v.ring_size} · ${v.note}`))
+    .join('');
+
+  renderPhotoAnalysisCard(meta);
+
+  const latest = await apiJson(`/api/projects/${state.projectId}/latest-build`);
+  if (latest && latest.exports && latest.exports.urls && latest.exports.urls.glb) {
+    applyDesignToForm(latest.design);
+    if (latest.manufacturing?.profile_id) {
+      document.getElementById('selMfgProfile').value = latest.manufacturing.profile_id;
+    }
+    renderBuildPanels(latest);
+    await loadGLBFromUrl(latest.exports.urls.glb);
+    document.getElementById('buildStatus').textContent =
+      `Loaded v${latest.version} — Exports verified: ${latest.exports.all_verified}`;
+    return true;
+  }
+  return false;
+}
+
+async function refreshHistoryAndPhotoOnly() {
   if (!state.projectId) return;
   const meta = await apiJson(`/api/projects/${state.projectId}`);
   const vh = document.getElementById('versionHistory');
@@ -564,6 +626,7 @@ async function refreshProjectMeta() {
     .reverse()
     .map((v) => kvRow(`v${v.version} (${v.category})`, `${v.ring_size} · ${v.note}`))
     .join('');
+  renderPhotoAnalysisCard(meta);
 }
 
 async function triggerBuild(note = 'Parametric studio build') {
@@ -581,7 +644,7 @@ async function triggerBuild(note = 'Parametric studio build') {
     });
     renderBuildPanels(data);
     await loadGLBFromUrl(data.exports.urls.glb);
-    await refreshProjectMeta();
+    await refreshHistoryAndPhotoOnly();
     st.textContent = `Built v${data.version} — Exports verified: ${data.exports.all_verified}`;
   } catch (err) {
     st.textContent = `Error: ${err.message}`;
@@ -610,7 +673,7 @@ document.getElementById('btnResize').addEventListener('click', async () => {
     });
     renderBuildPanels(data);
     await loadGLBFromUrl(data.exports.urls.glb);
-    await refreshProjectMeta();
+    await refreshHistoryAndPhotoOnly();
 
     const rc = data.resize_comparison;
     let html = `
@@ -743,7 +806,7 @@ async function loadProjects(selectId = null) {
   }
   state.projectId = selectId || projects[0].project_id;
   sel.value = state.projectId;
-  await refreshProjectMeta();
+  return await refreshProjectMeta();
 }
 
 async function init() {
@@ -773,8 +836,10 @@ async function init() {
   document.getElementById('selMetal').value = 'gold_18k_yellow';
   document.getElementById('selGemstone').value = 'diamond';
 
-  await loadProjects();
-  await triggerBuild('Initial startup build');
+  const loadedExisting = await loadProjects();
+  if (!loadedExisting) {
+    await triggerBuild('Initial startup build');
+  }
 }
 
 init().catch((err) => {

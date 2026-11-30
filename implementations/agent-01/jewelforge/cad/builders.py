@@ -34,6 +34,7 @@ from .kernel import (
     sweep_closed_loop,
     sweep_closed_tube,
     sweep_open_tube,
+    trimesh_to_manifold,
 )
 from .micro_detail import (
     build_engraving_cutters_ring,
@@ -240,6 +241,226 @@ def _build_prong_head(
 
     head_metal = batch_union([head_metal, rail] + prongs) - seat_cutter
     return head_metal, gem_world, gem_dims, girdle_y
+
+
+def _build_marquise_filigree_ring(
+    inner_r: float,
+    design: JewelryDesignSpec,
+) -> Tuple[m3d.Manifold, m3d.Manifold, Dict[str, float]]:
+    """Build a 22K-style pierced marquise (navette) filigree shield ring on a slender shank.
+
+    Features true 3D physical geometry:
+    - Slender comfort/flat gold shank matching target ISO 8653 inner diameter
+    - Curved navette dome shield spanning along the finger axis (Z) and arching across the finger
+    - Staggered pierced honeycomb circular perforations cut cleanly through the curved dome
+    - Raised central circular medallion cup + 8 curved radial filigree petal ribs
+    - Diamond-cut fluted pointed leaf end-caps + perimeter frame wire + shoulder wing bridges
+    """
+    shank_w = max(1.8, min(2.4, design.band_width_mm))
+    shank_t = max(1.05, min(1.35, design.band_thickness_mm * 0.78))
+    shank_mf = _build_ring_shank(inner_r, shank_w, shank_t, "flat", taper_ratio=1.0, n_seg=72)
+
+    L_half = 13.0  # ~26.0 mm total marquise shield length
+    W_half = 6.9   # ~13.8 mm waist arc width
+    eps_w = 0.42   # non-zero tip half-width avoids degenerate zero-area faces
+    t_shield = 0.82
+    r_base = inner_r + shank_t * 0.28
+
+    def half_width(u: float) -> float:
+        return eps_w + (W_half - eps_w) * (max(0.0, 1.0 - u * u) ** 0.82)
+
+    def shield_radii(u: float, v: float) -> Tuple[float, float, float, float]:
+        hw = half_width(u)
+        theta = math.pi / 2.0 - v * (hw / r_base)
+        # Hug the finger curvature closely with a subtle central arch
+        r_in = r_base + 0.72 * (1.0 - u * u) + 0.30 * (1.0 - v * v)
+        r_out = r_in + t_shield
+        z = u * L_half
+        return theta, r_in, r_out, z
+
+    nu, nv = 48, 24
+    us = np.linspace(-1.0, 1.0, nu + 1)
+    vs = np.linspace(-1.0, 1.0, nv + 1)
+
+    # Vertex layout: [0 .. (nu+1)*(nv+1)-1] = inner surface, next block = outer surface
+    n_grid = (nu + 1) * (nv + 1)
+    verts = np.zeros((2 * n_grid, 3), dtype=np.float64)
+    for i, u in enumerate(us):
+        for j, v in enumerate(vs):
+            theta, r_in, r_out, z = shield_radii(float(u), float(v))
+            c, s = math.cos(theta), math.sin(theta)
+            idx = i * (nv + 1) + j
+            verts[idx] = [r_in * c, r_in * s, z]
+            verts[n_grid + idx] = [r_out * c, r_out * s, z]
+
+    faces: List[Tuple[int, int, int]] = []
+    for i in range(nu):
+        for j in range(nv):
+            a = i * (nv + 1) + j
+            b = (i + 1) * (nv + 1) + j
+            c_idx = (i + 1) * (nv + 1) + (j + 1)
+            d = i * (nv + 1) + (j + 1)
+            faces.append((a, c_idx, b))
+            faces.append((a, d, c_idx))
+            oa, ob, oc, od = n_grid + a, n_grid + b, n_grid + c_idx, n_grid + d
+            faces.append((oa, ob, oc))
+            faces.append((oa, oc, od))
+
+    # Stitch 4 side walls
+    for j in range(nv):
+        a, d = j, j + 1
+        oa, od = n_grid + a, n_grid + d
+        faces.append((a, oa, od))
+        faces.append((a, od, d))
+    base_i = nu * (nv + 1)
+    for j in range(nv):
+        a, d = base_i + j, base_i + j + 1
+        oa, od = n_grid + a, n_grid + d
+        faces.append((a, d, od))
+        faces.append((a, od, oa))
+    for i in range(nu):
+        a, b = i * (nv + 1), (i + 1) * (nv + 1)
+        oa, ob = n_grid + a, n_grid + b
+        faces.append((a, b, ob))
+        faces.append((a, ob, oa))
+    for i in range(nu):
+        a, b = i * (nv + 1) + nv, (i + 1) * (nv + 1) + nv
+        oa, ob = n_grid + a, n_grid + b
+        faces.append((a, ob, b))
+        faces.append((a, oa, ob))
+
+    tm_shell = trimesh.Trimesh(vertices=verts, faces=np.asarray(faces, dtype=np.int64), process=False)
+    tm_shell.fix_normals()
+    shield_mf = trimesh_to_manifold(tm_shell)
+
+    # Cut airy staggered pierced honeycomb circular holes + open center filigree window
+    hole_cutters: List[m3d.Manifold] = []
+    dz = 1.40
+    d_arc = 1.32
+    r_hole = 0.56
+    row_idx = 0
+    z_val = -L_half * 0.66
+    while z_val <= L_half * 0.66 + 1e-6:
+        u = z_val / L_half
+        hw = half_width(u)
+        arc_offset = 0.5 * d_arc if (row_idx % 2 == 1) else 0.0
+        arc_max = hw - 0.85
+        arc_x = -arc_max + arc_offset
+        while arc_x <= arc_max + 1e-6:
+            dist_center = math.hypot(z_val, arc_x)
+            # Leave diagonal chevron ribs solid for delicate multi-panel lace look
+            on_diag_rib = abs(abs(arc_x) - 0.52 * abs(z_val) - 1.2) < 0.34
+            if dist_center > 3.65 and abs(arc_x) <= hw - 0.82 and not on_diag_rib:
+                v = arc_x / max(hw, 1e-3)
+                theta, r_in, r_out, z = shield_radii(u, v)
+                nx, ny = math.cos(theta), math.sin(theta)
+                r_mid = 0.5 * (r_in + r_out)
+                cyl = m3d.Manifold.cylinder(t_shield + 2.0, r_hole, r_hole, 12, center=True)
+                hole_cutters.append(_orient_z_to_dir(cyl, [nx, ny, 0.0], [nx * r_mid, ny * r_mid, z]))
+            arc_x += d_arc
+        z_val += dz
+        row_idx += 1
+
+    # Open pierced ring window around central medallion cup (so petals bridge open space!)
+    _, r_in0, r_out0, _ = shield_radii(0.0, 0.0)
+    r_mid0 = 0.5 * (r_in0 + r_out0)
+    rosette_outer_cut = _orient_z_to_dir(
+        m3d.Manifold.cylinder(t_shield + 3.0, 3.45, 3.45, 28, center=True),
+        [0.0, 1.0, 0.0], [0.0, r_mid0, 0.0],
+    )
+    rosette_inner_keep = _orient_z_to_dir(
+        m3d.Manifold.cylinder(t_shield + 3.4, 1.35, 1.35, 24, center=True),
+        [0.0, 1.0, 0.0], [0.0, r_mid0, 0.0],
+    )
+    rosette_annulus_cut = rosette_outer_cut - rosette_inner_keep
+
+    # Diamond-cut V-flutes & leaf slits on pointed marquise end-caps
+    flute_cutters: List[m3d.Manifold] = [rosette_annulus_cut]
+    for sign_z in (-1.0, 1.0):
+        for v_off in (-0.30, 0.0, 0.30):
+            u_a = sign_z * 0.68
+            u_b = sign_z * 0.94
+            th_a, _, ro_a, z_a = shield_radii(u_a, v_off)
+            th_b, _, ro_b, z_b = shield_radii(u_b, v_off * 0.22)
+            p_a = [ro_a * math.cos(th_a), ro_a * math.sin(th_a), z_a]
+            p_b = [ro_b * math.cos(th_b), ro_b * math.sin(th_b), z_b]
+            flute_cutters.append(sweep_open_tube(np.asarray([p_a, p_b]), [0.24, 0.16], segments=8, cap_ends=True))
+
+    shield_mf = shield_mf - batch_union(hole_cutters + flute_cutters)
+
+    # Outer marquise perimeter frame + rosette surround ring + central bezel cup
+    rim_pts: List[List[float]] = []
+    n_rim = 30
+    for u in np.linspace(-1.0, 1.0, n_rim):
+        th, r_in, r_out, z = shield_radii(float(u), 0.98)
+        rm = 0.5 * (r_in + r_out) + 0.06
+        rim_pts.append([rm * math.cos(th), rm * math.sin(th), z])
+    for u in np.linspace(1.0, -1.0, n_rim)[1:-1]:
+        th, r_in, r_out, z = shield_radii(float(u), -0.98)
+        rm = 0.5 * (r_in + r_out) + 0.06
+        rim_pts.append([rm * math.cos(th), rm * math.sin(th), z])
+    rim_wire = sweep_closed_tube(np.asarray(rim_pts), 0.38, segments=10)
+
+    top_y = r_out0
+    inner_ring_pts = []
+    outer_ring_pts = []
+    for k in range(28):
+        ang = 2.0 * math.pi * k / 28.0
+        inner_ring_pts.append([1.35 * math.cos(ang), top_y + 0.14, 1.35 * math.sin(ang)])
+        uz = max(-0.9, min(0.9, (3.55 * math.sin(ang)) / L_half))
+        hw_u = half_width(uz)
+        vz = max(-0.9, min(0.9, (3.55 * math.cos(ang)) / max(hw_u, 1.0)))
+        th_r, _, r_or, _ = shield_radii(uz, vz)
+        outer_ring_pts.append([(r_or - 0.08) * math.cos(th_r), (r_or - 0.08) * math.sin(th_r), 3.55 * math.sin(ang)])
+
+    center_ring = sweep_closed_tube(np.asarray(inner_ring_pts), 0.34, segments=10)
+    rosette_frame = sweep_closed_tube(np.asarray(outer_ring_pts), 0.36, segments=10)
+    center_cup = m3d.Manifold.cylinder(0.42, 1.18, 0.92, 20, center=True)
+    center_cup = _orient_z_to_dir(center_cup, [0.0, 1.0, 0.0], [0.0, top_y - 0.04, 0.0])
+
+    petal_wires: List[m3d.Manifold] = [rim_wire, center_ring, rosette_frame, center_cup]
+    for p_idx in range(8):
+        ang0 = 2.0 * math.pi * p_idx / 8.0
+        p_pts = []
+        for s_k in range(9):
+            t_s = s_k / 8.0
+            rad_p = 1.30 + 2.25 * t_s
+            ang_p = ang0 + 0.34 * math.sin(t_s * math.pi)
+            px = rad_p * math.cos(ang_p)
+            pz = rad_p * math.sin(ang_p)
+            u_p = max(-0.9, min(0.9, pz / L_half))
+            hw_p = half_width(u_p)
+            v_p = max(-0.9, min(0.9, px / max(hw_p, 1.0)))
+            th_p, r_ip, r_op, _ = shield_radii(u_p, v_p)
+            r_mid_p = 0.5 * (r_ip + r_op) + 0.16 * math.sin(t_s * math.pi)
+            p_pts.append([r_mid_p * math.cos(th_p), r_mid_p * math.sin(th_p), pz])
+        petal_wires.append(sweep_open_tube(np.asarray(p_pts), [0.30] * len(p_pts), segments=8, cap_ends=True))
+
+    # Solid curved triangular shoulder wing gussets seamlessly bridging marquise waist onto shank
+    for side in (-1.0, 1.0):
+        th_w, r_iw, r_ow, _ = shield_radii(0.0, side * 0.92)
+        r_w = 0.5 * (r_iw + r_ow)
+        th_s = math.pi / 2.0 - side * ((W_half + 1.4) / r_base)
+        r_s = inner_r + shank_t * 0.52
+        for z_wing in (-1.15, 0.0, 1.15):
+            scale_z = 1.0 - 0.45 * (abs(z_wing) / 1.2)
+            p_a = [r_w * math.cos(th_w), r_w * math.sin(th_w), z_wing]
+            p_b = [r_s * math.cos(th_s), r_s * math.sin(th_s), z_wing * 0.42 * scale_z]
+            petal_wires.append(sweep_open_tube(np.asarray([p_a, p_b]), [0.50, 0.50], segments=10, cap_ends=True))
+
+    # Safety inner bore clearance (10 microns inside inner_r to prevent coplanar grazing)
+    bore = m3d.Manifold.cylinder(L_half * 2.5, inner_r - 0.01, inner_r - 0.01, 72, center=True)
+    shield_mf = (shield_mf + batch_union(petal_wires)) - bore
+
+    meta = {
+        "inner_diameter_mm": round(inner_r * 2.0, 4),
+        "shield_length_mm": round(L_half * 2.0, 3),
+        "shield_width_mm": round(W_half * 2.0, 3),
+        "shield_thickness_mm": t_shield,
+        "shank_width_mm": shank_w,
+        "hole_count": len(hole_cutters),
+    }
+    return shank_mf, shield_mf, meta
 
 
 def _part_from_manifold(
@@ -479,6 +700,17 @@ def build_jewelry_assembly(design: JewelryDesignSpec) -> BuiltAssembly:
             scrolls = build_filigree_scroll_wires(inner_r, rail_t, bw, wire_diameter_mm=0.55, n_scrolls=14)
             shank_mf = batch_union(rails + [scrolls])
             parts.append(_part_from_manifold("shank_filigree", "shank", None, shank_mf, design.metal_id, "metal", {"inner_diameter_mm": ring_size.inner_diameter_mm, "wire_diameter_mm": 0.55}))
+
+        elif cat == JewelryCategory.RING_MARQUISE_FILIGREE:
+            shank_mf, shield_mf, meta = _build_marquise_filigree_ring(inner_r, design)
+            parts.append(_part_from_manifold(
+                "shank_slender", "shank", None, shank_mf, design.metal_id, "metal",
+                {"inner_diameter_mm": ring_size.inner_diameter_mm, "band_width_mm": meta["shank_width_mm"]},
+            ))
+            parts.append(_part_from_manifold(
+                "shield_marquise_filigree", "head", "shank_slender", shield_mf, design.metal_id, "metal",
+                meta,
+            ))
 
         elif cat == JewelryCategory.RING_SIGNET:
             # Tapered wide signet shank + flat oval bezel face at +Y + engraved recessed crest groove

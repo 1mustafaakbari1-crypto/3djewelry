@@ -249,7 +249,7 @@ def _run_full_pipeline_for_design(
         for fmt, fpath in bundle["files"].items()
     }
 
-    return {
+    payload = {
         "project_id": project_id,
         "version": ver_rec["version"],
         "design": design.model_dump(),
@@ -268,6 +268,10 @@ def _run_full_pipeline_for_design(
             "all_verified": bundle["all_verified"],
         },
     }
+    import json as _json
+    ver_dir = store._project_dir(project_id) / "versions" / f"v{ver_rec['version']}"
+    (ver_dir / "build_payload.json").write_text(_json.dumps(payload), encoding="utf-8")
+    return payload
 
 
 @app.post("/api/projects/{project_id}/build")
@@ -341,6 +345,30 @@ def api_engineering_review(project_id: str, review: EngineeringReviewSignOff) ->
     except FileNotFoundError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     return {"project_id": project_id, "engineering_review": meta["engineering_review"]}
+
+
+@app.get("/api/projects/{project_id}/latest-build")
+def api_get_latest_build(project_id: str) -> Dict[str, Any]:
+    import json as _json
+    try:
+        meta = store.get_project(project_id)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+    for v in range(meta["current_version"], 0, -1):
+        bp = store._project_dir(project_id) / "versions" / f"v{v}" / "build_payload.json"
+        if bp.exists():
+            return _json.loads(bp.read_text(encoding="utf-8"))
+    return {"has_build": False, "project_id": project_id}
+
+
+@app.get("/api/projects/{project_id}/uploads/{filename}")
+def api_get_upload_file(project_id: str, filename: str):
+    safe_name = Path(filename).name
+    fpath = store.get_upload_dir(project_id) / safe_name
+    if not fpath.exists() or not fpath.is_file():
+        raise HTTPException(status_code=404, detail=f"Upload '{safe_name}' not found")
+    return FileResponse(path=fpath, filename=safe_name)
 
 
 @app.get("/api/projects/{project_id}/files/v{version}/{filename}")

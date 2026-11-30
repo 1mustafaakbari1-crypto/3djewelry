@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JEWELFORGE INDUSTRIAL — Parametric Jewelry CAD, Physics &amp; Manufacturing</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">JF</div>
+      <div>
+        <div class="brand-title">JEWELFORGE INDUSTRIAL</div>
+        <div class="brand-sub">Agent-01 · Manifold3D CAD · Physics · Manufacturing QC · Three.js PBR</div>
+      </div>
+    </div>
+
+    <div class="project-bar">
+      <select id="projectSelect" title="Active Project"></select>
+      <button id="btnNewProject" class="btn btn-secondary">+ New Project</button>
+      <span id="versionBadge" class="badge badge-neutral">No Version</span>
+      <span id="gateBadge" class="badge badge-warn">GATE: UNASSESSED</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- LEFT PANEL: Workflow Controls -->
+    <aside class="sidebar-left">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="cad">CAD</button>
+        <button class="tab" data-tab="reconstruct">Photo 3D</button>
+        <button class="tab" data-tab="resize">Resize</button>
+        <button class="tab" data-tab="materials">Materials</button>
+        <button class="tab" data-tab="engineering">Physics &amp; Mfg</button>
+        <button class="tab" data-tab="history">Versions</button>
+      </nav>
+
+      <!-- TAB 1: PARAMETRIC CAD -->
+      <section class="tab-panel active" id="tab-cad">
+        <h3>Parametric Jewelry CAD</h3>
+        <div class="field">
+          <label for="cadType">Jewelry Category / Template</label>
+          <select id="cadType">
+            <optgroup label="Rings">
+              <option value="solitaire_ring" selected>Solitaire Engagement Ring (Benchmark B)</option>
+              <option value="plain_band">Plain Wedding Band (Benchmark A)</option>
+              <option value="multi_stone_ring">Three-Stone Engagement Ring (Benchmark C)</option>
+              <option value="engraved_ring">Physically Engraved Ring (Benchmark D)</option>
+              <option value="filigree_ring">Openwork Filigree Ring (Benchmark E)</option>
+              <option value="pave_ring">Micro-Pavé Melee Ring (Benchmark F)</option>
+              <option value="eternity_band">Full Eternity Band (Benchmark G)</option>
+              <option value="signet_ring">Signet Ring w/ Hollow Underside (Benchmark H)</option>
+              <option value="mixed_metal_ring">Two-Tone Mixed-Metal Ring (Benchmark O)</option>
+              <option value="micro_detail_ring">Milgrain Vintage Ring (Benchmark P)</option>
+              <option value="complex_halo_ring">Complex Halo Cathedral Ring (Benchmark N)</option>
+            </optgroup>
+            <optgroup label="Necklaces &amp; Chains">
+              <option value="gold_pendant">Sculpted Gold Medallion Pendant (Benchmark I)</option>
+              <option value="gemstone_pendant">Gemstone Solitaire Pendant (Benchmark J)</option>
+              <option value="chain_assembly">Interlocking Multi-Link Chain (Benchmark K)</option>
+            </optgroup>
+            <optgroup label="Bracelets &amp; Earrings">
+              <option value="bracelet_assembly">Hinged Oval Bangle w/ Box Clasp (Benchmark L)</option>
+              <option value="earring_assembly">Hinged Hoop Earrings Pair (Benchmark M)</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="cadMetal">Primary Metal Alloy</label>
+            <select id="cadMetal"></select>
+          </div>
+          <div class="field">
+            <label for="cadGem">Center Gemstone</label>
+            <select id="cadGem"></select>
+          </div>
+        </div>
+
+        <div class="grid-2" id="ringControls">
+          <div class="field">
+            <label for="cadProfile">Ring Shank Profile</label>
+            <select id="cadProfile"></select>
+          </div>
+          <div class="field">
+            <label for="cadCut">Gemstone Cut</label>
+            <select id="cadCut"></select>
+          </div>
+          <div class="field">
+            <label for="cadSizeSys">Size Standard</label>
+            <select id="cadSizeSys">
+              <option value="us" selected>US / Canada</option>
+              <option value="eu">EU / ISO 8653 (mm)</option>
+              <option value="uk">UK / AU (BS 6820)</option>
+              <option value="diameter_mm">Inner Diameter (mm)</option>
+              <option value="circumference_mm">Circumference (mm)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cadSizeVal">Ring Size Value</label>
+            <input id="cadSizeVal" type="text" value="7.0" />
+          </div>
+          <div class="field">
+            <label for="cadBandWidth">Band Width (mm)</label>
+            <input id="cadBandWidth" type="number" step="0.1" min="1.2" max="12.0" value="2.3" />
+          </div>
+          <div class="field">
+            <label for="cadBandThick">Band Thickness (mm)</label>
+            <input id="cadBandThick" type="number" step="0.05" min="1.0" max="4.5" value="1.85" />
+          </div>
+          <div class="field">
+            <label for="cadStoneDiam">Stone Diameter (mm)</label>
+            <input id="cadStoneDiam" type="number" step="0.1" min="2.0" max="14.0" value="6.5" />
+          </div>
+          <div class="field">
+            <label for="cadProngCount">Prong Count</label>
+            <select id="cadProngCount">
+              <option value="4">4 Prongs</option>
+              <option value="6" selected>6 Prongs</option>
+              <option value="8">8 Prongs</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cadProngDiam">Prong Diameter (mm)</label>
+            <input id="cadProngDiam" type="number" step="0.05" min="0.5" max="2.0" value="0.95" />
+          </div>
+          <div class="field">
+            <label for="cadMfgProfile">Manufacturing Profile</label>
+            <select id="cadMfgProfile"></select>
+          </div>
+        </div>
+
+        <button id="btnGenerate" class="btn btn-primary full-width">Build Parametric CAD &amp; Validate</button>
+
+        <div class="card compact" id="cadStatusCard">
+          <div class="muted">Click "Build Parametric CAD" to generate exact Manifold3D solid geometry, run QC, physics &amp; export GLB/STL/OBJ/3MF/STEP.</div>
+        </div>
+      </section>
+
+      <!-- TAB 2: PHOTO RECONSTRUCTION -->
+      <section class="tab-panel" id="tab-reconstruct">
+        <h3>Photo-to-3D Reconstruction</h3>
+        <p class="hint">Upload 1 or multiple photographs (front, side, top). Hidden surfaces are explicitly labeled <code>INFERRED</code> — never fabricated as measured truth.</p>
+        <div class="field">
+          <label for="reconFiles">Jewelry Photograph(s) (JPG / PNG / WebP)</label>
+          <input id="reconFiles" type="file" accept=".jpg,.jpeg,.png,.webp" multiple />
+        </div>
+        <div class="field">
+          <label for="reconLabels">View Labels (comma-separated)</label>
+          <input id="reconLabels" type="text" value="front,side" />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="reconType">Category Override (optional)</label>
+            <select id="reconType">
+              <option value="">Auto-Detect from Silhouette</option>
+              <option value="solitaire_ring">Solitaire Ring</option>
+              <option value="plain_band">Plain Band</option>
+              <option value="signet_ring">Signet Ring</option>
+              <option value="gold_pendant">Gold Pendant</option>
+              <option value="gemstone_pendant">Gemstone Pendant</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="reconSizeVal">Known US Ring Size (optional)</label>
+            <input id="reconSizeVal" type="text" placeholder="e.g. 7.0" />
+          </div>
+          <div class="field">
+            <label for="reconRefWidth">Known Outer Width mm (opt.)</label>
+            <input id="reconRefWidth" type="number" step="0.1" placeholder="e.g. 21.0" />
+          </div>
+          <div class="field">
+            <label for="reconMetal">Known Metal (optional)</label>
+            <select id="reconMetal">
+              <option value="">Auto-Infer Visual Hue</option>
+            </select>
+          </div>
+        </div>
+        <button id="btnReconstruct" class="btn btn-primary full-width">Analyze Photo(s) &amp; Reconstruct</button>
+        <div id="reconReport" class="card compact"></div>
+      </section>
+
+      <!-- TAB 3: ADVANCED RING RESIZING -->
+      <section class="tab-panel" id="tab-resize">
+        <h3>Non-Uniform Parametric Ring Resizer</h3>
+        <p class="hint">Modifies the shank bore to ISO 8653 / US / UK standards while keeping gemstone diameter, facets, prongs, and gallery <strong>strictly invariant</strong>.</p>
+        <div class="grid-2">
+          <div class="field">
+            <label for="resizeSystem">Target Standard</label>
+            <select id="resizeSystem">
+              <option value="us">US / Canada</option>
+              <option value="eu">EU / ISO 8653 (mm)</option>
+              <option value="uk">UK / AU (BS 6820)</option>
+              <option value="diameter_mm">Inner Diameter (mm)</option>
+              <option value="circumference_mm">Circumference (mm)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="resizeValue">Target Size</label>
+            <input id="resizeValue" type="text" value="8.5" />
+          </div>
+        </div>
+        <button id="btnResize" class="btn btn-primary full-width">Resize Active Ring (Non-Uniform)</button>
+        <div id="resizeReport" class="card compact"></div>
+
+        <hr class="sep" />
+        <h4>Generate Ring Size Family</h4>
+        <div class="field">
+          <label for="familySizes">US Sizes (comma-separated)</label>
+          <input id="familySizes" type="text" value="5, 6, 7, 8, 9, 10" />
+        </div>
+        <button id="btnSizeFamily" class="btn btn-secondary full-width">Generate Verified Size Family</button>
+        <div id="familyReport" class="card compact"></div>
+      </section>
+
+      <!-- TAB 4: MATERIALS STUDIO -->
+      <section class="tab-panel" id="tab-materials">
+        <h3>Metals &amp; Gemstones Database</h3>
+        <p class="hint">Visual finish and metallurgical alloy grade are tracked separately. Swapping alloys recalculates real CAD mass &amp; structural safety factors.</p>
+        <div class="field">
+          <label for="matMetal">Shank / Body Metal Alloy</label>
+          <select id="matMetal"></select>
+        </div>
+        <div class="field">
+          <label for="matHeadMetal">Setting Head / Prongs Alloy (Two-Tone)</label>
+          <select id="matHeadMetal">
+            <option value="">Same as Primary Metal</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="matGem">Center Gemstone</label>
+          <select id="matGem"></select>
+        </div>
+        <button id="btnApplyMaterials" class="btn btn-primary full-width">Apply Materials &amp; Recalculate</button>
+        <div id="materialSpecCard" class="card compact"></div>
+      </section>
+
+      <!-- TAB 5: PHYSICS & MANUFACTURING -->
+      <section class="tab-panel" id="tab-engineering">
+        <h3>Physics, QC &amp; Manufacturing Profiles</h3>
+        <div class="field">
+          <label for="assessProfile">Manufacturing Process Profile</label>
+          <select id="assessProfile"></select>
+        </div>
+        <button id="btnAssess" class="btn btn-secondary full-width">Run Manufacturing Profile Assessment</button>
+
+        <div id="releaseGateCard" class="card compact"></div>
+        <div id="physicsCard" class="card compact"></div>
+        <div id="mfgCard" class="card compact"></div>
+
+        <div class="card compact">
+          <h4>Qualified Human Engineering Sign-Off (Level 5)</h4>
+          <p class="hint">Software cannot auto-certify production readiness. Record qualified bench jeweler / casting engineer approval:</p>
+          <div class="field">
+            <label for="reviewerName">Reviewer Name</label>
+            <input id="reviewerName" type="text" placeholder="e.g. M. Akbari, Master Goldsmith" />
+          </div>
+          <div class="field">
+            <label for="reviewerNotes">Review Notes</label>
+            <input id="reviewerNotes" type="text" value="Prong thickness, seat fit, and sprue feed verified." />
+          </div>
+          <button id="btnApprove" class="btn btn-secondary full-width">Record Qualified Level 5 Sign-Off</button>
+        </div>
+      </section>
+
+      <!-- TAB 6: VERSION HISTORY -->
+      <section class="tab-panel" id="tab-history">
+        <h3>Project Traceability &amp; Versions</h3>
+        <div id="versionList" class="version-list"></div>
+        <div id="compareBox" class="card compact"></div>
+      </section>
+    </aside>
+
+    <!-- CENTER: INTERACTIVE THREE.JS PBR VIEWER -->
+    <section class="viewport-wrap">
+      <div class="viewer-toolbar">
+        <div class="tool-group">
+          <button class="tool-btn" data-cam="iso" title="Isometric 3/4 View">Iso</button>
+          <button class="tool-btn" data-cam="front" title="Front View">Front</button>
+          <button class="tool-btn" data-cam="back" title="Back View">Back</button>
+          <button class="tool-btn" data-cam="left" title="Left View">Left</button>
+          <button class="tool-btn" data-cam="right" title="Right View">Right</button>
+          <button class="tool-btn" data-cam="top" title="Top View">Top</button>
+          <button class="tool-btn" data-cam="bottom" title="Bottom View">Bot</button>
+          <button class="tool-btn" id="btnResetCam" title="Reset Camera">Reset</button>
+        </div>
+
+        <div class="tool-group">
+          <button class="tool-btn active" data-mode="pbr">PBR</button>
+          <button class="tool-btn" data-mode="solid">Solid</button>
+          <button class="tool-btn" data-mode="wireframe">Wire</button>
+          <button class="tool-btn" id="btnBBox">BBox</button>
+          <button class="tool-btn" id="btnTurntable">360°</button>
+          <button class="tool-btn" id="btnMeasure">Measure</button>
+          <button class="tool-btn" id="btnScreenshot">PNG</button>
+          <button class="tool-btn" id="btnFullscreen">Full</button>
+        </div>
+      </div>
+
+      <div id="viewerContainer" class="viewer-canvas-wrap">
+        <div class="hud-top-left" id="hudDimensions">Extents: —</div>
+        <div class="hud-top-right" id="hudMeasure"></div>
+        <div class="hud-bottom-left">
+          <label>Exposure <input id="sliderExposure" type="range" min="0.5" max="2.2" step="0.05" value="1.25" /></label>
+          <label>Section
+            <select id="clipAxis">
+              <option value="none">Off</option>
+              <option value="x">X-Cut</option>
+              <option value="y">Y-Cut</option>
+              <option value="z">Z-Cut</option>
+            </select>
+            <input id="clipPos" type="range" min="-20" max="20" step="0.2" value="0" />
+          </label>
+          <label class="import-label">
+            Import Local 3D
+            <input id="localModelInput" type="file" accept=".glb,.gltf,.obj,.stl" hidden />
+          </label>
+        </div>
+        <div id="loadingOverlay" class="loading-overlay hidden">Building CAD Geometry…</div>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: COMPONENT TREE, QC SUMMARY & EXPORTS -->
+    <aside class="sidebar-right">
+      <div class="panel-block">
+        <h4>Component Assembly Tree</h4>
+        <div id="componentTree" class="component-tree"></div>
+      </div>
+
+      <div class="panel-block">
+        <h4>Geometry QC &amp; Wall Thickness</h4>
+        <div id="qcSummary" class="qc-summary muted">No model loaded.</div>
+      </div>
+
+      <div class="panel-block">
+        <h4>Verified Exports (SHA-256 Checked)</h4>
+        <div id="exportLinks" class="export-links muted">Generate a model to enable verified downloads.</div>
+      </div>
+
+      <div class="panel-block">
+        <h4>Multi-View Inspection Sheet</h4>
+        <div id="inspectionPreview" class="inspection-preview muted">No inspection render yet.</div>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

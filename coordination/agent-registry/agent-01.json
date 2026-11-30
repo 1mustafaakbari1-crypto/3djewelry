@@ -1,0 +1,18 @@
+{
+  "agent_id": "agent-01",
+  "branch": "arena/1b6f336a-3djewelry",
+  "base_commit": "31b92039a8491febbd5256655583478a27bf8654",
+  "competition_round": "ROUND_1_INDEPENDENT",
+  "registered_at_utc": "2026-11-30T08:15:00Z",
+  "implementation_path": "implementations/agent-01",
+  "evidence_path": "agents/agent-01",
+  "stack": {
+    "cad_kernel": "manifold3d 3.5.5 + analytical parametric sweeps",
+    "mesh_validation": "trimesh 5.2.2 + scipy 1.17.1 + shapely 2.2.0",
+    "reconstruction_cv": "numpy + scipy.ndimage + Pillow + shapely",
+    "backend_api": "FastAPI 0.165.0 + Uvicorn 0.55.0",
+    "web_viewer": "Three.js 0.187.0 (bundled ESM, PMREM studio softbox HDR, PBR physical materials)",
+    "exports": ["GLB", "OBJ+MTL", "STL", "3MF", "STEP-AP214-Faceted", "Parametric-JSON", "ZIP-Package"]
+  },
+  "status": "ACTIVE"
+}

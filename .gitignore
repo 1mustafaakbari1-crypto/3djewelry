@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Web
+node_modules/
+dist/
+build/
+.vite/
+
+# Runtime project outputs & temporary scratch (reproducible via scripts)
+implementations/agent-01/data/projects/
+implementations/agent-01/data/tmp/
+*.tmp
+*.log
+.DS_Store
+
+# External large model weights / datasets (keep repo lean < 80 MB)
+*.ckpt
+*.safetensors
+*.pt
+*.pth
+*.onnx
+*.blend1

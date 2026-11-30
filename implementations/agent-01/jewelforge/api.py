@@ -1,0 +1,481 @@
+"""JEWELFORGE INDUSTRIAL FastAPI Application Server (Sections 11, 17, 18).
+
+Serves the interactive Three.js PBR web application + complete parametric CAD,
+image reconstruction, sizing, physics, manufacturing, validation, and export API.
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+from pathlib import Path
+from typing import Dict, Any, List, Optional
+from fastapi import FastAPI, HTTPException, UploadFile, File, Form
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+
+from jewelforge import __version__ as APP_VERSION, ENGINE_NAME
+from jewelforge.materials import list_materials, METALS, GEMSTONES
+from jewelforge.sizing import get_conversion_table, RING_PROFILES, parse_ring_size
+from jewelforge.cad.assemblies import (
+    BUILDERS,
+    RING_TYPES,
+    build_jewelry_assembly,
+    resize_ring_assembly,
+    generate_ring_size_family,
+)
+from jewelforge.validation import validate_assembly, repair_mesh_safely, evaluate_release_gate
+from jewelforge.physics import run_full_physics_suite
+from jewelforge.manufacturing import assess_manufacturing, list_manufacturing_profiles
+from jewelforge.exporters import export_all_deliverables
+from jewelforge.reconstruction import reconstruct_from_images
+from jewelforge.critic import render_inspection_sheet, run_independent_critic_loop
+from jewelforge.projects import ProjectStore
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+WEB_DIR = BASE_DIR / "web"
+DATA_DIR = BASE_DIR / "data" / "projects"
+
+store = ProjectStore(DATA_DIR)
+
+app = FastAPI(
+    title="JEWELFORGE INDUSTRIAL — Agent-01 Engineering Platform",
+    version=APP_VERSION,
+    description="Parametric Jewelry CAD, Image-to-3D Reconstruction, Physics, Manufacturing QC & PBR Web Viewer",
+)
+
+# Permissive CORS for Arena live preview proxy host
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+if (WEB_DIR / "vendor").exists():
+    app.mount("/vendor", StaticFiles(directory=str(WEB_DIR / "vendor")), name="vendor")
+if (WEB_DIR / "static").exists():
+    app.mount("/static", StaticFiles(directory=str(WEB_DIR / "static")), name="static")
+
+
+# ---------------------------------------------------------------------------
+# Request Schemas
+# ---------------------------------------------------------------------------
+
+class CreateProjectRequest(BaseModel):
+    name: str = "Untitled Jewelry Project"
+    description: str = ""
+    private: bool = True
+
+
+class GenerateModelRequest(BaseModel):
+    jewelry_type: str = "solitaire_ring"
+    parameters: Dict[str, Any] = Field(default_factory=dict)
+    manufacturing_profile: str = "castable_wax_40"
+    include_step: bool = True
+    render_inspection: bool = True
+
+
+class ResizeRequest(BaseModel):
+    source_version: Optional[int] = None
+    target_system: str = "us"
+    target_value: str | float = 8.0
+    manufacturing_profile: str = "castable_wax_40"
+
+
+class SizeFamilyRequest(BaseModel):
+    source_version: Optional[int] = None
+    size_system: str = "us"
+    sizes: List[float | str] = Field(default_factory=lambda: [5.0, 6.0, 7.0, 8.0, 9.0, 10.0])
+
+
+class MaterialUpdateRequest(BaseModel):
+    source_version: Optional[int] = None
+    metal_material: Optional[str] = None
+    head_metal_material: Optional[str] = None
+    gemstone_material: Optional[str] = None
+    component_overrides: Dict[str, str] = Field(default_factory=dict)
+    manufacturing_profile: Optional[str] = None
+
+
+class AssessRequest(BaseModel):
+    source_version: Optional[int] = None
+    manufacturing_profile: str = "castable_wax_40"
+
+
+class ApprovalRequest(BaseModel):
+    version: Optional[int] = None
+    reviewer_name: str
+    reviewer_role: str = "Senior Bench Jeweler / CAD Engineer"
+    notes: str = "Dimensions, prong thickness, and casting allowances reviewed."
+
+
+# ---------------------------------------------------------------------------
+# Internal Pipeline Helper
+# ---------------------------------------------------------------------------
+
+def _execute_and_persist_version(
+    project_id: str,
+    action: str,
+    assembly,
+    manufacturing_profile: str,
+    include_step: bool = True,
+    render_inspection: bool = True,
+    reconstruction_report: Optional[Dict[str, Any]] = None,
+    resize_report: Optional[Dict[str, Any]] = None,
+    reference_image_bytes: Optional[bytes] = None,
+) -> Dict[str, Any]:
+    version, vdir = store.allocate_version_dir(project_id)
+
+    # Run critic + automatic inspection/repair loop
+    insp_path = (vdir / f"{assembly.jewelry_type}_inspection.png") if render_inspection else None
+    critic = run_independent_critic_loop(
+        assembly,
+        inspection_png_path=insp_path,
+        reference_image_bytes=reference_image_bytes,
+    )
+    validation = critic["final_validation"]
+    physics = run_full_physics_suite(assembly)
+    manufacturing = assess_manufacturing(assembly, profile_id=manufacturing_profile, validation_report=validation)
+    release_gate = evaluate_release_gate(
+        geometry_validation=validation,
+        manufacturing_report=manufacturing,
+        has_parametric_source=True,
+        human_approved=False,
+    )
+
+    exports = export_all_deliverables(
+        assembly=assembly,
+        out_dir=vdir,
+        validation_report=validation,
+        physics_report=physics,
+        manufacturing_report=manufacturing,
+        release_gate=release_gate,
+        repair_log={"repairs_attempted": critic["repairs_attempted"], "logs": critic["repair_logs"]},
+        reconstruction_report=reconstruction_report,
+        include_step=include_step,
+    )
+
+    return store.record_version(
+        project_id=project_id,
+        version=version,
+        action=action,
+        jewelry_type=assembly.jewelry_type,
+        parameters=assembly.parameters,
+        manufacturing_profile=manufacturing_profile,
+        assembly_meta=assembly.to_metadata(),
+        validation=validation,
+        physics=physics,
+        manufacturing=manufacturing,
+        release_gate=release_gate,
+        exports=exports,
+        inspection_render=critic["inspection_render"],
+        repair_log={
+            "repairs_attempted": critic["repairs_attempted"],
+            "logs": critic["repair_logs"],
+            "visual_comparison": critic["visual_comparison"],
+        },
+        reconstruction=reconstruction_report,
+        resize_report=resize_report,
+    )
+
+
+# ---------------------------------------------------------------------------
+# Routes
+# ---------------------------------------------------------------------------
+
+@app.get("/", response_class=HTMLResponse)
+def serve_index():
+    idx = WEB_DIR / "index.html"
+    if not idx.exists():
+        return HTMLResponse("<h1>JEWELFORGE INDUSTRIAL API Running</h1>")
+    return HTMLResponse(idx.read_text(encoding="utf-8"))
+
+
+@app.get("/api/health")
+def health():
+    return {
+        "status": "ok",
+        "engine": ENGINE_NAME,
+        "version": APP_VERSION,
+        "builders": sorted(BUILDERS.keys()),
+    }
+
+
+@app.get("/api/catalog")
+def get_catalog():
+    return {
+        "engine": ENGINE_NAME,
+        "version": APP_VERSION,
+        "materials": list_materials(),
+        "ring_profiles": RING_PROFILES,
+        "ring_size_table": get_conversion_table(),
+        "jewelry_types": [
+            {"id": k, "is_ring": k in RING_TYPES} for k in BUILDERS.keys()
+        ],
+        "manufacturing_profiles": list_manufacturing_profiles(),
+    }
+
+
+@app.get("/api/ring-size/convert")
+def convert_ring_size(system: str = "us", value: str = "7"):
+    try:
+        return parse_ring_size(system, value).to_dict()
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+@app.post("/api/projects")
+def create_project(req: CreateProjectRequest):
+    return store.create_project(name=req.name, description=req.description, private=req.private)
+
+
+@app.get("/api/projects")
+def list_projects():
+    return {"projects": store.list_projects()}
+
+
+@app.get("/api/projects/{project_id}")
+def get_project(project_id: str):
+    try:
+        meta = store.get_project(project_id)
+        latest = None
+        if meta["latest_version"] > 0:
+            latest = store.get_version(project_id, meta["latest_version"])
+        return {"project": meta, "latest_version_detail": latest}
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+
+
+@app.get("/api/projects/{project_id}/versions/{version}")
+def get_version(project_id: str, version: int):
+    try:
+        return store.get_version(project_id, version)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+
+
+@app.post("/api/projects/{project_id}/generate")
+def generate_model(project_id: str, req: GenerateModelRequest):
+    try:
+        store.get_project(project_id)
+        asm = build_jewelry_assembly(req.jewelry_type, req.parameters)
+        return _execute_and_persist_version(
+            project_id=project_id,
+            action=f"generate:{req.jewelry_type}",
+            assembly=asm,
+            manufacturing_profile=req.manufacturing_profile,
+            include_step=req.include_step,
+            render_inspection=req.render_inspection,
+        )
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+@app.post("/api/projects/{project_id}/reconstruct")
+async def reconstruct_model(
+    project_id: str,
+    files: List[UploadFile] = File(...),
+    view_labels: str = Form("front"),
+    jewelry_type: Optional[str] = Form(None),
+    ring_size_system: str = Form("us"),
+    ring_size_value: Optional[str] = Form(None),
+    reference_width_mm: Optional[float] = Form(None),
+    metal_material: Optional[str] = Form(None),
+    gemstone_material: Optional[str] = Form(None),
+    manufacturing_profile: str = Form("castable_wax_40"),
+):
+    try:
+        store.get_project(project_id)
+        labels = [x.strip() for x in view_labels.split(",") if x.strip()]
+        img_tuples = []
+        saved_refs = []
+        for idx, up in enumerate(files):
+            raw = await up.read()
+            lbl = labels[idx] if idx < len(labels) else f"view_{idx+1}"
+            rec = store.save_reference_image(project_id, up.filename or f"photo_{idx}.png", raw, view_label=lbl)
+            saved_refs.append(rec)
+            img_tuples.append((lbl, raw))
+
+        size_val = ring_size_value.strip() if (ring_size_value and ring_size_value.strip()) else None
+        recon = reconstruct_from_images(
+            images=img_tuples,
+            user_jewelry_type=(jewelry_type.strip() if jewelry_type and jewelry_type.strip() else None),
+            user_ring_size_system=ring_size_system,
+            user_ring_size_value=size_val,
+            user_reference_width_mm=reference_width_mm,
+            user_metal_material=(metal_material.strip() if metal_material and metal_material.strip() else None),
+            user_gemstone_material=(gemstone_material.strip() if gemstone_material and gemstone_material.strip() else None),
+        )
+        recon_spec = recon["specification"]
+        recon_spec["saved_references"] = saved_refs
+
+        return _execute_and_persist_version(
+            project_id=project_id,
+            action=f"reconstruct:{len(img_tuples)}_views",
+            assembly=recon["assembly"],
+            manufacturing_profile=manufacturing_profile,
+            include_step=True,
+            render_inspection=True,
+            reconstruction_report=recon_spec,
+            reference_image_bytes=img_tuples[0][1],
+        )
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+@app.post("/api/projects/{project_id}/resize")
+def resize_model(project_id: str, req: ResizeRequest):
+    try:
+        meta = store.get_project(project_id)
+        src_v = req.source_version or meta["latest_version"]
+        if src_v <= 0:
+            raise HTTPException(status_code=400, detail="Project has no existing model version to resize.")
+        prev = store.get_version(project_id, src_v)
+        asm, resize_rep = resize_ring_assembly(
+            jewelry_type=prev["jewelry_type"],
+            original_params=prev["parameters"],
+            target_system=req.target_system,
+            target_value=req.target_value,
+        )
+        return _execute_and_persist_version(
+            project_id=project_id,
+            action=f"resize:{req.target_system}_{req.target_value}",
+            assembly=asm,
+            manufacturing_profile=req.manufacturing_profile,
+            include_step=True,
+            render_inspection=True,
+            resize_report=resize_rep,
+        )
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+@app.post("/api/projects/{project_id}/size-family")
+def create_size_family(project_id: str, req: SizeFamilyRequest):
+    try:
+        meta = store.get_project(project_id)
+        src_v = req.source_version or meta["latest_version"]
+        if src_v <= 0:
+            raise HTTPException(status_code=400, detail="Project has no existing model version.")
+        prev = store.get_version(project_id, src_v)
+        fam = generate_ring_size_family(
+            jewelry_type=prev["jewelry_type"],
+            base_params=prev["parameters"],
+            size_system=req.size_system,
+            sizes=req.sizes,
+        )
+        return {
+            "jewelry_type": prev["jewelry_type"],
+            "size_system": req.size_system,
+            "count": len(fam),
+            "family": [{k: v for k, v in item.items() if k != "assembly"} for item in fam],
+        }
+    except (FileNotFoundError, ValueError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+@app.post("/api/projects/{project_id}/material")
+def update_materials(project_id: str, req: MaterialUpdateRequest):
+    try:
+        meta = store.get_project(project_id)
+        src_v = req.source_version or meta["latest_version"]
+        if src_v <= 0:
+            raise HTTPException(status_code=400, detail="No model version to edit.")
+        prev = store.get_version(project_id, src_v)
+        params = copy.deepcopy(prev["parameters"])
+        if req.metal_material:
+            params["metal_material"] = req.metal_material
+        if req.head_metal_material is not None:
+            params["head_metal_material"] = req.head_metal_material or None
+        if req.gemstone_material:
+            params["gemstone_material"] = req.gemstone_material
+
+        asm = build_jewelry_assembly(prev["jewelry_type"], params)
+        # Apply optional per-component material overrides
+        for comp in asm.components:
+            if comp.component_id in req.component_overrides:
+                comp.material_id = req.component_overrides[comp.component_id]
+
+        return _execute_and_persist_version(
+            project_id=project_id,
+            action="material_update",
+            assembly=asm,
+            manufacturing_profile=req.manufacturing_profile or prev["manufacturing_profile"],
+            include_step=True,
+            render_inspection=False,
+        )
+    except (FileNotFoundError, ValueError, KeyError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+@app.post("/api/projects/{project_id}/assess")
+def assess_profile(project_id: str, req: AssessRequest):
+    try:
+        meta = store.get_project(project_id)
+        src_v = req.source_version or meta["latest_version"]
+        prev = store.get_version(project_id, src_v)
+        asm = build_jewelry_assembly(prev["jewelry_type"], prev["parameters"])
+        return _execute_and_persist_version(
+            project_id=project_id,
+            action=f"assess:{req.manufacturing_profile}",
+            assembly=asm,
+            manufacturing_profile=req.manufacturing_profile,
+            include_step=False,
+            render_inspection=False,
+        )
+    except (FileNotFoundError, ValueError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+@app.post("/api/projects/{project_id}/approve")
+def approve_version(project_id: str, req: ApprovalRequest):
+    try:
+        meta = store.get_project(project_id)
+        ver = req.version or meta["latest_version"]
+        return store.record_human_approval(
+            project_id=project_id,
+            version=ver,
+            reviewer_name=req.reviewer_name,
+            reviewer_role=req.reviewer_role,
+            notes=req.notes,
+        )
+    except (FileNotFoundError, ValueError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+@app.get("/api/projects/{project_id}/compare")
+def compare_versions(project_id: str, v1: int, v2: int):
+    try:
+        return store.compare_versions(project_id, v1, v2)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+
+
+@app.get("/api/projects/{project_id}/versions/{version}/files/{filename}")
+def download_version_file(project_id: str, version: int, filename: str):
+    try:
+        fpath = store.resolve_version_file(project_id, version, filename)
+        media_map = {
+            ".glb": "model/gltf-binary",
+            ".stl": "application/sla",
+            ".obj": "text/plain",
+            ".mtl": "text/plain",
+            ".3mf": "model/3mf",
+            ".step": "application/step",
+            ".png": "image/png",
+            ".json": "application/json",
+            ".zip": "application/zip",
+        }
+        return FileResponse(str(fpath), media_type=media_map.get(fpath.suffix.lower(), "application/octet-stream"), filename=fpath.name)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))

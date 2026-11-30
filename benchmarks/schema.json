@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JEWELFORGE INDUSTRIAL Shared Benchmark Result Schema",
+  "version": "1.0.0",
+  "type": "object",
+  "required": ["schema_version", "agent_id", "engine", "run_date_utc", "categories_executed", "all_geometry_qc_passed", "results"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "agent_id": { "type": "string" },
+    "engine": { "type": "string" },
+    "app_version": { "type": "string" },
+    "run_date_utc": { "type": "string" },
+    "categories_executed": { "type": "integer", "minimum": 1, "maximum": 18 },
+    "all_geometry_qc_passed": { "type": "boolean" },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["category", "name", "jewelry_type", "geometry_qc_passed", "total_pipeline_ms"],
+        "properties": {
+          "category": { "type": "string", "enum": ["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R"] },
+          "name": { "type": "string" },
+          "jewelry_type": { "type": "string" },
+          "component_count": { "type": "integer" },
+          "watertight": { "type": "boolean" },
+          "manifold3d_valid": { "type": "boolean" },
+          "geometry_qc_passed": { "type": "boolean" },
+          "wall_thickness_p5_mm": { "type": ["number", "null"] },
+          "metal_mass_g": { "type": ["number", "null"] },
+          "manufacturing_status": { "type": "string" },
+          "release_gate_level": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "all_exports_verified": { "type": "boolean" },
+          "build_time_ms": { "type": "number" },
+          "total_pipeline_ms": { "type": "number" }
+        }
+      }
+    }
+  }
+}

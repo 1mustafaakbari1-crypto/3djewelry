@@ -1,0 +1,287 @@
+"""Comprehensive Engineering Verification & Integration Test Suite for JEWELFORGE INDUSTRIAL (Agent-01)."""
+
+from __future__ import annotations
+
+import math
+from pathlib import Path
+import numpy as np
+import pytest
+import trimesh
+from fastapi.testclient import TestClient
+
+from jewelforge.materials import METALS, GEMSTONES, SUPPORTED_CUTS, get_material, list_materials
+from jewelforge.sizing import parse_ring_size, get_conversion_table, RING_PROFILES
+from jewelforge.cad.gemstones import create_gemstone_mesh, estimate_carat_weight
+from jewelforge.cad.assemblies import (
+    BUILDERS,
+    RING_TYPES,
+    build_jewelry_assembly,
+    resize_ring_assembly,
+    generate_ring_size_family,
+)
+from jewelforge.validation import validate_mesh, validate_assembly, repair_mesh_safely, evaluate_release_gate
+from jewelforge.physics import run_full_physics_suite
+from jewelforge.manufacturing import assess_manufacturing, MANUFACTURING_PROFILES
+from jewelforge.exporters import export_all_deliverables
+from jewelforge.reconstruction import reconstruct_from_images
+from jewelforge.critic import render_clean_silhouette_photo, run_independent_critic_loop
+
+
+# ---------------------------------------------------------------------------
+# 1. Materials & Optical Physics Constants
+# ---------------------------------------------------------------------------
+def test_material_database_and_optics():
+    mat_list = list_materials()
+    assert len(mat_list["metals"]) >= 16
+    assert len(mat_list["gemstones"]) >= 12
+
+    pt = METALS["platinum_950_polished"]
+    g18y = METALS["gold_18k_yellow_polished"]
+    ag = METALS["silver_925_polished"]
+    assert pt.density_g_cm3 > g18y.density_g_cm3 > ag.density_g_cm3
+
+    dia = GEMSTONES["diamond"]
+    assert 2.41 <= dia.ior <= 2.42
+    # Diamond exact normal Fresnel R0 = ((2.418-1)/(2.418+1))^2 ~= 0.172
+    assert abs(dia.fresnel_r0 - 0.172) < 0.003
+    # Diamond exact TIR critical angle = arcsin(1/2.418) ~= 24.43 deg
+    assert abs(dia.critical_angle_deg - 24.43) < 0.1
+
+
+# ---------------------------------------------------------------------------
+# 2. ISO 8653 / US / UK Ring Sizing Accuracy
+# ---------------------------------------------------------------------------
+def test_ring_size_standards():
+    us7 = parse_ring_size("us", 7.0)
+    assert abs(us7.inner_diameter_mm - 17.3196) < 0.01
+    assert abs(us7.inner_circumference_mm - 54.411) < 0.05
+    assert us7.uk_size == "N 1/2"
+
+    eu54 = parse_ring_size("eu", 54.0)
+    assert abs(eu54.inner_circumference_mm - 54.0) < 1e-4
+    assert abs(eu54.inner_diameter_mm - 54.0 / math.pi) < 0.002
+
+    uk_l_half = parse_ring_size("uk", "L 1/2")
+    assert abs(uk_l_half.us_size - 6.0) < 0.15
+
+    tbl = get_conversion_table()
+    assert len(tbl) == 21  # US 3.0 to 13.0 in 0.5 steps
+
+
+# ---------------------------------------------------------------------------
+# 3. All 12 Gemstone Cuts Watertight & Manifold
+# ---------------------------------------------------------------------------
+@pytest.mark.parametrize("cut", SUPPORTED_CUTS)
+def test_all_gemstone_cuts_watertight(cut: str):
+    mesh = create_gemstone_mesh(cut=cut, diameter_mm=6.5)
+    assert mesh.is_watertight, f"Gemstone cut {cut} is not watertight!"
+    assert mesh.is_volume, f"Gemstone cut {cut} has invalid winding/volume!"
+    assert mesh.volume > 20.0
+    # 6.5 mm round brilliant diamond should be ~1.0 ct (0.90–1.15 ct depending on girdle)
+    if cut == "round_brilliant":
+        ct = estimate_carat_weight(mesh, GEMSTONES["diamond"].density_g_cm3)
+        assert 0.85 <= ct <= 1.15, f"Unexpected 6.5mm round brilliant carat weight: {ct}"
+
+
+# ---------------------------------------------------------------------------
+# 4. All 16 Jewelry Categories Build Watertight Manifold Geometry
+# ---------------------------------------------------------------------------
+@pytest.mark.parametrize("jtype", sorted(BUILDERS.keys()))
+def test_all_jewelry_builders_valid(jtype: str):
+    asm = build_jewelry_assembly(jtype)
+    val = validate_assembly(asm)
+    assert val["overall_passed"], f"{jtype} failed validation: {val}"
+    assert val["castable_metal_report"]["is_watertight"]
+    assert val["castable_metal_report"]["manifold3d_status"] == "VALID"
+    assert val["castable_metal_report"]["wall_thickness_mm"]["median_mm"] > 0.4
+
+
+# ---------------------------------------------------------------------------
+# 5. Non-Uniform Parametric Ring Resizing & Size Family
+# ---------------------------------------------------------------------------
+def test_non_uniform_ring_resizing_preserves_gemstone():
+    resized, rep = resize_ring_assembly(
+        "solitaire_ring",
+        {"size_system": "us", "size_value": 5.5, "stone_diameter_mm": 6.5, "prong_diameter_mm": 0.95},
+        target_system="us",
+        target_value=9.5,
+    )
+    assert rep["global_uniform_scaling_used"] is False
+    assert rep["gemstone_preserved_exact"] is True
+    assert rep["verified_gemstone_invariance_max_delta_mm"] < 1e-4
+    assert rep["diameter_delta_error_mm"] < 0.02
+    assert validate_assembly(resized)["overall_passed"]
+
+    fam = generate_ring_size_family("solitaire_ring", {"stone_diameter_mm": 6.5}, "us", [5.0, 7.0, 9.0])
+    assert len(fam) == 3
+    assert all(f["gemstone_preserved_exact"] for f in fam)
+    # Larger size must have strictly more metal volume
+    assert fam[0]["metal_volume_mm3"] < fam[1]["metal_volume_mm3"] < fam[2]["metal_volume_mm3"]
+
+
+# ---------------------------------------------------------------------------
+# 6. Intentional Defect Injection & Safe Mesh Repair Loop
+# ---------------------------------------------------------------------------
+def test_defect_detection_and_safe_repair():
+    asm = build_jewelry_assembly("plain_band", {"size_value": 7.0})
+    good_mesh = asm.components[0].mesh
+
+    # Inject real defects: inverted winding + duplicate faces + open triangle hole!
+    bad = good_mesh.copy()
+    bad.invert()  # Defect 1: negative signed volume / inverted normals
+    # Defect 2: duplicate first 5 faces
+    dup_faces = np.vstack([bad.faces, bad.faces[:5]])
+    bad_dup = trimesh.Trimesh(vertices=bad.vertices.copy(), faces=dup_faces, process=False)
+
+    pre = validate_mesh(bad_dup, name="corrupted_ring", measure_thickness=False)
+    assert not pre["passed"]
+    codes = {d["code"] for d in pre["defects"]}
+    assert "DUPLICATE_FACES" in codes
+    assert "INVERTED_OR_INVALID_NORMALS" in codes
+
+    fixed, rlog = repair_mesh_safely(bad_dup)
+    assert rlog["repair_needed"] is True
+    assert rlog["after_passed"] is True
+    assert rlog["micro_detail_preserved"] is True
+    assert fixed.is_watertight and fixed.volume > 0
+
+    # Also test open hole repair
+    hole_faces = np.delete(good_mesh.faces, [10], axis=0)
+    holed = trimesh.Trimesh(vertices=good_mesh.vertices.copy(), faces=hole_faces, process=False)
+    pre_h = validate_mesh(holed, name="holed_ring", measure_thickness=False)
+    assert pre_h["open_boundary_edges"] == 3
+    assert not pre_h["passed"]
+    fixed_h, rlog_h = repair_mesh_safely(holed)
+    assert rlog_h["after_passed"] is True
+    assert fixed_h.is_watertight
+
+
+# ---------------------------------------------------------------------------
+# 7. Physics, Manufacturing Profiles & Industrial Release Gates
+# ---------------------------------------------------------------------------
+def test_physics_manufacturing_and_release_gates():
+    sol = build_jewelry_assembly("solitaire_ring")
+    phys = run_full_physics_suite(sol)
+    assert phys["mass_and_inertia"]["metal_mass_g"] > 2.0
+    assert 0.85 <= phys["mass_and_inertia"]["gemstone_total_carats"] <= 1.15
+    assert phys["structural_mechanics"]["ring_shank_analysis"]["safety_factor_vs_yield"] > 1.0
+    assert phys["structural_mechanics"]["prong_cantilever_analysis"]["safety_factor_vs_yield"] > 0.5
+    assert "*MATERIAL" in phys["fea_adapter"]["inp_preview"]
+
+    # Castable Wax 40 assessment
+    mfg_wax = assess_manufacturing(sol, "castable_wax_40")
+    assert mfg_wax["overall_status"] in ("PASS_WITH_REVIEW", "WARN_REQUIRES_REVIEW")
+
+    # Release gate MUST stop at Level 4 without human approval
+    val = validate_assembly(sol)
+    gate_auto = evaluate_release_gate(val, mfg_wax, has_parametric_source=True, human_approved=False)
+    assert gate_auto["gate_level"] == 4
+    assert gate_auto["production_certified"] is False
+    assert gate_auto["requires_human_engineering_review"] is True
+
+    # CNC must correctly FAIL on interlocking chain assembly!
+    chain = build_jewelry_assembly("chain_assembly")
+    mfg_cnc = assess_manufacturing(chain, "cnc_5axis")
+    assert mfg_cnc["overall_status"] == "FAIL"
+
+
+# ---------------------------------------------------------------------------
+# 8. Multi-Format Export & Independent Round-Trip Verification
+# ---------------------------------------------------------------------------
+def test_all_exports_roundtrip_verified(tmp_path: Path):
+    asm = build_jewelry_assembly("solitaire_ring")
+    val = validate_assembly(asm)
+    phys = run_full_physics_suite(asm)
+    mfg = assess_manufacturing(asm, "castable_wax_40", validation_report=val)
+    gate = evaluate_release_gate(val, mfg)
+
+    res = export_all_deliverables(asm, tmp_path / "exp", val, phys, mfg, gate, include_step=True)
+    assert res["all_verified"] is True
+    for fmt in ("GLB", "STL", "OBJ+MTL", "3MF", "STEP-AP214-FACETED", "ZIP-PACKAGE"):
+        assert fmt in res["exports"]
+        assert res["exports"][fmt]["verified"] is True
+        assert len(res["exports"][fmt]["sha256"]) == 64
+
+
+# ---------------------------------------------------------------------------
+# 9. Single-View & Multi-View Photographic Reconstruction (Benchmark R)
+# ---------------------------------------------------------------------------
+def test_multiview_photographic_reconstruction():
+    gt = build_jewelry_assembly("solitaire_ring", {
+        "size_system": "us", "size_value": 7.0,
+        "metal_material": "gold_18k_yellow_polished",
+        "gemstone_material": "sapphire",
+        "stone_diameter_mm": 6.5,
+    })
+    front_png = render_clean_silhouette_photo(gt, view="front", size_px=300)
+    side_png = render_clean_silhouette_photo(gt, view="side", size_px=300)
+
+    # Single-view mode must explicitly mark occluded depth as INFERRED
+    single = reconstruct_from_images([("front", front_png)], user_ring_size_value=7.0)
+    assert single["specification"]["reconstruction_mode"] == "SINGLE_VIEW_PARAMETRIC_PRIOR"
+    assert single["specification"]["parameters_with_provenance"]["band_width_mm"]["status"] == "INFERRED"
+    assert validate_assembly(single["assembly"])["overall_passed"]
+
+    # Multi-view mode upgrades band_width_mm to OBSERVED and detects sapphire!
+    multi = reconstruct_from_images([("front", front_png), ("side", side_png)], user_ring_size_value=7.0)
+    assert multi["specification"]["reconstruction_mode"] == "MULTI_VIEW_SILHOUETTE_PARAMETRIC_FUSION"
+    assert multi["specification"]["parameters_with_provenance"]["band_width_mm"]["status"] == "OBSERVED"
+    assert multi["specification"]["jewelry_type"]["value"] == "solitaire_ring"
+
+    critic = run_independent_critic_loop(multi["assembly"], reference_image_bytes=front_png)
+    assert critic["final_validation_passed"] is True
+    assert critic["visual_comparison"]["front_silhouette_iou"] > 0.50
+
+
+# ---------------------------------------------------------------------------
+# 10. End-to-End FastAPI Workflow Integration Test
+# ---------------------------------------------------------------------------
+def test_fastapi_end_to_end_workflow(tmp_path: Path, monkeypatch):
+    from jewelforge import api
+    from jewelforge.projects import ProjectStore
+
+    monkeypatch.setattr(api, "store", ProjectStore(tmp_path / "projects"))
+    client = TestClient(api.app)
+
+    assert client.get("/api/health").status_code == 200
+    assert client.get("/api/catalog").status_code == 200
+
+    p = client.post("/api/projects", json={"name": "API Integration Ring"}).json()
+    pid = p["project_id"]
+
+    # v1: Generate solitaire
+    v1 = client.post(f"/api/projects/{pid}/generate", json={
+        "jewelry_type": "solitaire_ring",
+        "parameters": {"size_system": "us", "size_value": 6.5},
+        "manufacturing_profile": "castable_wax_40",
+        "include_step": True,
+        "render_inspection": False,
+    })
+    assert v1.status_code == 200
+    v1_data = v1.json()
+    assert v1_data["version"] == 1
+    assert v1_data["release_gate"]["gate_level"] == 4
+    assert v1_data["exports"]["all_verified"] is True
+
+    # Download actual GLB and STL via API
+    glb_name = v1_data["exports"]["exports"]["GLB"]["filename"]
+    dl = client.get(f"/api/projects/{pid}/versions/1/files/{glb_name}")
+    assert dl.status_code == 200 and len(dl.content) > 5000
+
+    # v2: Resize non-uniformly to US 8.5
+    v2 = client.post(f"/api/projects/{pid}/resize", json={
+        "target_system": "us", "target_value": 8.5,
+    })
+    assert v2.status_code == 200
+    assert v2.json()["resize_report"]["gemstone_preserved_exact"] is True
+
+    # Compare v1 vs v2
+    cmp_res = client.get(f"/api/projects/{pid}/compare?v1=1&v2=2").json()
+    assert cmp_res["metal_mass_delta_g"] > 0
+
+    # Record qualified Level 5 approval
+    app_res = client.post(f"/api/projects/{pid}/approve", json={
+        "version": 2, "reviewer_name": "Chief Goldsmith", "notes": "Approved for wax cast.",
+    })
+    assert app_res.status_code == 200
+    assert app_res.json()["release_gate"]["gate_level"] == 5

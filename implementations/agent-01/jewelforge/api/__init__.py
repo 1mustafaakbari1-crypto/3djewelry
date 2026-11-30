@@ -1,0 +1,1 @@
+"""Jewelforge HTTP API."""

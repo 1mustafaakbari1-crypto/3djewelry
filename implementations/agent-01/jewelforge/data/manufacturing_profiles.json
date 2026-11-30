@@ -1,0 +1,235 @@
+{
+  "schema_version": "1.0.0",
+  "revision": "2026-11-30",
+  "critical_note": "Manufacturing limits belong to a specific process + machine + material + supplier. This file therefore contains PROFILE RECORDS, each with a source and a verification level. A profile marked 'unverified_configurable' is a starting configuration that MUST be confirmed with the workshop before production. Do not apply one universal minimum thickness to all jewellery.",
+  "verification_levels": {
+    "vendor_documented": "value published by the material/printer vendor in an official document, cited",
+    "standards_derived": "value derived from a published standard or trade reference, cited",
+    "configurable_unverified": "starting value chosen by this implementation; not validated against a machine",
+    "engineering_review_required": "the process needs a human engineer to sign the parameters off"
+  },
+  "profiles": [
+    {
+      "id": "formlabs_castable_wax_resin_v1",
+      "name": "Castable Wax Resin (Formlabs, SLA) -> lost-wax casting",
+      "process": "vat_photopolymerisation + investment casting",
+      "machine_family": "Formlabs Form 2 / Form 3 / Form 4",
+      "material": "Castable Wax Resin (v1, 20% wax-filled)",
+      "source": "Formlabs, 'Introduction to Casting for 3D Printed Jewelry Patterns' (white paper) and Castable Wax Resin material page",
+      "sources": [
+        "https://formlabs.com/white-papers/introduction-to-casting-for-3d-printed-jewelry-patterns/",
+        "https://media.formlabs.com/m/5df7ee4477cb6ea8/original/-ENUS-Introduction-to-Casting-for-3D-Printed-Jewelry-Patterns.pdf"
+      ],
+      "verification": "vendor_documented",
+      "limits": {
+        "min_wall_mm": 0.7,
+        "min_wire_diameter_mm": 0.3,
+        "min_feature_mm": 0.3,
+        "min_prong_diameter_mm": 0.7,
+        "min_internal_gap_mm": 0.25,
+        "max_solid_thickness_mm": 3.0,
+        "recommended_shell_wall_mm": 0.7,
+        "layer_thickness_options_um": [25, 50]
+      },
+      "rules": [
+        "Parts thicker than 3 mm should be shelled to ~0.7 mm walls with drain holes.",
+        "Fine filigree can be printed with wire as thin as 0.3 mm, but is fragile during support removal.",
+        "Supports generated in PreForm are NOT sprues. Add printed sprues in CAD where needed.",
+        "Angled orientation (30-45 deg) is recommended for most parts; small rings may be vertical to minimise support touch points.",
+        "Check for regions thinner than 2x the shell wall (they may be missed by a shelling operation and stay too thick)."
+      ],
+      "sprue_guidance": "Straight or tapered sprue towards the piece; feed the thickest section; add a sprue attachment point in the CAD model.",
+      "approval_required": true
+    },
+    {
+      "id": "formlabs_castable_wax_40",
+      "name": "Castable Wax 40 Resin (Formlabs, SLA) -> lost-wax casting",
+      "process": "vat_photopolymerisation + investment casting",
+      "machine_family": "Formlabs Form 2 / Form 3+",
+      "material": "Castable Wax 40 Resin",
+      "source": "Formlabs casting white paper (same as above)",
+      "sources": [
+        "https://formlabs.com/white-papers/introduction-to-casting-for-3d-printed-jewelry-patterns/"
+      ],
+      "verification": "vendor_documented",
+      "limits": {
+        "min_wall_mm": 0.8,
+        "min_wire_diameter_mm": null,
+        "min_feature_mm": 0.5,
+        "min_prong_diameter_mm": 0.8,
+        "min_internal_gap_mm": 0.3,
+        "max_solid_thickness_mm": 4.0
+      },
+      "rules": [
+        "Suited to medium/heavy jewellery; cross sections up to ~4 mm in most places.",
+        "NOT recommended for wire filigree (lower green strength).",
+        "Not recommended for large thin shells or long unsupported spans.",
+        "Top-heavy parts (signets) are best printed angled and supported."
+      ],
+      "sprue_guidance": "Thick regions cast better the closer they are to the feed sprue; wax sprues give earlier oxygen access and better cast quality than printed sprues.",
+      "approval_required": true
+    },
+    {
+      "id": "formlabs_true_cast_resin",
+      "name": "True Cast Resin (Formlabs) -> lost-wax casting",
+      "process": "vat_photopolymerisation + investment casting",
+      "machine_family": "Formlabs Form 4 (and Form 2/3+ per vendor table)",
+      "material": "True Cast Resin",
+      "source": "Formlabs support article 'Using True Cast Resin'",
+      "sources": [
+        "https://support.formlabs.com/s/article/Using-True-Cast-Resin?language=en_US"
+      ],
+      "verification": "vendor_documented",
+      "limits": {
+        "min_wall_mm": 0.75,
+        "min_wire_diameter_mm": null,
+        "min_feature_mm": 0.5,
+        "min_prong_diameter_mm": 0.8,
+        "min_internal_gap_mm": 0.3,
+        "max_solid_thickness_mm": 5.0
+      },
+      "rules": [
+        "Suitable for medium to heavy jewellery and components up to 5 mm thick.",
+        "Wire filigree should use Castable Wax Resin instead.",
+        "Rings and similar small parts: orient vertically to minimise support touch points."
+      ],
+      "sprue_guidance": "Add a sprue attachment point (hole under the ring or a small hollow post). Printed sprues only where wax sprues are physically difficult.",
+      "approval_required": true
+    },
+    {
+      "id": "lpbf_direct_metal_generic",
+      "name": "LPBF direct metal printing (generic jewellery profile)",
+      "process": "laser powder bed fusion",
+      "machine_family": "generic (EOS M100 / Concept Laser Mlab / Sisma MYSINT class)",
+      "material": "18K gold / Pt / Ag powder (material-specific)",
+      "source": "Generic trade limits; NOT verified against a specific machine in this implementation",
+      "sources": [
+        "Jewellery LPBF trade guidance (layer 20-30 um, min feature 0.3-0.5 mm)"
+      ],
+      "verification": "configurable_unverified",
+      "limits": {
+        "min_wall_mm": 0.4,
+        "min_wire_diameter_mm": 0.5,
+        "min_feature_mm": 0.35,
+        "min_prong_diameter_mm": 0.8,
+        "min_internal_gap_mm": 0.2,
+        "max_overhang_angle_deg": 45,
+        "layer_thickness_um": [20, 30]
+      },
+      "rules": [
+        "Support structures are mandatory for overhangs beyond ~45 degrees from vertical.",
+        "Trapped powder must be removable: every internal cavity needs an escape path.",
+        "Residual stress and distortion risk rises with large flat unsupported areas.",
+        "Post-processing allowance is required on functional surfaces.",
+        "Parameters must be confirmed with the printing service and the specific alloy."
+      ],
+      "sprue_guidance": "not applicable (supports instead of sprues); supports must be removed and the surface refinished.",
+      "approval_required": true
+    },
+    {
+      "id": "cnc_milling_generic",
+      "name": "CNC milling (generic 3-axis + 4th axis rotary)",
+      "process": "subtractive machining",
+      "machine_family": "generic jewellery CNC / benchtop mill",
+      "material": "wax block for prototypes, or direct metal",
+      "source": "Generic machining constraints; tool inventory is machine-specific",
+      "sources": [
+        "Standard milling practice: internal corner radius >= tool radius; undercuts impossible on 3 axes"
+      ],
+      "verification": "configurable_unverified",
+      "limits": {
+        "min_wall_mm": 0.6,
+        "min_feature_mm": 0.4,
+        "min_internal_radius_mm": 0.25,
+        "tool_diameter_mm": 0.5,
+        "min_internal_gap_mm": 0.5,
+        "max_aspect_ratio_depth_to_diameter": 5.0
+      },
+      "rules": [
+        "Every internal corner radius must be >= half the smallest tool diameter.",
+        "Undercuts require 4th/5th axis access or a split fixture.",
+        "Deep narrow pockets are limited by tool deflection (depth/diameter ratio).",
+        "Fixturing: the part needs a stable datum; thin rings must be supported or cast instead.",
+        "Climb/conventional milling and tool runout affect achievable surface finish."
+      ],
+      "sprue_guidance": "not applicable",
+      "approval_required": true
+    },
+    {
+      "id": "traditional_lost_wax_casting",
+      "name": "Traditional lost-wax casting (bench / foundry)",
+      "process": "wax model + investment casting",
+      "machine_family": "general foundry",
+      "material": "casting alloy of choice",
+      "source": "Trade practice + Formlabs casting white paper cross-reference",
+      "sources": [
+        "https://formlabs.com/white-papers/introduction-to-casting-for-3d-printed-jewelry-patterns/",
+        "General jewellery casting practice: minimum practical wall ~0.8-1.0 mm for reliable fill"
+      ],
+      "verification": "standards_derived",
+      "limits": {
+        "min_wall_mm": 1.0,
+        "min_wire_diameter_mm": 0.6,
+        "min_feature_mm": 0.5,
+        "min_prong_diameter_mm": 1.0,
+        "min_internal_gap_mm": 0.4,
+        "max_thickness_for_solid_cast_mm": 10.0
+      },
+      "rules": [
+        "Sections thicker than ~10 mm should be hollowed to reduce shrinkage porosity and expansion cracking.",
+        "Volume should be distributed so the sprue feeds the heaviest section.",
+        "Hollow parts need drain holes for investment and wax removal.",
+        "Fragile details (thin prongs, filigree) are at risk of erosion or non-fill; consider thicker sections or a different process.",
+        "Alloy shrinkage (typically 1-2% linear for karat golds) must be compensated in the model or by the caster's master."
+      ],
+      "sprue_guidance": "Sprue diameter typically 2.5-4 mm for rings; feed the heaviest section; avoid sprueing onto a thin delicate feature.",
+      "approval_required": true
+    },
+    {
+      "id": "wax_milling",
+      "name": "Wax milling (machined wax pattern)",
+      "process": "subtractive wax + investment casting",
+      "machine_family": "generic wax mill",
+      "material": "carvable wax block",
+      "source": "Derived from CNC constraints applied to wax",
+      "verification": "configurable_unverified",
+      "limits": {
+        "min_wall_mm": 0.8,
+        "min_feature_mm": 0.6,
+        "min_internal_radius_mm": 0.3,
+        "tool_diameter_mm": 0.6,
+        "min_internal_gap_mm": 0.6
+      },
+      "rules": [
+        "Wax is brittle: thin unsupported walls can break during machining.",
+        "Undercut features cannot be machined on 3 axes.",
+        "Machined wax can be hand-finished before investing."
+      ],
+      "sprue_guidance": "sprue can be milled into the pattern or attached as wax",
+      "approval_required": true
+    },
+    {
+      "id": "injection_moulding_rubber",
+      "name": "Rubber mould + wax injection (mass production)",
+      "process": "mould making + wax injection + casting",
+      "machine_family": "vulcanised rubber mould press",
+      "material": "injection wax",
+      "source": "Trade practice; mould-specific",
+      "verification": "configurable_unverified",
+      "limits": {
+        "min_wall_mm": 0.9,
+        "min_feature_mm": 0.5,
+        "min_prong_diameter_mm": 1.0,
+        "min_internal_gap_mm": 0.5,
+        "max_undercut_severity": "no hard undercuts - the rubber must flex off the wax"
+      },
+      "rules": [
+        "The master must be strong enough to survive repeated moulding.",
+        "No re-entrant (undercut) geometry that the rubber cannot release.",
+        "Uniform wall thickness improves wax flow and reduces shrinkage defects."
+      ],
+      "sprue_guidance": "sprue channels are part of the mould; keep the sprue axis consistent",
+      "approval_required": true
+    }
+  ]
+}

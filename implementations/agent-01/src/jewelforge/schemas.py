@@ -45,6 +45,7 @@ class JewelryArchetype(str, Enum):
     SIGNET_RING = "signet_ring"
     MIXED_METAL_RING = "mixed_metal_ring"
     COCKTAIL_RING = "cocktail_ring"
+    MARQUISE_FILIGREE_RING = "marquise_filigree_ring"
     # Earrings
     HOOP_EARRING = "hoop_earring"
     STUD_EARRING = "stud_earring"
@@ -152,6 +153,10 @@ class RingParams(BaseModel):
     # Signet specific
     signet_face_width_mm: float = 11.0
     signet_face_length_mm: float = 13.0
+    # Marquise / Navette dome filigree cocktail ring specific
+    navette_length_mm: float = 31.6
+    navette_width_mm: float = 16.6
+    navette_dome_height_mm: float = 4.0
 
 
 class EarringParams(BaseModel):

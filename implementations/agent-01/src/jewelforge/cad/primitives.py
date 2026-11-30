@@ -923,3 +923,264 @@ def build_lobster_clasp(length_mm: float = 10.5) -> m3d.Manifold:
     # Tail jump ring loop
     tail = build_stadium_link(3.4 * s, 3.0 * s, 0.85 * s).translate((0.0, -4.6 * s, 0.0))
     return union_all([body, trigger, tail])
+
+
+# ---------------------------------------------------------------------------
+# Marquise / Navette Domed Openwork Filigree Cocktail Ring Primitives
+# ---------------------------------------------------------------------------
+
+def build_marquise_filigree_dome_parts(
+    inner_diameter_mm: float = 17.32,
+    band_thickness_mm: float = 1.38,
+    navette_length_mm: float = 31.6,
+    navette_width_mm: float = 16.6,
+    dome_height_mm: float = 4.0,
+) -> Tuple[m3d.Manifold, m3d.Manifold, m3d.Manifold]:
+    """Build a three-subassembly museum-grade Domed Marquise Openwork Filigree Ring.
+
+    Returns (shank_and_wings, openwork_filigree_dome, central_rosette_and_plaques):
+      - Anatomically curved saddle-dome hugging the finger cylinder (+Y crown, +-Z finger axis)
+      - Continuous pointed marquise perimeter frame + scalloped outer beads
+      - Diagonal crisscrossing bright-cut lattice ribs + pierced 3D circular filigree ringlets
+      - Raised central circular concave medallion + 8 sculpted floral petals + granulation beads
+      - North & South pointed almond leaf tip plaques with real 3D carved V-vein flutes
+      - East & West flared diamond-cut wing shoulder plates seamlessly bridging to the slim band
+    """
+    r_in = inner_diameter_mm / 2.0
+    L = navette_length_mm / 2.0
+    W = navette_width_mm / 2.0
+    r_wrap = r_in + band_thickness_mm + 1.6
+
+    def w_env(u: float) -> float:
+        t = min(1.0, abs(u) / max(L, 1e-4))
+        return W * max(0.0, 1.0 - (t ** 1.48))
+
+    def surf_pt(u: float, v: float, h_off: float = 0.0) -> np.ndarray:
+        t_u = min(0.999, abs(u) / L)
+        t_v = min(0.999, abs(v) / (W * 1.08))
+        dome = dome_height_mm * ((1.0 - t_u * t_u) ** 0.72) * ((1.0 - t_v * t_v) ** 0.62)
+        rad = r_in + band_thickness_mm + 0.50 + dome + h_off
+        phi = v / r_wrap
+        return np.array([rad * math.sin(phi), rad * math.cos(phi), u], dtype=np.float64)
+
+    def surf_frame(u: float, v: float) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+        eps = 0.08
+        p = surf_pt(u, v)
+        pu = surf_pt(min(L - 0.01, u + eps), v) - surf_pt(max(-L + 0.01, u - eps), v)
+        pv = surf_pt(u, v + eps) - surf_pt(u, v - eps)
+        tu = pu / max(np.linalg.norm(pu), 1e-8)
+        tv = pv / max(np.linalg.norm(pv), 1e-8)
+        n = np.cross(tv, tu)
+        n_len = np.linalg.norm(n)
+        n = n / n_len if n_len > 1e-8 else np.array([0.0, 1.0, 0.0])
+        if n[1] < 0:
+            n = -n
+        tv = np.cross(tu, n)
+        tv = tv / max(np.linalg.norm(tv), 1e-8)
+        return p, tu, tv, n
+
+    def _orient_at(solid: m3d.Manifold, p: np.ndarray, tu: np.ndarray, tv: np.ndarray, n: np.ndarray) -> m3d.Manifold:
+        # Local X->tv, Y->tu, Z->n
+        mat = np.array([
+            [tv[0], tu[0], n[0], p[0]],
+            [tv[1], tu[1], n[1], p[1]],
+            [tv[2], tu[2], n[2], p[2]],
+        ], dtype=np.float64)
+        return solid.transform(mat)
+
+    def _build_curved_ringlet(u: float, v: float, major_r: float = 0.86, tube_r: float = 0.32) -> m3d.Manifold:
+        p, tu, tv, n = surf_frame(u, v)
+        n_seg = 16
+        angs = np.linspace(0.0, 2.0 * math.pi, n_seg, endpoint=False)
+        pts = np.array([p + major_r * (math.cos(a) * tv + math.sin(a) * tu) for a in angs], dtype=np.float64)
+        return build_swept_wire(pts, tube_r, radial_segments=8, closed_loop=True)
+
+    # ------------------------------------------------------------------
+    # 1. Slim Open-Crown Polished Gold Ring Shank + East/West Flared Wing Shoulders
+    # ------------------------------------------------------------------
+    # Open top arc (~78 deg) leaves the underside of the openwork filigree dome airy & see-through,
+    # matching the authentic goldsmith construction in the photograph!
+    shank = build_ring_shank(
+        inner_diameter_mm=inner_diameter_mm,
+        band_width_mm=2.6,
+        band_thickness_mm=band_thickness_mm,
+        profile=RingProfile.FLAT,
+        top_opening_angle_deg=60.0,
+    )
+
+    wing_parts: List[m3d.Manifold] = [shank]
+    # Build sculpted East (-X) and West (+X) flared butterfly-wing shoulder plates seamlessly
+    # bridging the open shank ends into the lateral flanks of the marquise shield
+    for side_sgn in (-1.0, 1.0):
+        wing_hull_pts: List[np.ndarray] = []
+        for u_val in np.linspace(-4.4, 4.4, 11):
+            w_out = w_env(u_val)
+            frac = max(0.0, 1.0 - abs(u_val) / 4.6)
+            v_inner = side_sgn * max(w_out - 3.1 * frac - 0.3, 4.0)
+            v_outer = side_sgn * (w_out + 0.45 * frac)
+            for v_val in (v_inner, 0.5 * (v_inner + v_outer), v_outer):
+                wing_hull_pts.append(surf_pt(u_val, v_val, -0.42))
+                wing_hull_pts.append(surf_pt(u_val, v_val, 0.40))
+        # Taper smoothly into the shank end cross-section at phi ≈ ±42°
+        phi_join = side_sgn * math.radians(40.0)
+        for z_s in (-1.3, 0.0, 1.3):
+            for dr in (0.05, band_thickness_mm):
+                r_j = r_in + dr
+                wing_hull_pts.append(np.array([r_j * math.sin(phi_join), r_j * math.cos(phi_join), z_s], dtype=np.float64))
+        wing_plate = m3d.Manifold.hull_points(np.asarray(wing_hull_pts, dtype=np.float32))
+
+        # Carve crossed diagonal diamond-cut flutes into the outer face of the wing plate
+        flute_cuts: List[m3d.Manifold] = []
+        for d_sgn in (-1.0, 1.0):
+            f_pts = []
+            for t in np.linspace(-1.0, 1.0, 7):
+                u_f = t * 2.9
+                v_f = side_sgn * (W - 1.4 + d_sgn * t * 1.05)
+                f_pts.append(surf_pt(u_f, v_f, 0.36))
+            flute_cuts.append(build_swept_wire(np.asarray(f_pts), 0.24, radial_segments=8, cap_spheres=True))
+        wing_plate = wing_plate - union_all(flute_cuts)
+        wing_parts.append(wing_plate)
+
+        # Fine milgrain beads along wing border
+        for u_b in np.linspace(-3.8, 3.8, 11):
+            v_b = side_sgn * (w_env(u_b) + 0.15)
+            pb = surf_pt(u_b, v_b, 0.36)
+            wing_parts.append(m3d.Manifold.sphere(0.30, 8).translate(tuple(pb)))
+
+    shank_and_wings = union_all(wing_parts)
+    # Clean inner bore trim so the finger opening stays razor-sharp & exact!
+    bore = m3d.Manifold.cylinder(navette_length_mm * 1.5, r_in, r_in, circular_segments=84, center=True)
+    shank_and_wings = shank_and_wings - bore
+
+    # ------------------------------------------------------------------
+    # 2. Pierced Openwork Filigree Dome: Rim + Diagonal Lattice + Circular Ringlets
+    # ------------------------------------------------------------------
+    dome_parts: List[m3d.Manifold] = []
+
+    # 2a. Continuous pointed marquise perimeter rim wire
+    n_side = 42
+    u_fwd = np.linspace(-L + 0.15, L - 0.15, n_side)
+    rim_pts: List[np.ndarray] = []
+    for u_val in u_fwd:
+        rim_pts.append(surf_pt(float(u_val), w_env(float(u_val)), 0.0))
+    for u_val in u_fwd[::-1]:
+        rim_pts.append(surf_pt(float(u_val), -w_env(float(u_val)), 0.0))
+    dome_parts.append(build_swept_wire(np.asarray(rim_pts), 0.48, radial_segments=10, closed_loop=True))
+
+    # Inner secondary framing wire slightly inset from rim
+    rim_in_pts: List[np.ndarray] = []
+    for u_val in np.linspace(-L + 1.4, L - 1.4, 34):
+        w_in = max(0.35, w_env(float(u_val)) - 0.72)
+        rim_in_pts.append(surf_pt(float(u_val), w_in, -0.05))
+    for u_val in np.linspace(L - 1.4, -L + 1.4, 34):
+        w_in = max(0.35, w_env(float(u_val)) - 0.72)
+        rim_in_pts.append(surf_pt(float(u_val), -w_in, -0.05))
+    dome_parts.append(build_swept_wire(np.asarray(rim_in_pts), 0.34, radial_segments=8, closed_loop=True))
+
+    # 2b. Diagonal bright-cut crisscrossing lattice ribs across the curved dome
+    diag_slope = 1.22
+    for slope_sgn in (-1.0, 1.0):
+        for c_off in np.arange(-18.0, 18.5, 4.2):
+            rib_pts: List[np.ndarray] = []
+            for u_val in np.linspace(-L + 0.6, L - 0.6, 48):
+                v_val = (c_off - u_val) / (slope_sgn * diag_slope)
+                if abs(v_val) <= w_env(float(u_val)) + 0.05:
+                    rib_pts.append(surf_pt(float(u_val), float(v_val), 0.10))
+            if len(rib_pts) >= 4:
+                dome_parts.append(build_swept_wire(np.asarray(rib_pts), 0.36, radial_segments=8, cap_spheres=True))
+
+    # 2c. Dozens of pierced 3D openwork circular filigree ringlets packed across all four dome quadrants
+    # Diagonal grid spacing carefully chosen so adjacent ringlets kiss/fuse tangentially while leaving crisp circular daylight holes!
+    du = 2.05
+    dv = 1.92
+    for iu in range(-7, 8):
+        for iv in range(-4, 5):
+            u_c = iu * du + (0.5 * du if (iv % 2) != 0 else 0.0)
+            v_c = iv * dv
+            # Skip outside pointed navette envelope
+            w_lim = w_env(u_c) - 0.95
+            if abs(u_c) > L - 4.3 or abs(v_c) > w_lim:
+                continue
+            # Skip central floral rosette sanctuary
+            if math.hypot(u_c * 0.92, v_c) < 3.75:
+                continue
+            # Skip lateral wing solid zones
+            if abs(u_c) < 3.2 and abs(v_c) > W - 2.4:
+                continue
+            dome_parts.append(_build_curved_ringlet(u_c, v_c, major_r=0.86, tube_r=0.33))
+
+    # Structural longitudinal spine + transverse ribs under the openwork mesh for rock-solid castability
+    spine_pts = [surf_pt(float(u_val), 0.0, -0.10) for u_val in np.linspace(-L + 0.5, L - 0.5, 36)]
+    dome_parts.append(build_swept_wire(np.asarray(spine_pts), 0.38, radial_segments=8, cap_spheres=True))
+
+    openwork_dome = union_all(dome_parts) - bore
+
+    # ------------------------------------------------------------------
+    # 3. Central Floral Rosette Medallion + North & South Almond Leaf Tip Plaques
+    # ------------------------------------------------------------------
+    ornament_parts: List[m3d.Manifold] = []
+
+    # 3a. Central raised circular medallion cup at apex (u=0, v=0)
+    p0, tu0, tv0, n0 = surf_frame(0.0, 0.0)
+    cup_outer = m3d.Manifold.cylinder(1.15, 1.55, 1.48, circular_segments=28).translate((0.0, 0.0, -0.30))
+    cup_dish = m3d.Manifold.sphere(1.22, 20).scale((1.0, 1.0, 0.55)).translate((0.0, 0.0, 0.98))
+    center_cup = _orient_at(cup_outer - cup_dish, p0, tu0, tv0, n0)
+    ornament_parts.append(center_cup)
+
+    # Outer scalloped halo wire framing the central floral rosette
+    rosette_r_pts = []
+    for i in range(36):
+        a = 2.0 * math.pi * i / 36
+        rosette_r_pts.append(surf_pt(3.75 * math.sin(a), 3.45 * math.cos(a), 0.14))
+    ornament_parts.append(build_swept_wire(np.asarray(rosette_r_pts), 0.36, radial_segments=8, closed_loop=True))
+
+    # 8 sculpted 3D teardrop floral petals radiating around the central gold cup + granulation beads
+    for k in range(8):
+        ang = 2.0 * math.pi * k / 8.0
+        # Petal arched wire loop + solid raised lobe
+        petal_pts = []
+        for s in np.linspace(0.0, 1.0, 13):
+            th_p = (s - 0.5) * 2.0 * math.pi
+            r_loc = 1.65 + 1.85 * (0.5 * (1.0 + math.cos(th_p)))
+            a_loc = ang + 0.24 * math.sin(th_p)
+            petal_pts.append(surf_pt(r_loc * math.sin(a_loc), r_loc * math.cos(a_loc) * 0.94, 0.26))
+        ornament_parts.append(build_swept_wire(np.asarray(petal_pts), 0.34, radial_segments=8, closed_loop=True))
+        # Tiny spherical gold granulation bead nestled between petals
+        a_mid = ang + math.pi / 8.0
+        p_bead = surf_pt(2.55 * math.sin(a_mid), 2.40 * math.cos(a_mid), 0.38)
+        ornament_parts.append(m3d.Manifold.sphere(0.36, 10).translate(tuple(p_bead)))
+
+    # 3b. North (+Z) and South (-Z) Pointed Almond Leaf Tip Plaques with 3D Carved Leaf Veins
+    for tip_sgn in (-1.0, 1.0):
+        u_start = tip_sgn * (L - 5.2)
+        u_end = tip_sgn * (L - 0.25)
+        plaque_pts: List[np.ndarray] = []
+        for t in np.linspace(0.0, 1.0, 12):
+            u_val = u_start + t * (u_end - u_start)
+            w_p = max(0.25, w_env(u_val) * 0.88)
+            for v_f in (-1.0, -0.5, 0.0, 0.5, 1.0):
+                v_val = v_f * w_p
+                crown_bump = 0.42 * (1.0 - v_f * v_f) * math.sin(t * math.pi)
+                plaque_pts.append(surf_pt(u_val, v_val, -0.38))
+                plaque_pts.append(surf_pt(u_val, v_val, 0.28 + crown_bump))
+        plaque = m3d.Manifold.hull_points(np.asarray(plaque_pts, dtype=np.float32))
+
+        # Carve radiating diamond-cut leaf veins into each almond tip plaque
+        vein_cuts: List[m3d.Manifold] = []
+        # Central leaf midrib groove
+        mid_pts = [surf_pt(u_start + t * (u_end - u_start), 0.0, 0.55) for t in np.linspace(0.18, 0.85, 6)]
+        vein_cuts.append(build_swept_wire(np.asarray(mid_pts), 0.22, radial_segments=8, cap_spheres=True))
+        # Angled chevron leaf veins on left and right
+        for side_v in (-1.0, 1.0):
+            for frac_t in (0.30, 0.52):
+                u0 = u_start + frac_t * (u_end - u_start)
+                u1 = u_start + (frac_t + 0.22) * (u_end - u_start)
+                w1 = w_env(u1) * 0.65
+                v_pts = [surf_pt(u0, 0.0, 0.55), surf_pt(u1, side_v * w1, 0.45)]
+                vein_cuts.append(build_swept_wire(np.asarray(v_pts), 0.20, radial_segments=8, cap_spheres=True))
+        plaque = plaque - union_all(vein_cuts)
+        ornament_parts.append(plaque)
+
+    rosette_and_plaques = union_all(ornament_parts) - bore
+    return shank_and_wings, openwork_dome, rosette_and_plaques
+

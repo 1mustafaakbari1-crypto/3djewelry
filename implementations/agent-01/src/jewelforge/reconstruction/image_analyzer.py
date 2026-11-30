@@ -60,12 +60,37 @@ def _rgb_to_hsv_np(rgb_01: np.ndarray) -> Tuple[np.ndarray, np.ndarray, np.ndarr
 
 
 def _segment_foreground(rgb: np.ndarray) -> np.ndarray:
-    """Segment jewelry object from studio background using border color statistics + adaptive Otsu."""
+    """Segment jewelry object from studio or real tabletop background using border color statistics + HSV metal fallback."""
     h, w, _ = rgb.shape
     border = np.concatenate([
         rgb[0, :, :], rgb[-1, :, :], rgb[:, 0, :], rgb[:, -1, :]
     ], axis=0).astype(np.float32)
+    border_std = float(np.std(border))
     bg_median = np.median(border, axis=0)
+
+    # Real-world multi-tone backgrounds (e.g. white shelf + colored cloth) have high border std.
+    # When border is non-uniform, extract chromatic metallic gold/rose foreground directly if present in center.
+    if border_std > 35.0:
+        rgb01 = rgb.astype(np.float32) / 255.0
+        h_deg, s_val, v_val = _rgb_to_hsv_np(rgb01)
+        warm_gold_mask = (h_deg >= 20.0) & (h_deg <= 64.0) & (s_val >= 0.24) & (v_val >= 0.24)
+        # Keep interior region away from extreme 3% frame border noise
+        interior = np.zeros_like(warm_gold_mask)
+        interior[int(h * 0.03):int(h * 0.97), int(w * 0.03):int(w * 0.97)] = True
+        warm_gold_mask &= interior
+        if float(np.mean(warm_gold_mask)) > 0.03:
+            mask = ndimage.binary_closing(warm_gold_mask, iterations=2)
+            mask = ndimage.binary_opening(mask, iterations=1)
+            labeled, n_cc = ndimage.label(mask)
+            if n_cc > 0:
+                sizes = ndimage.sum(mask, labeled, range(1, n_cc + 1))
+                max_sz = float(np.max(sizes))
+                keep = np.zeros_like(mask)
+                for idx, sz in enumerate(sizes, start=1):
+                    if sz >= max_sz * 0.15:
+                        keep |= (labeled == idx)
+                return keep
+
     dist = np.linalg.norm(rgb.astype(np.float32) - bg_median[None, None, :], axis=2)
 
     # Adaptive threshold via Otsu on distance histogram
@@ -167,14 +192,24 @@ def analyze_single_image(image_bytes: bytes, view_hint: str = "front") -> Dict:
     white_metal = float(np.mean((s_val < 0.18) & (v_val >= 0.35)))
 
     if warm_gold >= rose_gold and warm_gold >= 0.22:
-        apparent_metal = "au_18k_yellow"
-        metal_conf = min(0.85, 0.45 + warm_gold)
+        # Distinguish deep high-karat 22K gold vs 18K yellow gold via chroma saturation
+        gold_sat = float(np.mean(s_val[(h_deg >= 28) & (h_deg <= 64) & (s_val >= 0.22)])) if warm_gold > 0 else 0.0
+        apparent_metal = "au_22k_yellow" if (gold_sat >= 0.44 and warm_gold >= 0.65) else "au_18k_yellow"
+        metal_conf = min(0.88, 0.45 + warm_gold * 0.5)
     elif rose_gold > warm_gold and rose_gold >= 0.18:
         apparent_metal = "au_18k_rose"
         metal_conf = min(0.82, 0.45 + rose_gold)
     else:
         apparent_metal = "pt_950_ru" if white_metal > 0.35 else "au_18k_yellow"
         metal_conf = min(0.75, 0.40 + white_metal * 0.5)
+
+    # Openwork / filigree micro-perforation & internal texture energy inside foreground
+    gray = 0.299 * rgb[..., 0].astype(np.float32) + 0.587 * rgb[..., 1].astype(np.float32) + 0.114 * rgb[..., 2].astype(np.float32)
+    gx = ndimage.sobel(gray, axis=1)
+    gy = ndimage.sobel(gray, axis=0)
+    grad_mag = np.hypot(gx, gy)
+    internal_edge_energy = float(np.mean(grad_mag[mask])) if np.any(mask) else 0.0
+    small_hole_count = int(n_holes)
 
     # Colored gemstone detection (high saturation clusters)
     ruby_px = float(np.mean(((h_deg <= 14) | (h_deg >= 338)) & (s_val > 0.55) & (v_val > 0.18)))
@@ -199,10 +234,16 @@ def analyze_single_image(image_bytes: bytes, view_hint: str = "front") -> Dict:
         detected_gem = "diamond"
         gem_conf = 0.62 if specular_frac > 0.05 else 0.48
 
-    # Category & archetype inference from silhouette & hole topology
+    # Category & archetype inference from silhouette, hole topology & filigree texture density
     inferred_category = JewelryCategory.RING
     inferred_archetype = JewelryArchetype.PLAIN_BAND
-    if main_hole_info:
+    # Multi-hole high-texture warm-gold elongated shield -> Domed Marquise Openwork Filigree Ring!
+    if warm_gold >= 0.55 and small_hole_count >= 5 and internal_edge_energy >= 65.0 and aspect_w_over_h < 0.95:
+        inferred_category = JewelryCategory.RING
+        inferred_archetype = JewelryArchetype.MARQUISE_FILIGREE_RING
+        detected_gem = None
+        gem_conf = 0.0
+    elif main_hole_info:
         protrusion = main_hole_info["top_protrusion_over_bottom_wall"]
         if protrusion >= 1.65:
             inferred_archetype = JewelryArchetype.SOLITAIRE_RING
@@ -229,6 +270,8 @@ def analyze_single_image(image_bytes: bytes, view_hint: str = "front") -> Dict:
         "aspect_width_over_height": round(aspect_w_over_h, 4),
         "silhouette_fill_ratio": round(fill_ratio, 4),
         "main_hole": main_hole_info,
+        "openwork_hole_count": small_hole_count,
+        "internal_edge_energy": round(internal_edge_energy, 2),
         "specular_glint_fraction": round(specular_frac, 4),
         "apparent_metal_id": apparent_metal,
         "apparent_metal_confidence": round(metal_conf, 3),

@@ -85,6 +85,7 @@ class ProjectStore:
                     "latest_release_gate": data["versions"][-1].get("release_gate") if data.get("versions") else "LEVEL_0_UNVALIDATED",
                     "approval_status": data.get("approval_status", "PENDING_ENGINEERING_REVIEW"),
                 })
+        out.sort(key=lambda x: x["updated_at"], reverse=True)
         return out
 
     def create_project(self, name: str, notes: str = "") -> Dict:

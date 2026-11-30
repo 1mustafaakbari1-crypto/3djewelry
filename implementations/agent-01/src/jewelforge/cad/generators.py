@@ -34,6 +34,7 @@ from .primitives import (
     build_gemstone,
     build_lobster_clasp,
     build_lofted_closed_tube,
+    build_marquise_filigree_dome_parts,
     build_milgrain_ring,
     build_pendant_bail,
     build_prong_head,
@@ -234,6 +235,24 @@ def create_default_spec(archetype: JewelryArchetype, spec_id: Optional[str] = No
                 stone_cut=GemstoneCut.OVAL, stone_diameter_mm=5.2, stone_length_ratio=1.3,
                 setting_type="bezel", gallery_height_mm=3.6,
                 has_filigree=True, filigree_wire_mm=0.58,
+            ),
+        )
+
+    if archetype == JewelryArchetype.MARQUISE_FILIGREE_RING:
+        return JewelrySpec(
+            spec_id=sid,
+            name="22K Gold Domed Marquise Openwork Filigree Ring",
+            category=JewelryCategory.RING,
+            archetype=archetype,
+            primary_metal_id="au_22k_yellow",
+            primary_finish=SurfaceFinish.POLISHED,
+            ring=RingParams(
+                size_standard="US", size_value="7", inner_diameter_mm=17.32,
+                band_width_mm=2.7, band_thickness_mm=1.38, profile=RingProfile.COMFORT_FIT,
+                has_center_stone=False, setting_type="none",
+                has_filigree=True, filigree_wire_mm=0.66,
+                has_milgrain=True, milgrain_bead_mm=0.60,
+                navette_length_mm=31.6, navette_width_mm=16.6, navette_dome_height_mm=3.2,
             ),
         )
 
@@ -490,6 +509,35 @@ def _generate_ring(spec: JewelrySpec) -> List[ComponentGeometry]:
     metal = spec.primary_metal_id
     head_metal = rp.secondary_metal_id or metal
     finish = spec.primary_finish
+
+    # --- Special Case 0: Domed Marquise / Navette Openwork Filigree Cocktail Ring ---
+    if spec.archetype == JewelryArchetype.MARQUISE_FILIGREE_RING:
+        shank_and_wings, openwork_dome, rosette_and_plaques = build_marquise_filigree_dome_parts(
+            inner_diameter_mm=rp.inner_diameter_mm,
+            band_thickness_mm=rp.band_thickness_mm,
+            navette_length_mm=rp.navette_length_mm,
+            navette_width_mm=rp.navette_width_mm,
+            dome_height_mm=rp.navette_dome_height_mm,
+        )
+        _add_comp(
+            comps, "marquise_shank_wings", "Slim Open-Crown Gold Band & Flared Diamond-Cut Wing Shoulders",
+            "shank", metal, finish, None, shank_and_wings,
+            {"inner_diameter_mm": rp.inner_diameter_mm, "band_width_mm": rp.band_width_mm},
+            tag=spec.epistemic_summary.get("inner_diameter_mm", EpistemicTag.USER_SUPPLIED),
+        )
+        _add_comp(
+            comps, "marquise_filigree_dome", "Domed Navette Openwork Lattice & Circular Ringlets",
+            "filigree", metal, finish, "marquise_shank_wings", openwork_dome,
+            {"navette_length_mm": rp.navette_length_mm, "navette_width_mm": rp.navette_width_mm, "dome_height_mm": rp.navette_dome_height_mm},
+            tag=EpistemicTag.OBSERVED,
+        )
+        _add_comp(
+            comps, "marquise_rosette_plaques", "Central Floral Rosette Medallion & Carved Leaf Tip Plaques",
+            "ornament", metal, SurfaceFinish.POLISHED, "marquise_filigree_dome", rosette_and_plaques,
+            {"petals": 8, "tip_plaques": 2},
+            tag=EpistemicTag.OBSERVED,
+        )
+        return comps
 
     # --- Special Case 1: Filigree Ring ---
     if spec.archetype == JewelryArchetype.FILIGREE_RING or rp.has_filigree:

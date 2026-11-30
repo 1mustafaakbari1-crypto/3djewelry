@@ -1,0 +1,29 @@
+# Virtual environments & package caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node & build caches
+node_modules/
+dist/
+build/
+.cache/
+.npm/
+
+# Ephemeral runtime project uploads & external CAS blobs
+implementations/*/runtime_data/
+implementations/*/external_cas_blobs/
+*.tmp
+*.bak
+.DS_Store
+
+# Secrets
+.env
+.env.*
+!.env.example

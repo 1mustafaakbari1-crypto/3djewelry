@@ -1,0 +1,71 @@
+{
+  "environment": {
+    "python": "3.11.2",
+    "build123d": "0.13.0",
+    "trimesh": "5.2.2"
+  },
+  "benchmarks": [
+    {
+      "test": "T1_comfort_shank_revolve",
+      "opencascade": {
+        "time_ms": 34.33,
+        "brep_valid": true,
+        "volume_mm3": 256.9274
+      },
+      "manifold3d": {
+        "time_ms": 11.64,
+        "is_watertight": true,
+        "is_volume": true,
+        "euler_number": 0,
+        "faces": 9216,
+        "volume_mm3": 228.6772
+      }
+    },
+    {
+      "test": "T2_six_prong_setting_booleans",
+      "opencascade": {
+        "time_ms": 182.92,
+        "brep_valid": true,
+        "volume_mm3": 26.3928
+      },
+      "manifold3d": {
+        "time_ms": 30.04,
+        "is_watertight": true,
+        "is_volume": true,
+        "faces": 3488,
+        "volume_mm3": 25.831
+      }
+    },
+    {
+      "test": "T3_57_facet_round_brilliant_6.5mm",
+      "time_ms": 37.89,
+      "is_watertight": true,
+      "is_volume": true,
+      "faces": 412,
+      "volume_mm3": 59.9511,
+      "estimated_diamond_carat": 1.055
+    },
+    {
+      "test": "T4_48_bead_milgrain_microdetail",
+      "manifold3d": {
+        "time_ms": 25.75,
+        "is_watertight": true,
+        "faces": 7616,
+        "volume_mm3": 171.5239
+      },
+      "opencascade": {
+        "time_ms": 582.36,
+        "brep_valid": false,
+        "volume_mm3": 2665.6836
+      },
+      "speedup_manifold_vs_occ": 22.6
+    },
+    {
+      "test": "T5_step_ap214_exact_roundtrip",
+      "time_ms": 37.27,
+      "file_size_bytes": 19139,
+      "reloaded_valid": true,
+      "volume_delta_mm3": 0.0
+    }
+  ]
+}

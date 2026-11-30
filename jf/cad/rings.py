@@ -137,7 +137,8 @@ def build_prong(inner_radius: float, band_width: float, stone_radius: float, sto
 
 def build_seat_cone(stone_radius: float, girdle_z: float, pavilion_depth: float,
                     clearance: float = 0.06, segments: int = 48,
-                    mode: str = "cut", floor_radius: float = 0.0) -> trimesh.Trimesh:
+                    mode: str = "cut", floor_radius: float = 0.0,
+                    mouth_above_mm: float = 0.0) -> trimesh.Trimesh:
     """A conical surface matching the stone pavilion.
 
     ``mode="cut"``     returns the cone to be *subtracted* from the metal (the pocket).
@@ -159,14 +160,22 @@ def build_seat_cone(stone_radius: float, girdle_z: float, pavilion_depth: float,
         cone = m3.Manifold.cylinder(max(girdle_z - floor_z, 1e-3), max(tip, 1e-3), r_seat,
                                     segments, False).translate((0.0, 0.0, floor_z))
         return from_manifold(cone)
-    # the pocket: a cone that follows the pavilion, with a cylindrical lip above the
-    # girdle so the cut always breaks the outer surface cleanly
-    lip = 0.35
-    cone = m3.Manifold.cylinder(max(girdle_z - 0.02 - floor_z, 1e-3), max(tip, 1e-3),
-                                r_seat, segments, False).translate((0.0, 0.0, floor_z))
-    above = m3.Manifold.cylinder(lip, r_seat, r_seat, segments, False).translate(
-        (0.0, 0.0, girdle_z - 0.02))
-    return from_manifold(cone + above)
+    # The pocket is ONE cone, exactly `pavilion_depth` deep: apex at the floor, mouth at the
+    # girdle plane where it reaches r_seat. It is a cone and not a cone+cylinder: unioning a
+    # mouth cylinder on top leaves an internal face at the seam, and the boolean then reads
+    # the cutter as two shells and cuts the cup's core free (measured: 8.4 mm3).
+    height = max(girdle_z - floor_z, 1e-3)
+    top_r = r_seat
+    if mouth_above_mm > 1e-9:
+        # extend the MOUth upward by growing the cone's top radius, not by fusing a
+        # cylinder on top: a fused cylinder leaves an internal face at the seam and the
+        # boolean then reads the cutter as two shells (measured: the cup's core came free).
+        slope = r_seat / height
+        top_r = r_seat + mouth_above_mm * slope
+        height += mouth_above_mm
+    cone = m3.Manifold.cylinder(height, max(tip, 1e-3), top_r, segments, False).translate(
+        (0.0, 0.0, floor_z))
+    return from_manifold(cone)
 
 
 def build_cylinder(radius: float, z0: float, z1: float, segments: int = 48) -> trimesh.Trimesh:
@@ -638,7 +647,10 @@ def build_ring(design: RingDesign) -> dict[str, Any]:
             pave_report["pocket_depth_mm"] = round(depth, 3)
             pave_report["pocket_depth_wanted_mm"] = round(want, 3)
             pave_report["remaining_web_mm"] = round(thickness - (depth - abs(girdle_local)), 3)
-            pseat = build_seat_cone(sr, girdle_local, depth, clearance=0.05, segments=32)
+            # the pocket mouth must reach 0.35 mm ABOVE the band surface, otherwise the
+            # seat is an enclosed cavity and the stone sits in solid metal
+            pseat = build_seat_cone(sr, girdle_local, depth, clearance=0.05, segments=32,
+                                    mouth_above_mm=0.35)
             pseat.apply_transform(place)
             pseat.apply_translation((r_mouth * math.cos(a), r_mouth * math.sin(a), 0.0))
             pave_seats.append(pseat)

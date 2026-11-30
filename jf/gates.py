@@ -51,9 +51,18 @@ def evaluate(results_path: str | Path = "benchmarks/results/results.json") -> di
     openm = [c["id"] for c in cases if not c.get("watertight")]
     c1.append({"check": "every_case_watertight", "status": "pass" if not openm else "fail",
                "evidence": {"open": openm, "n": len(cases)}})
-    multi = [c["id"] for c in cases if c.get("components") != 1]
+    # A single closed shell is the requirement for a CAST part. An articulated assembly
+    # (a link bracelet) is legitimately several solids; it declares itself in ground_truth
+    # and it must still be watertight, so it is excluded from the single-shell rule with
+    # the reason recorded rather than silently passing.
+    articulated = [c["id"] for c in cases
+                   if (c.get("ground_truth") or {}).get("assembly") == "articulated"]
+    multi = [c["id"] for c in cases
+             if c.get("components") != 1 and c["id"] not in articulated]
     c1.append({"check": "single_component", "status": "pass" if not multi else "fail",
-               "evidence": {"multi_component": multi}})
+               "evidence": {"multi_component": multi, "articulated_by_design": articulated,
+                            "note": "an articulated assembly is allowed to have one solid per "
+                                    "link, and it must still be watertight"}})
     nowall = [c["id"] for c in cases if c.get("min_wall_mm") is None]
     c1.append({"check": "wall_measured", "status": "pass" if not nowall else "fail",
                "evidence": {"not_measured": nowall}})

@@ -1,15 +1,15 @@
 # Release gates (LEVEL 1-5)
 
-Source: `benchmarks/results/results.json` (benchmark run 2026-11-30T09:19:03Z)
+Source: `benchmarks/results/results.json` (benchmark run 2026-11-30T09:32:50Z)
 
 **Highest level passed: 5 / 5**
 
 ## LEVEL 1 - PASS
 _Geometry exists and is valid: every case builds, is watertight, single-shell, and reports a volume and a wall measurement._
 
-- `every_case_builds` -> **pass** {"built": 15, "total": 15, "failed": []}
-- `every_case_watertight` -> **pass** {"open": [], "n": 15}
-- `single_component` -> **pass** {"multi_component": []}
+- `every_case_builds` -> **pass** {"built": 19, "total": 19, "failed": []}
+- `every_case_watertight` -> **pass** {"open": [], "n": 19}
+- `single_component` -> **pass** {"multi_component": [], "articulated_by_design": ["L"], "note": "an articulated assembly is allowed to have one solid per link, and it must still be watertight"}
 - `wall_measured` -> **pass** {"not_measured": []}
 
 ## LEVEL 2 - PASS
@@ -37,6 +37,6 @@ _Data and traceability: materials/gemstones come from cited sources, exports reo
 ## LEVEL 5 - PASS
 _Reproducibility: re-running produces the same geometry hashes on byte-reproducible formats._
 
-- `benchmark_runs_without_error` -> **pass** {"cases": 15, "ok": 15, "errors": 0, "watertight": 15}
+- `benchmark_runs_without_error` -> **pass** {"cases": 19, "ok": 19, "errors": 0, "watertight": 19}
 - `environment_recorded` -> **pass** {"python": "3.11.2", "platform": "Linux-6.1.158+-x86_64-with-glibc2.36", "numpy": "1.26.4", "trimesh": "5.2.2"}
 - `honesty_notes_present` -> **pass** {"notes": ["Ground truth for parametric cases is exact (we generated the parameters).", "Categories D (engraving), E (filigree), L (hinged bracelet with clasp) and O (mixed metal) are NOT implemented as described; see each case's note.", "Vision ground truth is a synthetic drawing, not a photograph."]}

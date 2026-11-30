@@ -255,19 +255,74 @@ def sweep_profile(b: TriMeshBuilder,
     # optional caps are not needed for a revolved closed profile
 
 
-def extrude_polygon(b: TriMeshBuilder, pts2d: Sequence[Vec2], z0: float, z1: float) -> None:
-    """Prism from a CCW simple polygon in the XY plane."""
+def extrude_polygon(b: TriMeshBuilder, pts2d: Sequence[Vec2], z0: float, z1: float,
+                    convex: bool = True) -> None:
+    """Prism from a CCW simple polygon in the XY plane.
+
+    The OUTLINE WINDING IS NORMALISED first: a clockwise polygon (shapely returns one
+    from difference() - measured on the scalloped brooch outline) would otherwise invert
+    every face and produce a negative volume. After normalisation the caps are reversed
+    before fanning: a fan of a CCW polygon gives CCW (upward)
+    normals, so reversing the input is what makes the bottom face point down. Reversing
+    the vertex list and then fanning - the earlier code - silently produced a solid with
+    inverted caps and a NEGATIVE volume (measured on the brooch plaque: -1982 mm3 for a
+    shape whose area is 857 mm2 x 2.4 mm). Pass ``convex=False`` for a concave outline to
+    use ear clipping instead of a fan.
+    """
     n = len(pts2d)
     if n < 3:
         raise MeshError("polygon needs >= 3 points")
+    area2 = sum(pts2d[i][0] * pts2d[(i + 1) % n][1] - pts2d[(i + 1) % n][0] * pts2d[i][1]
+                for i in range(n))
+    if area2 < 0:
+        pts2d = list(reversed(pts2d))     # clockwise -> counter-clockwise
     bot = [b.add_vertex(x, y, z0) for x, y in pts2d]
     top = [b.add_vertex(x, y, z1) for x, y in pts2d]
-    b.add_polygon(list(reversed(bot)))    # bottom faces -Z
-    b.add_polygon(top)                    # top faces +Z
+    if convex:
+        b.add_polygon(list(reversed(bot)))
+        b.add_polygon(top)
+    else:
+        for tri in _ear_clip(pts2d):
+            b.add_triangle(bot[tri[2]], bot[tri[1]], bot[tri[0]])   # downwards
+            b.add_triangle(top[tri[0]], top[tri[1]], top[tri[2]])   # upwards
     for k in range(n):
         a, c = bot[k], bot[(k + 1) % n]
         d, e = top[(k + 1) % n], top[k]
         b.add_quad(a, c, d, e)
+
+
+def _ear_clip(pts: Sequence[Vec2]) -> list[tuple[int, int, int]]:
+    """Ear-clipping triangulation of a CCW simple polygon (no external deps)."""
+    idx = list(range(len(pts)))
+
+    def cross(o, a, b) -> float:
+        return ((pts[a][0] - pts[o][0]) * (pts[b][1] - pts[o][1])
+                - (pts[a][1] - pts[o][1]) * (pts[b][0] - pts[o][0]))
+
+    tris = []
+    guard = 0
+    while len(idx) > 3 and guard < 10000:
+        guard += 1
+        for k in range(len(idx)):
+            o, a, b = idx[k - 1], idx[k], idx[(k + 1) % len(idx)]
+            if cross(o, a, b) <= 1e-12:
+                continue                     # reflex vertex, not an ear
+            ear = True
+            for j in idx:
+                if j in (o, a, b):
+                    continue
+                if (cross(o, a, j) >= 0 and cross(a, b, j) >= 0 and cross(b, o, j) >= 0):
+                    ear = False
+                    break
+            if ear:
+                tris.append((o, a, b))
+                idx.pop(k)
+                break
+        else:
+            break
+    if len(idx) == 3:
+        tris.append(tuple(idx))
+    return tris
 
 
 def transform(verts: np.ndarray, matrix4: np.ndarray) -> np.ndarray:

@@ -26,6 +26,8 @@ import numpy as np
 import trimesh
 
 from .cad import gems
+from .cad.other import (BraceletDesign, BroochDesign, ChainDesign, EarringDesign,
+                        build_bracelet, build_brooch, build_chain, build_earring_pair)
 from .cad.rings import HEAD_TYPES, PROFILE_DEFAULT, RingDesign, StoneSpec, build_ring
 from .cad.resize import resize_ring
 from .data_access import gemstone, metal
@@ -64,6 +66,22 @@ def _signet() -> dict:
                                  band_thickness_mm=2.6))
 
 
+def _earring(style: str, **kw) -> Callable[[], dict]:
+    return lambda: build_earring_pair(EarringDesign(style=style, **kw))
+
+
+def _chain(style: str, **kw) -> Callable[[], dict]:
+    return lambda: build_chain(ChainDesign(link_style=style, **kw))
+
+
+def _bracelet(style: str, **kw) -> Callable[[], dict]:
+    return lambda: build_bracelet(BraceletDesign(style=style, **kw))
+
+
+def _brooch(**kw) -> Callable[[], dict]:
+    return lambda: build_brooch(BroochDesign(**kw))
+
+
 def _pendant() -> dict:
     """A pendant is NOT a ring: a solid disc with a bail, built from the same primitives."""
     from .cad.meshkit import TriMeshBuilder, tapered_tube, translation, rotation_z
@@ -85,29 +103,6 @@ def _pendant() -> dict:
     return {"metal": merged, "parts": [], "build": {}, "design": None, "inner_r": 7.0}
 
 
-def _chain() -> dict:
-    """Cable chain: alternating links, each a torus rotated 90 degrees."""
-    import manifold3d as m3
-    from .cad.rings import from_manifold, to_manifold
-    links = 6
-    acc = None
-    for i in range(links):
-        t = trimesh.creation.torus(major_radius=3.2, minor_radius=0.65,
-                                   major_sections=48, minor_sections=18)
-        if i % 2:
-            t.apply_transform(np.array([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1]]))
-        t.apply_translation((i * 5.4 - (links - 1) * 2.7, 0.0, 0.0))
-        acc = to_manifold(t) if acc is None else acc + to_manifold(t)
-    return {"metal": from_manifold(acc), "parts": [], "build": {}, "design": None, "inner_r": 3.2}
-
-
-def _hoop() -> dict:
-    """Hoop earring: an open circular wire with a post, built as a solid torus."""
-    t = trimesh.creation.torus(major_radius=9.0, minor_radius=0.9,
-                               major_sections=128, minor_sections=24)
-    return {"metal": t, "parts": [], "build": {}, "design": None, "inner_r": 9.0}
-
-
 CASES: list[Case] = [
     Case("A", "Simple plain band", _plain, {"band_width_mm": 6.0, "band_thickness_mm": 2.0}),
     Case("B", "Solitaire diamond ring", _ring("prong4"),
@@ -124,14 +119,20 @@ CASES: list[Case] = [
     Case("H", "Signet ring", _signet, {"band_width_mm": 12.0}),
     Case("I", "Gold pendant", _pendant, {"disc_diameter_mm": 14.0}),
     Case("J", "Gemstone pendant", _ring("bezel"), {"head": "bezel"}),
-    Case("K", "Chain with multiple links", _chain, {"links": 6}),
-    Case("L", "Bracelet with clasp", _ring("none", profile="wide_band"),
-         note="a real hinged bracelet with a clasp is NOT implemented; recorded as a gap"),
-    Case("M", "Hoop earrings", _hoop, {"major_radius_mm": 9.0}),
+    Case("K", "Chain with multiple links", _chain("cable", links=12), {"links": 12}),
+    Case("L", "Bracelet with clasp", _bracelet("link"),
+         {"links": 12, "assembly": "articulated"},
+         note="12 discrete links plus 12 pins are built as an ARTICULATED assembly, so more "
+              "than one component is correct here; the clasp itself is NOT modelled"),
+    Case("M", "Hoop earrings", _earring("hoop"), {"diameter_mm": 20.0}),
     Case("N", "Complex multi-component jewellery", _ring("prong6", pavé=True, pavé_count=8),
          {"components": "band+head+prongs+stones"}),
     Case("O", "Mixed-metal jewellery", _ring("prong4"), {"metals": 1},
          note="mixed-metal assemblies are not separately modelled; mass is single-alloy"),
+    Case("P", "Stud earrings with a stone", _earring("stud", stone_mm=4.0), {"stone_mm": 4.0}),
+    Case("R2", "Curb chain", _chain("curb", links=12), {"links": 12}),
+    Case("S", "Cuff bracelet", _bracelet("cuff"), {"style": "cuff"}),
+    Case("T", "Brooch with a stone row", _brooch(), {"stones": 7}),
 ]
 
 
@@ -179,7 +180,8 @@ def run_case(case: Case, out_dir: Path, do_export: bool = False) -> dict:
                         "limits_status": a["profile"]["limits_status"],
                         "fails": [r["check"] for r in a["results"] if r["status"] == "fail"]}
         rec["manufacturing"] = mfg
-        if obj.get("inner_r") and obj.get("design"):
+        if obj.get("inner_r") and obj.get("design") and hasattr(obj["design"], "band_thickness_mm"):
+            # the bending screen needs a band section; bracelets/earrings do not have one
             d = obj["design"]
             width, thickness = (d.band_width_mm or 6.0), (d.band_thickness_mm or 2.0)
             rec["bending_screen"] = shank_bending_screen(obj["inner_r"], width, thickness, d.metal)
@@ -188,7 +190,9 @@ def run_case(case: Case, out_dir: Path, do_export: bool = False) -> dict:
             for p in obj["parts"]:
                 if p.role in ("stone", "halo", "pave"):
                     stones.setdefault(p.material, []).append(p.mesh)
-            mats = {"metal": metal(obj["design"].metal)}
+            design_metal = (obj["design"].metal if obj.get("design") is not None
+                            else obj.get("build", {}).get("design", {}).get("metal", "gold_18k_yellow"))
+            mats = {"metal": metal(design_metal)}
             for k in stones:
                 mats[k] = gemstone(k)
             ex = export_all(m, stones, mats, out_dir / case.id, f"case_{case.id}")

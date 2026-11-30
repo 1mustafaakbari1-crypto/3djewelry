@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-11-30T09:19:03Z",
+ "generated_at_utc": "2026-11-30T09:32:50Z",
  "environment": {
   "python": "3.11.2",
   "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
@@ -147,7 +147,7 @@
     }
    },
    "status": "ok",
-   "wall_seconds": 0.648
+   "wall_seconds": 0.611
   },
   {
    "id": "B",
@@ -157,10 +157,10 @@
     "stone_ct": 1.0,
     "prong_count": 4
    },
-   "build_seconds": 0.119,
-   "triangles": 4464,
-   "vertices": 2232,
-   "volume_mm3": 761.58,
+   "build_seconds": 0.075,
+   "triangles": 4456,
+   "vertices": 2228,
+   "volume_mm3": 761.663,
    "surface_area_mm2": 1061.58,
    "bbox_mm": [
     21.3,
@@ -173,7 +173,7 @@
    "euler_number": 0,
    "validation_status": "info",
    "validation_failures": [],
-   "min_wall_mm": 0.226,
+   "min_wall_mm": 0.2164,
    "wall_measured": true,
    "mass": {
     "components": [
@@ -332,11 +332,11 @@
     "files": [
      [
       "case_B.glb",
-      89172
+      89028
      ],
      [
       "case_B_metal.stl",
-      223284
+      222884
      ],
      [
       "case_B_diamond.stl",
@@ -344,22 +344,22 @@
      ],
      [
       "case_B.3mf",
-      59444
+      59356
      ],
      [
       "case_B.obj",
-      165240
+      164959
      ]
     ],
     "sha256": {
-     "case_B.glb": "669cb0b1761198c61c960ab3f02f65eb947e4de909d05a5b64cfbfc7ee9cad9c",
-     "case_B_metal.stl": "aafcfbd4868643e8b74d67127d129e184f65d28b248363ac358241c9472c62e7",
+     "case_B.glb": "ee3387e565603d9a49992794b56f11661f0ea194d35f46c027dfa27f25113273",
+     "case_B_metal.stl": "eea75ea92af11e983dd444596dfcefd513a176b1e00dd2fd37758743a1c9a81c",
      "case_B_diamond.stl": "4be885773f55ca05b798bb27e0aa6a8facc9c4f2a81efa9b218bfa1e4ec85c70",
-     "case_B.obj": "76a5b160b95842702990f79dbf5c01e0cc6dd69afc9d245a2fc5c573ec536a75"
+     "case_B.obj": "3cfde7def57540e802fedf91bb59528c3268398a6b620c2a2a24094ca30524d2"
     }
    },
    "status": "ok",
-   "wall_seconds": 1.359
+   "wall_seconds": 1.304
   },
   {
    "id": "C",
@@ -368,7 +368,7 @@
    "ground_truth": {
     "stone_count": 3
    },
-   "build_seconds": 0.037,
+   "build_seconds": 0.033,
    "triangles": 1880,
    "vertices": 940,
    "volume_mm3": 738.684,
@@ -529,7 +529,7 @@
      ],
      [
       "case_C.3mf",
-      28854
+      28858
      ],
      [
       "case_C.obj",
@@ -544,7 +544,7 @@
     }
    },
    "status": "ok",
-   "wall_seconds": 0.748
+   "wall_seconds": 0.699
   },
   {
    "id": "D",
@@ -553,7 +553,7 @@
    "ground_truth": {
     "profile": "knife_edge"
    },
-   "build_seconds": 0.023,
+   "build_seconds": 0.021,
    "triangles": 1536,
    "vertices": 768,
    "volume_mm3": 666.846,
@@ -670,7 +670,7 @@
      ],
      [
       "case_D.3mf",
-      16328
+      16329
      ],
      [
       "case_D.obj",
@@ -685,7 +685,7 @@
     }
    },
    "status": "ok",
-   "wall_seconds": 0.6
+   "wall_seconds": 0.551
   },
   {
    "id": "E",
@@ -694,11 +694,11 @@
    "ground_truth": {
     "head": "halo"
    },
-   "build_seconds": 0.104,
-   "triangles": 4776,
-   "vertices": 2388,
-   "volume_mm3": 768.866,
-   "surface_area_mm2": 1092.35,
+   "build_seconds": 0.128,
+   "triangles": 4768,
+   "vertices": 2384,
+   "volume_mm3": 768.949,
+   "surface_area_mm2": 1092.34,
    "bbox_mm": [
     21.3,
     24.504,
@@ -710,7 +710,7 @@
    "euler_number": 0,
    "validation_status": "info",
    "validation_failures": [],
-   "min_wall_mm": 0.2043,
+   "min_wall_mm": 0.1807,
    "wall_measured": true,
    "mass": {
     "components": [
@@ -913,11 +913,11 @@
     "files": [
      [
       "case_E.glb",
-      94788
+      94644
      ],
      [
       "case_E_metal.stl",
-      238884
+      238484
      ],
      [
       "case_E_diamond.stl",
@@ -925,22 +925,22 @@
      ],
      [
       "case_E.3mf",
-      65789
+      65647
      ],
      [
       "case_E.obj",
-      176289
+      176010
      ]
     ],
     "sha256": {
-     "case_E.glb": "a50126d27ca211c9fa32a33d5484f2bee14d7e3d4703fd878198c594ee55b4e9",
-     "case_E_metal.stl": "3f0c1a0c34de4d455cedaac2eef710bde60430a30753dbed4a8302ce23f45619",
+     "case_E.glb": "9114c91545b4471cb1343d0033dd4e6d2e5779facf5393e658ec524b8f24ab61",
+     "case_E_metal.stl": "977734864a3cbe3ef5d577f887e7f4e127edefdf0d09ca72b14167818e2c3d8f",
      "case_E_diamond.stl": "4be885773f55ca05b798bb27e0aa6a8facc9c4f2a81efa9b218bfa1e4ec85c70",
-     "case_E.obj": "bd67c160b80aa7aa4d49a191e405fe19fa5af175905a486b8745200b49d2391a"
+     "case_E.obj": "4a5029c20c5b9cf66ac25c6751260ec2696dba3636ac86693216e26bd6095b29"
     }
    },
    "status": "ok",
-   "wall_seconds": 1.376
+   "wall_seconds": 1.403
   },
   {
    "id": "F",
@@ -949,11 +949,11 @@
    "ground_truth": {
     "pave_stones": 12
    },
-   "build_seconds": 0.128,
-   "triangles": 5376,
-   "vertices": 2688,
-   "volume_mm3": 759.015,
-   "surface_area_mm2": 1071.18,
+   "build_seconds": 0.096,
+   "triangles": 5112,
+   "vertices": 2556,
+   "volume_mm3": 758.012,
+   "surface_area_mm2": 1080.77,
    "bbox_mm": [
     21.3,
     24.504,
@@ -963,9 +963,9 @@
    "winding_consistent": true,
    "components": 1,
    "euler_number": 0,
-   "validation_status": "warn",
+   "validation_status": "info",
    "validation_failures": [],
-   "min_wall_mm": 0.1948,
+   "min_wall_mm": 0.2351,
    "wall_measured": true,
    "mass": {
     "components": [
@@ -1190,11 +1190,11 @@
     "files": [
      [
       "case_F.glb",
-      122608
+      117856
      ],
      [
       "case_F_metal.stl",
-      268884
+      255684
      ],
      [
       "case_F_diamond.stl",
@@ -1202,22 +1202,22 @@
      ],
      [
       "case_F.3mf",
-      86702
+      82782
      ],
      [
       "case_F.obj",
-      230341
+      221103
      ]
     ],
     "sha256": {
-     "case_F.glb": "9c922e9cdc74ed3c7c3a1438e7a246570d68a1ee9aba19875da3b3cd80cec8c3",
-     "case_F_metal.stl": "acaa635093a868aa39bf1eb46b862afa592f099871aeed0a472303e0e860ce13",
+     "case_F.glb": "7108eeca368fc2bf58077032d116e65342d9331ec6e04663107bef7c7ace7fc5",
+     "case_F_metal.stl": "f516030889127ce03c27a582cc5e445573a941bac673edf33d7fc047166fc38f",
      "case_F_diamond.stl": "a42aa96be11d7e8a2b375fd1a2495aaa5aa2c7a1a3d056739019f6b066fd1c81",
-     "case_F.obj": "155ed924b740b496efbf86beec592cb3f62e3a420675b066a29f8f70137c9193"
+     "case_F.obj": "95ac6b9e3211f0075f959eb33a65e3f4168c95879899ec61622ba916a4dad045"
     }
    },
    "status": "ok",
-   "wall_seconds": 1.686
+   "wall_seconds": 1.612
   },
   {
    "id": "G",
@@ -1226,11 +1226,11 @@
    "ground_truth": {
     "stones": 18
    },
-   "build_seconds": 0.07,
-   "triangles": 2886,
-   "vertices": 1443,
-   "volume_mm3": 721.837,
-   "surface_area_mm2": 987.94,
+   "build_seconds": 0.053,
+   "triangles": 2596,
+   "vertices": 1298,
+   "volume_mm3": 719.507,
+   "surface_area_mm2": 1006.8,
    "bbox_mm": [
     21.3,
     21.3,
@@ -1240,9 +1240,9 @@
    "winding_consistent": true,
    "components": 1,
    "euler_number": 0,
-   "validation_status": "warn",
+   "validation_status": "info",
    "validation_failures": [],
-   "min_wall_mm": 1.1535,
+   "min_wall_mm": 0.3871,
    "wall_measured": true,
    "mass": {
     "components": [
@@ -1430,11 +1430,11 @@
     "files": [
      [
       "case_G.glb",
-      79412
+      74192
      ],
      [
       "case_G_metal.stl",
-      144384
+      129884
      ],
      [
       "case_G_diamond.stl",
@@ -1442,22 +1442,22 @@
      ],
      [
       "case_G.3mf",
-      51341
+      48448
      ],
      [
       "case_G.obj",
-      145223
+      135014
      ]
     ],
     "sha256": {
-     "case_G.glb": "7f35010a6e3a35c8c170ca7cc4300f99dee3fceafc5e8f8557dc312a128b0b86",
-     "case_G_metal.stl": "943d524c25737ff5c7bbf3c4be8f7933c59538a9e32c256844ac3b754dafd617",
+     "case_G.glb": "20063fff861e3ad1ccb51ff345da98a1028d73c32a9a3851b6121896b050dd3e",
+     "case_G_metal.stl": "5b7f054b30001c437244aef8831ad8b874c20cfd4d4d8b7ed08253299b81012d",
      "case_G_diamond.stl": "5e11b3781b4efc5679dd3f90d08e45f5c961aa7317455b31bc25c6a975963330",
-     "case_G.obj": "dfc753d6cff109de2c0f41be4669419731f9cbfee5648c6ff94f3db605e07a88"
+     "case_G.obj": "9bf2714221b8e8d2603bb171abc289f474d9203eeecc13ad6ed59a1c2a8da7bc"
     }
    },
    "status": "ok",
-   "wall_seconds": 0.995
+   "wall_seconds": 0.938
   },
   {
    "id": "H",
@@ -1466,7 +1466,7 @@
    "ground_truth": {
     "band_width_mm": 12.0
    },
-   "build_seconds": 0.016,
+   "build_seconds": 0.017,
    "triangles": 1536,
    "vertices": 768,
    "volume_mm3": 1950.218,
@@ -1583,7 +1583,7 @@
      ],
      [
       "case_H.3mf",
-      16405
+      16407
      ],
      [
       "case_H.obj",
@@ -1598,7 +1598,7 @@
     }
    },
    "status": "ok",
-   "wall_seconds": 0.595
+   "wall_seconds": 0.581
   },
   {
    "id": "I",
@@ -1607,7 +1607,7 @@
    "ground_truth": {
     "disc_diameter_mm": 14.0
    },
-   "build_seconds": 0.003,
+   "build_seconds": 0.002,
    "triangles": 542,
    "vertices": 273,
    "volume_mm3": 283.42,
@@ -1653,7 +1653,7 @@
     }
    },
    "status": "ok",
-   "wall_seconds": 0.281
+   "wall_seconds": 0.243
   },
   {
    "id": "J",
@@ -1662,11 +1662,11 @@
    "ground_truth": {
     "head": "bezel"
    },
-   "build_seconds": 0.042,
-   "triangles": 2724,
-   "vertices": 1354,
-   "volume_mm3": 786.359,
-   "surface_area_mm2": 1163.04,
+   "build_seconds": 0.033,
+   "triangles": 2980,
+   "vertices": 1482,
+   "volume_mm3": 786.629,
+   "surface_area_mm2": 1165.63,
    "bbox_mm": [
     21.3,
     24.608,
@@ -1778,11 +1778,11 @@
     "files": [
      [
       "case_J.glb",
-      57756
+      62364
      ],
      [
       "case_J_metal.stl",
-      136284
+      149084
      ],
      [
       "case_J_diamond.stl",
@@ -1790,131 +1790,78 @@
      ],
      [
       "case_J.3mf",
-      32949
+      35330
      ],
      [
       "case_J.obj",
-      103142
+      112235
      ]
     ],
     "sha256": {
-     "case_J.glb": "1823d7b7f8fd171912a3ed9f9fd6da6e9fd6742c59506f7715b9fd908a4befb2",
-     "case_J_metal.stl": "74100f22ec0713bce45b61886313b44e2e87bbdc9b34af2345254b491bab0fbd",
+     "case_J.glb": "5bb7ef715d47c799349964d4b2cba72806c85cffab8d7c901d14cae9abfcb832",
+     "case_J_metal.stl": "675246cc3ae3684a73b8cd1ebac70d2691777b5f8d9e3601d191a9ed64365cc5",
      "case_J_diamond.stl": "4be885773f55ca05b798bb27e0aa6a8facc9c4f2a81efa9b218bfa1e4ec85c70",
-     "case_J.obj": "f96dba6f7ea60775595377c9609833e315ed171fd3596a7be040bc58e0f9528f"
+     "case_J.obj": "f43d2a4e1d65e4407171a420c33ff6ae8c3996bcf2c67f6b89f9b93d1c923b95"
     }
    },
    "status": "ok",
-   "wall_seconds": 0.926
+   "wall_seconds": 0.919
   },
   {
    "id": "K",
    "name": "Chain with multiple links",
    "note": "",
    "ground_truth": {
-    "links": 6
+    "links": 12
    },
-   "build_seconds": 0.048,
-   "triangles": 10688,
-   "vertices": 5334,
-   "volume_mm3": 155.494,
-   "surface_area_mm2": 475.45,
+   "build_seconds": 0.064,
+   "triangles": 28272,
+   "vertices": 14114,
+   "volume_mm3": 171.839,
+   "surface_area_mm2": 559.72,
    "bbox_mm": [
-    34.7,
-    7.7,
-    7.7
+    54.0,
+    5.6,
+    5.6
    ],
    "watertight": true,
    "winding_consistent": true,
    "components": 1,
-   "euler_number": -10,
+   "euler_number": -22,
    "validation_status": "info",
    "validation_failures": [],
-   "min_wall_mm": 1.2775,
-   "wall_measured": true,
-   "manufacturing": {
-    "castable_resin": {
-     "status": "pass",
-     "limits_status": "configurable",
-     "fails": []
-    },
-    "direct_metal": {
-     "status": "warn",
-     "limits_status": "configurable",
-     "fails": []
-    },
-    "cnc": {
-     "status": "pass",
-     "limits_status": "unverified",
-     "fails": []
-    },
-    "traditional_casting": {
-     "status": "pass",
-     "limits_status": "configurable",
-     "fails": []
-    },
-    "wax_milling": {
-     "status": "pass",
-     "limits_status": "unverified",
-     "fails": []
-    }
-   },
-   "status": "ok",
-   "wall_seconds": 1.128
-  },
-  {
-   "id": "L",
-   "name": "Bracelet with clasp",
-   "note": "a real hinged bracelet with a clasp is NOT implemented; recorded as a gap",
-   "ground_truth": {},
-   "build_seconds": 0.021,
-   "triangles": 1536,
-   "vertices": 768,
-   "volume_mm3": 1078.01,
-   "surface_area_mm2": 1249.64,
-   "bbox_mm": [
-    21.7,
-    21.7,
-    8.0
-   ],
-   "watertight": true,
-   "winding_consistent": true,
-   "components": 1,
-   "euler_number": 0,
-   "validation_status": "info",
-   "validation_failures": [],
-   "min_wall_mm": 2.1996,
+   "min_wall_mm": 1.1833,
    "wall_measured": true,
    "mass": {
     "components": [
      {
-      "name": "Band",
-      "role": "band",
+      "name": "Chain links",
+      "role": "metal",
       "material": "gold_18k_yellow",
-      "volume_mm3": 1078.01,
+      "volume_mm3": 171.8394,
       "density_g_cm3": 15.5,
       "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
       "density_flag": "typical",
-      "mass_g": 16.70916,
+      "mass_g": 2.66351,
       "carat": null
      },
      {
-      "name": "Centre stone",
-      "role": "stone",
-      "material": "diamond",
-      "volume_mm3": 0.0,
-      "density_g_cm3": 3.515,
-      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "name": "Clasp (finding)",
+      "role": "finding",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 60.1212,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
       "density_flag": "typical",
-      "mass_g": 0.0,
-      "carat": 0.0
+      "mass_g": 0.93188,
+      "carat": null
      }
     ],
-    "metal_mass_g": 16.7092,
-    "stone_mass_g": 0.0,
-    "stone_carat_total": 0.0,
-    "total_mass_g": 16.7092,
-    "total_mass_dwt": 10.7442,
+    "metal_mass_g": 3.5954,
+    "stone_mass_g": 0,
+    "stone_carat_total": 0,
+    "total_mass_g": 3.5954,
+    "total_mass_dwt": 2.3119,
     "method": "sum of measured component volumes x sourced density",
     "caveat": "density values are alloy-family typical values, not a measurement of the customer's specific alloy; a melt-specific density would change the mass."
    },
@@ -1925,7 +1872,7 @@
      "fails": []
     },
     "direct_metal": {
-     "status": "pass",
+     "status": "warn",
      "limits_status": "configurable",
      "fails": []
     },
@@ -1945,87 +1892,94 @@
      "fails": []
     }
    },
-   "bending_screen": {
-    "approx": true,
-    "model": "straight rectangular beam, simply supported, central point load",
-    "load_N": 50.0,
-    "span_deg": 180.0,
-    "span_mm": 27.175,
-    "section_modulus_mm3": 4.0,
-    "second_moment_mm4": 4.0,
-    "max_bending_moment_Nmm": 339.687,
-    "max_bending_stress_MPa": 84.922,
-    "yield_strength_MPa": 220,
-    "yield_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
-    "safety_factor": 2.59,
-    "deflection_mm": 0.06615,
-    "verdict": "screened OK at the stated load case",
-    "limitations": [
-     "constant rectangular section assumed (profiled bands are stiffer)",
-     "no stress concentration at the setting or the pave holes",
-     "no fatigue, no plasticity, no contact with the finger",
-     "50 N is a placeholder service load chosen by this implementation, not a measured value"
-    ]
-   },
    "export": {
     "all_reopened": true,
     "files": [
      [
-      "case_L.glb",
-      28628
+      "case_K.glb",
+      509624
      ],
      [
-      "case_L_metal.stl",
-      76884
+      "case_K_metal.stl",
+      1413684
      ],
      [
-      "case_L_diamond.stl",
-      84
+      "case_K.3mf",
+      392731
      ],
      [
-      "case_L.3mf",
-      16388
-     ],
-     [
-      "case_L.obj",
-      49164
+      "case_K.obj",
+      1018133
      ]
     ],
     "sha256": {
-     "case_L.glb": "b1c5a0f7b52fa2c1e0ba0f8a71232a953ba562ac904995a6d85fa634bff8e72c",
-     "case_L_metal.stl": "6ce5241ae0dfef318b868d8b1dd48ea55139ad52af9ed99a0ba7f4479505edd6",
-     "case_L_diamond.stl": "4fea5e6a3ec5f5474a26d858bc77b6d7bd3ab864ea02d988683fdc648602b248",
-     "case_L.obj": "6c4638b49d3c9d8897e16d5cba1568545783f9258631611dd0f51dc23062dfcd"
+     "case_K.glb": "b125a361a621dd0611b20d20a500bd9dee06841a55a033d8341e96da346c18de",
+     "case_K_metal.stl": "7ebb420287c887db5aced609128f5a78d64326c12faadc1a67c85483566743eb",
+     "case_K.obj": "f565689a387d066c2ce03fc18be8715647c6ca94c96cb8c834b89d7661e4d41c"
     }
    },
    "status": "ok",
-   "wall_seconds": 0.609
+   "wall_seconds": 2.741
   },
   {
-   "id": "M",
-   "name": "Hoop earrings",
-   "note": "",
+   "id": "L",
+   "name": "Bracelet with clasp",
+   "note": "12 discrete links plus 12 pins are built as an ARTICULATED assembly, so more than one component is correct here; the clasp itself is NOT modelled",
    "ground_truth": {
-    "major_radius_mm": 9.0
+    "links": 12,
+    "assembly": "articulated"
    },
-   "build_seconds": 0.002,
-   "triangles": 6144,
-   "vertices": 3072,
-   "volume_mm3": 142.204,
-   "surface_area_mm2": 318.78,
+   "build_seconds": 0.006,
+   "triangles": 144,
+   "vertices": 96,
+   "volume_mm3": 1650.799,
+   "surface_area_mm2": 2537.33,
    "bbox_mm": [
-    19.8,
-    19.8,
-    1.8
+    75.633,
+    75.633,
+    2.2
    ],
    "watertight": true,
    "winding_consistent": true,
-   "components": 1,
-   "euler_number": 0,
+   "components": 12,
+   "euler_number": 24,
    "validation_status": "info",
    "validation_failures": [],
-   "min_wall_mm": 1.784,
+   "min_wall_mm": 2.1999,
    "wall_measured": true,
+   "mass": {
+    "components": [
+     {
+      "name": "Links",
+      "role": "metal",
+      "material": "gold_18k_rose",
+      "volume_mm3": 1650.7992,
+      "density_g_cm3": 15.2,
+      "density_source": "18K rose/crown gold alloy family; density ~15.2 g/cm3, optical colour is an artistic approximation",
+      "density_flag": "typical",
+      "mass_g": 25.09215,
+      "carat": null
+     },
+     {
+      "name": "Link pins",
+      "role": "metal",
+      "material": "gold_18k_rose",
+      "volume_mm3": 54.0812,
+      "density_g_cm3": 15.2,
+      "density_source": "18K rose/crown gold alloy family; density ~15.2 g/cm3, optical colour is an artistic approximation",
+      "density_flag": "typical",
+      "mass_g": 0.82203,
+      "carat": null
+     }
+    ],
+    "metal_mass_g": 25.9142,
+    "stone_mass_g": 0,
+    "stone_carat_total": 0,
+    "total_mass_g": 25.9142,
+    "total_mass_dwt": 16.6632,
+    "method": "sum of measured component volumes x sourced density",
+    "caveat": "density values are alloy-family typical values, not a measurement of the customer's specific alloy; a melt-specific density would change the mass."
+   },
    "manufacturing": {
     "castable_resin": {
      "status": "pass",
@@ -2053,8 +2007,159 @@
      "fails": []
     }
    },
+   "export": {
+    "all_reopened": true,
+    "files": [
+     [
+      "case_L.glb",
+      3848
+     ],
+     [
+      "case_L_metal.stl",
+      7284
+     ],
+     [
+      "case_L.3mf",
+      2592
+     ],
+     [
+      "case_L.obj",
+      5269
+     ]
+    ],
+    "sha256": {
+     "case_L.glb": "9ea3f48206b19fa99c00b4e74d213c3eed3358ca9f1fbb58f7646df1e40639b0",
+     "case_L_metal.stl": "abbeb8127f1bdcaefba36025038c59abcc2d139a80a5cefc75acf9c7eb6bcf1c",
+     "case_L.obj": "a6cc823743725af6fdfc795397ecebc200216731ce27037372b0a31c68aa4081"
+    }
+   },
    "status": "ok",
-   "wall_seconds": 0.506
+   "wall_seconds": 0.227
+  },
+  {
+   "id": "M",
+   "name": "Hoop earrings",
+   "note": "",
+   "ground_truth": {
+    "diameter_mm": 20.0
+   },
+   "build_seconds": 0.023,
+   "triangles": 7102,
+   "vertices": 3553,
+   "volume_mm3": 114.321,
+   "surface_area_mm2": 302.0,
+   "bbox_mm": [
+    20.0,
+    19.935,
+    9.8
+   ],
+   "watertight": true,
+   "winding_consistent": true,
+   "components": 1,
+   "euler_number": 2,
+   "validation_status": "info",
+   "validation_failures": [],
+   "min_wall_mm": 0.7435,
+   "wall_measured": true,
+   "mass": {
+    "components": [
+     {
+      "name": "Hoop",
+      "role": "metal",
+      "material": "gold_18k_white_rhodium",
+      "volume_mm3": 110.7285,
+      "density_g_cm3": 15.0,
+      "density_source": "White gold density 14.9-15.3 g/cm3 range; rhodium plating characteristic of commercial white gold",
+      "density_flag": "typical",
+      "mass_g": 1.66093,
+      "carat": null
+     },
+     {
+      "name": "Post",
+      "role": "metal",
+      "material": "gold_18k_white_rhodium",
+      "volume_mm3": 3.9308,
+      "density_g_cm3": 15.0,
+      "density_source": "White gold density 14.9-15.3 g/cm3 range; rhodium plating characteristic of commercial white gold",
+      "density_flag": "typical",
+      "mass_g": 0.05896,
+      "carat": null
+     },
+     {
+      "name": "Friction back",
+      "role": "finding",
+      "material": "gold_18k_white_rhodium",
+      "volume_mm3": 11.8517,
+      "density_g_cm3": 15.0,
+      "density_source": "White gold density 14.9-15.3 g/cm3 range; rhodium plating characteristic of commercial white gold",
+      "density_flag": "typical",
+      "mass_g": 0.17777,
+      "carat": null
+     }
+    ],
+    "metal_mass_g": 1.8977,
+    "stone_mass_g": 0,
+    "stone_carat_total": 0,
+    "total_mass_g": 1.8977,
+    "total_mass_dwt": 1.2202,
+    "method": "sum of measured component volumes x sourced density",
+    "caveat": "density values are alloy-family typical values, not a measurement of the customer's specific alloy; a melt-specific density would change the mass."
+   },
+   "manufacturing": {
+    "castable_resin": {
+     "status": "pass",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "direct_metal": {
+     "status": "warn",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "cnc": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    },
+    "traditional_casting": {
+     "status": "pass",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "wax_milling": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    }
+   },
+   "export": {
+    "all_reopened": true,
+    "files": [
+     [
+      "case_M.glb",
+      128800
+     ],
+     [
+      "case_M_metal.stl",
+      355184
+     ],
+     [
+      "case_M.3mf",
+      83278
+     ],
+     [
+      "case_M.obj",
+      243611
+     ]
+    ],
+    "sha256": {
+     "case_M.glb": "a4e014caf3cc976536be74d5761399ba5d8fe13677b2e66af59701ed12bd6156",
+     "case_M_metal.stl": "8667ee4d59f841282613f77f71b1f768ab3cc88ca4fdfe2d4688d0d3f4acd874",
+     "case_M.obj": "4d53b6874f5aa250c0904e6b8843b8bebaa0ee6463f2a825e8e23d961a2b3c76"
+    }
+   },
+   "status": "ok",
+   "wall_seconds": 0.728
   },
   {
    "id": "N",
@@ -2063,11 +2168,11 @@
    "ground_truth": {
     "components": "band+head+prongs+stones"
    },
-   "build_seconds": 0.139,
-   "triangles": 5264,
-   "vertices": 2632,
-   "volume_mm3": 763.479,
-   "surface_area_mm2": 1083.5,
+   "build_seconds": 0.099,
+   "triangles": 5100,
+   "vertices": 2550,
+   "volume_mm3": 762.852,
+   "surface_area_mm2": 1089.78,
    "bbox_mm": [
     21.3,
     24.504,
@@ -2077,9 +2182,9 @@
    "winding_consistent": true,
    "components": 1,
    "euler_number": 0,
-   "validation_status": "warn",
+   "validation_status": "info",
    "validation_failures": [],
-   "min_wall_mm": 0.2195,
+   "min_wall_mm": 0.2425,
    "wall_measured": true,
    "mass": {
     "components": [
@@ -2304,11 +2409,11 @@
     "files": [
      [
       "case_N.glb",
-      114928
+      111976
      ],
      [
       "case_N_metal.stl",
-      263284
+      255084
      ],
      [
       "case_N_diamond.stl",
@@ -2316,22 +2421,22 @@
      ],
      [
       "case_N.3mf",
-      83605
+      81171
      ],
      [
       "case_N.obj",
-      215442
+      209699
      ]
     ],
     "sha256": {
-     "case_N.glb": "fd354d9c6fb29d52abf9c79b9ce56c3caf7d62ec1a88e6a1a982cb90f111c2e5",
-     "case_N_metal.stl": "b34a1194c639032485a271daca0c2b2d2587bbd5ef7d8cf09cfe2fe026104f20",
+     "case_N.glb": "1053357eaab6f054c22efbbfdd37a24d0f6fdd58f49c5f2edbc9bd52ff8c3566",
+     "case_N_metal.stl": "eaed157c3706453f5710af3f29e30081b8e9d9186df9d95e8b8b92455bb57d73",
      "case_N_diamond.stl": "b4710766e28ce14ad528f94885a5fb229ebe60ecb579b1a1961bbcb84a61f502",
-     "case_N.obj": "a4e8397710e6223695e898be0de12b22222c0d71b950d21c5c307890390185a1"
+     "case_N.obj": "ea9b865400af8c670827070cdb373c7c18d54dd4ee4749dfe32365b4e0e3282d"
     }
    },
    "status": "ok",
-   "wall_seconds": 1.585
+   "wall_seconds": 1.63
   },
   {
    "id": "O",
@@ -2340,10 +2445,10 @@
    "ground_truth": {
     "metals": 1
    },
-   "build_seconds": 0.086,
-   "triangles": 4464,
-   "vertices": 2232,
-   "volume_mm3": 761.58,
+   "build_seconds": 0.075,
+   "triangles": 4456,
+   "vertices": 2228,
+   "volume_mm3": 761.663,
    "surface_area_mm2": 1061.58,
    "bbox_mm": [
     21.3,
@@ -2356,7 +2461,7 @@
    "euler_number": 0,
    "validation_status": "info",
    "validation_failures": [],
-   "min_wall_mm": 0.226,
+   "min_wall_mm": 0.2164,
    "wall_measured": true,
    "mass": {
     "components": [
@@ -2515,11 +2620,11 @@
     "files": [
      [
       "case_O.glb",
-      89172
+      89028
      ],
      [
       "case_O_metal.stl",
-      223284
+      222884
      ],
      [
       "case_O_diamond.stl",
@@ -2527,22 +2632,576 @@
      ],
      [
       "case_O.3mf",
-      59440
+      59355
      ],
      [
       "case_O.obj",
-      165240
+      164959
      ]
     ],
     "sha256": {
-     "case_O.glb": "669cb0b1761198c61c960ab3f02f65eb947e4de909d05a5b64cfbfc7ee9cad9c",
-     "case_O_metal.stl": "aafcfbd4868643e8b74d67127d129e184f65d28b248363ac358241c9472c62e7",
+     "case_O.glb": "ee3387e565603d9a49992794b56f11661f0ea194d35f46c027dfa27f25113273",
+     "case_O_metal.stl": "eea75ea92af11e983dd444596dfcefd513a176b1e00dd2fd37758743a1c9a81c",
      "case_O_diamond.stl": "4be885773f55ca05b798bb27e0aa6a8facc9c4f2a81efa9b218bfa1e4ec85c70",
-     "case_O.obj": "76a5b160b95842702990f79dbf5c01e0cc6dd69afc9d245a2fc5c573ec536a75"
+     "case_O.obj": "3cfde7def57540e802fedf91bb59528c3268398a6b620c2a2a24094ca30524d2"
     }
    },
    "status": "ok",
-   "wall_seconds": 1.396
+   "wall_seconds": 1.438
+  },
+  {
+   "id": "P",
+   "name": "Stud earrings with a stone",
+   "note": "",
+   "ground_truth": {
+    "stone_mm": 4.0
+   },
+   "build_seconds": 0.01,
+   "triangles": 732,
+   "vertices": 368,
+   "volume_mm3": 761.454,
+   "surface_area_mm2": 806.87,
+   "bbox_mm": [
+    20.0,
+    20.0,
+    11.44
+   ],
+   "watertight": true,
+   "winding_consistent": true,
+   "components": 1,
+   "euler_number": 2,
+   "validation_status": "info",
+   "validation_failures": [],
+   "min_wall_mm": 0.7435,
+   "wall_measured": true,
+   "mass": {
+    "components": [
+     {
+      "name": "Stud body",
+      "role": "metal",
+      "material": "gold_18k_white_rhodium",
+      "volume_mm3": 766.0015,
+      "density_g_cm3": 15.0,
+      "density_source": "White gold density 14.9-15.3 g/cm3 range; rhodium plating characteristic of commercial white gold",
+      "density_flag": "typical",
+      "mass_g": 11.49002,
+      "carat": null
+     },
+     {
+      "name": "Post",
+      "role": "metal",
+      "material": "gold_18k_white_rhodium",
+      "volume_mm3": 4.0618,
+      "density_g_cm3": 15.0,
+      "density_source": "White gold density 14.9-15.3 g/cm3 range; rhodium plating characteristic of commercial white gold",
+      "density_flag": "typical",
+      "mass_g": 0.06093,
+      "carat": null
+     },
+     {
+      "name": "Centre stone (L)",
+      "role": "stone",
+      "material": "diamond",
+      "volume_mm3": 12.7588,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.04485,
+      "carat": 0.2242
+     },
+     {
+      "name": "Centre stone (R)",
+      "role": "stone",
+      "material": "diamond",
+      "volume_mm3": 12.7588,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.04485,
+      "carat": 0.2242
+     }
+    ],
+    "metal_mass_g": 11.551,
+    "stone_mass_g": 0.0897,
+    "stone_carat_total": 0.4484,
+    "total_mass_g": 11.6407,
+    "total_mass_dwt": 7.4851,
+    "method": "sum of measured component volumes x sourced density",
+    "caveat": "density values are alloy-family typical values, not a measurement of the customer's specific alloy; a melt-specific density would change the mass."
+   },
+   "manufacturing": {
+    "castable_resin": {
+     "status": "pass",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "direct_metal": {
+     "status": "warn",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "cnc": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    },
+    "traditional_casting": {
+     "status": "pass",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "wax_milling": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    }
+   },
+   "export": {
+    "all_reopened": true,
+    "files": [
+     [
+      "case_P.glb",
+      24204
+     ],
+     [
+      "case_P_metal.stl",
+      36684
+     ],
+     [
+      "case_P_diamond.stl",
+      25284
+     ],
+     [
+      "case_P.3mf",
+      13055
+     ],
+     [
+      "case_P.obj",
+      39289
+     ]
+    ],
+    "sha256": {
+     "case_P.glb": "493b29050f0e56c5d92b3fe0220a772c5206a51fddecf4a8fe7974e5868b1477",
+     "case_P_metal.stl": "184cc19421e921c3f666990005df8981ae0224f38bf4ba08be176b79511bfcd5",
+     "case_P_diamond.stl": "181f771830ec62234012b0a4fee2e0c9332c9833d653c3abe993460e6482ae5b",
+     "case_P.obj": "33cdaa5889186260e1aa2de9d130964d178cd18efccb75bcd0144bad71435494"
+    }
+   },
+   "status": "ok",
+   "wall_seconds": 0.331
+  },
+  {
+   "id": "R2",
+   "name": "Curb chain",
+   "note": "",
+   "ground_truth": {
+    "links": 12
+   },
+   "build_seconds": 0.088,
+   "triangles": 27548,
+   "vertices": 13752,
+   "volume_mm3": 102.247,
+   "surface_area_mm2": 391.45,
+   "bbox_mm": [
+    54.0,
+    3.472,
+    3.472
+   ],
+   "watertight": true,
+   "winding_consistent": true,
+   "components": 1,
+   "euler_number": -22,
+   "validation_status": "info",
+   "validation_failures": [],
+   "min_wall_mm": 0.6962,
+   "wall_measured": true,
+   "mass": {
+    "components": [
+     {
+      "name": "Chain links",
+      "role": "metal",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 102.2469,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 1.58483,
+      "carat": null
+     },
+     {
+      "name": "Clasp (finding)",
+      "role": "finding",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 60.1212,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.93188,
+      "carat": null
+     }
+    ],
+    "metal_mass_g": 2.5167,
+    "stone_mass_g": 0,
+    "stone_carat_total": 0,
+    "total_mass_g": 2.5167,
+    "total_mass_dwt": 1.6183,
+    "method": "sum of measured component volumes x sourced density",
+    "caveat": "density values are alloy-family typical values, not a measurement of the customer's specific alloy; a melt-specific density would change the mass."
+   },
+   "manufacturing": {
+    "castable_resin": {
+     "status": "pass",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "direct_metal": {
+     "status": "warn",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "cnc": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    },
+    "traditional_casting": {
+     "status": "pass",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "wax_milling": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    }
+   },
+   "export": {
+    "all_reopened": true,
+    "files": [
+     [
+      "case_R2.glb",
+      496596
+     ],
+     [
+      "case_R2_metal.stl",
+      1377484
+     ],
+     [
+      "case_R2.3mf",
+      392913
+     ],
+     [
+      "case_R2.obj",
+      990370
+     ]
+    ],
+    "sha256": {
+     "case_R2.glb": "eb772ba02c6e2a18855e984d61da256204c4053880d619f9ce61ab19b5d867d4",
+     "case_R2_metal.stl": "081a2d8349ed5e6812ccb898ab14856781f75cbf76fd397f5b33adad016b4278",
+     "case_R2.obj": "858ccf51856a50b08c20a223d8fb942024c53ef804055467df9fa97437bb264f"
+    }
+   },
+   "status": "ok",
+   "wall_seconds": 2.493
+  },
+  {
+   "id": "S",
+   "name": "Cuff bracelet",
+   "note": "",
+   "ground_truth": {
+    "style": "cuff"
+   },
+   "build_seconds": 0.007,
+   "triangles": 1036,
+   "vertices": 520,
+   "volume_mm3": 859.705,
+   "surface_area_mm2": 1229.06,
+   "bbox_mm": [
+    62.457,
+    43.212,
+    4.0
+   ],
+   "watertight": true,
+   "winding_consistent": true,
+   "components": 1,
+   "euler_number": 2,
+   "validation_status": "info",
+   "validation_failures": [],
+   "min_wall_mm": 2.1997,
+   "wall_measured": true,
+   "mass": {
+    "components": [
+     {
+      "name": "Bangle body",
+      "role": "metal",
+      "material": "gold_18k_rose",
+      "volume_mm3": 859.7047,
+      "density_g_cm3": 15.2,
+      "density_source": "18K rose/crown gold alloy family; density ~15.2 g/cm3, optical colour is an artistic approximation",
+      "density_flag": "typical",
+      "mass_g": 13.06751,
+      "carat": null
+     }
+    ],
+    "metal_mass_g": 13.0675,
+    "stone_mass_g": 0,
+    "stone_carat_total": 0,
+    "total_mass_g": 13.0675,
+    "total_mass_dwt": 8.4026,
+    "method": "sum of measured component volumes x sourced density",
+    "caveat": "density values are alloy-family typical values, not a measurement of the customer's specific alloy; a melt-specific density would change the mass."
+   },
+   "manufacturing": {
+    "castable_resin": {
+     "status": "pass",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "direct_metal": {
+     "status": "warn",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "cnc": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    },
+    "traditional_casting": {
+     "status": "pass",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "wax_milling": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    }
+   },
+   "export": {
+    "all_reopened": true,
+    "files": [
+     [
+      "case_S.glb",
+      19624
+     ],
+     [
+      "case_S_metal.stl",
+      51884
+     ],
+     [
+      "case_S.3mf",
+      12210
+     ],
+     [
+      "case_S.obj",
+      33987
+     ]
+    ],
+    "sha256": {
+     "case_S.glb": "cbb86868a96b5443ceb9ce1b4748c5bffed87e061c935387207f73fe0e441604",
+     "case_S_metal.stl": "00cb48e33fe62c018bffc5f3fd510ba1e22356da03804e84d5bb35ee5fb6285b",
+     "case_S.obj": "c5a5d8fa5caacd05e7005e1e134be3c70d30f08417ae06d234ab5d28842c4dc6"
+    }
+   },
+   "status": "ok",
+   "wall_seconds": 0.439
+  },
+  {
+   "id": "T",
+   "name": "Brooch with a stone row",
+   "note": "",
+   "ground_truth": {
+    "stones": 7
+   },
+   "build_seconds": 0.04,
+   "triangles": 2336,
+   "vertices": 1164,
+   "volume_mm3": 2018.302,
+   "surface_area_mm2": 2076.04,
+   "bbox_mm": [
+    41.677,
+    25.919,
+    4.3
+   ],
+   "watertight": true,
+   "winding_consistent": true,
+   "components": 1,
+   "euler_number": -4,
+   "validation_status": "info",
+   "validation_failures": [],
+   "min_wall_mm": 0.773,
+   "wall_measured": true,
+   "mass": {
+    "components": [
+     {
+      "name": "Plaque",
+      "role": "metal",
+      "material": "gold_14k_yellow",
+      "volume_mm3": 1982.6493,
+      "density_g_cm3": 13.5,
+      "density_source": "Standard 14K yellow (Au 585); density range 13.2-13.7 g/cm3",
+      "density_flag": "typical",
+      "mass_g": 26.76577,
+      "carat": null
+     },
+     {
+      "name": "Pin stem",
+      "role": "metal",
+      "material": "gold_14k_yellow",
+      "volume_mm3": 32.1937,
+      "density_g_cm3": 13.5,
+      "density_source": "Standard 14K yellow (Au 585); density range 13.2-13.7 g/cm3",
+      "density_flag": "typical",
+      "mass_g": 0.43462,
+      "carat": null
+     },
+     {
+      "name": "Stone 1",
+      "role": "stone",
+      "material": "diamond",
+      "volume_mm3": 3.6005,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.01266,
+      "carat": 0.0633
+     },
+     {
+      "name": "Stone 2",
+      "role": "stone",
+      "material": "diamond",
+      "volume_mm3": 3.6005,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.01266,
+      "carat": 0.0633
+     },
+     {
+      "name": "Stone 3",
+      "role": "stone",
+      "material": "diamond",
+      "volume_mm3": 3.6005,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.01266,
+      "carat": 0.0633
+     },
+     {
+      "name": "Stone 4",
+      "role": "stone",
+      "material": "diamond",
+      "volume_mm3": 3.6005,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.01266,
+      "carat": 0.0633
+     },
+     {
+      "name": "Stone 5",
+      "role": "stone",
+      "material": "diamond",
+      "volume_mm3": 3.6005,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.01266,
+      "carat": 0.0633
+     },
+     {
+      "name": "Stone 6",
+      "role": "stone",
+      "material": "diamond",
+      "volume_mm3": 3.6005,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.01266,
+      "carat": 0.0633
+     },
+     {
+      "name": "Stone 7",
+      "role": "stone",
+      "material": "diamond",
+      "volume_mm3": 3.6005,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.01266,
+      "carat": 0.0633
+     }
+    ],
+    "metal_mass_g": 27.2004,
+    "stone_mass_g": 0.0886,
+    "stone_carat_total": 0.4431,
+    "total_mass_g": 27.289,
+    "total_mass_dwt": 17.5472,
+    "method": "sum of measured component volumes x sourced density",
+    "caveat": "density values are alloy-family typical values, not a measurement of the customer's specific alloy; a melt-specific density would change the mass."
+   },
+   "manufacturing": {
+    "castable_resin": {
+     "status": "pass",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "direct_metal": {
+     "status": "warn",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "cnc": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    },
+    "traditional_casting": {
+     "status": "pass",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "wax_milling": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    }
+   },
+   "export": {
+    "all_reopened": true,
+    "files": [
+     [
+      "case_T.glb",
+      67864
+     ],
+     [
+      "case_T_metal.stl",
+      116884
+     ],
+     [
+      "case_T_diamond.stl",
+      65884
+     ],
+     [
+      "case_T.3mf",
+      39525
+     ],
+     [
+      "case_T.obj",
+      122505
+     ]
+    ],
+    "sha256": {
+     "case_T.glb": "12f1d5f222cc5b250f20af759971edec1bfa2227387bafbd34da5514fbbe8bdc",
+     "case_T_metal.stl": "1144e5d7c197f99329c115708cefc4d77531ae14550daa402eb044240c487de0",
+     "case_T_diamond.stl": "42134ca7ba5f71607c0ea96f4fa606a3dbb1ef49d6a307ff8ef170df2d3be00e",
+     "case_T.obj": "abb7e141bc4141520d61d8885c5f2dd9556103f03c56ea2f492d2da884962f30"
+    }
+   },
+   "status": "ok",
+   "wall_seconds": 0.586
   }
  ],
  "size_ladder": {
@@ -2559,7 +3218,7 @@
     "stone_diameter_mm": 6.5,
     "uniform_scale_used": false,
     "watertight": true,
-    "seconds": 0.109
+    "seconds": 0.103
    },
    {
     "system": "us",
@@ -2572,7 +3231,7 @@
     "stone_diameter_mm": 6.5,
     "uniform_scale_used": false,
     "watertight": true,
-    "seconds": 0.191
+    "seconds": 0.172
    },
    {
     "system": "us",
@@ -2585,7 +3244,7 @@
     "stone_diameter_mm": 6.5,
     "uniform_scale_used": false,
     "watertight": true,
-    "seconds": 0.219
+    "seconds": 0.198
    },
    {
     "system": "us",
@@ -2598,7 +3257,7 @@
     "stone_diameter_mm": 6.5,
     "uniform_scale_used": false,
     "watertight": true,
-    "seconds": 0.194
+    "seconds": 0.18
    },
    {
     "system": "us",
@@ -2611,7 +3270,7 @@
     "stone_diameter_mm": 6.5,
     "uniform_scale_used": false,
     "watertight": true,
-    "seconds": 0.196
+    "seconds": 0.177
    },
    {
     "system": "us",
@@ -2624,7 +3283,7 @@
     "stone_diameter_mm": 6.5,
     "uniform_scale_used": false,
     "watertight": true,
-    "seconds": 0.186
+    "seconds": 0.177
    },
    {
     "system": "us",
@@ -2637,7 +3296,7 @@
     "stone_diameter_mm": 6.5,
     "uniform_scale_used": false,
     "watertight": true,
-    "seconds": 0.223
+    "seconds": 0.207
    },
    {
     "system": "iso",
@@ -2650,7 +3309,7 @@
     "stone_diameter_mm": 6.5,
     "uniform_scale_used": false,
     "watertight": true,
-    "seconds": 0.199
+    "seconds": 0.238
    },
    {
     "system": "diameter",
@@ -2663,14 +3322,14 @@
     "stone_diameter_mm": 6.5,
     "uniform_scale_used": false,
     "watertight": true,
-    "seconds": 0.225
+    "seconds": 0.178
    }
   ],
   "max_error_mm": 0.0,
   "mean_error_mm": 0.0,
   "all_watertight": true,
   "uniform_scale_used_anywhere": false,
-  "total_seconds": 1.74
+  "total_seconds": 1.63
  },
  "vision": {
   "category": "R",
@@ -2695,7 +3354,7 @@
     "stone_radius_error_px": 0.3,
     "reconstructed_head": "prong4",
     "reconstructed_stone_mm": 3.22,
-    "seconds": 0.083
+    "seconds": 0.04
    },
    {
     "variant": "rose",
@@ -2708,7 +3367,7 @@
     "stone_radius_error_px": 0.3,
     "reconstructed_head": "prong4",
     "reconstructed_stone_mm": 3.22,
-    "seconds": 0.033
+    "seconds": 0.032
    },
    {
     "variant": "white",
@@ -2732,12 +3391,12 @@
   ]
  },
  "totals": {
-  "cases": 15,
-  "ok": 15,
+  "cases": 19,
+  "ok": 19,
   "errors": 0,
-  "watertight": 15
+  "watertight": 19
  },
- "wall_seconds": 16.51,
+ "wall_seconds": 21.41,
  "honesty": [
   "Ground truth for parametric cases is exact (we generated the parameters).",
   "Categories D (engraving), E (filigree), L (hinged bracelet with clasp) and O (mixed metal) are NOT implemented as described; see each case's note.",

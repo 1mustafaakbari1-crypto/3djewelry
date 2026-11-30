@@ -87,6 +87,7 @@ def determine_release_gate(
     validation: ValidationReport,
     manufacturing: ManufacturingReport | None,
     human_signoff: HumanEngineeringSignoff | None = None,
+    uncalibrated_scale: bool = False,
 ) -> ReleaseGateLevel:
     if not assembly_exists:
         return ReleaseGateLevel.LEVEL_0_INVALID
@@ -94,7 +95,7 @@ def determine_release_gate(
         return ReleaseGateLevel.LEVEL_1_VISUAL
     if not validation.overall_geometry_valid:
         return ReleaseGateLevel.LEVEL_2_EDITABLE
-    if manufacturing is None or not manufacturing.overall_compliant:
+    if manufacturing is None or not manufacturing.overall_compliant or uncalibrated_scale:
         return ReleaseGateLevel.LEVEL_3_GEOMETRICALLY_VALID
     if human_signoff is not None and human_signoff.approved and human_signoff.reviewer_name.strip():
         return ReleaseGateLevel.LEVEL_5_ENGINEERING_REVIEWED
@@ -218,12 +219,17 @@ def run_inspection_and_repair_loop(
         measured_id = measure_mesh_inner_bore_diameter_mm(shank_comp.mesh)
         ring_bore_error_mm = round(abs(measured_id - cur_asm.spec.inner_diameter_mm), 4)
 
+    uncal_scale = any(
+        k == "inner_diameter_mm" and v.provenance.value == "INFERRED"
+        for k, v in cur_asm.spec.provenance_map.items()
+    )
     gate = determine_release_gate(
         assembly_exists=(len(cur_asm.components) > 0),
         is_editable=True,
         validation=val_rep,
         manufacturing=mfg_rep,
         human_signoff=human_signoff,
+        uncalibrated_scale=uncal_scale,
     )
 
     critic_summary = {

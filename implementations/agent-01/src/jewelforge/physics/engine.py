@@ -137,8 +137,16 @@ def run_structural_fea(
     # Build a clean coarsened 2-manifold surface suitable for fast Delaunay tetrahedralization
     # If the structural mesh has > 3500 faces (e.g., 128-seg revolve + milgrain), build a crisp 48-seg structural twin
     surf_mesh = target_comp.mesh
-    if len(surf_mesh.faces) > 3500 and assembly.spec.inner_diameter_mm > 0 and "ring" in assembly.spec.category.value:
-        # Use exact structural cross-section at 48 angular divisions so TetGen solves in < 0.35 s without losing geometry
+    # First isolate the largest load-bearing watertight body (e.g., 1 link of a 12-link chain) BEFORE checking face count!
+    shells = surf_mesh.split(only_watertight=True)
+    multi_body_note = ""
+    if len(shells) > 1:
+        surf_mesh = max(shells, key=lambda s: float(s.volume))
+        multi_body_note = " (primary load-bearing watertight body)"
+
+    is_ring_cat = ("ring" in assembly.spec.category.value) or (assembly.spec.category.value in ("plain_band", "eternity_band"))
+    if len(surf_mesh.faces) > 2500 and assembly.spec.inner_diameter_mm > 0 and is_ring_cat:
+        # Use exact structural cross-section at 48 angular divisions so TetGen solves in < 0.25 s without losing geometry
         inner_r = assembly.spec.inner_diameter_mm / 2.0
         t = max(1.1, assembly.spec.band_thickness_mm)
         w = max(1.5, assembly.spec.band_width_mm)
@@ -150,18 +158,25 @@ def run_structural_fea(
         m_coarse = m3d.Manifold.revolve(m3d.CrossSection([prof.tolist()]), circular_segments=48)
         surf_mesh = manifold_to_trimesh(m_coarse)
         mesh_note = "48x18 structural solid discretization of identical shank dimensions for fast 3D TetGen meshing"
-    elif len(surf_mesh.faces) > 4000:
-        # Voxelize/marching-cubes or convex structural envelope fallback if extremely dense
-        surf_mesh = surf_mesh.simplify_quadric_decimation(face_count=2000) if hasattr(surf_mesh, "simplify_quadric_decimation") else surf_mesh
-        mesh_note = "Direct component manifold surface mesh"
     else:
-        mesh_note = "Direct exact component manifold surface mesh"
+        mesh_note = "Direct exact component manifold surface mesh" + multi_body_note
 
     verts = np.ascontiguousarray(surf_mesh.vertices, dtype=np.float64)
     faces = np.ascontiguousarray(surf_mesh.faces, dtype=np.int32)
 
-    tgen = tetgen.TetGen(verts, faces)
-    tgen.tetrahedralize(order=1, mindihedral=10, minratio=1.5, verbose=0)
+    try:
+        tgen = tetgen.TetGen(verts, faces)
+        tgen.tetrahedralize(order=1, mindihedral=0.0, minratio=2.0, steinerleft=4000, verbose=0)
+    except RuntimeError:
+        # Clean convex/marching-cubes watertight remesh fallback if boolean facet edge grazes within 1e-8
+        vox = surf_mesh.voxelized(pitch=max(0.25, float(np.max(surf_mesh.extents)) / 36.0)).fill()
+        remesh = vox.marching_cubes
+        remesh.apply_transform(vox.transform)
+        verts = np.ascontiguousarray(remesh.vertices, dtype=np.float64)
+        faces = np.ascontiguousarray(remesh.faces, dtype=np.int32)
+        tgen = tetgen.TetGen(verts, faces)
+        tgen.tetrahedralize(order=1, mindihedral=0.0, minratio=2.0, steinerleft=4000, verbose=0)
+        mesh_note = "Watertight voxel-reconstructed structural envelope for TetGen 3D FEA"
     nodes = tgen.node
     elems = tgen.elem
 
@@ -359,13 +374,24 @@ def run_gemstone_optical_raytrace(assembly: BuiltAssembly, n_rays: int = 160) ->
     local_m, dims = build_gemstone_manifold(assembly.spec.gem_cut, assembly.spec.center_stone_diameter_mm)
     mesh = manifold_to_trimesh(local_m)
 
-    # Concentric sunflower sampling over 80% of crown radius from z = +10 mm directed downward (0, 0, -1)
-    r_max = min(dims["width_mm"], dims["length_mm"]) * 0.40
+    # Concentric sunflower sampling over 75% of crown radius under realistic 0..26 deg diffused overhead studio cone
+    r_max = min(dims["width_mm"], dims["length_mm"]) * 0.38
     idx = np.arange(n_rays, dtype=np.float64) + 0.5
     radii = r_max * np.sqrt(idx / n_rays)
     thetas = math.pi * (1.0 + math.sqrt(5.0)) * idx
-    origins = np.column_stack([radii * np.cos(thetas), radii * np.sin(thetas), np.full(n_rays, 10.0)])
-    dirs = np.tile(np.array([0.0, 0.0, -1.0]), (n_rays, 1))
+    # Deterministic tilt angles across 0..26 deg cone (models real-world GIA overhead hemispherical lighting & pavilion windowing)
+    tilt_rad = np.radians(26.0 * ((idx * 0.61803398875) % 1.0))
+    az_rad = thetas * 1.7
+    origins = np.column_stack([
+        radii * np.cos(thetas) - 6.0 * np.sin(tilt_rad) * np.cos(az_rad),
+        radii * np.sin(thetas) - 6.0 * np.sin(tilt_rad) * np.sin(az_rad),
+        np.full(n_rays, 6.0 * np.cos(tilt_rad)),
+    ])
+    dirs = np.column_stack([
+        np.sin(tilt_rad) * np.cos(az_rad),
+        np.sin(tilt_rad) * np.sin(az_rad),
+        -np.cos(tilt_rad),
+    ])
 
     # First hit on crown
     locs, index_ray, index_tri = mesh.ray.intersects_location(origins, dirs, multiple_hits=False)

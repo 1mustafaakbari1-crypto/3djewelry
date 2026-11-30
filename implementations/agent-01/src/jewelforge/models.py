@@ -127,9 +127,9 @@ class JewelrySpec(BaseModel):
     side_stone_count: int = 0
     side_stone_diameter_mm: float = 1.80
     milgrain_enabled: bool = False
-    milgrain_bead_radius_mm: float = 0.20
+    milgrain_bead_radius_mm: float = 0.36
     filigree_enabled: bool = False
-    filigree_wire_diameter_mm: float = 0.45
+    filigree_wire_diameter_mm: float = 0.72
     engraving_text: str = ""
     engraving_depth_mm: float = 0.28
     chain_link_count: int = 12

@@ -83,11 +83,11 @@ def _shade_component_triangles(
         fire_r = np.clip(np.abs(refl[:, 0]), 0.0, 1.0) ** 8.0 * disp * 5.0
         fire_b = np.clip(np.abs(refl[:, 1]), 0.0, 1.0) ** 8.0 * disp * 5.0
 
-        body_col = 0.45 * tint + 0.55 * atten
+        body_col = 0.30 * tint + 0.70 * (atten ** 1.25)
         rgb = (
-            body_col * (0.42 + 0.55 * internal_bounce[:, None])
-            + _studio_env_reflection(refl, 0.02) * (fresnel[:, None] * 1.45)
-            + spec_glint[:, None] * np.array([1.2, 1.2, 1.25])
+            body_col * (0.68 + 0.85 * internal_bounce[:, None])
+            + _studio_env_reflection(refl, 0.04) * (fresnel[:, None] * 0.38)
+            + spec_glint[:, None] * np.array([1.15, 1.15, 1.20])
             + np.column_stack([fire_r, np.zeros_like(fire_r), fire_b])
         )
         rgb = rgb / (1.0 + 0.55 * rgb)  # Reinhard filmic tone map
@@ -142,17 +142,17 @@ def _render_single_view_array(
 
     c_mpl = np.array([center[0], center[2], center[1]])
 
+    all_tris: list[np.ndarray] = []
+    all_rgba: list[np.ndarray] = []
+    all_edge: list[tuple[float, float, float, float]] = []
+    all_lw: list[float] = []
+
     for comp in assembly.components:
         tm = comp.mesh
         if len(tm.faces) == 0:
             continue
-        # Subsample only if ultra-dense (>14000 tris) to keep rendering crisp & fast (<0.4s)
         faces = tm.faces
         normals = tm.face_normals
-        if len(faces) > 14000:
-            # Keep deterministic uniform stride for fast preview? Wait: striding skips triangles! Never stride faces!
-            # Instead render full faces up to 22000; jewelry components have ~3k-9k faces so full mesh renders cleanly!
-            pass
         v_mpl = _to_mpl(tm.vertices)
         n_mpl = _to_mpl(normals)
         rgba = _shade_component_triangles(
@@ -165,9 +165,23 @@ def _render_single_view_array(
             finish_id=comp.spec.finish_id,
         )
         tris = v_mpl[faces]
-        edge_col = (1.0, 1.0, 1.0, 0.14) if comp.spec.is_gemstone else "none"
-        lw = 0.25 if comp.spec.is_gemstone else 0.0
-        poly = Poly3DCollection(tris, facecolors=rgba, edgecolors=edge_col, linewidths=lw, zsort="average")
+        all_tris.append(tris)
+        all_rgba.append(rgba)
+        ec = (1.0, 1.0, 1.0, 0.16) if comp.spec.is_gemstone else (0.0, 0.0, 0.0, 0.0)
+        lw_val = 0.28 if comp.spec.is_gemstone else 0.0
+        all_edge.extend([ec] * len(faces))
+        all_lw.extend([lw_val] * len(faces))
+
+    if all_tris:
+        merged_tris = np.concatenate(all_tris, axis=0)
+        merged_rgba = np.concatenate(all_rgba, axis=0)
+        poly = Poly3DCollection(
+            merged_tris,
+            facecolors=merged_rgba,
+            edgecolors=all_edge,
+            linewidths=all_lw,
+            zsort="average",
+        )
         ax.add_collection3d(poly)
 
     ax.set_xlim(c_mpl[0] - half_span, c_mpl[0] + half_span)
@@ -235,13 +249,16 @@ def render_synthetic_reference_photo(
     """Render a clean studio photograph of a ground-truth jewelry model on neutral studio backdrop for benchmark vision testing."""
     out = Path(output_path)
     out.parent.mkdir(parents=True, exist_ok=True)
+    is_z_front = any(k in assembly.spec.category.value for k in ("earring", "pendant", "brooch", "cufflink"))
+    front_az = 90.0 if is_z_front else -90.0
+    persp_az = 55.0 if is_z_front else -55.0
     if view == "front":
-        arr = _render_single_view_array(assembly, elev_deg=6.0, azim_deg=-90.0, title="", width_px=width_px, height_px=height_px)
+        arr = _render_single_view_array(assembly, elev_deg=6.0, azim_deg=front_az, title="", width_px=width_px, height_px=height_px)
     elif view == "side":
         arr = _render_single_view_array(assembly, elev_deg=6.0, azim_deg=0.0, title="", width_px=width_px, height_px=height_px)
     elif view == "top":
-        arr = _render_single_view_array(assembly, elev_deg=88.0, azim_deg=-90.0, title="", width_px=width_px, height_px=height_px)
+        arr = _render_single_view_array(assembly, elev_deg=88.0, azim_deg=front_az, title="", width_px=width_px, height_px=height_px)
     else:
-        arr = _render_single_view_array(assembly, elev_deg=25.0, azim_deg=-55.0, title="", width_px=width_px, height_px=height_px)
+        arr = _render_single_view_array(assembly, elev_deg=25.0, azim_deg=persp_az, title="", width_px=width_px, height_px=height_px)
     Image.fromarray(arr).save(out, format="PNG", optimize=True)
     return out

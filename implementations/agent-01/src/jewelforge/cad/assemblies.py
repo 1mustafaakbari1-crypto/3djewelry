@@ -263,7 +263,7 @@ def build_prong_head_setting(
 
     pr = max(0.28, prong_diameter_mm * 0.5)
     gallery_y = base_y + (girdle_y - base_y) * 0.52
-    gal_thick = max(0.55, prong_diameter_mm * 0.72)
+    gal_thick = max(0.95, prong_diameter_mm * 1.12)
 
     # Elliptical gallery rail under girdle
     n_gal = 48
@@ -705,13 +705,13 @@ def build_jewelry_assembly(spec: JewelrySpec) -> BuiltAssembly:
                     hm_unit, _ = build_gemstone_manifold(GemCut.ROUND_BRILLIANT, halo_melee_d)
                     hm_cut = hm_unit.scale([1.03, 1.03, 1.04])
 
-                    # Structural halo metal rim (`rim_in > shank_gem_cutter` so zero razor lip!) + radial gallery struts
-                    rim_out = [[(halo_rx + halo_melee_d * 1.15) * math.cos(a), (halo_rz + halo_melee_d * 1.15) * math.sin(a)] for a in np.linspace(0, 2 * math.pi, 48, endpoint=False)]
-                    rim_in = [[(gdims["width_mm"] * 0.55 + pr_half * 0.5) * math.cos(a), (gdims["length_mm"] * 0.55 + pr_half * 0.5) * math.sin(a)] for a in np.linspace(0, 2 * math.pi, 48, endpoint=False)[::-1]]
+                    # Structural halo metal rim fused cleanly into central gallery collar (tidy outer border, >=0.90 mm wall for Pt950!)
+                    rim_out = [[(halo_rx + halo_melee_d * 0.72) * math.cos(a), (halo_rz + halo_melee_d * 0.72) * math.sin(a)] for a in np.linspace(0, 2 * math.pi, 48, endpoint=False)]
+                    rim_in = [[(gdims["width_mm"] * 0.40) * math.cos(a), (gdims["length_mm"] * 0.40) * math.sin(a)] for a in np.linspace(0, 2 * math.pi, 48, endpoint=False)[::-1]]
                     halo_rim = (
-                        m3d.Manifold.extrude(m3d.CrossSection([rim_out, rim_in]), 1.65, n_divisions=1)
+                        m3d.Manifold.extrude(m3d.CrossSection([rim_out, rim_in]), 1.52, n_divisions=1)
                         .rotate([-90.0, 0.0, 0.0])
-                        .translate([0.0, halo_y - 1.35, 0.0])
+                        .translate([0.0, halo_y - 1.50, 0.0])
                     )
                     struts = [
                         _capsule(
@@ -1120,13 +1120,17 @@ def build_jewelry_assembly(spec: JewelrySpec) -> BuiltAssembly:
         in_p = [[(rx - 2.2) * math.cos(a), (ry - 2.2) * math.sin(a)] for a in th[::-1]]
         frame = m3d.Manifold.extrude(m3d.CrossSection([out_p, in_p]), 1.6, n_divisions=1).translate([0, 0, -0.8])
         spokes = [_capsule((-rx + 1.2, 0, 0), (rx - 1.2, 0, 0), 0.72, 16), _capsule((0, -ry + 1.2, 0), (0, ry - 1.2, 0), 0.72, 16)]
+        petals = [
+            _torus_xy(3.1, 0.58, 28, 14).translate([6.4 * math.cos(k * math.pi / 4.0), 5.0 * math.sin(k * math.pi / 4.0), 0.45])
+            for k in range(8)
+        ]
         gem_m, gdims = build_gemstone_manifold(GemCut.OVAL, 6.0, aspect_ratio=1.35)
         gem_z_offset = 2.4
         gem_cut_b = gem_m.scale([1.05, 1.05, 1.06]).translate([0, 0, gem_z_offset])
         bezel = m3d.Manifold.cylinder(3.2, 4.3, 4.0, 40).scale([1.0, 1.32, 1.0]).translate([0, 0, -0.6])
         catch = _torus_xy(1.4, 0.42, 28, 14).rotate([0, 90, 0]).translate([rx - 3.2, 0.0, -2.2])
         hinge_lug = m3d.Manifold.cube([1.6, 2.0, 1.6], center=True).translate([-rx + 3.2, 0.0, -1.4])
-        brooch_body = m3d.Manifold.batch_boolean([frame, bezel, catch, hinge_lug] + spokes, m3d.OpType.Add) - gem_cut_b
+        brooch_body = m3d.Manifold.batch_boolean([frame, bezel, catch, hinge_lug] + spokes + petals, m3d.OpType.Add) - gem_cut_b
         # Pin stem passes cleanly through catch hole at z = -2.2 with >=0.25 mm clearance from hinge_lug & catch
         pin_stem = _capsule((-rx + 4.8, 0.0, -2.2), (rx - 3.2, 0.0, -2.2), 0.38, 16)
         comps.append(_make_component("brooch_frame", "Openwork Oval Brooch Frame & Catch", "metal_structural", brooch_body, spec.primary_metal_id, spec.finish_id))

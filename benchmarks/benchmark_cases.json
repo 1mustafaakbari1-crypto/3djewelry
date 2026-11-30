@@ -1,0 +1,25 @@
+{
+  "suite_id": "jewelforge-shared-benchmark-v1",
+  "version": "1.0.0",
+  "created_by": "agent-01",
+  "categories": [
+    {"code": "A", "name": "Simple plain band ring", "jewelry_category": "plain_band"},
+    {"code": "B", "name": "Solitaire engagement ring with gemstone", "jewelry_category": "solitaire_ring"},
+    {"code": "C", "name": "Three-stone ring", "jewelry_category": "three_stone_ring"},
+    {"code": "D", "name": "Halo ring", "jewelry_category": "halo_ring"},
+    {"code": "E", "name": "Engraved band (carved 3D solid relief)", "jewelry_category": "engraved_ring"},
+    {"code": "F", "name": "Filigree & micropave detailed rings", "jewelry_category": "filigree_ring"},
+    {"code": "G", "name": "Earrings (stud, hinged hoop, articulated drop)", "jewelry_category": "stud_earring"},
+    {"code": "H", "name": "Pendants (sculpted gold & gemstone collet)", "jewelry_category": "gemstone_pendant"},
+    {"code": "I", "name": "Articulated chain / link structure", "jewelry_category": "chain_necklace"},
+    {"code": "J", "name": "Bracelet box clasp & hinged oval bangle", "jewelry_category": "bracelet_clasp"},
+    {"code": "K", "name": "Floral brooch with pin/catch & toggle cufflink", "jewelry_category": "brooch"},
+    {"code": "L", "name": "Mixed-metal two-tone piece (18K Gold + Pt950)", "jewelry_category": "mixed_metal_ring"},
+    {"code": "M", "name": "Single-photo uncalibrated confidence-aware reconstruction", "special_task": "single_photo_recon"},
+    {"code": "N", "name": "Multi-view calibrated photo reconstruction", "special_task": "multiview_photo_recon"},
+    {"code": "O", "name": "Non-uniform ring resizing across US 4.5 to 11.5 without stone distortion", "special_task": "non_uniform_resizing"},
+    {"code": "P", "name": "Multi-material optical & PBR evaluation (Diamond, Moissanite, Ruby, Emerald)", "special_task": "optical_and_pbr"},
+    {"code": "Q", "name": "Printability, DMLS, CNC & investment casting profile verification", "special_task": "manufacturing_profiles"},
+    {"code": "R", "name": "STEP / STL / 3MF / OBJ+MTL / GLB / GLTF independent reload round-trip", "special_task": "export_roundtrip"}
+  ]
+}

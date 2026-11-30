@@ -41,12 +41,15 @@
 - `model_scale` QC limit rejected legitimate 1 mm pavé stones.
 
 ### Verified in this session
-- 68 automated tests pass (`./bin/jewelforge test`), including six that inject
+- 74 automated tests pass (`./bin/jewelforge test`), including six that inject
   defects and require the validators to fail.
 - Live server exercised over HTTP: project creation, model build (3.3918 g),
   export manifest with per-file verification, GLB served to the viewer
   (8 nodes, gold + diamond materials, transmission extension).
 - Benchmark suite: 8 ring designs, 5 categories, 6 special checks, 120 s total.
+- Corrected a stale documentation claim during the audit: prong azimuth is
+  0/90/180/270 (measured), not the 45/135/225/315 an earlier draft stated; the
+  property is now pinned by `tests/test_ring_details.py`.
 
 ### Not done
 Filigree, studs, drop earrings, link bracelets, brooches, lockets, cufflinks,

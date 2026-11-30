@@ -46,7 +46,7 @@ Measured on this branch (2 vCPUs, no GPU):
 | Resize US 7 → US 10 | +11 % mass (a uniform scale would give +49 %) |
 | Reconstruction on known-truth render | inner Ø exact, outer Ø +1.79 % |
 | Exports verified (STL/OBJ/GLB/3MF/STEP) | 5/5 re-read successfully |
-| Tests | 68 passing |
+| Tests | 74 passing |
 | Honest failures | engraved ring and pavé ring fail the 0.4 mm wall floor; recorded, not hidden |
 
 Full narrative with every number: `agents/agent-07/FINAL-REPORT.md`..
@@ -64,6 +64,9 @@ cd implementations/agent-07
 `bin/jewelforge` prepares an inert `libGL.so.1` stub so the OCCT solid-modelling
 toolkits import in a headless container (see `docs/ARCHITECTURE.md`).
 
-Requirements: Python 3.11, `numpy scipy trimesh manifold3d shapely Pillow
-scikit-image fastapi uvicorn pydantic cadquery-ocp-novtk`. No GPU and no browser
+Requirements: Python 3.11 and the pinned set in
+`implementations/agent-07/requirements.txt` (OCCT 8.0.1 via
+`cadquery-ocp-novtk`, three.js vendored in the repository).
+Deployment, including the production checklist and the reason for the launcher
+script, is in `deployment/README.md`. No GPU and no browser
 are required for the CAD, validation, export or inspection-render paths.

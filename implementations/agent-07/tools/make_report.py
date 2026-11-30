@@ -18,6 +18,9 @@ spec = {s["benchmark"]: s for s in RES["special"]}
 f2 = next(s for s in RES["special"] if s["benchmark"].startswith("F2"))
 ni = RES["not_implemented"]
 
+_tests = REPO / "agents/agent-07/logs/test-run.txt"
+TESTS = sum(1 for line in _tests.read_text().splitlines() if line.rstrip().endswith("ok")) if _tests.exists() else 0
+
 def ring(name):
     return next(r for r in rings if r["benchmark"].startswith(name))
 
@@ -64,7 +67,7 @@ w(f"Built and executed: ring engine (7 band profiles, 6 head styles), 12 gemston
   f"20-check QC, audited repair, 5 manufacturing profiles, engineering screening, STL/OBJ/GLB/"
   f"3MF/STEP export with verification, photograph reconstruction, browser viewer, project "
   f"traceability, {len(rings)} ring benchmarks plus {len(cats)} category benchmarks and "
-  f"{len(RES['special'])} special benchmarks.\n")
+  f"{len(RES['special'])} special benchmarks, and a {TESTS}-test automated suite.\n")
 w("Not built, stated explicitly in the product itself:\n")
 for name, why in ni:
     w(f"- **{name}** — {why}.")
@@ -153,8 +156,8 @@ w("\nThe two FAIL rows are real design failures, not measurement noise: the engr
 w("## H. Inspection → repair → revalidation\n")
 w("**H1. Mechanical defects.** Hole filling, normal unification and degenerate removal are "
   "audited per repair, and the repaired mesh is revalidated; the original is never overwritten "
-  "(`tests/test_qc_and_repair.py`, 8 tests including four that inject defects and require the "
-  "checker to fail).\n")
+  "(`tests/test_qc_and_repair.py`; six of the suite's tests inject a defect and require the "
+  f"checker to fail).\n")
 w("**H2. Design defect (pavé seats).** The QC caught a genuine engineering error, which was "
   "then corrected:\n")
 w(f"- before: band 1.7 mm, stones 1.3 mm → **{f2['before']['verdict']}**, wall p05 "
@@ -221,7 +224,7 @@ w("A single page + `app.js` served from the same origin as the API, three.js r16
   "(no CDN, no keys, no absolute URLs). Verified in this session over HTTP: index and all "
   "vendored modules return 200, a project builds over the API, the GLB (8 nodes, gold + "
   "diamond materials, transmission extension) is served to the viewer, and the export "
-  "manifest verifies. 68 automated tests include a static UI contract test: every element the "
+  "manifest verifies. The automated suite includes a static UI contract test: every element the "
   "script touches exists, every endpoint it calls is routed, and no button is inert.\n")
 w("Not verified here: pixel-level rendering and pointer interaction inside a real browser — no "
   "browser or automation runtime exists in this environment, and this report does not pretend "
@@ -265,7 +268,7 @@ w("Known limitations are enumerated in `docs/LIMITATIONS.md`; the most important
 w("## P. Reproducibility and provenance\n")
 w("```bash\ncd implementations/agent-07\n./bin/jewelforge --version    # capabilities + kernel status\n"
   "./bin/jewelforge selftest     # analytic volume checks against OCCT\n"
-  "./bin/jewelforge test         # 68 tests\n"
+  f"./bin/jewelforge test         # {TESTS} tests\n"
   "./bin/jewelforge benchmarks   # ~2 min, writes artifacts/benchmarks/results.{json,md}\n"
   "python3 tools/make_report.py  # regenerate this report from those results\n"
   "./bin/jewelforge serve        # http://localhost:8000\n```\n")

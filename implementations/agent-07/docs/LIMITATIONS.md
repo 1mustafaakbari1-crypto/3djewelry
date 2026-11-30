@@ -31,9 +31,12 @@ plausible number.
   benchmark says so instead of pretending it is production-ready.
 - **Milgrain** is capped at 90 beads for boolean stability; above that the cap is
   reported in the component metadata.
-- **Prong azimuth** is 45/135/225/315°, which opens a gap at the front. A
-  production setting would put prongs at 0/90/180/270°; the current layout is
-  recorded as a design defect in `agents/agent-07/logs/build-log.md`.
+- **Prong azimuth** is 0/90/180/270° for a four-prong head (measured:
+  `prong_0..3` = 0°, 90°, 180°, 270°), i.e. one prong on the 12 o'clock centre
+  line and one on each shoulder, with no gap at the front. There is no user
+  control for a rotated prong pattern (e.g. 10-2-4-8 o'clock); the phase is fixed
+  in the builder. *This entry corrects an earlier draft of this document that
+  wrongly stated 45/135/225/315°.*
 - **Photograph reconstruction** measures only what the silhouette shows. Hidden
   geometry is `INFERRED`/`UNKNOWN`. Polished metal and transparent stones defeat
   photogrammetry; we do not use it.

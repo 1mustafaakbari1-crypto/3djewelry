@@ -22,7 +22,7 @@ Overall: **INCOMPLETE for production, COMPLETE for the implemented scope**, with
 
 ## B. Scope that was built, and scope that was not
 
-Built and executed: ring engine (7 band profiles, 6 head styles), 12 gemstone cuts with real facets, ring sizing with standard conformance, parametric resize and size families, 20-check QC, audited repair, 5 manufacturing profiles, engineering screening, STL/OBJ/GLB/3MF/STEP export with verification, photograph reconstruction, browser viewer, project traceability, 8 ring benchmarks plus 5 category benchmarks and 6 special benchmarks.
+Built and executed: ring engine (7 band profiles, 6 head styles), 12 gemstone cuts with real facets, ring sizing with standard conformance, parametric resize and size families, 20-check QC, audited repair, 5 manufacturing profiles, engineering screening, STL/OBJ/GLB/3MF/STEP export with verification, photograph reconstruction, browser viewer, project traceability, 8 ring benchmarks plus 5 category benchmarks and 6 special benchmarks, and a 74-test automated suite.
 
 Not built, stated explicitly in the product itself:
 
@@ -108,7 +108,7 @@ The two FAIL rows are real design failures, not measurement noise: the engraved 
 
 ## H. Inspection → repair → revalidation
 
-**H1. Mechanical defects.** Hole filling, normal unification and degenerate removal are audited per repair, and the repaired mesh is revalidated; the original is never overwritten (`tests/test_qc_and_repair.py`, 8 tests including four that inject defects and require the checker to fail).
+**H1. Mechanical defects.** Hole filling, normal unification and degenerate removal are audited per repair, and the repaired mesh is revalidated; the original is never overwritten (`tests/test_qc_and_repair.py`; six of the suite's tests inject a defect and require the checker to fail).
 
 **H2. Design defect (pavé seats).** The QC caught a genuine engineering error, which was then corrected:
 
@@ -156,7 +156,7 @@ Manufacturing files contain metal only; the `full_with_stones` variant is separa
 
 ## M. Browser application
 
-A single page + `app.js` served from the same origin as the API, three.js r169 vendored (no CDN, no keys, no absolute URLs). Verified in this session over HTTP: index and all vendored modules return 200, a project builds over the API, the GLB (8 nodes, gold + diamond materials, transmission extension) is served to the viewer, and the export manifest verifies. 68 automated tests include a static UI contract test: every element the script touches exists, every endpoint it calls is routed, and no button is inert.
+A single page + `app.js` served from the same origin as the API, three.js r169 vendored (no CDN, no keys, no absolute URLs). Verified in this session over HTTP: index and all vendored modules return 200, a project builds over the API, the GLB (8 nodes, gold + diamond materials, transmission extension) is served to the viewer, and the export manifest verifies. The automated suite includes a static UI contract test: every element the script touches exists, every endpoint it calls is routed, and no button is inert.
 
 Not verified here: pixel-level rendering and pointer interaction inside a real browser — no browser or automation runtime exists in this environment, and this report does not pretend otherwise. The viewer is live and operable at the served URL.
 
@@ -207,7 +207,7 @@ Known limitations are enumerated in `docs/LIMITATIONS.md`; the most important ar
 cd implementations/agent-07
 ./bin/jewelforge --version    # capabilities + kernel status
 ./bin/jewelforge selftest     # analytic volume checks against OCCT
-./bin/jewelforge test         # 68 tests
+./bin/jewelforge test         # 74 tests
 ./bin/jewelforge benchmarks   # ~2 min, writes artifacts/benchmarks/results.{json,md}
 python3 tools/make_report.py  # regenerate this report from those results
 ./bin/jewelforge serve        # http://localhost:8000

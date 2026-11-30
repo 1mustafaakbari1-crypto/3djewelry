@@ -18,4 +18,6 @@
 | 08:39 | Found the seat-cut bug: cuts applied then discarded by a later fuse (removed 0 mm³). Fixed order; pavé now removes 7.25 mm³ and exposes a real thin-wall failure | benchmark F |
 | 08:41 | QC calibration bug: `model_scale` rejected 1 mm pavé stones (limit 1–300 mm) → 0.25–300 mm | benchmark F2 |
 | 08:45 | Full benchmark suite run, results published | `artifacts/benchmarks/results.{json,md}` |
-| 08:50 | Web application + API smoke-tested; documentation written; PR opened | PR link |
+| 08:50 | Web application + API smoke-tested over HTTP (index, vendored modules, build, export, GLB) | `docs/API.md`, PR |
+| 08:58 | Documentation audit found a stale claim: prongs were documented as 45/135/225/315 degrees. Measured azimuths are 0/90/180/270 (prong_0..3), so the claim was wrong and was corrected in docs/LIMITATIONS.md and locked by a test | `tests/test_ring_details.py` |
+| 09:02 | 68 -> 72 tests after adding ring-detail and UI-contract checks | `logs/test-run.txt` |

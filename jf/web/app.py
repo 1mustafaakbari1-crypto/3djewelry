@@ -237,6 +237,14 @@ DESIGN_SCHEMA = {
                                                       "emerald", "moissanite",
                                                       "cubic_zirconia"]},
         "pave": {"type": "boolean"}, "pave_stone_mm": {"type": "number", "min": 0.7, "max": 3.0},
+        # A filigree ring is a different family of construction (a pierced sheet bent onto
+        # the bore, not a swept band), so it is selected by `family`, not by `head`.
+        "family": {"type": "enum", "values": ["solitaire", "filigree"]},
+        "filigree_arc_deg": {"type": "number", "min": 50, "max": 130},
+        "filigree_height_mm": {"type": "number", "min": 14, "max": 40},
+        "filigree_hole_r_mm": {"type": "number", "min": 0.35, "max": 1.3},
+        "filigree_web_mm": {"type": "number", "min": 0.5, "max": 1.6},
+        "filigree_sheet_mm": {"type": "number", "min": 0.6, "max": 2.0},
     }},
     "earring": {"fields": {"style": {"type": "enum", "values": ["hoop", "huggie", "stud", "drop"]},
                            "diameter_mm": {"type": "number", "min": 4, "max": 60},
@@ -318,6 +326,18 @@ def _validate_spec(category: str, spec: dict) -> None:
 def _build_from_spec(category: str, spec: dict) -> tuple[dict, dict]:
     _validate_spec(category, spec)
     category = (category or "ring").lower()
+    if category == "ring" and spec.get("family") == "filigree":
+        from ..cad.filigree import FiligreeDesign, build as build_filigree
+        d = FiligreeDesign(
+            size_system=spec.get("size_system", "us"), size=str(spec.get("size", "7")),
+            metal=spec.get("metal", "gold_18k_yellow"),
+            arc_deg=float(spec.get("filigree_arc_deg", 82.0)),
+            height_mm=float(spec.get("filigree_height_mm", 26.0)),
+            hole_r_mm=float(spec.get("filigree_hole_r_mm", 0.72)),
+            web_mm=float(spec.get("filigree_web_mm", 0.66)),
+            sheet_mm=float(spec.get("filigree_sheet_mm", 1.0)),
+        )
+        return build_filigree(d), {"category": "filigree"}
     if category == "ring":
         stone = StoneSpec(
             cut=spec.get("stone_cut", "round_brilliant"),

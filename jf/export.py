@@ -21,6 +21,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import math
 import struct
 from dataclasses import dataclass
 from pathlib import Path
@@ -111,6 +113,203 @@ def _inject_gem_extensions(path: Path, gems: dict[str, float]) -> dict:
     return {"materials_with_gem_extensions": applied, "extensionsUsed": js["extensionsUsed"]}
 
 
+def _split_normals(pos: np.ndarray, idx: np.ndarray, smooth_deg: float):
+    """Per-vertex normals that respect sharp edges, splitting the mesh as needed.
+
+    Two faces sharing a vertex are averaged only if they are within ``smooth_deg`` of each
+    other; otherwise the vertex is duplicated so each face group gets its own normal. This
+    is the standard "smoothing angle" split, done here because the glTF writer has no such
+    option and because averaging blindly tears a pierced surface apart.
+    """
+    import collections
+    n_tri = len(idx)
+    tri = pos[idx]
+    fn = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+    areas = np.linalg.norm(fn, axis=1) / 2.0
+    unit = fn / np.maximum(np.linalg.norm(fn, axis=1, keepdims=True), 1e-15)
+    cos_lim = math.cos(math.radians(smooth_deg))
+
+    # vertex -> incident triangles
+    incident: dict[int, list[int]] = collections.defaultdict(list)
+    for t in range(n_tri):
+        for k in range(3):
+            incident[int(idx[t, k])].append(t)
+    # union-find over the triangles incident to each vertex, joined across smooth edges
+    parent = list(range(n_tri))
+
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+
+    def union(a, b):
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[rb] = ra
+
+    # group triangles per corner
+    corner_group: dict[tuple[int, int], int] = {}
+    for v, tris in incident.items():
+        for t in tris:
+            corner_group[(v, t)] = t
+    # join across every edge where the two faces are smooth
+    edge_map: dict[tuple[int, int], list[int]] = collections.defaultdict(list)
+    for t in range(n_tri):
+        for k in range(3):
+            a, b = int(idx[t, k]), int(idx[t, (k + 1) % 3])
+            edge_map[(min(a, b), max(a, b))].append(t)
+    for (a, b), ts in edge_map.items():
+        if len(ts) != 2:
+            continue
+        t0, t1 = ts
+        if float(np.dot(unit[t0], unit[t1])) >= cos_lim:
+            union(t0, t1)
+    # build the new vertex list: one per (vertex, group)
+    new_pos: list[np.ndarray] = []
+    new_nrm: list[np.ndarray] = []
+    remap: dict[tuple[int, int], int] = {}
+    acc: dict[tuple[int, int], np.ndarray] = {}
+    for v, tris in incident.items():
+        for t in tris:
+            g = find(t)
+            key = (v, g)
+            if key not in remap:
+                remap[key] = len(new_pos)
+                new_pos.append(pos[v])
+                acc[key] = np.zeros(3)
+            acc[key] += unit[t] * areas[t]
+    for key, nsum in acc.items():
+        ln = np.linalg.norm(nsum)
+        new_nrm.append(nsum / ln if ln > 1e-15 else np.array([0.0, 0.0, 1.0]))
+    new_idx = np.zeros_like(idx)
+    for t in range(n_tri):
+        for k in range(3):
+            new_idx[t, k] = remap[(int(idx[t, k]), find(t))]
+    return np.asarray(new_pos), new_idx, np.asarray(new_nrm)
+
+
+def _add_normals(path: Path) -> dict:
+    """Give every primitive a NORMAL accessor, appending the data to the binary chunk.
+
+    Why this is done here rather than trusting the writer: trimesh's glTF exporter wrote
+    POSITION only for these meshes (verified by parsing the JSON chunk of the GLB). A glTF
+    primitive without NORMAL is legal, and the file *renders* - but every renderer then has
+    to fall back to flat shading, so a curved polished surface comes out faceted. That is
+    exactly what happened: Blender rendered the ring in visible facets, and the browser
+    would too. Normals are cheap (12 bytes a vertex) and they are the difference between a
+    preview that reads as metal and one that reads as folded paper.
+
+    The chunk is rewritten in place, honouring GLB's 4-byte alignment, and the accessor /
+    bufferView indices in the JSON are updated to point at the appended data.
+    """
+    data = path.read_bytes()
+    magic, version, total = struct.unpack("<4sII", data[:12])
+    if magic != b"glTF":
+        raise ValueError("not a GLB")
+    off, chunks = 12, []
+    while off < total:
+        clen, ctype = struct.unpack("<II", data[off:off + 8])
+        chunks.append([ctype, bytearray(data[off + 8: off + 8 + clen])])
+        off += 8 + clen
+    js = json.loads(bytes(chunks[0][1]).decode("utf-8"))
+    bin_chunk = next((c for c in chunks[1:] if c[0] == 0x004E4942), None)
+    if bin_chunk is None:
+        bin_chunk = [0x004E4942, bytearray()]
+        chunks.append(bin_chunk)
+    buf = bin_chunk[1]
+    while len(buf) % 4:
+        buf.append(0)
+
+    added = 0
+    for mesh in js.get("meshes", []):
+        for prim in mesh.get("primitives", []):
+            attrs = prim.setdefault("attributes", {})
+            if "NORMAL" in attrs or "POSITION" not in attrs:
+                continue
+            pos_acc = js["accessors"][attrs["POSITION"]]
+            count = int(pos_acc["count"])
+            pos_bv = js["bufferViews"][pos_acc["bufferView"]]
+            pos_off = int(pos_bv.get("byteOffset", 0)) + int(pos_acc.get("byteOffset", 0))
+            pos = np.frombuffer(bytes(buf[pos_off:pos_off + count * 12]),
+                                dtype="<f4").reshape(count, 3).astype(np.float64)
+            idx_acc = js["accessors"][prim["indices"]] if "indices" in prim else None
+            if idx_acc is not None:
+                ibv = js["bufferViews"][idx_acc["bufferView"]]
+                ioff = int(ibv.get("byteOffset", 0)) + int(idx_acc.get("byteOffset", 0))
+                ctype = idx_acc["componentType"]
+                dt = {5121: "<u1", 5123: "<u2", 5125: "<u4"}[ctype]
+                idx = np.frombuffer(bytes(buf[ioff:ioff + idx_acc["count"] * np.dtype(dt).itemsize]),
+                                    dtype=dt).reshape(-1, 3).astype(np.int64)
+            else:
+                idx = np.arange(count, dtype=np.int64).reshape(-1, 3)
+            # SHARP-EDGE AWARE normals. Averaging every face that meets at a vertex (the
+            # obvious approach) destroys a pierced sheet: the flat top face and the wall of
+            # a hole meet at 90 degrees, and their averaged normal points 45 degrees into
+            # neither - so every piercing renders as a shattered star. The mesh is therefore
+            # split per vertex-cluster: faces are grouped across an edge only when the two
+            # faces are within SMOOTH_DEG of each other, and each group gets its own normal.
+            # The face list is rebuilt accordingly (vertices duplicated), which is what every
+            # DCC package does on import anyway - it just has to be recorded in the file.
+            smooth = float(os.environ.get("JF_NORMAL_ANGLE_DEG", "38"))
+            pos, idx, vn = _split_normals(pos, idx, smooth)
+            count = len(pos)
+            nbytes = vn.astype("<f4").tobytes()
+            while len(buf) % 4:
+                buf.append(0)
+            new_off = len(buf)
+            buf.extend(nbytes)
+            js["bufferViews"].append({"buffer": 0, "byteOffset": new_off,
+                                      "byteLength": len(nbytes), "target": 34962})
+            js["accessors"].append({"bufferView": len(js["bufferViews"]) - 1,
+                                    "componentType": 5126, "count": count, "type": "VEC3",
+                                    "min": [float(x) for x in vn.min(axis=0)],
+                                    "max": [float(x) for x in vn.max(axis=0)]})
+            attrs["NORMAL"] = len(js["accessors"]) - 1
+            # the rebuilt (split) vertex list must replace the old geometry entirely
+            pb = bytearray()
+            for pnt in pos.astype("<f4"):
+                pb.extend(struct.pack("<fff", *pnt))
+            while len(buf) % 4:
+                buf.append(0)
+            new_off = len(buf)
+            buf.extend(pb)
+            js["bufferViews"].append({"buffer": 0, "byteOffset": new_off,
+                                      "byteLength": len(pb), "target": 34962})
+            js["accessors"].append({"bufferView": len(js["bufferViews"]) - 1,
+                                    "componentType": 5126, "count": count, "type": "VEC3",
+                                    "min": [float(x) for x in pos.min(axis=0)],
+                                    "max": [float(x) for x in pos.max(axis=0)]})
+            attrs["POSITION"] = len(js["accessors"]) - 1
+            ic = bytearray()
+            for t3 in idx.astype("<u4"):
+                ic.extend(struct.pack("<III", *[int(x) for x in t3]))
+            while len(buf) % 4:
+                buf.append(0)
+            new_off = len(buf)
+            buf.extend(ic)
+            js["bufferViews"].append({"buffer": 0, "byteOffset": new_off,
+                                      "byteLength": len(ic), "target": 34963})
+            js["accessors"].append({"bufferView": len(js["bufferViews"]) - 1,
+                                    "componentType": 5125, "count": int(idx.size),
+                                    "type": "SCALAR"})
+            prim["indices"] = len(js["accessors"]) - 1
+            added += 1
+
+    while len(buf) % 4:
+        buf.append(0)
+    js["buffers"] = [{"byteLength": len(buf)}]
+    new_json = json.dumps(js, separators=(",", ":")).encode("utf-8")
+    new_json += b" " * ((4 - len(new_json) % 4) % 4)
+    out = bytearray(b"glTF")
+    total_len = 12 + 8 + len(new_json) + 8 + len(buf)
+    out += struct.pack("<II", 2, total_len)
+    out += struct.pack("<II", len(new_json), 0x4E4F534A) + new_json
+    out += struct.pack("<II", len(buf), 0x004E4942) + bytes(buf)
+    path.write_bytes(bytes(out))
+    return {"primitives_with_normals_added": added}
+
+
 def _glb_json(path: str | Path) -> dict:
     """Parse the JSON chunk of a GLB container without trusting the writer's own library."""
     with open(path, "rb") as fh:
@@ -190,6 +389,9 @@ def export_all(metal: trimesh.Trimesh, stones: dict[str, list[trimesh.Trimesh]],
     gem_ior = {materials[mid]["id"]: float(materials[mid]["refractive_index"])
                for mid in stones if stones[mid] and materials[mid].get("refractive_index")}
     gem_ext = _inject_gem_extensions(glb_path, gem_ior)
+    # NORMALS AFTER the extension injection, because that function rewrites the chunk
+    # table and would drop a second binary chunk if it ran afterwards.
+    normals = _add_normals(glb_path)
 
     # independent re-read: counts + material presence parsed from the glTF JSON chunk
     reloaded = trimesh.load(glb_path, force="scene")
@@ -214,6 +416,7 @@ def export_all(metal: trimesh.Trimesh, stones: dict[str, list[trimesh.Trimesh]],
         "materials_in_file": mat_names,
         "extensions_used": extensions_used,
         "gem_optical_extensions": gem_ext,
+        "normals": normals,
         "node_count": len(gltf_json.get("nodes", [])),
     })
 

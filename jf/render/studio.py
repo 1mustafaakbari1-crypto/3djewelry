@@ -61,6 +61,21 @@ def _clear(bpy):
 
 def _import_glb(bpy, path: str):
     bpy.ops.import_scene.gltf(filepath=path)
+    # Blender's glTF importer creates FLAT-shaded meshes by default, so the NORMAL data in
+    # the file is ignored and a polished surface renders as facets. The exported normals are
+    # already split at sharp edges (jf/export.py `_split_normals`), which means smooth
+    # shading reproduces exactly what the file specifies: smooth across curved surfaces,
+    # crisp at the 90 degree edge where a pierced sheet meets the wall of a hole.
+    for obj in bpy.context.scene.objects:
+        if obj.type != "MESH":
+            continue
+        for poly in obj.data.polygons:
+            poly.use_smooth = True
+        try:                        # Blender <4.1 needs auto-smooth for split normals
+            obj.data.use_auto_smooth = True
+            obj.data.auto_smooth_angle = 0.61
+        except AttributeError:
+            pass
 
 
 def _add_light(bpy, name, kind, loc, energy, size=1.0, rot=(0, 0, 0)):

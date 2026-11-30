@@ -1,0 +1,43 @@
+{
+  "schema": "jewelforge.sizes/1.0",
+  "version": "2026.11.30",
+  "standards": [
+    {
+      "id": "iso8653",
+      "title": "ISO 8653:2016 Jewellery - Ring-sizes - Definition, measurement and designation",
+      "principle": "The ring size IS the inner circumference in millimetres, rounded to whole mm (ISO sizes 44 .. 70).",
+      "source": "ISO 8653:2016 (public title and definition); size:circumference relation widely documented, e.g. https://www.iso.org/standard/64998.html",
+      "confidence": "high",
+      "note": "This implementation derives diameter from circumference as C = pi*D, the geometry ISO defines for a circular ring."
+    },
+    {
+      "id": "us_linear",
+      "title": "US / Canada ring size linear scale",
+      "principle": "Published linear conversions: inner circumference = 2.55*US + 36.5 mm ; inner diameter = 0.8128*US + 11.63 mm.",
+      "source": "Published US conversion formulas reproduced in multiple sizing references (e.g. https://stylr.us/blogs/journal/ring-sizes). Values cross-checked against ISO circumference steps.",
+      "confidence": "medium",
+      "note": "Two published linear fits agree to <0.05 mm over US 3-13; we use the circumference fit and derive diameter geometrically so mass calculations stay self-consistent."
+    },
+    {
+      "id": "uk_step",
+      "title": "UK / Ireland / Australia alphabetical scale",
+      "principle": "One UK letter step is approximately 1.25-1.275 mm of inner circumference; half-letters are supported.",
+      "source": "British ring-size convention as tabulated in published conversion charts.",
+      "confidence": "medium",
+      "note": "Published charts disagree by up to half a letter on the absolute placement of the alphabet (e.g. US 4 is listed as both H and H 1/2). This implementation therefore least-squares fits letter index against the published spot rows in reference_table and reports the residual. Treat the UK letter as a convenience label with +/-1 half-letter uncertainty; circumference in mm is the authoritative value."
+    }
+  ],
+  "reference_table": {
+    "note": "Spot values used by tests as an independent cross-check of the formulas above.",
+    "source": "Published conversion charts (multiple vendors agree on these rows). Tolerance used by tests: 0.6 mm on circumference, 0.25 mm on diameter.",
+    "rows": [
+      { "us": 4.0, "uk": "H", "iso_mm": 46.8, "diameter_mm": 14.9 },
+      { "us": 5.0, "uk": "J", "iso_mm": 49.3, "diameter_mm": 15.7 },
+      { "us": 6.0, "uk": "L", "iso_mm": 51.9, "diameter_mm": 16.5 },
+      { "us": 7.0, "uk": "N", "iso_mm": 54.4, "diameter_mm": 17.3 },
+      { "us": 8.0, "uk": "P", "iso_mm": 57.0, "diameter_mm": 18.1 },
+      { "us": 9.0, "uk": "R", "iso_mm": 59.5, "diameter_mm": 19.0 },
+      { "us": 10.0, "uk": "T", "iso_mm": 62.1, "diameter_mm": 19.8 }
+    ]
+  }
+}

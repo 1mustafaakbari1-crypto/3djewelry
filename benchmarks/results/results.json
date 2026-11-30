@@ -1,0 +1,2746 @@
+{
+ "generated_at_utc": "2026-11-30T09:19:03Z",
+ "environment": {
+  "python": "3.11.2",
+  "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+  "numpy": "1.26.4",
+  "trimesh": "5.2.2"
+ },
+ "cases": [
+  {
+   "id": "A",
+   "name": "Simple plain band",
+   "note": "",
+   "ground_truth": {
+    "band_width_mm": 6.0,
+    "band_thickness_mm": 2.0
+   },
+   "build_seconds": 0.02,
+   "triangles": 1536,
+   "vertices": 768,
+   "volume_mm3": 727.468,
+   "surface_area_mm2": 970.06,
+   "bbox_mm": [
+    21.3,
+    21.3,
+    6.0
+   ],
+   "watertight": true,
+   "winding_consistent": true,
+   "components": 1,
+   "euler_number": 0,
+   "validation_status": "info",
+   "validation_failures": [],
+   "min_wall_mm": 1.9996,
+   "wall_measured": true,
+   "mass": {
+    "components": [
+     {
+      "name": "Band",
+      "role": "band",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 727.4684,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 11.27576,
+      "carat": null
+     },
+     {
+      "name": "Centre stone",
+      "role": "stone",
+      "material": "diamond",
+      "volume_mm3": 0.0,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.0,
+      "carat": 0.0
+     }
+    ],
+    "metal_mass_g": 11.2758,
+    "stone_mass_g": 0.0,
+    "stone_carat_total": 0.0,
+    "total_mass_g": 11.2758,
+    "total_mass_dwt": 7.2505,
+    "method": "sum of measured component volumes x sourced density",
+    "caveat": "density values are alloy-family typical values, not a measurement of the customer's specific alloy; a melt-specific density would change the mass."
+   },
+   "manufacturing": {
+    "castable_resin": {
+     "status": "pass",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "direct_metal": {
+     "status": "warn",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "cnc": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    },
+    "traditional_casting": {
+     "status": "pass",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "wax_milling": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    }
+   },
+   "bending_screen": {
+    "approx": true,
+    "model": "straight rectangular beam, simply supported, central point load",
+    "load_N": 50.0,
+    "span_deg": 180.0,
+    "span_mm": 27.175,
+    "section_modulus_mm3": 4.0,
+    "second_moment_mm4": 4.0,
+    "max_bending_moment_Nmm": 339.687,
+    "max_bending_stress_MPa": 84.922,
+    "yield_strength_MPa": 220,
+    "yield_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+    "safety_factor": 2.59,
+    "deflection_mm": 0.06615,
+    "verdict": "screened OK at the stated load case",
+    "limitations": [
+     "constant rectangular section assumed (profiled bands are stiffer)",
+     "no stress concentration at the setting or the pave holes",
+     "no fatigue, no plasticity, no contact with the finger",
+     "50 N is a placeholder service load chosen by this implementation, not a measured value"
+    ]
+   },
+   "export": {
+    "all_reopened": true,
+    "files": [
+     [
+      "case_A.glb",
+      28632
+     ],
+     [
+      "case_A_metal.stl",
+      76884
+     ],
+     [
+      "case_A_diamond.stl",
+      84
+     ],
+     [
+      "case_A.3mf",
+      16324
+     ],
+     [
+      "case_A.obj",
+      49132
+     ]
+    ],
+    "sha256": {
+     "case_A.glb": "9b050641dc0a8e8d78f198867afceb8e702ba8fecb72f155d8740d6d4cf32d88",
+     "case_A_metal.stl": "de0217801b9290114bd743774346024b2f6016dd921a1c427d4ebed91968663f",
+     "case_A_diamond.stl": "4fea5e6a3ec5f5474a26d858bc77b6d7bd3ab864ea02d988683fdc648602b248",
+     "case_A.obj": "9975535fc148fc0395197c63a82eb27f93d26c6ea52d6258c586d83b0ec76f6b"
+    }
+   },
+   "status": "ok",
+   "wall_seconds": 0.648
+  },
+  {
+   "id": "B",
+   "name": "Solitaire diamond ring",
+   "note": "",
+   "ground_truth": {
+    "stone_ct": 1.0,
+    "prong_count": 4
+   },
+   "build_seconds": 0.119,
+   "triangles": 4464,
+   "vertices": 2232,
+   "volume_mm3": 761.58,
+   "surface_area_mm2": 1061.58,
+   "bbox_mm": [
+    21.3,
+    24.504,
+    7.39
+   ],
+   "watertight": true,
+   "winding_consistent": true,
+   "components": 1,
+   "euler_number": 0,
+   "validation_status": "info",
+   "validation_failures": [],
+   "min_wall_mm": 0.226,
+   "wall_measured": true,
+   "mass": {
+    "components": [
+     {
+      "name": "Band",
+      "role": "band",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 727.4684,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 11.27576,
+      "carat": null
+     },
+     {
+      "name": "Under-bezel / pedestal",
+      "role": "head",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 15.6039,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.24186,
+      "carat": null
+     },
+     {
+      "name": "Gallery / basket ring",
+      "role": "head",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 26.4787,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.41042,
+      "carat": null
+     },
+     {
+      "name": "Prong 1",
+      "role": "prong",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 1.9281,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.02989,
+      "carat": null
+     },
+     {
+      "name": "Prong 2",
+      "role": "prong",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 1.9281,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.02989,
+      "carat": null
+     },
+     {
+      "name": "Prong 3",
+      "role": "prong",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 1.9281,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.02989,
+      "carat": null
+     },
+     {
+      "name": "Prong 4",
+      "role": "prong",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 1.9281,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.02989,
+      "carat": null
+     },
+     {
+      "name": "Centre stone",
+      "role": "stone",
+      "material": "diamond",
+      "volume_mm3": 54.3878,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.19117,
+      "carat": 0.9559
+     }
+    ],
+    "metal_mass_g": 12.0476,
+    "stone_mass_g": 0.1912,
+    "stone_carat_total": 0.9559,
+    "total_mass_g": 12.2388,
+    "total_mass_dwt": 7.8697,
+    "method": "sum of measured component volumes x sourced density",
+    "caveat": "density values are alloy-family typical values, not a measurement of the customer's specific alloy; a melt-specific density would change the mass."
+   },
+   "manufacturing": {
+    "castable_resin": {
+     "status": "fail",
+     "limits_status": "configurable",
+     "fails": [
+      "min_wall"
+     ]
+    },
+    "direct_metal": {
+     "status": "warn",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "cnc": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    },
+    "traditional_casting": {
+     "status": "fail",
+     "limits_status": "configurable",
+     "fails": [
+      "min_wall"
+     ]
+    },
+    "wax_milling": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    }
+   },
+   "bending_screen": {
+    "approx": true,
+    "model": "straight rectangular beam, simply supported, central point load",
+    "load_N": 50.0,
+    "span_deg": 180.0,
+    "span_mm": 27.175,
+    "section_modulus_mm3": 4.0,
+    "second_moment_mm4": 4.0,
+    "max_bending_moment_Nmm": 339.687,
+    "max_bending_stress_MPa": 84.922,
+    "yield_strength_MPa": 220,
+    "yield_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+    "safety_factor": 2.59,
+    "deflection_mm": 0.06615,
+    "verdict": "screened OK at the stated load case",
+    "limitations": [
+     "constant rectangular section assumed (profiled bands are stiffer)",
+     "no stress concentration at the setting or the pave holes",
+     "no fatigue, no plasticity, no contact with the finger",
+     "50 N is a placeholder service load chosen by this implementation, not a measured value"
+    ]
+   },
+   "export": {
+    "all_reopened": true,
+    "files": [
+     [
+      "case_B.glb",
+      89172
+     ],
+     [
+      "case_B_metal.stl",
+      223284
+     ],
+     [
+      "case_B_diamond.stl",
+      19084
+     ],
+     [
+      "case_B.3mf",
+      59444
+     ],
+     [
+      "case_B.obj",
+      165240
+     ]
+    ],
+    "sha256": {
+     "case_B.glb": "669cb0b1761198c61c960ab3f02f65eb947e4de909d05a5b64cfbfc7ee9cad9c",
+     "case_B_metal.stl": "aafcfbd4868643e8b74d67127d129e184f65d28b248363ac358241c9472c62e7",
+     "case_B_diamond.stl": "4be885773f55ca05b798bb27e0aa6a8facc9c4f2a81efa9b218bfa1e4ec85c70",
+     "case_B.obj": "76a5b160b95842702990f79dbf5c01e0cc6dd69afc9d245a2fc5c573ec536a75"
+    }
+   },
+   "status": "ok",
+   "wall_seconds": 1.359
+  },
+  {
+   "id": "C",
+   "name": "Multi-stone engagement ring",
+   "note": "",
+   "ground_truth": {
+    "stone_count": 3
+   },
+   "build_seconds": 0.037,
+   "triangles": 1880,
+   "vertices": 940,
+   "volume_mm3": 738.684,
+   "surface_area_mm2": 1000.57,
+   "bbox_mm": [
+    21.3,
+    21.6,
+    6.0
+   ],
+   "watertight": true,
+   "winding_consistent": true,
+   "components": 1,
+   "euler_number": 0,
+   "validation_status": "info",
+   "validation_failures": [],
+   "min_wall_mm": 1.4999,
+   "wall_measured": true,
+   "mass": {
+    "components": [
+     {
+      "name": "Band",
+      "role": "band",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 727.4684,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 11.27576,
+      "carat": null
+     },
+     {
+      "name": "Side support -1",
+      "role": "head",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 5.7641,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.08934,
+      "carat": null
+     },
+     {
+      "name": "Side support +1",
+      "role": "head",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 5.7641,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.08934,
+      "carat": null
+     },
+     {
+      "name": "Centre stone",
+      "role": "stone",
+      "material": "diamond",
+      "volume_mm3": 54.3878,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.19117,
+      "carat": 0.9559
+     },
+     {
+      "name": "Side stone +1",
+      "role": "stone",
+      "material": "diamond",
+      "volume_mm3": 13.0422,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.04584,
+      "carat": 0.2292
+     },
+     {
+      "name": "Side stone -1",
+      "role": "stone",
+      "material": "diamond",
+      "volume_mm3": 13.0422,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.04584,
+      "carat": 0.2292
+     }
+    ],
+    "metal_mass_g": 11.4544,
+    "stone_mass_g": 0.2828,
+    "stone_carat_total": 1.4143,
+    "total_mass_g": 11.7373,
+    "total_mass_dwt": 7.5473,
+    "method": "sum of measured component volumes x sourced density",
+    "caveat": "density values are alloy-family typical values, not a measurement of the customer's specific alloy; a melt-specific density would change the mass."
+   },
+   "manufacturing": {
+    "castable_resin": {
+     "status": "pass",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "direct_metal": {
+     "status": "warn",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "cnc": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    },
+    "traditional_casting": {
+     "status": "pass",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "wax_milling": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    }
+   },
+   "bending_screen": {
+    "approx": true,
+    "model": "straight rectangular beam, simply supported, central point load",
+    "load_N": 50.0,
+    "span_deg": 180.0,
+    "span_mm": 27.175,
+    "section_modulus_mm3": 4.0,
+    "second_moment_mm4": 4.0,
+    "max_bending_moment_Nmm": 339.687,
+    "max_bending_stress_MPa": 84.922,
+    "yield_strength_MPa": 220,
+    "yield_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+    "safety_factor": 2.59,
+    "deflection_mm": 0.06615,
+    "verdict": "screened OK at the stated load case",
+    "limitations": [
+     "constant rectangular section assumed (profiled bands are stiffer)",
+     "no stress concentration at the setting or the pave holes",
+     "no fatigue, no plasticity, no contact with the finger",
+     "50 N is a placeholder service load chosen by this implementation, not a measured value"
+    ]
+   },
+   "export": {
+    "all_reopened": true,
+    "files": [
+     [
+      "case_C.glb",
+      51776
+     ],
+     [
+      "case_C_metal.stl",
+      94084
+     ],
+     [
+      "case_C_diamond.stl",
+      44284
+     ],
+     [
+      "case_C.3mf",
+      28854
+     ],
+     [
+      "case_C.obj",
+      91454
+     ]
+    ],
+    "sha256": {
+     "case_C.glb": "48b16ac164938aebae2c12b15f6634e32ce47e6f3e1380fba1239d7c22d6eb05",
+     "case_C_metal.stl": "402e4e49d2ac5680c244648572eac9eb9018d51da092fd41e6689161003664aa",
+     "case_C_diamond.stl": "90397bf97ea76a986a8079d0e4e24e969dfefc7160eda3ae147ecbaece3c7354",
+     "case_C.obj": "fe1d68377c4c56a201636f3de7dae8f66839e30708288e023cc66d9985ece8d3"
+    }
+   },
+   "status": "ok",
+   "wall_seconds": 0.748
+  },
+  {
+   "id": "D",
+   "name": "Detailed engraved ring",
+   "note": "engraved relief is NOT implemented; the case measures a knife-edge band and records the missing relief honestly",
+   "ground_truth": {
+    "profile": "knife_edge"
+   },
+   "build_seconds": 0.023,
+   "triangles": 1536,
+   "vertices": 768,
+   "volume_mm3": 666.846,
+   "surface_area_mm2": 909.42,
+   "bbox_mm": [
+    21.3,
+    21.3,
+    5.5
+   ],
+   "watertight": true,
+   "winding_consistent": true,
+   "components": 1,
+   "euler_number": 0,
+   "validation_status": "info",
+   "validation_failures": [],
+   "min_wall_mm": 1.9996,
+   "wall_measured": true,
+   "mass": {
+    "components": [
+     {
+      "name": "Band",
+      "role": "band",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 666.846,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 10.33611,
+      "carat": null
+     },
+     {
+      "name": "Centre stone",
+      "role": "stone",
+      "material": "diamond",
+      "volume_mm3": 0.0,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.0,
+      "carat": 0.0
+     }
+    ],
+    "metal_mass_g": 10.3361,
+    "stone_mass_g": 0.0,
+    "stone_carat_total": 0.0,
+    "total_mass_g": 10.3361,
+    "total_mass_dwt": 6.6463,
+    "method": "sum of measured component volumes x sourced density",
+    "caveat": "density values are alloy-family typical values, not a measurement of the customer's specific alloy; a melt-specific density would change the mass."
+   },
+   "manufacturing": {
+    "castable_resin": {
+     "status": "pass",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "direct_metal": {
+     "status": "warn",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "cnc": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    },
+    "traditional_casting": {
+     "status": "pass",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "wax_milling": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    }
+   },
+   "bending_screen": {
+    "approx": true,
+    "model": "straight rectangular beam, simply supported, central point load",
+    "load_N": 50.0,
+    "span_deg": 180.0,
+    "span_mm": 27.175,
+    "section_modulus_mm3": 4.0,
+    "second_moment_mm4": 4.0,
+    "max_bending_moment_Nmm": 339.687,
+    "max_bending_stress_MPa": 84.922,
+    "yield_strength_MPa": 220,
+    "yield_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+    "safety_factor": 2.59,
+    "deflection_mm": 0.06615,
+    "verdict": "screened OK at the stated load case",
+    "limitations": [
+     "constant rectangular section assumed (profiled bands are stiffer)",
+     "no stress concentration at the setting or the pave holes",
+     "no fatigue, no plasticity, no contact with the finger",
+     "50 N is a placeholder service load chosen by this implementation, not a measured value"
+    ]
+   },
+   "export": {
+    "all_reopened": true,
+    "files": [
+     [
+      "case_D.glb",
+      28632
+     ],
+     [
+      "case_D_metal.stl",
+      76884
+     ],
+     [
+      "case_D_diamond.stl",
+      84
+     ],
+     [
+      "case_D.3mf",
+      16328
+     ],
+     [
+      "case_D.obj",
+      49132
+     ]
+    ],
+    "sha256": {
+     "case_D.glb": "4c88a899e59b5d8e572e8739388a1f0ae854d3708bdcdc37b8fd5b766cb45873",
+     "case_D_metal.stl": "9d2e419b6fb2a899502c019b12c28511a4bd56bec89628937dc4831ea11e370d",
+     "case_D_diamond.stl": "4fea5e6a3ec5f5474a26d858bc77b6d7bd3ab864ea02d988683fdc648602b248",
+     "case_D.obj": "f5bc60e98346ba277ccf9364ed46fc444956bdc9b10a76ec98b036e816199542"
+    }
+   },
+   "status": "ok",
+   "wall_seconds": 0.6
+  },
+  {
+   "id": "E",
+   "name": "Filigree ring",
+   "note": "true filigree (openwork scroll) is NOT implemented; a halo band is measured instead",
+   "ground_truth": {
+    "head": "halo"
+   },
+   "build_seconds": 0.104,
+   "triangles": 4776,
+   "vertices": 2388,
+   "volume_mm3": 768.866,
+   "surface_area_mm2": 1092.35,
+   "bbox_mm": [
+    21.3,
+    24.504,
+    7.39
+   ],
+   "watertight": true,
+   "winding_consistent": true,
+   "components": 1,
+   "euler_number": 0,
+   "validation_status": "info",
+   "validation_failures": [],
+   "min_wall_mm": 0.2043,
+   "wall_measured": true,
+   "mass": {
+    "components": [
+     {
+      "name": "Band",
+      "role": "band",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 727.4684,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 11.27576,
+      "carat": null
+     },
+     {
+      "name": "Under-bezel / pedestal",
+      "role": "head",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 15.6039,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.24186,
+      "carat": null
+     },
+     {
+      "name": "Gallery / basket ring",
+      "role": "head",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 26.4787,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.41042,
+      "carat": null
+     },
+     {
+      "name": "Prong 1",
+      "role": "prong",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 1.9281,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.02989,
+      "carat": null
+     },
+     {
+      "name": "Prong 2",
+      "role": "prong",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 1.9281,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.02989,
+      "carat": null
+     },
+     {
+      "name": "Prong 3",
+      "role": "prong",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 1.9281,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.02989,
+      "carat": null
+     },
+     {
+      "name": "Prong 4",
+      "role": "prong",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 1.9281,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.02989,
+      "carat": null
+     },
+     {
+      "name": "Prong 5",
+      "role": "prong",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 1.9281,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.02989,
+      "carat": null
+     },
+     {
+      "name": "Prong 6",
+      "role": "prong",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 1.9281,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.02989,
+      "carat": null
+     },
+     {
+      "name": "Prong 7",
+      "role": "prong",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 1.9281,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.02989,
+      "carat": null
+     },
+     {
+      "name": "Prong 8",
+      "role": "prong",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 1.9281,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.02989,
+      "carat": null
+     },
+     {
+      "name": "Centre stone",
+      "role": "stone",
+      "material": "diamond",
+      "volume_mm3": 54.3878,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.19117,
+      "carat": 0.9559
+     }
+    ],
+    "metal_mass_g": 12.1672,
+    "stone_mass_g": 0.1912,
+    "stone_carat_total": 0.9559,
+    "total_mass_g": 12.3583,
+    "total_mass_dwt": 7.9466,
+    "method": "sum of measured component volumes x sourced density",
+    "caveat": "density values are alloy-family typical values, not a measurement of the customer's specific alloy; a melt-specific density would change the mass."
+   },
+   "manufacturing": {
+    "castable_resin": {
+     "status": "fail",
+     "limits_status": "configurable",
+     "fails": [
+      "min_wall"
+     ]
+    },
+    "direct_metal": {
+     "status": "warn",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "cnc": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    },
+    "traditional_casting": {
+     "status": "fail",
+     "limits_status": "configurable",
+     "fails": [
+      "min_wall"
+     ]
+    },
+    "wax_milling": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    }
+   },
+   "bending_screen": {
+    "approx": true,
+    "model": "straight rectangular beam, simply supported, central point load",
+    "load_N": 50.0,
+    "span_deg": 180.0,
+    "span_mm": 27.175,
+    "section_modulus_mm3": 4.0,
+    "second_moment_mm4": 4.0,
+    "max_bending_moment_Nmm": 339.687,
+    "max_bending_stress_MPa": 84.922,
+    "yield_strength_MPa": 220,
+    "yield_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+    "safety_factor": 2.59,
+    "deflection_mm": 0.06615,
+    "verdict": "screened OK at the stated load case",
+    "limitations": [
+     "constant rectangular section assumed (profiled bands are stiffer)",
+     "no stress concentration at the setting or the pave holes",
+     "no fatigue, no plasticity, no contact with the finger",
+     "50 N is a placeholder service load chosen by this implementation, not a measured value"
+    ]
+   },
+   "export": {
+    "all_reopened": true,
+    "files": [
+     [
+      "case_E.glb",
+      94788
+     ],
+     [
+      "case_E_metal.stl",
+      238884
+     ],
+     [
+      "case_E_diamond.stl",
+      19084
+     ],
+     [
+      "case_E.3mf",
+      65789
+     ],
+     [
+      "case_E.obj",
+      176289
+     ]
+    ],
+    "sha256": {
+     "case_E.glb": "a50126d27ca211c9fa32a33d5484f2bee14d7e3d4703fd878198c594ee55b4e9",
+     "case_E_metal.stl": "3f0c1a0c34de4d455cedaac2eef710bde60430a30753dbed4a8302ce23f45619",
+     "case_E_diamond.stl": "4be885773f55ca05b798bb27e0aa6a8facc9c4f2a81efa9b218bfa1e4ec85c70",
+     "case_E.obj": "bd67c160b80aa7aa4d49a191e405fe19fa5af175905a486b8745200b49d2391a"
+    }
+   },
+   "status": "ok",
+   "wall_seconds": 1.376
+  },
+  {
+   "id": "F",
+   "name": "Pave ring",
+   "note": "",
+   "ground_truth": {
+    "pave_stones": 12
+   },
+   "build_seconds": 0.128,
+   "triangles": 5376,
+   "vertices": 2688,
+   "volume_mm3": 759.015,
+   "surface_area_mm2": 1071.18,
+   "bbox_mm": [
+    21.3,
+    24.504,
+    7.39
+   ],
+   "watertight": true,
+   "winding_consistent": true,
+   "components": 1,
+   "euler_number": 0,
+   "validation_status": "warn",
+   "validation_failures": [],
+   "min_wall_mm": 0.1948,
+   "wall_measured": true,
+   "mass": {
+    "components": [
+     {
+      "name": "Band",
+      "role": "band",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 727.4684,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 11.27576,
+      "carat": null
+     },
+     {
+      "name": "Under-bezel / pedestal",
+      "role": "head",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 15.6039,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.24186,
+      "carat": null
+     },
+     {
+      "name": "Gallery / basket ring",
+      "role": "head",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 26.4787,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.41042,
+      "carat": null
+     },
+     {
+      "name": "Prong 1",
+      "role": "prong",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 1.9281,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.02989,
+      "carat": null
+     },
+     {
+      "name": "Prong 2",
+      "role": "prong",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 1.9281,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.02989,
+      "carat": null
+     },
+     {
+      "name": "Prong 3",
+      "role": "prong",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 1.9281,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.02989,
+      "carat": null
+     },
+     {
+      "name": "Prong 4",
+      "role": "prong",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 1.9281,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.02989,
+      "carat": null
+     },
+     {
+      "name": "Centre stone",
+      "role": "stone",
+      "material": "diamond",
+      "volume_mm3": 54.3878,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.19117,
+      "carat": 0.9559
+     },
+     {
+      "name": "Pave stone 1",
+      "role": "pave",
+      "material": "diamond",
+      "volume_mm3": 0.4883,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.00172,
+      "carat": 0.0086
+     },
+     {
+      "name": "Pave stone 2",
+      "role": "pave",
+      "material": "diamond",
+      "volume_mm3": 0.4883,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.00172,
+      "carat": 0.0086
+     },
+     {
+      "name": "Pave stone 3",
+      "role": "pave",
+      "material": "diamond",
+      "volume_mm3": 0.4883,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.00172,
+      "carat": 0.0086
+     },
+     {
+      "name": "Pave stone 4",
+      "role": "pave",
+      "material": "diamond",
+      "volume_mm3": 0.4883,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.00172,
+      "carat": 0.0086
+     },
+     {
+      "name": "Pave stone 5",
+      "role": "pave",
+      "material": "diamond",
+      "volume_mm3": 0.4883,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.00172,
+      "carat": 0.0086
+     },
+     {
+      "name": "Pave stone 6",
+      "role": "pave",
+      "material": "diamond",
+      "volume_mm3": 0.4883,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.00172,
+      "carat": 0.0086
+     }
+    ],
+    "metal_mass_g": 12.0476,
+    "stone_mass_g": 0.2015,
+    "stone_carat_total": 1.0075,
+    "total_mass_g": 12.2491,
+    "total_mass_dwt": 7.8763,
+    "method": "sum of measured component volumes x sourced density",
+    "caveat": "density values are alloy-family typical values, not a measurement of the customer's specific alloy; a melt-specific density would change the mass."
+   },
+   "manufacturing": {
+    "castable_resin": {
+     "status": "fail",
+     "limits_status": "configurable",
+     "fails": [
+      "min_wall"
+     ]
+    },
+    "direct_metal": {
+     "status": "warn",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "cnc": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    },
+    "traditional_casting": {
+     "status": "fail",
+     "limits_status": "configurable",
+     "fails": [
+      "min_wall"
+     ]
+    },
+    "wax_milling": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    }
+   },
+   "bending_screen": {
+    "approx": true,
+    "model": "straight rectangular beam, simply supported, central point load",
+    "load_N": 50.0,
+    "span_deg": 180.0,
+    "span_mm": 27.175,
+    "section_modulus_mm3": 4.0,
+    "second_moment_mm4": 4.0,
+    "max_bending_moment_Nmm": 339.687,
+    "max_bending_stress_MPa": 84.922,
+    "yield_strength_MPa": 220,
+    "yield_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+    "safety_factor": 2.59,
+    "deflection_mm": 0.06615,
+    "verdict": "screened OK at the stated load case",
+    "limitations": [
+     "constant rectangular section assumed (profiled bands are stiffer)",
+     "no stress concentration at the setting or the pave holes",
+     "no fatigue, no plasticity, no contact with the finger",
+     "50 N is a placeholder service load chosen by this implementation, not a measured value"
+    ]
+   },
+   "export": {
+    "all_reopened": true,
+    "files": [
+     [
+      "case_F.glb",
+      122608
+     ],
+     [
+      "case_F_metal.stl",
+      268884
+     ],
+     [
+      "case_F_diamond.stl",
+      65884
+     ],
+     [
+      "case_F.3mf",
+      86702
+     ],
+     [
+      "case_F.obj",
+      230341
+     ]
+    ],
+    "sha256": {
+     "case_F.glb": "9c922e9cdc74ed3c7c3a1438e7a246570d68a1ee9aba19875da3b3cd80cec8c3",
+     "case_F_metal.stl": "acaa635093a868aa39bf1eb46b862afa592f099871aeed0a472303e0e860ce13",
+     "case_F_diamond.stl": "a42aa96be11d7e8a2b375fd1a2495aaa5aa2c7a1a3d056739019f6b066fd1c81",
+     "case_F.obj": "155ed924b740b496efbf86beec592cb3f62e3a420675b066a29f8f70137c9193"
+    }
+   },
+   "status": "ok",
+   "wall_seconds": 1.686
+  },
+  {
+   "id": "G",
+   "name": "Eternity band",
+   "note": "",
+   "ground_truth": {
+    "stones": 18
+   },
+   "build_seconds": 0.07,
+   "triangles": 2886,
+   "vertices": 1443,
+   "volume_mm3": 721.837,
+   "surface_area_mm2": 987.94,
+   "bbox_mm": [
+    21.3,
+    21.3,
+    6.0
+   ],
+   "watertight": true,
+   "winding_consistent": true,
+   "components": 1,
+   "euler_number": 0,
+   "validation_status": "warn",
+   "validation_failures": [],
+   "min_wall_mm": 1.1535,
+   "wall_measured": true,
+   "mass": {
+    "components": [
+     {
+      "name": "Band",
+      "role": "band",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 727.4684,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 11.27576,
+      "carat": null
+     },
+     {
+      "name": "Centre stone",
+      "role": "stone",
+      "material": "diamond",
+      "volume_mm3": 0.0,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.0,
+      "carat": 0.0
+     },
+     {
+      "name": "Pave stone 1",
+      "role": "pave",
+      "material": "diamond",
+      "volume_mm3": 0.8821,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.0031,
+      "carat": 0.0155
+     },
+     {
+      "name": "Pave stone 2",
+      "role": "pave",
+      "material": "diamond",
+      "volume_mm3": 0.8821,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.0031,
+      "carat": 0.0155
+     },
+     {
+      "name": "Pave stone 3",
+      "role": "pave",
+      "material": "diamond",
+      "volume_mm3": 0.8821,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.0031,
+      "carat": 0.0155
+     },
+     {
+      "name": "Pave stone 4",
+      "role": "pave",
+      "material": "diamond",
+      "volume_mm3": 0.8821,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.0031,
+      "carat": 0.0155
+     },
+     {
+      "name": "Pave stone 5",
+      "role": "pave",
+      "material": "diamond",
+      "volume_mm3": 0.8821,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.0031,
+      "carat": 0.0155
+     },
+     {
+      "name": "Pave stone 6",
+      "role": "pave",
+      "material": "diamond",
+      "volume_mm3": 0.8821,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.0031,
+      "carat": 0.0155
+     },
+     {
+      "name": "Pave stone 7",
+      "role": "pave",
+      "material": "diamond",
+      "volume_mm3": 0.8821,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.0031,
+      "carat": 0.0155
+     },
+     {
+      "name": "Pave stone 8",
+      "role": "pave",
+      "material": "diamond",
+      "volume_mm3": 0.8821,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.0031,
+      "carat": 0.0155
+     },
+     {
+      "name": "Pave stone 9",
+      "role": "pave",
+      "material": "diamond",
+      "volume_mm3": 0.8821,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.0031,
+      "carat": 0.0155
+     }
+    ],
+    "metal_mass_g": 11.2758,
+    "stone_mass_g": 0.0279,
+    "stone_carat_total": 0.1395,
+    "total_mass_g": 11.3037,
+    "total_mass_dwt": 7.2684,
+    "method": "sum of measured component volumes x sourced density",
+    "caveat": "density values are alloy-family typical values, not a measurement of the customer's specific alloy; a melt-specific density would change the mass."
+   },
+   "manufacturing": {
+    "castable_resin": {
+     "status": "pass",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "direct_metal": {
+     "status": "warn",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "cnc": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    },
+    "traditional_casting": {
+     "status": "pass",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "wax_milling": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    }
+   },
+   "bending_screen": {
+    "approx": true,
+    "model": "straight rectangular beam, simply supported, central point load",
+    "load_N": 50.0,
+    "span_deg": 180.0,
+    "span_mm": 27.175,
+    "section_modulus_mm3": 4.0,
+    "second_moment_mm4": 4.0,
+    "max_bending_moment_Nmm": 339.687,
+    "max_bending_stress_MPa": 84.922,
+    "yield_strength_MPa": 220,
+    "yield_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+    "safety_factor": 2.59,
+    "deflection_mm": 0.06615,
+    "verdict": "screened OK at the stated load case",
+    "limitations": [
+     "constant rectangular section assumed (profiled bands are stiffer)",
+     "no stress concentration at the setting or the pave holes",
+     "no fatigue, no plasticity, no contact with the finger",
+     "50 N is a placeholder service load chosen by this implementation, not a measured value"
+    ]
+   },
+   "export": {
+    "all_reopened": true,
+    "files": [
+     [
+      "case_G.glb",
+      79412
+     ],
+     [
+      "case_G_metal.stl",
+      144384
+     ],
+     [
+      "case_G_diamond.stl",
+      70284
+     ],
+     [
+      "case_G.3mf",
+      51341
+     ],
+     [
+      "case_G.obj",
+      145223
+     ]
+    ],
+    "sha256": {
+     "case_G.glb": "7f35010a6e3a35c8c170ca7cc4300f99dee3fceafc5e8f8557dc312a128b0b86",
+     "case_G_metal.stl": "943d524c25737ff5c7bbf3c4be8f7933c59538a9e32c256844ac3b754dafd617",
+     "case_G_diamond.stl": "5e11b3781b4efc5679dd3f90d08e45f5c961aa7317455b31bc25c6a975963330",
+     "case_G.obj": "dfc753d6cff109de2c0f41be4669419731f9cbfee5648c6ff94f3db605e07a88"
+    }
+   },
+   "status": "ok",
+   "wall_seconds": 0.995
+  },
+  {
+   "id": "H",
+   "name": "Signet ring",
+   "note": "",
+   "ground_truth": {
+    "band_width_mm": 12.0
+   },
+   "build_seconds": 0.016,
+   "triangles": 1536,
+   "vertices": 768,
+   "volume_mm3": 1950.218,
+   "surface_area_mm2": 1825.4,
+   "bbox_mm": [
+    22.5,
+    22.5,
+    12.0
+   ],
+   "watertight": true,
+   "winding_consistent": true,
+   "components": 1,
+   "euler_number": 0,
+   "validation_status": "info",
+   "validation_failures": [],
+   "min_wall_mm": 2.5996,
+   "wall_measured": true,
+   "mass": {
+    "components": [
+     {
+      "name": "Band",
+      "role": "band",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 1950.2179,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 30.22838,
+      "carat": null
+     },
+     {
+      "name": "Centre stone",
+      "role": "stone",
+      "material": "diamond",
+      "volume_mm3": 0.0,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.0,
+      "carat": 0.0
+     }
+    ],
+    "metal_mass_g": 30.2284,
+    "stone_mass_g": 0.0,
+    "stone_carat_total": 0.0,
+    "total_mass_g": 30.2284,
+    "total_mass_dwt": 19.4373,
+    "method": "sum of measured component volumes x sourced density",
+    "caveat": "density values are alloy-family typical values, not a measurement of the customer's specific alloy; a melt-specific density would change the mass."
+   },
+   "manufacturing": {
+    "castable_resin": {
+     "status": "pass",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "direct_metal": {
+     "status": "pass",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "cnc": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    },
+    "traditional_casting": {
+     "status": "pass",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "wax_milling": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    }
+   },
+   "bending_screen": {
+    "approx": true,
+    "model": "straight rectangular beam, simply supported, central point load",
+    "load_N": 50.0,
+    "span_deg": 180.0,
+    "span_mm": 27.175,
+    "section_modulus_mm3": 13.52,
+    "second_moment_mm4": 17.576,
+    "max_bending_moment_Nmm": 339.687,
+    "max_bending_stress_MPa": 25.125,
+    "yield_strength_MPa": 220,
+    "yield_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+    "safety_factor": 8.76,
+    "deflection_mm": 0.01506,
+    "verdict": "screened OK at the stated load case",
+    "limitations": [
+     "constant rectangular section assumed (profiled bands are stiffer)",
+     "no stress concentration at the setting or the pave holes",
+     "no fatigue, no plasticity, no contact with the finger",
+     "50 N is a placeholder service load chosen by this implementation, not a measured value"
+    ]
+   },
+   "export": {
+    "all_reopened": true,
+    "files": [
+     [
+      "case_H.glb",
+      28628
+     ],
+     [
+      "case_H_metal.stl",
+      76884
+     ],
+     [
+      "case_H_diamond.stl",
+      84
+     ],
+     [
+      "case_H.3mf",
+      16405
+     ],
+     [
+      "case_H.obj",
+      49196
+     ]
+    ],
+    "sha256": {
+     "case_H.glb": "00185171bad31833d488da9126cfd27bf35ffbed89e81ad00b5832e0498e1279",
+     "case_H_metal.stl": "5c5605db1ea3a23f8c60c8ff4fa072f8edb9215750cc021e4782f48b3433bebd",
+     "case_H_diamond.stl": "4fea5e6a3ec5f5474a26d858bc77b6d7bd3ab864ea02d988683fdc648602b248",
+     "case_H.obj": "ecd5b24c32ed919f702df8c58d562b5af4402335a083963912eb2440a29edbf4"
+    }
+   },
+   "status": "ok",
+   "wall_seconds": 0.595
+  },
+  {
+   "id": "I",
+   "name": "Gold pendant",
+   "note": "",
+   "ground_truth": {
+    "disc_diameter_mm": 14.0
+   },
+   "build_seconds": 0.003,
+   "triangles": 542,
+   "vertices": 273,
+   "volume_mm3": 283.42,
+   "surface_area_mm2": 399.93,
+   "bbox_mm": [
+    14.0,
+    16.0,
+    2.0
+   ],
+   "watertight": true,
+   "winding_consistent": true,
+   "components": 1,
+   "euler_number": 2,
+   "validation_status": "info",
+   "validation_failures": [],
+   "min_wall_mm": 1.7999,
+   "wall_measured": true,
+   "manufacturing": {
+    "castable_resin": {
+     "status": "pass",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "direct_metal": {
+     "status": "warn",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "cnc": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    },
+    "traditional_casting": {
+     "status": "pass",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "wax_milling": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    }
+   },
+   "status": "ok",
+   "wall_seconds": 0.281
+  },
+  {
+   "id": "J",
+   "name": "Gemstone pendant",
+   "note": "",
+   "ground_truth": {
+    "head": "bezel"
+   },
+   "build_seconds": 0.042,
+   "triangles": 2724,
+   "vertices": 1354,
+   "volume_mm3": 786.359,
+   "surface_area_mm2": 1163.04,
+   "bbox_mm": [
+    21.3,
+    24.608,
+    8.025
+   ],
+   "watertight": true,
+   "winding_consistent": true,
+   "components": 1,
+   "euler_number": -8,
+   "validation_status": "info",
+   "validation_failures": [],
+   "min_wall_mm": 0.682,
+   "wall_measured": true,
+   "mass": {
+    "components": [
+     {
+      "name": "Band",
+      "role": "band",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 727.4684,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 11.27576,
+      "carat": null
+     },
+     {
+      "name": "Bezel wall",
+      "role": "bezel",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 59.9078,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.92857,
+      "carat": null
+     },
+     {
+      "name": "Centre stone",
+      "role": "stone",
+      "material": "diamond",
+      "volume_mm3": 54.3878,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.19117,
+      "carat": 0.9559
+     }
+    ],
+    "metal_mass_g": 12.2043,
+    "stone_mass_g": 0.1912,
+    "stone_carat_total": 0.9559,
+    "total_mass_g": 12.3955,
+    "total_mass_dwt": 7.9705,
+    "method": "sum of measured component volumes x sourced density",
+    "caveat": "density values are alloy-family typical values, not a measurement of the customer's specific alloy; a melt-specific density would change the mass."
+   },
+   "manufacturing": {
+    "castable_resin": {
+     "status": "pass",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "direct_metal": {
+     "status": "warn",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "cnc": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    },
+    "traditional_casting": {
+     "status": "pass",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "wax_milling": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    }
+   },
+   "bending_screen": {
+    "approx": true,
+    "model": "straight rectangular beam, simply supported, central point load",
+    "load_N": 50.0,
+    "span_deg": 180.0,
+    "span_mm": 27.175,
+    "section_modulus_mm3": 4.0,
+    "second_moment_mm4": 4.0,
+    "max_bending_moment_Nmm": 339.687,
+    "max_bending_stress_MPa": 84.922,
+    "yield_strength_MPa": 220,
+    "yield_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+    "safety_factor": 2.59,
+    "deflection_mm": 0.06615,
+    "verdict": "screened OK at the stated load case",
+    "limitations": [
+     "constant rectangular section assumed (profiled bands are stiffer)",
+     "no stress concentration at the setting or the pave holes",
+     "no fatigue, no plasticity, no contact with the finger",
+     "50 N is a placeholder service load chosen by this implementation, not a measured value"
+    ]
+   },
+   "export": {
+    "all_reopened": true,
+    "files": [
+     [
+      "case_J.glb",
+      57756
+     ],
+     [
+      "case_J_metal.stl",
+      136284
+     ],
+     [
+      "case_J_diamond.stl",
+      19084
+     ],
+     [
+      "case_J.3mf",
+      32949
+     ],
+     [
+      "case_J.obj",
+      103142
+     ]
+    ],
+    "sha256": {
+     "case_J.glb": "1823d7b7f8fd171912a3ed9f9fd6da6e9fd6742c59506f7715b9fd908a4befb2",
+     "case_J_metal.stl": "74100f22ec0713bce45b61886313b44e2e87bbdc9b34af2345254b491bab0fbd",
+     "case_J_diamond.stl": "4be885773f55ca05b798bb27e0aa6a8facc9c4f2a81efa9b218bfa1e4ec85c70",
+     "case_J.obj": "f96dba6f7ea60775595377c9609833e315ed171fd3596a7be040bc58e0f9528f"
+    }
+   },
+   "status": "ok",
+   "wall_seconds": 0.926
+  },
+  {
+   "id": "K",
+   "name": "Chain with multiple links",
+   "note": "",
+   "ground_truth": {
+    "links": 6
+   },
+   "build_seconds": 0.048,
+   "triangles": 10688,
+   "vertices": 5334,
+   "volume_mm3": 155.494,
+   "surface_area_mm2": 475.45,
+   "bbox_mm": [
+    34.7,
+    7.7,
+    7.7
+   ],
+   "watertight": true,
+   "winding_consistent": true,
+   "components": 1,
+   "euler_number": -10,
+   "validation_status": "info",
+   "validation_failures": [],
+   "min_wall_mm": 1.2775,
+   "wall_measured": true,
+   "manufacturing": {
+    "castable_resin": {
+     "status": "pass",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "direct_metal": {
+     "status": "warn",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "cnc": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    },
+    "traditional_casting": {
+     "status": "pass",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "wax_milling": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    }
+   },
+   "status": "ok",
+   "wall_seconds": 1.128
+  },
+  {
+   "id": "L",
+   "name": "Bracelet with clasp",
+   "note": "a real hinged bracelet with a clasp is NOT implemented; recorded as a gap",
+   "ground_truth": {},
+   "build_seconds": 0.021,
+   "triangles": 1536,
+   "vertices": 768,
+   "volume_mm3": 1078.01,
+   "surface_area_mm2": 1249.64,
+   "bbox_mm": [
+    21.7,
+    21.7,
+    8.0
+   ],
+   "watertight": true,
+   "winding_consistent": true,
+   "components": 1,
+   "euler_number": 0,
+   "validation_status": "info",
+   "validation_failures": [],
+   "min_wall_mm": 2.1996,
+   "wall_measured": true,
+   "mass": {
+    "components": [
+     {
+      "name": "Band",
+      "role": "band",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 1078.01,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 16.70916,
+      "carat": null
+     },
+     {
+      "name": "Centre stone",
+      "role": "stone",
+      "material": "diamond",
+      "volume_mm3": 0.0,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.0,
+      "carat": 0.0
+     }
+    ],
+    "metal_mass_g": 16.7092,
+    "stone_mass_g": 0.0,
+    "stone_carat_total": 0.0,
+    "total_mass_g": 16.7092,
+    "total_mass_dwt": 10.7442,
+    "method": "sum of measured component volumes x sourced density",
+    "caveat": "density values are alloy-family typical values, not a measurement of the customer's specific alloy; a melt-specific density would change the mass."
+   },
+   "manufacturing": {
+    "castable_resin": {
+     "status": "pass",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "direct_metal": {
+     "status": "pass",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "cnc": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    },
+    "traditional_casting": {
+     "status": "pass",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "wax_milling": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    }
+   },
+   "bending_screen": {
+    "approx": true,
+    "model": "straight rectangular beam, simply supported, central point load",
+    "load_N": 50.0,
+    "span_deg": 180.0,
+    "span_mm": 27.175,
+    "section_modulus_mm3": 4.0,
+    "second_moment_mm4": 4.0,
+    "max_bending_moment_Nmm": 339.687,
+    "max_bending_stress_MPa": 84.922,
+    "yield_strength_MPa": 220,
+    "yield_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+    "safety_factor": 2.59,
+    "deflection_mm": 0.06615,
+    "verdict": "screened OK at the stated load case",
+    "limitations": [
+     "constant rectangular section assumed (profiled bands are stiffer)",
+     "no stress concentration at the setting or the pave holes",
+     "no fatigue, no plasticity, no contact with the finger",
+     "50 N is a placeholder service load chosen by this implementation, not a measured value"
+    ]
+   },
+   "export": {
+    "all_reopened": true,
+    "files": [
+     [
+      "case_L.glb",
+      28628
+     ],
+     [
+      "case_L_metal.stl",
+      76884
+     ],
+     [
+      "case_L_diamond.stl",
+      84
+     ],
+     [
+      "case_L.3mf",
+      16388
+     ],
+     [
+      "case_L.obj",
+      49164
+     ]
+    ],
+    "sha256": {
+     "case_L.glb": "b1c5a0f7b52fa2c1e0ba0f8a71232a953ba562ac904995a6d85fa634bff8e72c",
+     "case_L_metal.stl": "6ce5241ae0dfef318b868d8b1dd48ea55139ad52af9ed99a0ba7f4479505edd6",
+     "case_L_diamond.stl": "4fea5e6a3ec5f5474a26d858bc77b6d7bd3ab864ea02d988683fdc648602b248",
+     "case_L.obj": "6c4638b49d3c9d8897e16d5cba1568545783f9258631611dd0f51dc23062dfcd"
+    }
+   },
+   "status": "ok",
+   "wall_seconds": 0.609
+  },
+  {
+   "id": "M",
+   "name": "Hoop earrings",
+   "note": "",
+   "ground_truth": {
+    "major_radius_mm": 9.0
+   },
+   "build_seconds": 0.002,
+   "triangles": 6144,
+   "vertices": 3072,
+   "volume_mm3": 142.204,
+   "surface_area_mm2": 318.78,
+   "bbox_mm": [
+    19.8,
+    19.8,
+    1.8
+   ],
+   "watertight": true,
+   "winding_consistent": true,
+   "components": 1,
+   "euler_number": 0,
+   "validation_status": "info",
+   "validation_failures": [],
+   "min_wall_mm": 1.784,
+   "wall_measured": true,
+   "manufacturing": {
+    "castable_resin": {
+     "status": "pass",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "direct_metal": {
+     "status": "warn",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "cnc": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    },
+    "traditional_casting": {
+     "status": "pass",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "wax_milling": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    }
+   },
+   "status": "ok",
+   "wall_seconds": 0.506
+  },
+  {
+   "id": "N",
+   "name": "Complex multi-component jewellery",
+   "note": "",
+   "ground_truth": {
+    "components": "band+head+prongs+stones"
+   },
+   "build_seconds": 0.139,
+   "triangles": 5264,
+   "vertices": 2632,
+   "volume_mm3": 763.479,
+   "surface_area_mm2": 1083.5,
+   "bbox_mm": [
+    21.3,
+    24.504,
+    7.39
+   ],
+   "watertight": true,
+   "winding_consistent": true,
+   "components": 1,
+   "euler_number": 0,
+   "validation_status": "warn",
+   "validation_failures": [],
+   "min_wall_mm": 0.2195,
+   "wall_measured": true,
+   "mass": {
+    "components": [
+     {
+      "name": "Band",
+      "role": "band",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 727.4684,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 11.27576,
+      "carat": null
+     },
+     {
+      "name": "Under-bezel / pedestal",
+      "role": "head",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 15.6039,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.24186,
+      "carat": null
+     },
+     {
+      "name": "Gallery / basket ring",
+      "role": "head",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 26.4787,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.41042,
+      "carat": null
+     },
+     {
+      "name": "Prong 1",
+      "role": "prong",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 1.9281,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.02989,
+      "carat": null
+     },
+     {
+      "name": "Prong 2",
+      "role": "prong",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 1.9281,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.02989,
+      "carat": null
+     },
+     {
+      "name": "Prong 3",
+      "role": "prong",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 1.9281,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.02989,
+      "carat": null
+     },
+     {
+      "name": "Prong 4",
+      "role": "prong",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 1.9281,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.02989,
+      "carat": null
+     },
+     {
+      "name": "Prong 5",
+      "role": "prong",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 1.9281,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.02989,
+      "carat": null
+     },
+     {
+      "name": "Prong 6",
+      "role": "prong",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 1.9281,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.02989,
+      "carat": null
+     },
+     {
+      "name": "Centre stone",
+      "role": "stone",
+      "material": "diamond",
+      "volume_mm3": 54.3878,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.19117,
+      "carat": 0.9559
+     },
+     {
+      "name": "Pave stone 1",
+      "role": "pave",
+      "material": "diamond",
+      "volume_mm3": 0.4883,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.00172,
+      "carat": 0.0086
+     },
+     {
+      "name": "Pave stone 2",
+      "role": "pave",
+      "material": "diamond",
+      "volume_mm3": 0.4883,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.00172,
+      "carat": 0.0086
+     },
+     {
+      "name": "Pave stone 3",
+      "role": "pave",
+      "material": "diamond",
+      "volume_mm3": 0.4883,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.00172,
+      "carat": 0.0086
+     },
+     {
+      "name": "Pave stone 4",
+      "role": "pave",
+      "material": "diamond",
+      "volume_mm3": 0.4883,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.00172,
+      "carat": 0.0086
+     }
+    ],
+    "metal_mass_g": 12.1074,
+    "stone_mass_g": 0.1981,
+    "stone_carat_total": 0.9903,
+    "total_mass_g": 12.3054,
+    "total_mass_dwt": 7.9126,
+    "method": "sum of measured component volumes x sourced density",
+    "caveat": "density values are alloy-family typical values, not a measurement of the customer's specific alloy; a melt-specific density would change the mass."
+   },
+   "manufacturing": {
+    "castable_resin": {
+     "status": "fail",
+     "limits_status": "configurable",
+     "fails": [
+      "min_wall"
+     ]
+    },
+    "direct_metal": {
+     "status": "warn",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "cnc": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    },
+    "traditional_casting": {
+     "status": "fail",
+     "limits_status": "configurable",
+     "fails": [
+      "min_wall"
+     ]
+    },
+    "wax_milling": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    }
+   },
+   "bending_screen": {
+    "approx": true,
+    "model": "straight rectangular beam, simply supported, central point load",
+    "load_N": 50.0,
+    "span_deg": 180.0,
+    "span_mm": 27.175,
+    "section_modulus_mm3": 4.0,
+    "second_moment_mm4": 4.0,
+    "max_bending_moment_Nmm": 339.687,
+    "max_bending_stress_MPa": 84.922,
+    "yield_strength_MPa": 220,
+    "yield_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+    "safety_factor": 2.59,
+    "deflection_mm": 0.06615,
+    "verdict": "screened OK at the stated load case",
+    "limitations": [
+     "constant rectangular section assumed (profiled bands are stiffer)",
+     "no stress concentration at the setting or the pave holes",
+     "no fatigue, no plasticity, no contact with the finger",
+     "50 N is a placeholder service load chosen by this implementation, not a measured value"
+    ]
+   },
+   "export": {
+    "all_reopened": true,
+    "files": [
+     [
+      "case_N.glb",
+      114928
+     ],
+     [
+      "case_N_metal.stl",
+      263284
+     ],
+     [
+      "case_N_diamond.stl",
+      50284
+     ],
+     [
+      "case_N.3mf",
+      83605
+     ],
+     [
+      "case_N.obj",
+      215442
+     ]
+    ],
+    "sha256": {
+     "case_N.glb": "fd354d9c6fb29d52abf9c79b9ce56c3caf7d62ec1a88e6a1a982cb90f111c2e5",
+     "case_N_metal.stl": "b34a1194c639032485a271daca0c2b2d2587bbd5ef7d8cf09cfe2fe026104f20",
+     "case_N_diamond.stl": "b4710766e28ce14ad528f94885a5fb229ebe60ecb579b1a1961bbcb84a61f502",
+     "case_N.obj": "a4e8397710e6223695e898be0de12b22222c0d71b950d21c5c307890390185a1"
+    }
+   },
+   "status": "ok",
+   "wall_seconds": 1.585
+  },
+  {
+   "id": "O",
+   "name": "Mixed-metal jewellery",
+   "note": "mixed-metal assemblies are not separately modelled; mass is single-alloy",
+   "ground_truth": {
+    "metals": 1
+   },
+   "build_seconds": 0.086,
+   "triangles": 4464,
+   "vertices": 2232,
+   "volume_mm3": 761.58,
+   "surface_area_mm2": 1061.58,
+   "bbox_mm": [
+    21.3,
+    24.504,
+    7.39
+   ],
+   "watertight": true,
+   "winding_consistent": true,
+   "components": 1,
+   "euler_number": 0,
+   "validation_status": "info",
+   "validation_failures": [],
+   "min_wall_mm": 0.226,
+   "wall_measured": true,
+   "mass": {
+    "components": [
+     {
+      "name": "Band",
+      "role": "band",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 727.4684,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 11.27576,
+      "carat": null
+     },
+     {
+      "name": "Under-bezel / pedestal",
+      "role": "head",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 15.6039,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.24186,
+      "carat": null
+     },
+     {
+      "name": "Gallery / basket ring",
+      "role": "head",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 26.4787,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.41042,
+      "carat": null
+     },
+     {
+      "name": "Prong 1",
+      "role": "prong",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 1.9281,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.02989,
+      "carat": null
+     },
+     {
+      "name": "Prong 2",
+      "role": "prong",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 1.9281,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.02989,
+      "carat": null
+     },
+     {
+      "name": "Prong 3",
+      "role": "prong",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 1.9281,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.02989,
+      "carat": null
+     },
+     {
+      "name": "Prong 4",
+      "role": "prong",
+      "material": "gold_18k_yellow",
+      "volume_mm3": 1.9281,
+      "density_g_cm3": 15.5,
+      "density_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+      "density_flag": "typical",
+      "mass_g": 0.02989,
+      "carat": null
+     },
+     {
+      "name": "Centre stone",
+      "role": "stone",
+      "material": "diamond",
+      "volume_mm3": 54.3878,
+      "density_g_cm3": 3.515,
+      "density_source": "GIA / gemological optics tables: diamond RI 2.4175, dispersion (B-G) 0.044",
+      "density_flag": "typical",
+      "mass_g": 0.19117,
+      "carat": 0.9559
+     }
+    ],
+    "metal_mass_g": 12.0476,
+    "stone_mass_g": 0.1912,
+    "stone_carat_total": 0.9559,
+    "total_mass_g": 12.2388,
+    "total_mass_dwt": 7.8697,
+    "method": "sum of measured component volumes x sourced density",
+    "caveat": "density values are alloy-family typical values, not a measurement of the customer's specific alloy; a melt-specific density would change the mass."
+   },
+   "manufacturing": {
+    "castable_resin": {
+     "status": "fail",
+     "limits_status": "configurable",
+     "fails": [
+      "min_wall"
+     ]
+    },
+    "direct_metal": {
+     "status": "warn",
+     "limits_status": "configurable",
+     "fails": []
+    },
+    "cnc": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    },
+    "traditional_casting": {
+     "status": "fail",
+     "limits_status": "configurable",
+     "fails": [
+      "min_wall"
+     ]
+    },
+    "wax_milling": {
+     "status": "pass",
+     "limits_status": "unverified",
+     "fails": []
+    }
+   },
+   "bending_screen": {
+    "approx": true,
+    "model": "straight rectangular beam, simply supported, central point load",
+    "load_N": 50.0,
+    "span_deg": 180.0,
+    "span_mm": 27.175,
+    "section_modulus_mm3": 4.0,
+    "second_moment_mm4": 4.0,
+    "max_bending_moment_Nmm": 339.687,
+    "max_bending_stress_MPa": 84.922,
+    "yield_strength_MPa": 220,
+    "yield_source": "Standard 18K 3N yellow alloy (Au 750 / Ag 125 / Cu 125); density 15.5-15.9 g/cm3 range in alloy handbooks",
+    "safety_factor": 2.59,
+    "deflection_mm": 0.06615,
+    "verdict": "screened OK at the stated load case",
+    "limitations": [
+     "constant rectangular section assumed (profiled bands are stiffer)",
+     "no stress concentration at the setting or the pave holes",
+     "no fatigue, no plasticity, no contact with the finger",
+     "50 N is a placeholder service load chosen by this implementation, not a measured value"
+    ]
+   },
+   "export": {
+    "all_reopened": true,
+    "files": [
+     [
+      "case_O.glb",
+      89172
+     ],
+     [
+      "case_O_metal.stl",
+      223284
+     ],
+     [
+      "case_O_diamond.stl",
+      19084
+     ],
+     [
+      "case_O.3mf",
+      59440
+     ],
+     [
+      "case_O.obj",
+      165240
+     ]
+    ],
+    "sha256": {
+     "case_O.glb": "669cb0b1761198c61c960ab3f02f65eb947e4de909d05a5b64cfbfc7ee9cad9c",
+     "case_O_metal.stl": "aafcfbd4868643e8b74d67127d129e184f65d28b248363ac358241c9472c62e7",
+     "case_O_diamond.stl": "4be885773f55ca05b798bb27e0aa6a8facc9c4f2a81efa9b218bfa1e4ec85c70",
+     "case_O.obj": "76a5b160b95842702990f79dbf5c01e0cc6dd69afc9d245a2fc5c573ec536a75"
+    }
+   },
+   "status": "ok",
+   "wall_seconds": 1.396
+  }
+ ],
+ "size_ladder": {
+  "category": "Q",
+  "rows": [
+   {
+    "system": "us",
+    "value": 4,
+    "target_inner_diameter_mm": 14.865,
+    "measured_inner_diameter_mm": 14.8651,
+    "error_mm": 0.0,
+    "wall_before_mm": 2.0,
+    "wall_after_mm": 2.0,
+    "stone_diameter_mm": 6.5,
+    "uniform_scale_used": false,
+    "watertight": true,
+    "seconds": 0.109
+   },
+   {
+    "system": "us",
+    "value": 5,
+    "target_inner_diameter_mm": 15.677,
+    "measured_inner_diameter_mm": 15.6768,
+    "error_mm": 0.0,
+    "wall_before_mm": 2.0,
+    "wall_after_mm": 2.0,
+    "stone_diameter_mm": 6.5,
+    "uniform_scale_used": false,
+    "watertight": true,
+    "seconds": 0.191
+   },
+   {
+    "system": "us",
+    "value": 6,
+    "target_inner_diameter_mm": 16.488,
+    "measured_inner_diameter_mm": 16.4885,
+    "error_mm": 0.0,
+    "wall_before_mm": 2.0,
+    "wall_after_mm": 2.0,
+    "stone_diameter_mm": 6.5,
+    "uniform_scale_used": false,
+    "watertight": true,
+    "seconds": 0.219
+   },
+   {
+    "system": "us",
+    "value": 7,
+    "target_inner_diameter_mm": 17.3,
+    "measured_inner_diameter_mm": 17.3001,
+    "error_mm": -0.0,
+    "wall_before_mm": 2.0,
+    "wall_after_mm": 2.0,
+    "stone_diameter_mm": 6.5,
+    "uniform_scale_used": false,
+    "watertight": true,
+    "seconds": 0.194
+   },
+   {
+    "system": "us",
+    "value": 8,
+    "target_inner_diameter_mm": 18.112,
+    "measured_inner_diameter_mm": 18.1118,
+    "error_mm": -0.0,
+    "wall_before_mm": 2.0,
+    "wall_after_mm": 2.0,
+    "stone_diameter_mm": 6.5,
+    "uniform_scale_used": false,
+    "watertight": true,
+    "seconds": 0.196
+   },
+   {
+    "system": "us",
+    "value": 9,
+    "target_inner_diameter_mm": 18.924,
+    "measured_inner_diameter_mm": 18.9235,
+    "error_mm": -0.0,
+    "wall_before_mm": 2.0,
+    "wall_after_mm": 2.0,
+    "stone_diameter_mm": 6.5,
+    "uniform_scale_used": false,
+    "watertight": true,
+    "seconds": 0.186
+   },
+   {
+    "system": "us",
+    "value": 10,
+    "target_inner_diameter_mm": 19.735,
+    "measured_inner_diameter_mm": 19.7352,
+    "error_mm": -0.0,
+    "wall_before_mm": 2.0,
+    "wall_after_mm": 2.0,
+    "stone_diameter_mm": 6.5,
+    "uniform_scale_used": false,
+    "watertight": true,
+    "seconds": 0.223
+   },
+   {
+    "system": "iso",
+    "value": 54,
+    "target_inner_diameter_mm": 17.189,
+    "measured_inner_diameter_mm": 17.1887,
+    "error_mm": -0.0,
+    "wall_before_mm": 2.0,
+    "wall_after_mm": 2.0,
+    "stone_diameter_mm": 6.5,
+    "uniform_scale_used": false,
+    "watertight": true,
+    "seconds": 0.199
+   },
+   {
+    "system": "diameter",
+    "value": 20.0,
+    "target_inner_diameter_mm": 20.0,
+    "measured_inner_diameter_mm": 20.0,
+    "error_mm": 0.0,
+    "wall_before_mm": 2.0,
+    "wall_after_mm": 2.0,
+    "stone_diameter_mm": 6.5,
+    "uniform_scale_used": false,
+    "watertight": true,
+    "seconds": 0.225
+   }
+  ],
+  "max_error_mm": 0.0,
+  "mean_error_mm": 0.0,
+  "all_watertight": true,
+  "uniform_scale_used_anywhere": false,
+  "total_seconds": 1.74
+ },
+ "vision": {
+  "category": "R",
+  "ground_truth": {
+   "bore_px": 320,
+   "band_px": 50,
+   "stone_centre_px": [
+    350,
+    155
+   ],
+   "stone_radius_px": 26
+  },
+  "rows": [
+   {
+    "variant": "yellow",
+    "category": "ring",
+    "category_confidence": "high",
+    "tone": "yellow gold tone",
+    "px_per_mm": 15.959,
+    "stone_found": true,
+    "stone_centre_error_px": 0.45,
+    "stone_radius_error_px": 0.3,
+    "reconstructed_head": "prong4",
+    "reconstructed_stone_mm": 3.22,
+    "seconds": 0.083
+   },
+   {
+    "variant": "rose",
+    "category": "ring",
+    "category_confidence": "high",
+    "tone": "rose / copper gold tone",
+    "px_per_mm": 15.9505,
+    "stone_found": true,
+    "stone_centre_error_px": 0.45,
+    "stone_radius_error_px": 0.3,
+    "reconstructed_head": "prong4",
+    "reconstructed_stone_mm": 3.22,
+    "seconds": 0.033
+   },
+   {
+    "variant": "white",
+    "category": "ring",
+    "category_confidence": "high",
+    "tone": "white / silver tone",
+    "px_per_mm": 16.0405,
+    "stone_found": false,
+    "stone_centre_error_px": null,
+    "stone_radius_error_px": null,
+    "reconstructed_head": "none",
+    "reconstructed_stone_mm": 6.5,
+    "seconds": 0.021
+   }
+  ],
+  "stone_detection_rate": "2/3",
+  "mean_centre_error_px": 0.45,
+  "limits": [
+   "synthetic images only: no licensed photograph dataset was available",
+   "perspective, lens distortion and real metal reflections are not exercised"
+  ]
+ },
+ "totals": {
+  "cases": 15,
+  "ok": 15,
+  "errors": 0,
+  "watertight": 15
+ },
+ "wall_seconds": 16.51,
+ "honesty": [
+  "Ground truth for parametric cases is exact (we generated the parameters).",
+  "Categories D (engraving), E (filigree), L (hinged bracelet with clasp) and O (mixed metal) are NOT implemented as described; see each case's note.",
+  "Vision ground truth is a synthetic drawing, not a photograph."
+ ]
+}

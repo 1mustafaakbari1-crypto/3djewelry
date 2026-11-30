@@ -1,0 +1,21 @@
+# ---- JewelForge workspace hygiene (128 MB ceiling) ----
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+.arena/
+*.egg-info/
+# build artifacts / derived outputs
+build/
+dist/
+out/
+.jf_storage/
+# large binary payloads are served from object storage, never Git
+*.blend
+*.blend1
+*.exr
+*.hdr
+*.bin
+*.ply
+*.fbx

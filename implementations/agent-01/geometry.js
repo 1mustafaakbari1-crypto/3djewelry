@@ -27,19 +27,42 @@ export function stl(parts){let faces=parts.flatMap(m=>m.faces.map(f=>f.map(i=>m.
 // A manually interpreted, editable filigree study, not an automatic reconstruction.
 // Every element is an independent closed mesh. No implicit union is performed.
 export function filigree(p) {
- const pieces=[ring(p)[0]], y=p.diameter/2+p.thickness+0.35;
- const surface=(x,z)=>y+1.15*(1-Math.min(1,(x/6)**2));
+ const pieces=[ring(p)[0]], y=p.diameter/2+p.thickness+0.25;
+ const surface=(x,z)=>y+1.35*(1-Math.min(1,(x/6.4)**2));
  function loop(name,points,r){pieces.push(tube(name,points.map(([x,z])=>[x,surface(x,z),z]),r));}
- const outline=[];for(let i=0;i<96;i++){let a=2*Math.PI*i/96;outline.push([5.5*Math.sin(a),12.4*Math.cos(a)]);}loop('Outer pointed frame',outline,.30);
- const inner=[];for(let i=0;i<96;i++){let a=2*Math.PI*i/96;inner.push([4.9*Math.sin(a),11.6*Math.cos(a)]);}loop('Inner pointed frame',inner,.15);
- // Open circles are true hollow loops of metal, not painted decoration.
+ function ellipse(name,cx,cz,rx,rz,r,angle=0){let pts=[];for(let j=0;j<32;j++){let t=2*Math.PI*j/32, u=rx*Math.cos(t),v=rz*Math.sin(t);pts.push([cx+u*Math.cos(angle)-v*Math.sin(angle),cz+u*Math.sin(angle)+v*Math.cos(angle)]);}loop(name,pts,r);}
+ // Elongated, pointed leaf-shaped outline; dimensions are assumptions, not measured.
+ function outline(scale){let pts=[];for(let i=0;i<128;i++){let a=2*Math.PI*i/128, sn=Math.sin(a);pts.push([scale*6.15*Math.sign(sn)*Math.pow(Math.abs(sn),1.23),scale*12.4*Math.cos(a)]);}return pts;}
+ loop('Outer leaf frame',outline(1),.30);loop('Inner leaf frame',outline(.94),.13);loop('Fine inner rim',outline(.88),.09);
+ // Small openings in staggered rows, following the outline instead of a sparse rectangular grid.
  let count=0;
- for(let row=-4;row<=4;row++){const z=row*2.25;const max=4.55*Math.sqrt(Math.max(0,1-(z/11.5)**2));for(let x=-max+0.75;x<=max-0.6;x+=1.55){if(Math.abs(z)<2.7&&Math.abs(x)<2.3)continue;let pts=[];for(let j=0;j<20;j++){let a=2*Math.PI*j/20;pts.push([x+.57*Math.cos(a),z+.57*Math.sin(a)]);}loop(`Openwork loop ${++count}`,pts,.14);}}
- // Eight overlapping petal loops around a central gold boss.
- for(let k=0;k<8;k++){let a=k*Math.PI/4, cx=1.65*Math.cos(a),cz=1.65*Math.sin(a),pts=[];for(let j=0;j<32;j++){let t=2*Math.PI*j/32, u=.55*Math.cos(t),v=1.25*Math.sin(t);pts.push([cx+u*Math.cos(a)-v*Math.sin(a),cz+u*Math.sin(a)+v*Math.cos(a)]);}loop(`Flower petal ${k+1}`,pts,.18);}
- for(const r of [1.05,1.4]){let pts=[];for(let j=0;j<40;j++){let a=j*Math.PI*2/40;pts.push([r*Math.cos(a),r*Math.sin(a)]);}loop('Central bezel '+r,pts,.19);}
- // A low polished gold boss represents the visible center, not a claimed gemstone.
- pieces.push(cylinder('Central gold boss',0,0,y+1.0,y+1.8,.72));
+ for(let row=-9;row<=9;row++){
+  const z=row*1.08, edge=5.35*Math.pow(Math.max(0,1-(z/11.55)**2),.62);
+  for(let col=-5;col<=5;col++){
+   let x=(col+(Math.abs(row)%2)*.5)*.99;
+   if(Math.abs(x)+.43>edge || (x*x+z*z<3.25**2))continue;
+   ellipse(`Perforation rim ${++count}`,x,z,.39,.39,.105);
+  }
+ }
+ // Fine diagonal ribs divide the lacy areas into panels visible in the photograph.
+ function rail(name,x1,z1,x2,z2,width){let dx=x2-x1,dz=z2-z1,L=Math.hypot(dx,dz),nx=-dz/L*width/2,nz=dx/L*width/2;loop(name,[[x1+nx,z1+nz],[x2+nx,z2+nz],[x2-nx,z2-nz],[x1-nx,z1-nz]],.12);}
+ rail('Upper diagonal brace',-4.9,-5.6,4.65,-3.4,.36);
+ rail('Lower diagonal brace',-4.9,5.7,4.7,3.6,.36);
+ rail('Central upper brace',-4.9,-3.6,-2.7,-1.8,.25);
+ rail('Central lower brace',2.75,1.7,4.8,3.9,.25);
+ // Layered flower center: radial pointed petal outlines and smaller internal veins.
+ for(let k=0;k<10;k++){
+  const a=k*Math.PI/5, cx=1.9*Math.cos(a),cz=1.9*Math.sin(a);
+  ellipse(`Flower petal ${k+1}`,cx,cz,1.22,.38,.19,a);
+  ellipse(`Petal inner detail ${k+1}`,cx,cz,.84,.14,.085,a);
+ }
+ for(const r of [.82,1.12,1.4])ellipse(`Central bezel ${r}`,0,0,r,r,.16);
+ pieces.push(cylinder('Central gold boss',0,0,y+1.15,y+1.85,.65));
+ // Long decorative tip loops and side scrolls are inferred rather than measured.
+ ellipse('Upper tip motif',0,-10.25,.66,1.05,.17);
+ ellipse('Lower tip motif',0,10.25,.66,1.05,.17);
+ ellipse('Left shoulder scroll',-5.4,1.4,.45,1.7,.15,-.18);
+ ellipse('Right shoulder scroll',5.4,-1.4,.45,1.7,.15,-.18);
  return pieces;
 }
 function tube(name,points,r){

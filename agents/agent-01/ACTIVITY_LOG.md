@@ -1,0 +1,9 @@
+# Agent-01 Chronological Engineering Activity Log
+
+| Timestamp (UTC) | Stage | Action & Evidence | Outcome |
+|---|---|---|---|
+| 2026-11-30 08:13 | Stage 1 | Inspected repo (`31b9203`), branch `arena/1132c6e5-3djewelry`, Python 3.11.2, Node 22.22.3, 2 vCPU, 3.8 GiB RAM. Measured PyPI wheel sizes (`cadquery-ocp-novtk` 63.73 MB vs `manifold3d` 1.29 MB + `trimesh` 0.72 MB). | Selected lean Manifold3D + Trimesh + Three.js stack (`ADR-001`). |
+| 2026-11-30 08:15 | Stage 2 | Conducted sourced competitive research across Rhino 3D, MatrixGold, RhinoArtisan, 3Design, Blender/JewelCraft, OpenCascade/build123d, COLMAP/SfM-MVS, Three.js PBR, Formlabs Castable Wax, and Cooksongold EOS M080 SLM. | Published `RESEARCH_REPORT.md` & `SOFTWARE_COMPARISON.md`. |
+| 2026-11-30 08:20 | Stage 4–6 | Built `jewelforge` materials DB, ISO 8653:2016 ring sizing engine + non-uniform resizer, faceted gemstone cuts, micro-detail 3D builders, and 19 jewelry category builders. | Caught & fixed `sweep_open_tube(..., cap_ends=False)` open loop bug by implementing `sweep_closed_tube` with holonomy twist correction; all 19 categories watertight. |
+| 2026-11-30 08:28 | Stage 7–9 | Implemented ray-cast wall thickness inspector, audit-logged safe repair, independent critic, photo analyzer, mechanics/thermal/optics physics, 5 manufacturing profiles, and STEP AP214/GLB/GLTF/STL/3MF/OBJ/ZIP exporter. | Caught & fixed 3 real integration bugs: (1) prong dome boolean tangent seam causing float32 STL non-manifold edges, (2) repair deleting sliver triangles on watertight meshes, (3) coplanar bore cylinder grazing `d_shape`/`filigree`/`signet` inner bores in float32 STL. |
+| 2026-11-30 08:36 | Stage 10–11 | Built FastAPI backend + local Three.js v0.187.0 WebGL Studio. Executed `pytest -v` (12/12 passed) and Shared Benchmarks A–R (18/18 passed). Started live server on `0.0.0.0:8000` and verified live endpoints & exports. | Active workspace size: 25 MB (well under 128 MB limit). |

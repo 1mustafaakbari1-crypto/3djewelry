@@ -1,0 +1,532 @@
+{
+  "agent_id": "agent-01",
+  "timestamp": "2026-11-30T08:36:32.563805+00:00",
+  "environment": {
+    "python_version": "3.11.2",
+    "kernel": "manifold3d 3.5.5 + trimesh 5.2.2"
+  },
+  "categories": [
+    {
+      "category_id": "A",
+      "name": "Simple plain band",
+      "status": "PASS",
+      "release_gate_level": 4,
+      "metrics": {
+        "parts_count": 1,
+        "watertight": true,
+        "manifold": true,
+        "euler_number": 0,
+        "volume_mm3": 206.1434,
+        "total_mass_g": 3.2117,
+        "min_wall_thickness_mm": 1.711,
+        "p5_wall_thickness_mm": 1.7503,
+        "inner_diameter_error_mm": 0.0004,
+        "mfg_automated_pass": true,
+        "generation_time_ms": 29.98,
+        "validation_export_time_ms": 691.63
+      },
+      "exports_verified": {
+        "glb": true,
+        "gltf": true,
+        "stl": true,
+        "3mf": true,
+        "obj": true,
+        "step": true
+      },
+      "notes": "Critic=PASS; MfgProfile=sla_castable_wax"
+    },
+    {
+      "category_id": "B",
+      "name": "Solitaire diamond ring",
+      "status": "PASS",
+      "release_gate_level": 4,
+      "metrics": {
+        "parts_count": 3,
+        "watertight": true,
+        "manifold": true,
+        "euler_number": -12,
+        "volume_mm3": 231.9547,
+        "total_mass_g": 3.9559,
+        "min_wall_thickness_mm": 0.0364,
+        "p5_wall_thickness_mm": 0.6072,
+        "inner_diameter_error_mm": 0.0004,
+        "mfg_automated_pass": true,
+        "generation_time_ms": 245.26,
+        "validation_export_time_ms": 1417.88
+      },
+      "exports_verified": {
+        "glb": true,
+        "gltf": true,
+        "stl": true,
+        "3mf": true,
+        "obj": true,
+        "step": true
+      },
+      "notes": "Critic=PASS; MfgProfile=sla_castable_wax"
+    },
+    {
+      "category_id": "C",
+      "name": "Multi-stone engagement ring",
+      "status": "PASS",
+      "release_gate_level": 3,
+      "metrics": {
+        "parts_count": 5,
+        "watertight": true,
+        "manifold": true,
+        "euler_number": -28,
+        "volume_mm3": 250.2552,
+        "total_mass_g": 5.7868,
+        "min_wall_thickness_mm": 0.0205,
+        "p5_wall_thickness_mm": 0.3241,
+        "inner_diameter_error_mm": 0.0004,
+        "mfg_automated_pass": false,
+        "generation_time_ms": 495.22,
+        "validation_export_time_ms": 2591.43
+      },
+      "exports_verified": {
+        "glb": true,
+        "gltf": true,
+        "stl": true,
+        "3mf": true,
+        "obj": true,
+        "step": true
+      },
+      "notes": "Critic=PASS; MfgProfile=sla_castable_wax"
+    },
+    {
+      "category_id": "D",
+      "name": "Detailed engraved ring",
+      "status": "PASS",
+      "release_gate_level": 3,
+      "metrics": {
+        "parts_count": 1,
+        "watertight": true,
+        "manifold": true,
+        "euler_number": 0,
+        "volume_mm3": 316.2713,
+        "total_mass_g": 4.9275,
+        "min_wall_thickness_mm": 0.0315,
+        "p5_wall_thickness_mm": 0.4113,
+        "inner_diameter_error_mm": 0.0004,
+        "mfg_automated_pass": false,
+        "generation_time_ms": 820.93,
+        "validation_export_time_ms": 6672.53
+      },
+      "exports_verified": {
+        "glb": true,
+        "gltf": true,
+        "stl": true,
+        "3mf": true,
+        "obj": true,
+        "step": true
+      },
+      "notes": "Critic=PASS; MfgProfile=sla_castable_wax"
+    },
+    {
+      "category_id": "E",
+      "name": "Filigree ring",
+      "status": "PASS",
+      "release_gate_level": 4,
+      "metrics": {
+        "parts_count": 1,
+        "watertight": true,
+        "manifold": true,
+        "euler_number": -168,
+        "volume_mm3": 110.916,
+        "total_mass_g": 1.6748,
+        "min_wall_thickness_mm": 0.5015,
+        "p5_wall_thickness_mm": 0.5158,
+        "inner_diameter_error_mm": 0.2685,
+        "mfg_automated_pass": true,
+        "generation_time_ms": 228.19,
+        "validation_export_time_ms": 3096.36
+      },
+      "exports_verified": {
+        "glb": true,
+        "gltf": true,
+        "stl": true,
+        "3mf": true,
+        "obj": true,
+        "step": true
+      },
+      "notes": "Critic=PASS; MfgProfile=sla_castable_wax"
+    },
+    {
+      "category_id": "F",
+      "name": "Pave ring",
+      "status": "PASS",
+      "release_gate_level": 3,
+      "metrics": {
+        "parts_count": 13,
+        "watertight": true,
+        "manifold": true,
+        "euler_number": 0,
+        "volume_mm3": 228.5016,
+        "total_mass_g": 4.032,
+        "min_wall_thickness_mm": 0.0328,
+        "p5_wall_thickness_mm": 0.3147,
+        "inner_diameter_error_mm": 0.0004,
+        "mfg_automated_pass": false,
+        "generation_time_ms": 284.93,
+        "validation_export_time_ms": 1906.84
+      },
+      "exports_verified": {
+        "glb": true,
+        "gltf": true,
+        "stl": true,
+        "3mf": true,
+        "obj": true,
+        "step": true
+      },
+      "notes": "Critic=PASS; MfgProfile=sla_castable_wax"
+    },
+    {
+      "category_id": "G",
+      "name": "Eternity band",
+      "status": "PASS",
+      "release_gate_level": 4,
+      "metrics": {
+        "parts_count": 27,
+        "watertight": true,
+        "manifold": true,
+        "euler_number": 0,
+        "volume_mm3": 251.0909,
+        "total_mass_g": 5.4263,
+        "min_wall_thickness_mm": 0.5974,
+        "p5_wall_thickness_mm": 0.6348,
+        "inner_diameter_error_mm": 0.0004,
+        "mfg_automated_pass": true,
+        "generation_time_ms": 798.63,
+        "validation_export_time_ms": 1605.02
+      },
+      "exports_verified": {
+        "glb": true,
+        "gltf": true,
+        "stl": true,
+        "3mf": true,
+        "obj": true,
+        "step": true
+      },
+      "notes": "Critic=PASS; MfgProfile=sla_castable_wax"
+    },
+    {
+      "category_id": "H",
+      "name": "Signet ring",
+      "status": "PASS",
+      "release_gate_level": 4,
+      "metrics": {
+        "parts_count": 1,
+        "watertight": true,
+        "manifold": true,
+        "euler_number": 0,
+        "volume_mm3": 563.5675,
+        "total_mass_g": 7.3827,
+        "min_wall_thickness_mm": 0.0626,
+        "p5_wall_thickness_mm": 1.0503,
+        "inner_diameter_error_mm": 0.0004,
+        "mfg_automated_pass": true,
+        "generation_time_ms": 34.37,
+        "validation_export_time_ms": 726.91
+      },
+      "exports_verified": {
+        "glb": true,
+        "gltf": true,
+        "stl": true,
+        "3mf": true,
+        "obj": true,
+        "step": true
+      },
+      "notes": "Critic=PASS; MfgProfile=sla_castable_wax"
+    },
+    {
+      "category_id": "I",
+      "name": "Gold pendant",
+      "status": "PASS",
+      "release_gate_level": 4,
+      "metrics": {
+        "parts_count": 1,
+        "watertight": true,
+        "manifold": true,
+        "euler_number": 0,
+        "volume_mm3": 675.4848,
+        "total_mass_g": 11.9899,
+        "min_wall_thickness_mm": 1.6246,
+        "p5_wall_thickness_mm": 1.6414,
+        "inner_diameter_error_mm": null,
+        "mfg_automated_pass": true,
+        "generation_time_ms": 24.98,
+        "validation_export_time_ms": 374.68
+      },
+      "exports_verified": {
+        "glb": true,
+        "gltf": true,
+        "stl": true,
+        "3mf": true,
+        "obj": true,
+        "step": true
+      },
+      "notes": "Critic=PASS; MfgProfile=sla_castable_wax"
+    },
+    {
+      "category_id": "J",
+      "name": "Gemstone pendant",
+      "status": "PASS",
+      "release_gate_level": 3,
+      "metrics": {
+        "parts_count": 2,
+        "watertight": true,
+        "manifold": true,
+        "euler_number": -6,
+        "volume_mm3": 196.9911,
+        "total_mass_g": 3.7478,
+        "min_wall_thickness_mm": 0.0233,
+        "p5_wall_thickness_mm": 0.3195,
+        "inner_diameter_error_mm": null,
+        "mfg_automated_pass": false,
+        "generation_time_ms": 15.76,
+        "validation_export_time_ms": 200.31
+      },
+      "exports_verified": {
+        "glb": true,
+        "gltf": true,
+        "stl": true,
+        "3mf": true,
+        "obj": true,
+        "step": true
+      },
+      "notes": "Critic=PASS; MfgProfile=sla_castable_wax"
+    },
+    {
+      "category_id": "K",
+      "name": "Chain with multiple links",
+      "status": "PASS",
+      "release_gate_level": 4,
+      "metrics": {
+        "parts_count": 13,
+        "watertight": true,
+        "manifold": true,
+        "euler_number": 2,
+        "volume_mm3": 184.0025,
+        "total_mass_g": 2.8668,
+        "min_wall_thickness_mm": 0.0586,
+        "p5_wall_thickness_mm": 1.0524,
+        "inner_diameter_error_mm": null,
+        "mfg_automated_pass": true,
+        "generation_time_ms": 29.11,
+        "validation_export_time_ms": 985.24
+      },
+      "exports_verified": {
+        "glb": true,
+        "gltf": true,
+        "stl": true,
+        "3mf": true,
+        "obj": true,
+        "step": true
+      },
+      "notes": "Critic=PASS; MfgProfile=sla_castable_wax"
+    },
+    {
+      "category_id": "L",
+      "name": "Bracelet with clasp",
+      "status": "PASS",
+      "release_gate_level": 4,
+      "metrics": {
+        "parts_count": 3,
+        "watertight": true,
+        "manifold": true,
+        "euler_number": 0,
+        "volume_mm3": 1550.7064,
+        "total_mass_g": 25.4559,
+        "min_wall_thickness_mm": 2.3578,
+        "p5_wall_thickness_mm": 2.4912,
+        "inner_diameter_error_mm": null,
+        "mfg_automated_pass": true,
+        "generation_time_ms": 34.89,
+        "validation_export_time_ms": 807.65
+      },
+      "exports_verified": {
+        "glb": true,
+        "gltf": true,
+        "stl": true,
+        "3mf": true,
+        "obj": true,
+        "step": true
+      },
+      "notes": "Critic=PASS; MfgProfile=sla_castable_wax"
+    },
+    {
+      "category_id": "M",
+      "name": "Hoop earrings",
+      "status": "PASS",
+      "release_gate_level": 4,
+      "metrics": {
+        "parts_count": 2,
+        "watertight": true,
+        "manifold": true,
+        "euler_number": 0,
+        "volume_mm3": 498.7983,
+        "total_mass_g": 6.5343,
+        "min_wall_thickness_mm": 0.7668,
+        "p5_wall_thickness_mm": 2.35,
+        "inner_diameter_error_mm": null,
+        "mfg_automated_pass": true,
+        "generation_time_ms": 328.83,
+        "validation_export_time_ms": 762.03
+      },
+      "exports_verified": {
+        "glb": true,
+        "gltf": true,
+        "stl": true,
+        "3mf": true,
+        "obj": true,
+        "step": true
+      },
+      "notes": "Critic=PASS; MfgProfile=sla_castable_wax"
+    },
+    {
+      "category_id": "N",
+      "name": "Complex multi-component jewelry",
+      "status": "PASS",
+      "release_gate_level": 3,
+      "metrics": {
+        "parts_count": 27,
+        "watertight": true,
+        "manifold": true,
+        "euler_number": -20,
+        "volume_mm3": 146.332,
+        "total_mass_g": 2.4683,
+        "min_wall_thickness_mm": 0.0277,
+        "p5_wall_thickness_mm": 0.1954,
+        "inner_diameter_error_mm": null,
+        "mfg_automated_pass": false,
+        "generation_time_ms": 1197.95,
+        "validation_export_time_ms": 4292.51
+      },
+      "exports_verified": {
+        "glb": true,
+        "gltf": true,
+        "stl": true,
+        "3mf": true,
+        "obj": true,
+        "step": true
+      },
+      "notes": "Critic=PASS; MfgProfile=sla_castable_wax"
+    },
+    {
+      "category_id": "O",
+      "name": "Mixed-metal jewelry",
+      "status": "PASS",
+      "release_gate_level": 4,
+      "metrics": {
+        "parts_count": 3,
+        "watertight": true,
+        "manifold": true,
+        "euler_number": -12,
+        "volume_mm3": 231.9547,
+        "total_mass_g": 4.1764,
+        "min_wall_thickness_mm": 0.0364,
+        "p5_wall_thickness_mm": 0.6072,
+        "inner_diameter_error_mm": 0.0004,
+        "mfg_automated_pass": true,
+        "generation_time_ms": 209.53,
+        "validation_export_time_ms": 1399.43
+      },
+      "exports_verified": {
+        "glb": true,
+        "gltf": true,
+        "stl": true,
+        "3mf": true,
+        "obj": true,
+        "step": true
+      },
+      "notes": "Critic=PASS; MfgProfile=sla_castable_wax"
+    },
+    {
+      "category_id": "P",
+      "name": "Small decorative geometry",
+      "status": "PASS",
+      "release_gate_level": 3,
+      "metrics": {
+        "parts_count": 3,
+        "watertight": true,
+        "manifold": true,
+        "euler_number": -64,
+        "volume_mm3": 235.923,
+        "total_mass_g": 4.0178,
+        "min_wall_thickness_mm": 0.0228,
+        "p5_wall_thickness_mm": 0.2237,
+        "inner_diameter_error_mm": 0.0004,
+        "mfg_automated_pass": false,
+        "generation_time_ms": 988.68,
+        "validation_export_time_ms": 6540.89
+      },
+      "exports_verified": {
+        "glb": true,
+        "gltf": true,
+        "stl": true,
+        "3mf": true,
+        "obj": true,
+        "step": true
+      },
+      "notes": "Critic=PASS; MfgProfile=sla_castable_wax"
+    },
+    {
+      "category_id": "Q",
+      "name": "Different ring sizes from one design (US 5..9)",
+      "status": "PASS",
+      "release_gate_level": 4,
+      "metrics": {
+        "sizes_generated": 5,
+        "all_watertight": true,
+        "stone_preserved_mm": 6.5,
+        "generation_time_ms": 2209.44,
+        "family": [
+          {
+            "size": "US 5",
+            "inner_diameter_mm": 15.694,
+            "metal_volume_mm3": 224.481
+          },
+          {
+            "size": "US 6",
+            "inner_diameter_mm": 16.507,
+            "metal_volume_mm3": 232.734
+          },
+          {
+            "size": "US 7",
+            "inner_diameter_mm": 17.32,
+            "metal_volume_mm3": 240.987
+          },
+          {
+            "size": "US 8",
+            "inner_diameter_mm": 18.132,
+            "metal_volume_mm3": 249.24
+          },
+          {
+            "size": "US 9",
+            "inner_diameter_mm": 18.945,
+            "metal_volume_mm3": 257.493
+          }
+        ]
+      },
+      "exports_verified": {},
+      "notes": "Non-uniform shank regeneration preserving center stone & 6-prong head."
+    },
+    {
+      "category_id": "R",
+      "name": "Multiple photographed views of one jewelry object (calibrated synthetic views)",
+      "status": "PASS",
+      "release_gate_level": 3,
+      "metrics": {
+        "views_analyzed": 2,
+        "inferred_category": "ring_solitaire",
+        "inferred_metal": "gold_18k_yellow",
+        "scale_calibrated": true,
+        "silhouette_iou": 0.9271,
+        "inner_diameter_error_mm": 0.0004,
+        "runtime_ms": 926.02
+      },
+      "exports_verified": {},
+      "notes": "Synthetic calibrated orthographic multi-view benchmark (non-ground-truth real photography still requires manual calibration/review)."
+    }
+  ]
+}

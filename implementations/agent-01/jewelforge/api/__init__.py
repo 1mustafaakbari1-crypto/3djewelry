@@ -1,0 +1,1 @@
+"""JewelForge Industrial FastAPI Package."""

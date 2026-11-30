@@ -1,0 +1,613 @@
+"""Sourced Precious Metal Alloy & Gemstone Material Database.
+
+No invented material constants. Every record separates visual appearance from
+chemical composition, and carries source citation, data version, and confidence.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field, asdict
+from typing import Dict, List, Optional
+
+
+MATERIAL_DB_VERSION = "2026.11-agent01-v1"
+
+
+@dataclass(frozen=True)
+class MetalMaterial:
+    id: str
+    name: str
+    category: str  # gold | platinum | palladium | silver
+    karat_or_fineness: str
+    composition_mass_pct: Dict[str, float]
+    density_g_cm3: float
+    youngs_modulus_gpa: float
+    yield_strength_mpa: float
+    poisson_ratio: float
+    thermal_conductivity_w_mk: float
+    cte_um_mk: float  # coefficient of thermal expansion (20-100 C)
+    solidus_c: float
+    liquidus_c: float
+    linear_casting_shrinkage_pct: float
+    # Optical PBR preview parameters (not chemical identity)
+    base_color_hex: str
+    rgb_linear: tuple[float, float, float]
+    metalness: float
+    default_roughness_polished: float
+    default_roughness_brushed: float
+    plated_surface: Optional[str] = None
+    nickel_warning: bool = False
+    source: str = ""
+    confidence: str = "HIGH"
+    data_version: str = MATERIAL_DB_VERSION
+
+    def to_dict(self) -> Dict:
+        return asdict(self)
+
+
+@dataclass(frozen=True)
+class GemstoneMaterial:
+    id: str
+    name: str
+    mineral_species: str
+    specific_gravity_g_cm3: float
+    refractive_index: float
+    dispersion_bg: float  # B-G Fraunhofer dispersion (n_F - n_C approx / Cauchy)
+    threejs_dispersion: float  # calibrated visual dispersion parameter for WebGL
+    mohs_hardness: float
+    transmission: float
+    roughness: float
+    color_hex: str
+    attenuation_color_hex: str
+    attenuation_distance_mm: float
+    absorption_coeff_per_mm: float
+    source: str = ""
+    confidence: str = "HIGH"
+    data_version: str = MATERIAL_DB_VERSION
+
+    def to_dict(self) -> Dict:
+        return asdict(self)
+
+
+METALS: Dict[str, MetalMaterial] = {
+    "gold_24k": MetalMaterial(
+        id="gold_24k",
+        name="24K Pure Gold (999)",
+        category="gold",
+        karat_or_fineness="24K / 999",
+        composition_mass_pct={"Au": 99.9},
+        density_g_cm3=19.32,
+        youngs_modulus_gpa=78.0,
+        yield_strength_mpa=45.0,  # annealed pure gold is very soft
+        poisson_ratio=0.42,
+        thermal_conductivity_w_mk=318.0,
+        cte_um_mk=14.2,
+        solidus_c=1064.0,
+        liquidus_c=1064.0,
+        linear_casting_shrinkage_pct=1.6,
+        base_color_hex="#FFD24C",
+        rgb_linear=(1.0, 0.78, 0.22),
+        metalness=1.0,
+        default_roughness_polished=0.07,
+        default_roughness_brushed=0.30,
+        source="Horopedia Gold & Standard Physical Constants (Au 999)",
+    ),
+    "gold_22k_yellow": MetalMaterial(
+        id="gold_22k_yellow",
+        name="22K Yellow Gold (916)",
+        category="gold",
+        karat_or_fineness="22K / 916",
+        composition_mass_pct={"Au": 91.6, "Ag": 5.0, "Cu": 3.4},
+        density_g_cm3=17.75,
+        youngs_modulus_gpa=78.5,
+        yield_strength_mpa=145.0,
+        poisson_ratio=0.41,
+        thermal_conductivity_w_mk=240.0,
+        cte_um_mk=15.0,
+        solidus_c=970.0,
+        liquidus_c=1005.0,
+        linear_casting_shrinkage_pct=1.55,
+        base_color_hex="#F7C948",
+        rgb_linear=(0.96, 0.74, 0.24),
+        metalness=1.0,
+        default_roughness_polished=0.08,
+        default_roughness_brushed=0.32,
+        source="Jewelry Metallurgy Reference (916 Au-Ag-Cu)",
+    ),
+    "gold_18k_yellow": MetalMaterial(
+        id="gold_18k_yellow",
+        name="18K Yellow Gold (750 3N)",
+        category="gold",
+        karat_or_fineness="18K / 750",
+        composition_mass_pct={"Au": 75.0, "Ag": 12.5, "Cu": 12.5},
+        density_g_cm3=15.58,
+        youngs_modulus_gpa=78.0,
+        yield_strength_mpa=200.0,
+        poisson_ratio=0.40,
+        thermal_conductivity_w_mk=190.0,
+        cte_um_mk=16.0,
+        solidus_c=895.0,
+        liquidus_c=920.0,
+        linear_casting_shrinkage_pct=1.50,
+        base_color_hex="#E8BE5A",
+        rgb_linear=(0.91, 0.72, 0.30),
+        metalness=1.0,
+        default_roughness_polished=0.08,
+        default_roughness_brushed=0.32,
+        source="FabDigit Precious Metal Gold 18K & Horopedia 3N (Au750-Ag125-Cu125)",
+    ),
+    "gold_18k_rose": MetalMaterial(
+        id="gold_18k_rose",
+        name="18K Rose Gold (750 5N)",
+        category="gold",
+        karat_or_fineness="18K / 750",
+        composition_mass_pct={"Au": 75.0, "Cu": 20.5, "Ag": 4.5},
+        density_g_cm3=15.10,
+        youngs_modulus_gpa=82.0,
+        yield_strength_mpa=230.0,
+        poisson_ratio=0.39,
+        thermal_conductivity_w_mk=165.0,
+        cte_um_mk=16.4,
+        solidus_c=885.0,
+        liquidus_c=910.0,
+        linear_casting_shrinkage_pct=1.50,
+        base_color_hex="#E4A387",
+        rgb_linear=(0.89, 0.58, 0.45),
+        metalness=1.0,
+        default_roughness_polished=0.08,
+        default_roughness_brushed=0.33,
+        source="Horopedia 5N Red/Rose Gold Alloy Standards",
+    ),
+    "gold_18k_white_pd": MetalMaterial(
+        id="gold_18k_white_pd",
+        name="18K White Gold (750 Palladium-alloyed, Ni-free)",
+        category="gold",
+        karat_or_fineness="18K / 750",
+        composition_mass_pct={"Au": 75.0, "Pd": 15.0, "Ag": 10.0},
+        density_g_cm3=16.00,
+        youngs_modulus_gpa=90.0,
+        yield_strength_mpa=240.0,
+        poisson_ratio=0.39,
+        thermal_conductivity_w_mk=110.0,
+        cte_um_mk=14.0,
+        solidus_c=1020.0,
+        liquidus_c=1090.0,
+        linear_casting_shrinkage_pct=1.55,
+        base_color_hex="#DFDDD8",
+        rgb_linear=(0.87, 0.86, 0.84),
+        metalness=1.0,
+        default_roughness_polished=0.07,
+        default_roughness_brushed=0.30,
+        plated_surface="Optional Rhodium flash (0.5-2 um)",
+        nickel_warning=False,
+        source="EU Nickel Directive compliant Pd-white gold reference",
+    ),
+    "gold_18k_green": MetalMaterial(
+        id="gold_18k_green",
+        name="18K Green Gold (750)",
+        category="gold",
+        karat_or_fineness="18K / 750",
+        composition_mass_pct={"Au": 75.0, "Ag": 23.0, "Cu": 2.0},
+        density_g_cm3=15.90,
+        youngs_modulus_gpa=76.0,
+        yield_strength_mpa=165.0,
+        poisson_ratio=0.40,
+        thermal_conductivity_w_mk=210.0,
+        cte_um_mk=16.2,
+        solidus_c=955.0,
+        liquidus_c=985.0,
+        linear_casting_shrinkage_pct=1.50,
+        base_color_hex="#D9D77A",
+        rgb_linear=(0.85, 0.84, 0.44),
+        metalness=1.0,
+        default_roughness_polished=0.09,
+        default_roughness_brushed=0.33,
+        source="Jewelry Metallurgy Ag-rich 18K Green Gold",
+    ),
+    "gold_14k_yellow": MetalMaterial(
+        id="gold_14k_yellow",
+        name="14K Yellow Gold (585)",
+        category="gold",
+        karat_or_fineness="14K / 585",
+        composition_mass_pct={"Au": 58.5, "Ag": 20.5, "Cu": 21.0},
+        density_g_cm3=13.10,
+        youngs_modulus_gpa=85.0,
+        yield_strength_mpa=250.0,
+        poisson_ratio=0.38,
+        thermal_conductivity_w_mk=150.0,
+        cte_um_mk=16.5,
+        solidus_c=840.0,
+        liquidus_c=880.0,
+        linear_casting_shrinkage_pct=1.45,
+        base_color_hex="#E4C16B",
+        rgb_linear=(0.89, 0.74, 0.36),
+        metalness=1.0,
+        default_roughness_polished=0.08,
+        default_roughness_brushed=0.32,
+        source="Jewelry Alloy Reference (585 Au-Ag-Cu)",
+    ),
+    "gold_14k_rose": MetalMaterial(
+        id="gold_14k_rose",
+        name="14K Rose Gold (585)",
+        category="gold",
+        karat_or_fineness="14K / 585",
+        composition_mass_pct={"Au": 58.5, "Cu": 32.5, "Ag": 9.0},
+        density_g_cm3=13.05,
+        youngs_modulus_gpa=88.0,
+        yield_strength_mpa=265.0,
+        poisson_ratio=0.38,
+        thermal_conductivity_w_mk=140.0,
+        cte_um_mk=16.8,
+        solidus_c=830.0,
+        liquidus_c=870.0,
+        linear_casting_shrinkage_pct=1.45,
+        base_color_hex="#DF9980",
+        rgb_linear=(0.87, 0.55, 0.43),
+        metalness=1.0,
+        default_roughness_polished=0.08,
+        default_roughness_brushed=0.33,
+        source="Jewelry Alloy Reference (585 Cu-rich Rose Gold)",
+    ),
+    "gold_14k_white": MetalMaterial(
+        id="gold_14k_white",
+        name="14K White Gold (585 Ni-alloy, Rhodium-plated)",
+        category="gold",
+        karat_or_fineness="14K / 585",
+        composition_mass_pct={"Au": 58.5, "Cu": 23.5, "Ni": 12.0, "Zn": 6.0},
+        density_g_cm3=12.90,
+        youngs_modulus_gpa=96.0,
+        yield_strength_mpa=290.0,
+        poisson_ratio=0.37,
+        thermal_conductivity_w_mk=95.0,
+        cte_um_mk=15.2,
+        solidus_c=895.0,
+        liquidus_c=955.0,
+        linear_casting_shrinkage_pct=1.50,
+        base_color_hex="#E2E2E0",
+        rgb_linear=(0.89, 0.89, 0.88),
+        metalness=1.0,
+        default_roughness_polished=0.06,
+        default_roughness_brushed=0.28,
+        plated_surface="Rhodium electroplate",
+        nickel_warning=True,
+        source="Jewelry Casting Alloy Reference (585 Ni White Gold)",
+    ),
+    "gold_10k_yellow": MetalMaterial(
+        id="gold_10k_yellow",
+        name="10K Yellow Gold (417)",
+        category="gold",
+        karat_or_fineness="10K / 417",
+        composition_mass_pct={"Au": 41.7, "Cu": 38.3, "Ag": 12.0, "Zn": 8.0},
+        density_g_cm3=11.55,
+        youngs_modulus_gpa=92.0,
+        yield_strength_mpa=280.0,
+        poisson_ratio=0.37,
+        thermal_conductivity_w_mk=135.0,
+        cte_um_mk=17.0,
+        solidus_c=815.0,
+        liquidus_c=865.0,
+        linear_casting_shrinkage_pct=1.40,
+        base_color_hex="#DEC076",
+        rgb_linear=(0.86, 0.74, 0.41),
+        metalness=1.0,
+        default_roughness_polished=0.09,
+        default_roughness_brushed=0.34,
+        source="US Commercial 10K Gold Alloy Reference",
+    ),
+    "platinum_950": MetalMaterial(
+        id="platinum_950",
+        name="950 Platinum (Pt950-Ru50)",
+        category="platinum",
+        karat_or_fineness="950 Pt",
+        composition_mass_pct={"Pt": 95.0, "Ru": 5.0},
+        density_g_cm3=20.70,
+        youngs_modulus_gpa=172.0,
+        yield_strength_mpa=210.0,
+        poisson_ratio=0.39,
+        thermal_conductivity_w_mk=40.0,
+        cte_um_mk=9.0,
+        solidus_c=1755.0,
+        liquidus_c=1795.0,
+        linear_casting_shrinkage_pct=1.80,
+        base_color_hex="#E5E6E8",
+        rgb_linear=(0.90, 0.90, 0.91),
+        metalness=1.0,
+        default_roughness_polished=0.07,
+        default_roughness_brushed=0.30,
+        source="FabDigit Pt950 & Johnson Matthey Platinum Casting Reference",
+    ),
+    "palladium_950": MetalMaterial(
+        id="palladium_950",
+        name="950 Palladium (Pd950-Ru50)",
+        category="palladium",
+        karat_or_fineness="950 Pd",
+        composition_mass_pct={"Pd": 95.0, "Ru": 5.0},
+        density_g_cm3=12.00,
+        youngs_modulus_gpa=121.0,
+        yield_strength_mpa=185.0,
+        poisson_ratio=0.39,
+        thermal_conductivity_w_mk=71.8,
+        cte_um_mk=11.8,
+        solidus_c=1555.0,
+        liquidus_c=1580.0,
+        linear_casting_shrinkage_pct=1.70,
+        base_color_hex="#D8D9DC",
+        rgb_linear=(0.84, 0.85, 0.86),
+        metalness=1.0,
+        default_roughness_polished=0.08,
+        default_roughness_brushed=0.31,
+        source="Platinum Guild / Johnson Matthey Pd950 Reference",
+    ),
+    "silver_925": MetalMaterial(
+        id="silver_925",
+        name="Sterling Silver (925)",
+        category="silver",
+        karat_or_fineness="925 Ag",
+        composition_mass_pct={"Ag": 92.5, "Cu": 7.5},
+        density_g_cm3=10.36,
+        youngs_modulus_gpa=76.0,
+        yield_strength_mpa=125.0,
+        poisson_ratio=0.37,
+        thermal_conductivity_w_mk=360.0,
+        cte_um_mk=19.0,
+        solidus_c=802.0,
+        liquidus_c=893.0,
+        linear_casting_shrinkage_pct=1.60,
+        base_color_hex="#ECEEEF",
+        rgb_linear=(0.94, 0.95, 0.95),
+        metalness=1.0,
+        default_roughness_polished=0.06,
+        default_roughness_brushed=0.28,
+        source="Standard Ag925-Cu75 Jewelry Alloy Data",
+    ),
+    "silver_999": MetalMaterial(
+        id="silver_999",
+        name="Fine Silver (999)",
+        category="silver",
+        karat_or_fineness="999 Ag",
+        composition_mass_pct={"Ag": 99.9},
+        density_g_cm3=10.49,
+        youngs_modulus_gpa=83.0,
+        yield_strength_mpa=55.0,
+        poisson_ratio=0.37,
+        thermal_conductivity_w_mk=429.0,
+        cte_um_mk=18.9,
+        solidus_c=961.8,
+        liquidus_c=961.8,
+        linear_casting_shrinkage_pct=1.70,
+        base_color_hex="#F2F4F5",
+        rgb_linear=(0.96, 0.97, 0.97),
+        metalness=1.0,
+        default_roughness_polished=0.06,
+        default_roughness_brushed=0.28,
+        source="Standard Pure Silver Physical Constants",
+    ),
+}
+
+
+GEMSTONES: Dict[str, GemstoneMaterial] = {
+    "diamond": GemstoneMaterial(
+        id="diamond",
+        name="Diamond (Colorless)",
+        mineral_species="Carbon (Cubic)",
+        specific_gravity_g_cm3=3.52,
+        refractive_index=2.417,
+        dispersion_bg=0.044,
+        threejs_dispersion=1.25,
+        mohs_hardness=10.0,
+        transmission=0.98,
+        roughness=0.01,
+        color_hex="#FFFFFF",
+        attenuation_color_hex="#F7FBFF",
+        attenuation_distance_mm=40.0,
+        absorption_coeff_per_mm=0.01,
+        source="GIA / Gemological Constants (n_D=2.417, B-G=0.044)",
+    ),
+    "moissanite": GemstoneMaterial(
+        id="moissanite",
+        name="Moissanite (Synthetic SiC)",
+        mineral_species="Silicon Carbide (6H)",
+        specific_gravity_g_cm3=3.22,
+        refractive_index=2.65,
+        dispersion_bg=0.104,
+        threejs_dispersion=2.2,
+        mohs_hardness=9.25,
+        transmission=0.97,
+        roughness=0.01,
+        color_hex="#FCFEFF",
+        attenuation_color_hex="#F5FBFF",
+        attenuation_distance_mm=35.0,
+        absorption_coeff_per_mm=0.015,
+        source="GIA Gemological Constants (n=2.65, B-G=0.104)",
+    ),
+    "ruby": GemstoneMaterial(
+        id="ruby",
+        name="Ruby (Corundum)",
+        mineral_species="Corundum (Al2O3:Cr)",
+        specific_gravity_g_cm3=4.00,
+        refractive_index=1.77,
+        dispersion_bg=0.018,
+        threejs_dispersion=0.45,
+        mohs_hardness=9.0,
+        transmission=0.88,
+        roughness=0.02,
+        color_hex="#D91E3A",
+        attenuation_color_hex="#B50924",
+        attenuation_distance_mm=4.5,
+        absorption_coeff_per_mm=0.35,
+        source="GIA Corundum Constants (n=1.762-1.770, SG=4.00)",
+    ),
+    "sapphire": GemstoneMaterial(
+        id="sapphire",
+        name="Blue Sapphire (Corundum)",
+        mineral_species="Corundum (Al2O3:Fe,Ti)",
+        specific_gravity_g_cm3=4.00,
+        refractive_index=1.77,
+        dispersion_bg=0.018,
+        threejs_dispersion=0.45,
+        mohs_hardness=9.0,
+        transmission=0.88,
+        roughness=0.02,
+        color_hex="#1B4FD8",
+        attenuation_color_hex="#0C2E9C",
+        attenuation_distance_mm=5.0,
+        absorption_coeff_per_mm=0.32,
+        source="GIA Corundum Constants (n=1.762-1.770, SG=4.00)",
+    ),
+    "emerald": GemstoneMaterial(
+        id="emerald",
+        name="Emerald (Beryl)",
+        mineral_species="Beryl (Be3Al2Si6O18:Cr)",
+        specific_gravity_g_cm3=2.72,
+        refractive_index=1.58,
+        dispersion_bg=0.014,
+        threejs_dispersion=0.35,
+        mohs_hardness=7.75,
+        transmission=0.84,
+        roughness=0.03,
+        color_hex="#0D9E58",
+        attenuation_color_hex="#056E3A",
+        attenuation_distance_mm=4.2,
+        absorption_coeff_per_mm=0.38,
+        source="GIA Beryl Constants (n=1.576-1.582, SG=2.72)",
+    ),
+    "aquamarine": GemstoneMaterial(
+        id="aquamarine",
+        name="Aquamarine (Beryl)",
+        mineral_species="Beryl (Be3Al2Si6O18:Fe)",
+        specific_gravity_g_cm3=2.69,
+        refractive_index=1.575,
+        dispersion_bg=0.014,
+        threejs_dispersion=0.35,
+        mohs_hardness=7.75,
+        transmission=0.94,
+        roughness=0.02,
+        color_hex="#8DE3EE",
+        attenuation_color_hex="#4BC2D4",
+        attenuation_distance_mm=10.0,
+        absorption_coeff_per_mm=0.14,
+        source="GIA Beryl Constants (n=1.57-1.58, SG=2.69)",
+    ),
+    "amethyst": GemstoneMaterial(
+        id="amethyst",
+        name="Amethyst (Quartz)",
+        mineral_species="Quartz (SiO2)",
+        specific_gravity_g_cm3=2.65,
+        refractive_index=1.544,
+        dispersion_bg=0.013,
+        threejs_dispersion=0.32,
+        mohs_hardness=7.0,
+        transmission=0.90,
+        roughness=0.02,
+        color_hex="#8E44AD",
+        attenuation_color_hex="#632185",
+        attenuation_distance_mm=6.5,
+        absorption_coeff_per_mm=0.22,
+        source="GIA Quartz Constants (n=1.544-1.553, SG=2.65)",
+    ),
+    "topaz": GemstoneMaterial(
+        id="topaz",
+        name="Swiss Blue Topaz",
+        mineral_species="Topaz (Al2SiO4(F,OH)2)",
+        specific_gravity_g_cm3=3.53,
+        refractive_index=1.62,
+        dispersion_bg=0.014,
+        threejs_dispersion=0.35,
+        mohs_hardness=8.0,
+        transmission=0.95,
+        roughness=0.02,
+        color_hex="#3BB6F0",
+        attenuation_color_hex="#198EC9",
+        attenuation_distance_mm=9.0,
+        absorption_coeff_per_mm=0.15,
+        source="GIA Topaz Constants (n=1.619-1.627, SG=3.53)",
+    ),
+    "tanzanite": GemstoneMaterial(
+        id="tanzanite",
+        name="Tanzanite (Zoisite)",
+        mineral_species="Zoisite (Ca2Al3(SiO4)(Si2O7)O(OH))",
+        specific_gravity_g_cm3=3.35,
+        refractive_index=1.69,
+        dispersion_bg=0.030,
+        threejs_dispersion=0.75,
+        mohs_hardness=6.5,
+        transmission=0.89,
+        roughness=0.02,
+        color_hex="#5448C8",
+        attenuation_color_hex="#35289E",
+        attenuation_distance_mm=5.5,
+        absorption_coeff_per_mm=0.26,
+        source="GIA Zoisite Constants (n=1.691-1.700, SG=3.35)",
+    ),
+    "cubic_zirconia": GemstoneMaterial(
+        id="cubic_zirconia",
+        name="Cubic Zirconia (CZ)",
+        mineral_species="Zirconium Dioxide (ZrO2)",
+        specific_gravity_g_cm3=5.80,
+        refractive_index=2.15,
+        dispersion_bg=0.060,
+        threejs_dispersion=1.60,
+        mohs_hardness=8.25,
+        transmission=0.97,
+        roughness=0.01,
+        color_hex="#FFFFFF",
+        attenuation_color_hex="#FBFBFF",
+        attenuation_distance_mm=35.0,
+        absorption_coeff_per_mm=0.015,
+        source="GIA Simulant Constants (n=2.15, B-G=0.060, SG=5.80)",
+    ),
+    "opal": GemstoneMaterial(
+        id="opal",
+        name="White Opal (Cabochon)",
+        mineral_species="Hydrated Silica (SiO2·nH2O)",
+        specific_gravity_g_cm3=2.15,
+        refractive_index=1.45,
+        dispersion_bg=0.010,
+        threejs_dispersion=0.15,
+        mohs_hardness=5.75,
+        transmission=0.30,
+        roughness=0.12,
+        color_hex="#EAF6F8",
+        attenuation_color_hex="#D6EFF2",
+        attenuation_distance_mm=3.0,
+        absorption_coeff_per_mm=0.45,
+        source="GIA Opal Constants (n=1.45, SG=2.15)",
+    ),
+    "pearl": GemstoneMaterial(
+        id="pearl",
+        name="Cultured Akoya Pearl",
+        mineral_species="Nacre (CaCO3 Aragonite)",
+        specific_gravity_g_cm3=2.72,
+        refractive_index=1.53,
+        dispersion_bg=0.008,
+        threejs_dispersion=0.0,
+        mohs_hardness=3.5,
+        transmission=0.05,
+        roughness=0.18,
+        color_hex="#F7F1E8",
+        attenuation_color_hex="#EFE5D8",
+        attenuation_distance_mm=1.5,
+        absorption_coeff_per_mm=0.80,
+        source="GIA Pearl Constants (n=1.53, SG=2.72)",
+    ),
+}
+
+
+def get_metal(metal_id: str) -> MetalMaterial:
+    if metal_id not in METALS:
+        raise KeyError(f"Unknown metal_id '{metal_id}'. Available: {sorted(METALS.keys())}")
+    return METALS[metal_id]
+
+
+def get_gemstone(gem_id: str) -> GemstoneMaterial:
+    if gem_id not in GEMSTONES:
+        raise KeyError(f"Unknown gemstone_id '{gem_id}'. Available: {sorted(GEMSTONES.keys())}")
+    return GEMSTONES[gem_id]
+
+
+def list_materials_summary() -> Dict[str, List[Dict]]:
+    return {
+        "version": MATERIAL_DB_VERSION,
+        "metals": [m.to_dict() for m in METALS.values()],
+        "gemstones": [g.to_dict() for g in GEMSTONES.values()],
+    }

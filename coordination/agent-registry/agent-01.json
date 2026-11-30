@@ -1,0 +1,10 @@
+{
+  "agent_id": "agent-01",
+  "branch": "arena/1132c6e5-3djewelry",
+  "base_commit": "31b92039a8491febbd5256655583478a27bf8654",
+  "round": "ROUND_1_INDEPENDENT",
+  "implementation_path": "implementations/agent-01",
+  "evidence_path": "agents/agent-01",
+  "status": "ACTIVE",
+  "started_at": "2026-11-30T08:13:00Z"
+}

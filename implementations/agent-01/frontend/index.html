@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JewelForge Industrial — Jewelry CAD, Physics &amp; Manufacturing Studio</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/vendor/three/build/three.module.js",
+      "three/addons/": "/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◆</span>
+      <div>
+        <div class="brand-title">JEWELFORGE INDUSTRIAL <span class="badge-agent">agent-01</span></div>
+        <div class="brand-sub">Photo Analysis · Parametric CAD · ISO 8653 Sizing · Validation &amp; DFM</div>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <select id="projectSelect" title="Active Project"></select>
+      <button id="btnNewProject" class="btn btn-secondary">+ New Project</button>
+      <span id="gateBadge" class="gate-badge gate-0">GATE: LEVEL 0</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- LEFT: ENGINEERING WORKFLOW PANEL -->
+    <aside class="panel-left">
+      <nav class="tabs" id="leftTabs">
+        <button class="tab active" data-tab="tabDesign">1. CAD &amp; Materials</button>
+        <button class="tab" data-tab="tabPhoto">2. Photo Intake</button>
+        <button class="tab" data-tab="tabSizing">3. Ring Sizing</button>
+      </nav>
+
+      <!-- TAB 1: CAD & MATERIALS -->
+      <section id="tabDesign" class="tab-content active">
+        <div class="form-group">
+          <label>Jewelry Category</label>
+          <select id="selCategory"></select>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Primary Metal</label>
+            <select id="selMetal"></select>
+          </div>
+          <div class="form-group">
+            <label>Metal Finish</label>
+            <select id="selFinish">
+              <option value="polished">Polished</option>
+              <option value="brushed">Brushed</option>
+              <option value="blackened">Blackened</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Head / Two-Tone Metal</label>
+            <select id="selSecondaryMetal">
+              <option value="">Same as Primary</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Gemstone</label>
+            <select id="selGemstone"></select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Gemstone Cut</label>
+            <select id="selCut"></select>
+          </div>
+          <div class="form-group">
+            <label>Stone Diameter (mm)</label>
+            <input id="inpStoneDia" type="number" step="0.1" min="1" max="20" value="6.5" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Ring Profile</label>
+            <select id="selProfile"></select>
+          </div>
+          <div class="form-group">
+            <label>Prong Count / Dia (mm)</label>
+            <div class="inline-pair">
+              <input id="inpProngCount" type="number" step="1" min="0" max="12" value="6" />
+              <input id="inpProngDia" type="number" step="0.05" min="0.4" max="3.0" value="0.95" />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Band Width (mm)</label>
+            <input id="inpBandWidth" type="number" step="0.1" min="0.8" max="16" value="2.4" />
+          </div>
+          <div class="form-group">
+            <label>Band Thickness (mm)</label>
+            <input id="inpBandThick" type="number" step="0.1" min="0.6" max="6" value="1.8" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Gallery Height (mm)</label>
+            <input id="inpGalleryH" type="number" step="0.1" min="1.5" max="12" value="4.2" />
+          </div>
+          <div class="form-group">
+            <label>Shoulder Style</label>
+            <div class="checks-inline">
+              <label><input id="chkCathedral" type="checkbox" checked /> Cathedral</label>
+              <label><input id="chkSplit" type="checkbox" /> Split</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="micro-box">
+          <div class="micro-title">Physical 3D Micro-Detail (Actual Geometry)</div>
+          <div class="checks-inline">
+            <label><input id="chkMilgrain" type="checkbox" /> 3D Milgrain Beads</label>
+            <label><input id="chkEngraving" type="checkbox" /> 3D Relief Engraving</label>
+          </div>
+          <div class="grid-2" style="margin-top:6px;">
+            <select id="selMotif">
+              <option value="greek_key">Greek Key Meander</option>
+              <option value="fluted">Fluted Grooves</option>
+              <option value="botanical_wave">Botanical Wave</option>
+            </select>
+            <input id="inpEngraveDepth" type="number" step="0.05" min="0.15" max="1.0" value="0.35" title="Engraving depth mm" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Manufacturing Profile</label>
+          <select id="selMfgProfile"></select>
+        </div>
+
+        <button id="btnBuild" class="btn btn-primary btn-full">Generate Parametric CAD &amp; Validate</button>
+        <div id="buildStatus" class="status-line"></div>
+      </section>
+
+      <!-- TAB 2: PHOTO INTAKE -->
+      <section id="tabPhoto" class="tab-content">
+        <p class="hint">Upload 1 or multiple reference photos (JPEG, PNG, WebP). Single-view reconstructions explicitly mark occluded surfaces as INFERRED/UNKNOWN.</p>
+        <div class="form-group">
+          <label>Reference Photos</label>
+          <input id="inpPhotos" type="file" accept=".jpg,.jpeg,.png,.webp" multiple />
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Known Ring Size (US, opt.)</label>
+            <input id="inpKnownRingUs" type="number" step="0.25" placeholder="e.g. 7" />
+          </div>
+          <div class="form-group">
+            <label>Known Stone Dia (mm, opt.)</label>
+            <input id="inpKnownStoneMm" type="number" step="0.1" placeholder="e.g. 6.5" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Known Outer Width (mm, opt.)</label>
+          <input id="inpKnownWidthMm" type="number" step="0.1" placeholder="e.g. 21.0" />
+        </div>
+        <button id="btnAnalyzePhoto" class="btn btn-primary btn-full">Analyze Photo(s) &amp; Infer Spec</button>
+        <div id="photoResults" class="card-output"></div>
+        <button id="btnApplyInferred" class="btn btn-secondary btn-full" style="margin-top:8px; display:none;">Apply Inferred Spec &amp; Build</button>
+      </section>
+
+      <!-- TAB 3: ISO 8653 RING SIZING -->
+      <section id="tabSizing" class="tab-content">
+        <p class="hint">Non-uniform parametric resizing: adapts inner ring bore &amp; shank while preserving gemstone dimensions, prong count &amp; head geometry.</p>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Size System</label>
+            <select id="selSizeSystem">
+              <option value="US">US / Canada</option>
+              <option value="EU">EU / ISO 8653 (mm)</option>
+              <option value="UK">UK / Australia</option>
+              <option value="JP">Japan (JIS)</option>
+              <option value="DIAMETER_MM">Inner Diameter (mm)</option>
+              <option value="CIRCUMFERENCE_MM">Inner Circumference (mm)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Target Size</label>
+            <input id="inpSizeValue" type="text" value="7" />
+          </div>
+        </div>
+        <button id="btnResize" class="btn btn-primary btn-full">Resize Ring (Non-Uniform) &amp; Generate Family</button>
+        <div id="sizingResults" class="card-output"></div>
+      </section>
+    </aside>
+
+    <!-- CENTER: THREE.JS WEBGL STUDIO VIEWER -->
+    <section class="viewport-wrap" id="viewportWrap">
+      <div class="viewer-toolbar">
+        <div class="tool-group">
+          <button class="vbtn" data-view="reset" title="Reset Camera">Reset</button>
+          <button class="vbtn" data-view="front">Front</button>
+          <button class="vbtn" data-view="back">Back</button>
+          <button class="vbtn" data-view="left">Left</button>
+          <button class="vbtn" data-view="right">Right</button>
+          <button class="vbtn" data-view="top">Top</button>
+          <button class="vbtn" data-view="bottom">Bottom</button>
+        </div>
+        <div class="tool-group">
+          <button class="vbtn active" id="btnModePBR">PBR Material</button>
+          <button class="vbtn" id="btnModeSolid">Solid Inspect</button>
+          <button class="vbtn" id="btnModeWire">Wireframe</button>
+          <button class="vbtn" id="btnBBox">BBox &amp; Dims</button>
+          <button class="vbtn" id="btnSection">Cross-Section</button>
+          <button class="vbtn" id="btnMeasure">Measure (mm)</button>
+          <button class="vbtn" id="btnScreenshot">Screenshot PNG</button>
+          <button class="vbtn" id="btnFullscreen">Fullscreen</button>
+          <label class="vbtn file-btn">Import Model<input id="inpImportModel" type="file" accept=".glb,.gltf,.stl,.obj" hidden /></label>
+        </div>
+      </div>
+
+      <div id="sectionBar" class="section-bar" style="display:none;">
+        <span>Cross-Section Y Plane (mm):</span>
+        <input id="inpSectionSlider" type="range" min="-20" max="20" step="0.1" value="0" />
+        <span id="lblSectionVal">0.0 mm</span>
+      </div>
+
+      <div id="measureHud" class="measure-hud" style="display:none;">
+        Click two points on the 3D model surface to measure Euclidean distance in mm. <span id="lblMeasureDist"></span>
+      </div>
+
+      <div id="threeContainer" class="three-container"></div>
+
+      <div class="viewport-footer">
+        <span id="lblDimsOverlay">Dims: —</span>
+        <span id="lblOpticsOverlay">Lighting: Studio HDR PMREM · ACES Filmic</span>
+      </div>
+    </section>
+
+    <!-- RIGHT: INSPECTION, PHYSICS, COMPONENTS & EXPORTS -->
+    <aside class="panel-right">
+      <nav class="tabs" id="rightTabs">
+        <button class="tab active" data-tab="tabInspect">Validation &amp; DFM</button>
+        <button class="tab" data-tab="tabPhysics">Physics &amp; Mass</button>
+        <button class="tab" data-tab="tabTree">Parts &amp; Export</button>
+      </nav>
+
+      <!-- VALIDATION & DFM -->
+      <section id="tabInspect" class="tab-content active">
+        <div id="validationCard" class="card-output">Run "Generate Parametric CAD" to inspect real geometry.</div>
+        <div style="display:flex; gap:6px; margin:8px 0;">
+          <button id="btnRepair" class="btn btn-secondary" style="flex:1;">Run Safe Mesh Repair</button>
+        </div>
+        <div id="manufacturingCard" class="card-output"></div>
+
+        <div class="review-box">
+          <div class="micro-title">Level 5 Engineering Review Sign-Off</div>
+          <input id="inpReviewerName" type="text" placeholder="Engineer / Master Jeweler Name" />
+          <input id="inpReviewerNotes" type="text" placeholder="Dimensional & casting sign-off notes" style="margin-top:4px;" />
+          <button id="btnApproveReview" class="btn btn-secondary btn-full" style="margin-top:6px;">Record Human Engineering Approval</button>
+        </div>
+      </section>
+
+      <!-- PHYSICS & MASS -->
+      <section id="tabPhysics" class="tab-content">
+        <div id="physicsCard" class="card-output">Mass, mechanics, thermal casting &amp; optical properties will appear here after build.</div>
+      </section>
+
+      <!-- COMPONENTS & EXPORTS -->
+      <section id="tabTree" class="tab-content">
+        <div class="micro-title">Component Assembly Tree</div>
+        <div id="componentTree" class="component-tree"></div>
+        <div class="micro-title" style="margin-top:10px;">Verified Deliverables &amp; SHA-256</div>
+        <div id="exportLinks" class="export-links"></div>
+        <div class="micro-title" style="margin-top:10px;">Project Version History</div>
+        <div id="versionHistory" class="card-output"></div>
+      </section>
+    </aside>
+  </main>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+# Dependencies & virtual environments
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Build & temporary artifacts
+dist/
+build/
+*.egg-info/
+.cache/
+.local/
+tmp/
+*.tmp
+
+# Runtime project uploads / large generated binary outputs (keep manifests & verified benchmark summaries)
+implementations/agent-01/data/projects/
+implementations/agent-01/data/uploads/
+implementations/agent-01/data/exports/
+*.blend1
+.DS_Store

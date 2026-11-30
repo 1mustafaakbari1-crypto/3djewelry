@@ -11,93 +11,135 @@ const state = {
   categories: null,
   lastBuild: null,
   lastAnalysis: null,
-  displayMode: 'pbr', // pbr | solid | wire
+  displayMode: 'pbr',
   showBBox: false,
   sectionEnabled: false,
   measureMode: false,
   measurePoints: [],
-  selectedComponent: null,
+  autoSpin: true,
 };
+
+const statusHud = document.getElementById('viewerStatusHud');
+function setHud(text, show = true) {
+  statusHud.textContent = text;
+  statusHud.style.display = show ? 'block' : 'none';
+}
+
+// ---------------- DRAWERS ----------------
+function closeAllDrawers() {
+  document.querySelectorAll('.drawer').forEach((d) => d.classList.remove('open'));
+  document.querySelectorAll('.btn-nav[data-drawer]').forEach((b) => b.classList.remove('active'));
+}
+document.querySelectorAll('.btn-nav[data-drawer]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const id = btn.dataset.drawer;
+    const el = document.getElementById(id);
+    const wasOpen = el.classList.contains('open');
+    closeAllDrawers();
+    if (!wasOpen) {
+      el.classList.add('open');
+      btn.classList.add('active');
+    }
+  });
+});
+document.querySelectorAll('.drawer-close').forEach((b) => b.addEventListener('click', closeAllDrawers));
 
 // ---------------- THREE.JS STUDIO SETUP ----------------
 const container = document.getElementById('threeContainer');
-const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.12;
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.localClippingEnabled = true;
-container.appendChild(renderer.domElement);
-
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x0d1016);
-
-const pmrem = new THREE.PMREMGenerator(renderer);
-const studioEnv = pmrem.fromScene(new RoomEnvironment(), 0.035).texture;
-scene.environment = studioEnv;
-
-const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 1000);
-camera.position.set(22, 18, 32);
-
-const controls = new OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true;
-controls.dampingFactor = 0.06;
-controls.minDistance = 4;
-controls.maxDistance = 240;
-
-// Softbox Studio Lighting
-const keyLight = new THREE.DirectionalLight(0xfff7ea, 2.4);
-keyLight.position.set(25, 40, 28);
-keyLight.castShadow = true;
-keyLight.shadow.mapSize.set(1024, 1024);
-scene.add(keyLight);
-
-const fillLight = new THREE.DirectionalLight(0xdce8ff, 1.1);
-fillLight.position.set(-28, 18, -18);
-scene.add(fillLight);
-
-const rimLight = new THREE.DirectionalLight(0xffffff, 1.4);
-rimLight.position.set(0, -20, -30);
-scene.add(rimLight);
-
-// Ground shadow pedestal
-const pedestalGeo = new THREE.CircleGeometry(35, 64);
-const pedestalMat = new THREE.ShadowMaterial({ opacity: 0.32 });
-const pedestal = new THREE.Mesh(pedestalGeo, pedestalMat);
-pedestal.rotation.x = -Math.PI / 2;
-pedestal.position.y = -15;
-pedestal.receiveShadow = true;
-scene.add(pedestal);
-
+let renderer, scene, camera, controls;
 const modelGroup = new THREE.Group();
-scene.add(modelGroup);
-
-let bboxHelper = null;
-const clipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
 const measureGroup = new THREE.Group();
-scene.add(measureGroup);
-
+let bboxHelper = null;
+let pedestal = null;
+const clipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
 
-function resizeViewer() {
-  const w = container.clientWidth || 640;
-  const h = container.clientHeight || 480;
-  camera.aspect = w / h;
-  camera.updateProjectionMatrix();
-  renderer.setSize(w, h);
-}
-window.addEventListener('resize', resizeViewer);
-resizeViewer();
+function initThree() {
+  renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.2;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.localClippingEnabled = true;
+  container.appendChild(renderer.domElement);
 
-function animate() {
-  requestAnimationFrame(animate);
-  controls.update();
-  renderer.render(scene, camera);
+  scene = new THREE.Scene();
+
+  try {
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.035).texture;
+  } catch (err) {
+    console.warn('PMREM environment fallback:', err);
+  }
+
+  camera = new THREE.PerspectiveCamera(36, 1, 0.1, 1000);
+  camera.position.set(24, 18, 30);
+
+  controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.06;
+  controls.minDistance = 4;
+  controls.maxDistance = 240;
+  controls.autoRotate = state.autoSpin;
+  controls.autoRotateSpeed = 1.3;
+  controls.addEventListener('start', () => {
+    if (state.autoSpin) {
+      state.autoSpin = false;
+      controls.autoRotate = false;
+      document.getElementById('btnSpin').classList.remove('active');
+    }
+  });
+
+  // Strong multi-point studio lighting (ensures crisp gold reflections even if PMREM is unavailable)
+  scene.add(new THREE.HemisphereLight(0xfff8ec, 0x222938, 1.35));
+  const keyLight = new THREE.DirectionalLight(0xfff5e0, 2.8);
+  keyLight.position.set(25, 42, 30);
+  scene.add(keyLight);
+
+  const fillLight = new THREE.DirectionalLight(0xdbe8ff, 1.5);
+  fillLight.position.set(-28, 20, -16);
+  scene.add(fillLight);
+
+  const rimLight = new THREE.DirectionalLight(0xffe8b8, 1.7);
+  rimLight.position.set(0, -18, -32);
+  scene.add(rimLight);
+
+  pedestal = new THREE.Mesh(
+    new THREE.CircleGeometry(28, 64),
+    new THREE.MeshBasicMaterial({ color: 0x0b0e14, transparent: true, opacity: 0.25 })
+  );
+  pedestal.rotation.x = -Math.PI / 2;
+  pedestal.position.y = -14;
+  scene.add(pedestal);
+
+  scene.add(modelGroup);
+  scene.add(measureGroup);
+
+  const resizeViewer = () => {
+    const w = Math.max(container.clientWidth || 0, 100);
+    const h = Math.max(container.clientHeight || 0, 100);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h, false);
+  };
+  new ResizeObserver(resizeViewer).observe(container);
+  window.addEventListener('resize', resizeViewer);
+  resizeViewer();
+
+  const animate = () => {
+    requestAnimationFrame(animate);
+    controls.update();
+    renderer.render(scene, camera);
+  };
+  animate();
 }
-animate();
+
+try {
+  initThree();
+} catch (err) {
+  setHud(`WebGL unavailable in this browser: ${err.message}`, true);
+}
 
 // ---------------- MATERIAL UPGRADES ----------------
 function findMetal(id) {
@@ -108,12 +150,19 @@ function findGem(id) {
 }
 
 function makeStudioMaterialForNode(nodeName, design) {
-  const isGem = nodeName.includes('gem') || nodeName.startsWith('stud_gem') || nodeName.startsWith('drop_gem') || nodeName.startsWith('tennis_gem') || nodeName.startsWith('brooch_gem') || nodeName.startsWith('pendant_gem');
+  const isGem =
+    nodeName.includes('gem') ||
+    nodeName.startsWith('stud_gem') ||
+    nodeName.startsWith('drop_gem') ||
+    nodeName.startsWith('tennis_gem') ||
+    nodeName.startsWith('brooch_gem') ||
+    nodeName.startsWith('pendant_gem');
+
   if (state.displayMode === 'solid') {
     return new THREE.MeshStandardMaterial({
-      color: isGem ? 0x67c8ff : 0xc8cdd6,
+      color: isGem ? 0x67c8ff : 0xcfd4dc,
       metalness: 0.15,
-      roughness: 0.45,
+      roughness: 0.42,
       flatShading: isGem,
       clippingPlanes: state.sectionEnabled ? [clipPlane] : [],
       clipShadows: true,
@@ -127,14 +176,14 @@ function makeStudioMaterialForNode(nodeName, design) {
     });
   }
 
-  if (isGem && design) {
+  if (isGem && design && state.materials.gemstones.length > 0) {
     const gem = findGem(design.gemstone_id);
     return new THREE.MeshPhysicalMaterial({
       color: new THREE.Color(gem.color_hex),
       metalness: 0.0,
       roughness: gem.roughness,
       transmission: gem.transmission,
-      ior: Math.min(2.333, gem.refractive_index), // Three.js standard IOR cap note: 2.333 in shader uniform clamp on some GPUs, preserves high brilliance
+      ior: Math.min(2.333, gem.refractive_index),
       dispersion: gem.threejs_dispersion,
       thickness: 2.5,
       attenuationColor: new THREE.Color(gem.attenuation_color_hex),
@@ -148,9 +197,9 @@ function makeStudioMaterialForNode(nodeName, design) {
     });
   }
 
-  if (design) {
+  if (design && state.materials.metals.length > 0) {
     const isHead = nodeName.includes('head') || nodeName.includes('stud_setting');
-    const metalId = (isHead && design.secondary_metal_id) ? design.secondary_metal_id : design.metal_id;
+    const metalId = isHead && design.secondary_metal_id ? design.secondary_metal_id : design.metal_id;
     const metal = findMetal(metalId);
     let rough = design.metal_finish === 'brushed' ? metal.default_roughness_brushed : metal.default_roughness_polished;
     let color = new THREE.Color(metal.base_color_hex);
@@ -160,15 +209,15 @@ function makeStudioMaterialForNode(nodeName, design) {
     }
     return new THREE.MeshStandardMaterial({
       color,
-      metalness: 1.0,
-      roughness: rough,
-      envMapIntensity: 1.55,
+      metalness: 0.96,
+      roughness: Math.max(0.08, rough),
+      envMapIntensity: 1.7,
       clippingPlanes: state.sectionEnabled ? [clipPlane] : [],
       clipShadows: true,
     });
   }
 
-  return new THREE.MeshStandardMaterial({ color: 0xe5b84b, metalness: 1.0, roughness: 0.1, envMapIntensity: 1.5 });
+  return new THREE.MeshStandardMaterial({ color: 0xe5b84b, metalness: 0.96, roughness: 0.12, envMapIntensity: 1.7 });
 }
 
 function refreshMaterials() {
@@ -176,27 +225,23 @@ function refreshMaterials() {
   modelGroup.traverse((obj) => {
     if (obj.isMesh) {
       obj.material = makeStudioMaterialForNode(obj.name || '', design);
-      obj.castShadow = true;
-      obj.receiveShadow = true;
     }
   });
 }
 
-function fitCameraToModel(dir = new THREE.Vector3(0.65, 0.45, 0.9)) {
+function fitCameraToModel(dir = new THREE.Vector3(-0.55, 0.72, 0.78)) {
+  if (!camera || !controls) return;
   const box = new THREE.Box3().setFromObject(modelGroup);
   if (box.isEmpty()) return;
   const size = box.getSize(new THREE.Vector3());
   const center = box.getCenter(new THREE.Vector3());
   const maxDim = Math.max(size.x, size.y, size.z, 1);
-  const dist = maxDim * 2.15;
-  const nDir = dir.clone().normalize();
-  camera.position.copy(center).addScaledVector(nDir, dist);
+  const dist = maxDim * 1.95;
+  camera.position.copy(center).addScaledVector(dir.clone().normalize(), dist);
   controls.target.copy(center);
   controls.update();
 
-  pedestal.position.y = box.min.y - 1.5;
-  document.getElementById('lblDimsOverlay').textContent =
-    `Dims: ${size.x.toFixed(2)} × ${size.y.toFixed(2)} × ${size.z.toFixed(2)} mm`;
+  if (pedestal) pedestal.position.y = box.min.y - 1.5;
 
   if (bboxHelper) {
     scene.remove(bboxHelper);
@@ -219,6 +264,7 @@ function clearModel() {
 }
 
 async function loadGLBFromUrl(url) {
+  setHud('Loading 3D model...', true);
   const loader = new GLTFLoader();
   return new Promise((resolve, reject) => {
     loader.load(
@@ -228,10 +274,14 @@ async function loadGLBFromUrl(url) {
         modelGroup.add(gltf.scene);
         refreshMaterials();
         fitCameraToModel();
+        setHud('', false);
         resolve(gltf.scene);
       },
       undefined,
-      (err) => reject(err)
+      (err) => {
+        setHud(`Failed to load 3D model: ${err?.message || err}`, true);
+        reject(err);
+      }
     );
   });
 }
@@ -241,16 +291,19 @@ document.querySelectorAll('.vbtn[data-view]').forEach((btn) => {
   btn.addEventListener('click', () => {
     const v = btn.dataset.view;
     const dirs = {
-      reset: new THREE.Vector3(0.65, 0.45, 0.9),
-      front: new THREE.Vector3(0, 0, 1),
-      back: new THREE.Vector3(0, 0, -1),
-      left: new THREE.Vector3(-1, 0, 0),
-      right: new THREE.Vector3(1, 0, 0),
+      reset: new THREE.Vector3(-0.55, 0.72, 0.78),
       top: new THREE.Vector3(0, 1, 0.001),
-      bottom: new THREE.Vector3(0, -1, 0.001),
+      front: new THREE.Vector3(0, 0, 1),
+      side: new THREE.Vector3(1, 0, 0),
     };
     fitCameraToModel(dirs[v] || dirs.reset);
   });
+});
+
+document.getElementById('btnSpin').addEventListener('click', (e) => {
+  state.autoSpin = !state.autoSpin;
+  if (controls) controls.autoRotate = state.autoSpin;
+  e.target.classList.toggle('active', state.autoSpin);
 });
 
 function setDisplayMode(mode) {
@@ -268,7 +321,7 @@ document.getElementById('btnModeWire').addEventListener('click', () => setDispla
 document.getElementById('btnBBox').addEventListener('click', (e) => {
   state.showBBox = !state.showBBox;
   e.target.classList.toggle('active', state.showBBox);
-  fitCameraToModel(camera.position.clone().sub(controls.target));
+  if (camera && controls) fitCameraToModel(camera.position.clone().sub(controls.target));
 });
 
 document.getElementById('btnSection').addEventListener('click', (e) => {
@@ -286,7 +339,7 @@ document.getElementById('inpSectionSlider').addEventListener('input', (e) => {
 document.getElementById('btnMeasure').addEventListener('click', (e) => {
   state.measureMode = !state.measureMode;
   e.target.classList.toggle('active', state.measureMode);
-  document.getElementById('measureHud').style.display = state.measureMode ? 'block' : 'none';
+  document.getElementById('measureHud').style.display = state.measureMode ? 'flex' : 'none';
   if (!state.measureMode) {
     state.measurePoints = [];
     while (measureGroup.children.length) measureGroup.remove(measureGroup.children[0]);
@@ -294,51 +347,48 @@ document.getElementById('btnMeasure').addEventListener('click', (e) => {
   }
 });
 
-renderer.domElement.addEventListener('pointerdown', (ev) => {
-  if (!state.measureMode) return;
-  const rect = renderer.domElement.getBoundingClientRect();
-  pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
-  pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
-  raycaster.setFromCamera(pointer, camera);
-  const hits = raycaster.intersectObjects(modelGroup.children, true);
-  if (hits.length === 0) return;
+if (renderer) {
+  renderer.domElement.addEventListener('pointerdown', (ev) => {
+    if (!state.measureMode) return;
+    const rect = renderer.domElement.getBoundingClientRect();
+    pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(pointer, camera);
+    const hits = raycaster.intersectObjects(modelGroup.children, true);
+    if (hits.length === 0) return;
 
-  const pt = hits[0].point.clone();
-  if (state.measurePoints.length >= 2) {
-    state.measurePoints = [];
-    while (measureGroup.children.length) measureGroup.remove(measureGroup.children[0]);
-  }
-  state.measurePoints.push(pt);
-  const marker = new THREE.Mesh(
-    new THREE.SphereGeometry(0.28, 12, 12),
-    new THREE.MeshBasicMaterial({ color: 0xff4444 })
-  );
-  marker.position.copy(pt);
-  measureGroup.add(marker);
+    const pt = hits[0].point.clone();
+    if (state.measurePoints.length >= 2) {
+      state.measurePoints = [];
+      while (measureGroup.children.length) measureGroup.remove(measureGroup.children[0]);
+    }
+    state.measurePoints.push(pt);
+    const marker = new THREE.Mesh(
+      new THREE.SphereGeometry(0.28, 12, 12),
+      new THREE.MeshBasicMaterial({ color: 0xff4444 })
+    );
+    marker.position.copy(pt);
+    measureGroup.add(marker);
 
-  if (state.measurePoints.length === 2) {
-    const [a, b] = state.measurePoints;
-    const dist = a.distanceTo(b);
-    const lineGeo = new THREE.BufferGeometry().setFromPoints([a, b]);
-    const line = new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0xff4444 }));
-    measureGroup.add(line);
-    document.getElementById('lblMeasureDist').textContent = `Measured Distance: ${dist.toFixed(3)} mm`;
-  }
-});
+    if (state.measurePoints.length === 2) {
+      const [a, b] = state.measurePoints;
+      const dist = a.distanceTo(b);
+      const lineGeo = new THREE.BufferGeometry().setFromPoints([a, b]);
+      const line = new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0xff4444 }));
+      measureGroup.add(line);
+      document.getElementById('lblMeasureDist').textContent = `${dist.toFixed(3)} mm`;
+    }
+  });
+}
 
 document.getElementById('btnScreenshot').addEventListener('click', () => {
+  if (!renderer) return;
   renderer.render(scene, camera);
   const url = renderer.domElement.toDataURL('image/png');
   const a = document.createElement('a');
   a.href = url;
-  a.download = `jewelforge_render_${Date.now()}.png`;
+  a.download = `jewelforge_${Date.now()}.png`;
   a.click();
-});
-
-document.getElementById('btnFullscreen').addEventListener('click', () => {
-  const el = document.getElementById('viewportWrap');
-  if (!document.fullscreenElement) el.requestFullscreen?.();
-  else document.exitFullscreen?.();
 });
 
 document.getElementById('inpImportModel').addEventListener('change', async (ev) => {
@@ -351,37 +401,23 @@ document.getElementById('inpImportModel').addEventListener('change', async (ev) 
     new GLTFLoader().parse(buf, '', (gltf) => {
       modelGroup.add(gltf.scene);
       fitCameraToModel();
+      closeAllDrawers();
     });
   } else if (ext === 'stl') {
     const geo = new STLLoader().parse(buf);
-    const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xe5b84b, metalness: 1.0, roughness: 0.12 }));
-    mesh.name = 'imported_stl';
+    const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xe5b84b, metalness: 0.96, roughness: 0.12 }));
     modelGroup.add(mesh);
     fitCameraToModel();
+    closeAllDrawers();
   } else if (ext === 'obj') {
     const text = new TextDecoder().decode(buf);
     const obj = new OBJLoader().parse(text);
     modelGroup.add(obj);
     refreshMaterials();
     fitCameraToModel();
+    closeAllDrawers();
   }
 });
-
-// ---------------- TABS ----------------
-function wireTabs(navId) {
-  const nav = document.getElementById(navId);
-  nav.querySelectorAll('.tab').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      nav.querySelectorAll('.tab').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      const parent = nav.parentElement;
-      parent.querySelectorAll('.tab-content').forEach((sec) => sec.classList.remove('active'));
-      parent.querySelector(`#${btn.dataset.tab}`).classList.add('active');
-    });
-  });
-}
-wireTabs('leftTabs');
-wireTabs('rightTabs');
 
 // ---------------- API HELPERS & STATE SYNC ----------------
 async function apiJson(url, opts = {}) {
@@ -421,10 +457,15 @@ function applyDesignToForm(d) {
   if (!d) return;
   if (d.category) document.getElementById('selCategory').value = d.category;
   if (d.metal_id) document.getElementById('selMetal').value = d.metal_id;
+  if (d.metal_finish) document.getElementById('selFinish').value = d.metal_finish;
   if (d.gemstone_id) document.getElementById('selGemstone').value = d.gemstone_id;
+  if (d.gemstone_cut) document.getElementById('selCut').value = d.gemstone_cut;
   if (d.ring_size_system) document.getElementById('selSizeSystem').value = d.ring_size_system;
   if (d.ring_size_value) document.getElementById('inpSizeValue').value = d.ring_size_value;
+  if (d.band_width_mm) document.getElementById('inpBandWidth').value = d.band_width_mm;
+  if (d.band_thickness_mm) document.getElementById('inpBandThick').value = d.band_thickness_mm;
   if (d.stone_diameter_mm) document.getElementById('inpStoneDia').value = d.stone_diameter_mm;
+  if (d.ring_profile) document.getElementById('selProfile').value = d.ring_profile;
 }
 
 function kvRow(k, v) {
@@ -444,71 +485,40 @@ function renderBuildPanels(data) {
   const opt = data.optics;
   const crit = data.critic;
 
-  // Release Gate Badge
-  const gateNames = {
-    0: 'LEVEL 0 — FAILED',
-    1: 'LEVEL 1 — VISUAL RECONSTRUCTION',
-    2: 'LEVEL 2 — EDITABLE DIGITAL MODEL',
-    3: 'LEVEL 3 — GEOMETRICALLY VALID',
-    4: 'LEVEL 4 — PROCESS-ASSESSED',
-    5: 'LEVEL 5 — ENGINEERING-REVIEWED',
-  };
   const gb = document.getElementById('gateBadge');
   gb.className = `gate-badge gate-${m.release_gate_level}`;
-  gb.textContent = `GATE: ${gateNames[m.release_gate_level] || m.release_gate_level}`;
+  gb.textContent = `GATE L${m.release_gate_level}`;
 
-  // Validation Card
+  const metalLabel = findMetal(data.design.metal_id)?.name || data.design.metal_id;
+  document.getElementById('summaryPill').textContent =
+    `${metalLabel} · ${mech.total_metal_mass_g.toFixed(2)} g · ${v.is_watertight ? 'Watertight' : 'Check'}`;
+
   document.getElementById('validationCard').innerHTML = `
     <div class="micro-title">Geometry Inspection &amp; Critic (${crit.verdict})</div>
     ${kvRow('Watertight / Manifold', `${v.is_watertight} / ${v.is_manifold} ${pill(v.passed_geometry_gate ? 'PASS' : 'FAIL')}`)}
     ${kvRow('Open / Non-Manifold Edges', `${v.open_boundary_edges} / ${v.non_manifold_edges}`)}
-    ${kvRow('Euler Number / Bodies', `${v.euler_number} / ${v.body_count}`)}
     ${kvRow('Metal Volume', `${v.signed_volume_mm3.toFixed(2)} mm³`)}
     ${kvRow('Wall Thickness (min / p5 / med)', `${v.min_wall_thickness_mm ?? '—'} / ${v.p5_wall_thickness_mm ?? '—'} / ${v.median_wall_thickness_mm ?? '—'} mm`)}
-    ${crit.dimension_check_mm?.inner_diameter_error_mm !== undefined ? kvRow('Ring Bore Error (ray-measured)', `${crit.dimension_check_mm.inner_diameter_error_mm} mm`) : ''}
-    ${crit.silhouette_iou_vs_photo !== null ? kvRow('Photo Silhouette IoU', `${crit.silhouette_iou_vs_photo}`) : ''}
+    ${crit.dimension_check_mm?.inner_diameter_error_mm !== undefined ? kvRow('Ring Bore Error', `${crit.dimension_check_mm.inner_diameter_error_mm} mm`) : ''}
   `;
 
-  // Manufacturing Card
   let mfgHtml = `<div class="micro-title">DFM Profile: ${m.profile_name}</div>`;
-  mfgHtml += `<div style="color:var(--muted);font-size:10.5px;margin-bottom:6px;">Source: ${m.source_citation}</div>`;
   for (const c of m.checks) {
     mfgHtml += kvRow(c.name, `${c.measured_value ?? ''} ${c.unit || ''} ${pill(c.status)}`);
   }
   document.getElementById('manufacturingCard').innerHTML = mfgHtml;
 
-  // Physics Card
   let phyHtml = `
-    <div class="micro-title">Mass &amp; Inertia (${mech.epistemic_mass})</div>
+    <div class="micro-title">Mass &amp; Casting (${therm.epistemic_status})</div>
     ${kvRow('Metal Mass / Volume', `${mech.total_metal_mass_g.toFixed(3)} g (${mech.total_metal_volume_mm3.toFixed(1)} mm³)`)}
     ${kvRow('Gem Mass / Carats', `${mech.total_gem_mass_g.toFixed(3)} g (${mech.total_gem_carats.toFixed(3)} ct)`)}
-    ${kvRow('Total Assembly Mass', `${mech.total_assembly_mass_g.toFixed(3)} g`)}
-    ${kvRow('Center of Mass (mm)', `[${mech.center_of_mass_mm.join(', ')}]`)}
-  `;
-  if (mech.shank_pinch_analysis) {
-    const s = mech.shank_pinch_analysis;
-    phyHtml += `<div class="micro-title" style="margin-top:8px;">Shank Mechanics <span class="pill pill-APPROX">${s.status}</span></div>`;
-    phyHtml += kvRow(`Ring Pinch (${s.applied_load_N} N)`, `${s.max_bending_stress_MPa} MPa (SF ${s.safety_factor}, ${s.risk_rating})`);
-    phyHtml += kvRow('Radial Deflection', `${s.radial_deflection_mm} mm`);
-  }
-  if (mech.prong_snag_analysis) {
-    const p = mech.prong_snag_analysis;
-    phyHtml += `<div class="micro-title" style="margin-top:8px;">Prong Snag <span class="pill pill-APPROX">${p.status}</span></div>`;
-    phyHtml += kvRow(`Prong (${p.applied_snag_load_N} N)`, `${p.max_bending_stress_MPa} MPa (SF ${p.safety_factor}, ${p.risk_rating})`);
-  }
-  phyHtml += `
-    <div class="micro-title" style="margin-top:8px;">Thermal &amp; Casting <span class="pill pill-APPROX">${therm.epistemic_status}</span></div>
     ${kvRow('Solidus / Liquidus', `${therm.solidus_c}°C / ${therm.liquidus_c}°C`)}
-    ${kvRow('Wax Compensation Factor', `${therm.wax_compensation_scale_factor}× (${therm.linear_shrinkage_pct}% shrink)`)}
+    ${kvRow('Wax Scale / Shrinkage', `${therm.wax_compensation_scale_factor}× (${therm.linear_shrinkage_pct}%)`)}
     ${kvRow('Chvorinov Hot-Spot Risk', therm.hot_spot_risk)}
-    ${kvRow('Rec. Min Sprue Dia', `${therm.recommended_min_sprue_diameter_mm} mm`)}
-    <div class="micro-title" style="margin-top:8px;">Optics (Fresnel / TIR / Dispersion)</div>
     ${kvRow('RI / Critical Angle (TIR)', `${opt.refractive_index} / ${opt.critical_angle_tir_deg}°`)}
-    ${kvRow('Dispersion (B-G) / R0', `${opt.dispersion_bg} / ${(opt.fresnel_normal_reflectance_r0 * 100).toFixed(1)}%`)}
   `;
   document.getElementById('physicsCard').innerHTML = phyHtml;
 
-  // Component Tree
   const tree = document.getElementById('componentTree');
   tree.innerHTML = '';
   for (const c of data.components) {
@@ -517,7 +527,7 @@ function renderBuildPanels(data) {
     row.innerHTML = `
       <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
         <input type="checkbox" checked data-comp="${c.component_id}" />
-        <span><b>${c.component_id}</b> <small style="color:var(--muted)">(${c.component_type})</small></span>
+        <span><b>${c.component_id}</b></span>
       </label>
       <span style="color:var(--muted)">${c.volume_mm3.toFixed(1)} mm³</span>
     `;
@@ -527,20 +537,9 @@ function renderBuildPanels(data) {
         if (obj.name === c.component_id) obj.visible = chk.checked;
       });
     });
-    row.addEventListener('click', (e) => {
-      if (e.target.tagName === 'INPUT') return;
-      tree.querySelectorAll('.comp-row').forEach((r) => r.classList.remove('selected'));
-      row.classList.add('selected');
-      modelGroup.traverse((obj) => {
-        if (obj.isMesh && obj.material && obj.material.emissive) {
-          obj.material.emissive.setHex(obj.name === c.component_id ? 0x332200 : 0x000000);
-        }
-      });
-    });
     tree.appendChild(row);
   }
 
-  // Exports
   const exp = document.getElementById('exportLinks');
   exp.innerHTML = '';
   for (const [fmt, url] of Object.entries(data.exports.urls)) {
@@ -550,7 +549,6 @@ function renderBuildPanels(data) {
     a.href = url;
     a.download = '';
     a.textContent = `${fmt.toUpperCase()} ${ok === false ? '!' : '✓'}`;
-    a.title = data.exports.sha256[fmt] ? `SHA256: ${data.exports.sha256[fmt]}` : fmt;
     exp.appendChild(a);
   }
 }
@@ -564,25 +562,24 @@ function renderPhotoAnalysisCard(meta) {
     const imgUrl = `/api/projects/${meta.project_id}/uploads/${encodeURIComponent(meta.uploaded_images[0])}`;
     document.getElementById('refPhotoImg').src = imgUrl;
     const tag = document.getElementById('refPhotoTag');
-    tag.textContent = a.scale_calibrated ? 'CALIBRATED' : 'INFERRED SCALE';
+    tag.textContent = a.scale_calibrated ? 'CALIBRATED' : 'INFERRED';
     tag.className = `pill ${a.scale_calibrated ? 'pill-PASS' : 'pill-WARN'}`;
     document.getElementById('refPhotoMeta').textContent =
-      `Detected: ${a.inferred_category.replaceAll('_', ' ')} (${Math.round(a.category_confidence * 100)}%) · ${a.dominant_metal_guess.replaceAll('_', ' ')}`;
+      `${a.inferred_category.replaceAll('_', ' ')} (${Math.round(a.category_confidence * 100)}%)`;
     card.style.display = 'block';
 
+    out.style.display = 'block';
     out.innerHTML = `
-      <div class="micro-title">Photo Analysis (${a.image_count} image(s))</div>
-      ${kvRow('Inferred Category', `${a.inferred_category} (${Math.round(a.category_confidence * 100)}%)`)}
-      ${kvRow('Metal Appearance', `${a.dominant_metal_guess} (${Math.round(a.metal_confidence * 100)}%)`)}
-      ${kvRow('Gemstone Guess', `${a.gemstone_guess} (${Math.round(a.gemstone_confidence * 100)}%)`)}
-      ${kvRow('Specular Glare', `${a.specular_glare_pct}%`)}
+      <div class="micro-title">Photo Analysis (${a.image_count} photo)</div>
+      ${kvRow('Category', `${a.inferred_category} (${Math.round(a.category_confidence * 100)}%)`)}
+      ${kvRow('Metal Guess', `${a.dominant_metal_guess} (${Math.round(a.metal_confidence * 100)}%)`)}
       ${kvRow('Scale Calibrated', a.scale_calibrated ? `YES (${a.mm_per_pixel} mm/px)` : 'NO (INFERRED)')}
       <div style="margin-top:6px;color:var(--warn);font-size:11px;">${a.warnings.join('<br/>')}</div>
-      <div style="margin-top:6px;color:var(--muted);font-size:10.5px;"><b>UNKNOWN dimensions:</b> ${a.unknown_dimensions.join(', ') || 'None'}</div>
+      <div style="margin-top:6px;color:var(--muted);font-size:10.5px;"><b>UNKNOWN:</b> ${a.unknown_dimensions.join(', ') || 'None'}</div>
     `;
-    document.getElementById('btnApplyInferred').style.display = 'block';
   } else {
     card.style.display = 'none';
+    out.style.display = 'none';
   }
 }
 
@@ -590,16 +587,25 @@ document.getElementById('btnToggleRefPhoto').addEventListener('click', () => {
   document.getElementById('refPhotoCard').style.display = 'none';
 });
 
-async function refreshProjectMeta() {
-  if (!state.projectId) return false;
+async function refreshHistoryAndPhotoOnly() {
+  if (!state.projectId) return;
   const meta = await apiJson(`/api/projects/${state.projectId}`);
-  const vh = document.getElementById('versionHistory');
-  vh.innerHTML = meta.versions
+  document.getElementById('versionHistory').innerHTML = meta.versions
     .slice()
     .reverse()
     .map((v) => kvRow(`v${v.version} (${v.category})`, `${v.ring_size} · ${v.note}`))
     .join('');
+  renderPhotoAnalysisCard(meta);
+}
 
+async function refreshProjectMeta() {
+  if (!state.projectId) return false;
+  const meta = await apiJson(`/api/projects/${state.projectId}`);
+  document.getElementById('versionHistory').innerHTML = meta.versions
+    .slice()
+    .reverse()
+    .map((v) => kvRow(`v${v.version} (${v.category})`, `${v.ring_size} · ${v.note}`))
+    .join('');
   renderPhotoAnalysisCard(meta);
 
   const latest = await apiJson(`/api/projects/${state.projectId}/latest-build`);
@@ -610,34 +616,21 @@ async function refreshProjectMeta() {
     }
     renderBuildPanels(latest);
     await loadGLBFromUrl(latest.exports.urls.glb);
-    document.getElementById('buildStatus').textContent =
-      `Loaded v${latest.version} — Exports verified: ${latest.exports.all_verified}`;
     return true;
   }
   return false;
 }
 
-async function refreshHistoryAndPhotoOnly() {
-  if (!state.projectId) return;
-  const meta = await apiJson(`/api/projects/${state.projectId}`);
-  const vh = document.getElementById('versionHistory');
-  vh.innerHTML = meta.versions
-    .slice()
-    .reverse()
-    .map((v) => kvRow(`v${v.version} (${v.category})`, `${v.ring_size} · ${v.note}`))
-    .join('');
-  renderPhotoAnalysisCard(meta);
-}
-
-async function triggerBuild(note = 'Parametric studio build') {
+async function triggerBuild(note = 'Studio build', customDesign = null) {
   const st = document.getElementById('buildStatus');
-  st.textContent = 'Building B-Rep/Manifold assembly, running ray-cast checks & exports...';
+  st.textContent = 'Building 3D geometry & exports...';
+  setHud('Building 3D model...', true);
   try {
     const data = await apiJson(`/api/projects/${state.projectId}/build`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        design: readDesignForm(),
+        design: customDesign || readDesignForm(),
         manufacturing_profile_id: document.getElementById('selMfgProfile').value,
         note,
       }),
@@ -645,9 +638,10 @@ async function triggerBuild(note = 'Parametric studio build') {
     renderBuildPanels(data);
     await loadGLBFromUrl(data.exports.urls.glb);
     await refreshHistoryAndPhotoOnly();
-    st.textContent = `Built v${data.version} — Exports verified: ${data.exports.all_verified}`;
+    st.textContent = `Built v${data.version} (Verified ✓)`;
   } catch (err) {
     st.textContent = `Error: ${err.message}`;
+    setHud(`Build error: ${err.message}`, true);
   }
 }
 
@@ -655,18 +649,16 @@ document.getElementById('btnBuild').addEventListener('click', () => triggerBuild
 
 document.getElementById('btnResize').addEventListener('click', async () => {
   const out = document.getElementById('sizingResults');
-  out.textContent = 'Running non-uniform parametric resize & generating size family...';
+  out.style.display = 'block';
+  out.textContent = 'Resizing shank...';
   try {
-    const design = readDesignForm();
-    const sys = document.getElementById('selSizeSystem').value;
-    const val = document.getElementById('inpSizeValue').value.trim();
     const data = await apiJson(`/api/projects/${state.projectId}/resize`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        design,
-        target_system: sys,
-        target_value: val,
+        design: readDesignForm(),
+        target_system: document.getElementById('selSizeSystem').value,
+        target_value: document.getElementById('inpSizeValue').value.trim(),
         family_values: ['5', '6', '7', '8', '9'],
         manufacturing_profile_id: document.getElementById('selMfgProfile').value,
       }),
@@ -674,25 +666,11 @@ document.getElementById('btnResize').addEventListener('click', async () => {
     renderBuildPanels(data);
     await loadGLBFromUrl(data.exports.urls.glb);
     await refreshHistoryAndPhotoOnly();
-
     const rc = data.resize_comparison;
-    let html = `
-      <div class="micro-title">Non-Uniform Resize Result</div>
-      ${kvRow('Target Size', `${rc.target_size.input_system} ${rc.target_size.input_value} (EU ${rc.target_size.eu_iso_size}, UK ${rc.target_size.uk_size})`)}
-      ${kvRow('Inner Diameter', `${rc.target_size.inner_diameter_mm} mm (Δ ${rc.inner_diameter_delta_mm >= 0 ? '+' : ''}${rc.inner_diameter_delta_mm} mm)`)}
-      ${kvRow('Metal Volume Delta', `${rc.metal_volume_before_mm3} -> ${rc.metal_volume_after_mm3} mm³ (${rc.metal_volume_delta_pct}%)`)}
-      ${kvRow('Stone Dia Preserved', `${rc.stone_diameter_preserved_mm} mm (Unchanged)`)}
-      ${kvRow('Prongs Preserved', `${rc.prong_count_preserved} × ${rc.prong_diameter_preserved_mm} mm`)}
-      <div class="micro-title" style="margin-top:8px;">Size Family Matrix</div>
-      <table class="mini-table">
-        <tr><th>Size</th><th>ID (mm)</th><th>Vol (mm³)</th><th>Watertight</th></tr>
+    out.innerHTML = `
+      ${kvRow('Target Size', `${rc.target_size.input_system} ${rc.target_size.input_value} (${rc.target_size.inner_diameter_mm} mm)`)}
+      ${kvRow('Volume Delta', `${rc.metal_volume_before_mm3} -> ${rc.metal_volume_after_mm3} mm³ (${rc.metal_volume_delta_pct}%)`)}
     `;
-    for (const row of data.size_family) {
-      const c = row.comparison;
-      html += `<tr><td>${row.size_label}</td><td>${c.target_size.inner_diameter_mm}</td><td>${c.metal_volume_after_mm3}</td><td>${row.all_watertight ? 'PASS' : 'FAIL'}</td></tr>`;
-    }
-    html += '</table>';
-    out.innerHTML = html;
   } catch (err) {
     out.textContent = `Resize error: ${err.message}`;
   }
@@ -702,10 +680,12 @@ document.getElementById('btnAnalyzePhoto').addEventListener('click', async () =>
   const files = document.getElementById('inpPhotos').files;
   const out = document.getElementById('photoResults');
   if (!files || files.length === 0) {
-    out.textContent = 'Select at least one JPEG, PNG, or WebP photograph.';
+    out.style.display = 'block';
+    out.textContent = 'Select a JPEG, PNG, or WebP photograph.';
     return;
   }
-  out.textContent = 'Running foreground segmentation, specular glare analysis & parameter inference...';
+  out.style.display = 'block';
+  out.textContent = 'Analyzing photo & reconstructing 3D ring...';
   const fd = new FormData();
   for (const f of files) fd.append('files', f);
   const kUs = document.getElementById('inpKnownRingUs').value;
@@ -719,53 +699,27 @@ document.getElementById('btnAnalyzePhoto').addEventListener('click', async () =>
     const res = await fetch(`/api/projects/${state.projectId}/upload-photo`, { method: 'POST', body: fd });
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || 'Upload failed');
-    const a = data.analysis;
-    state.lastAnalysis = a;
-    let html = `
-      <div class="micro-title">Photo Analysis (${a.image_count} image(s))</div>
-      ${kvRow('Inferred Category', `${a.inferred_category} (${Math.round(a.category_confidence * 100)}%)`)}
-      ${kvRow('Metal Appearance', `${a.dominant_metal_guess} (${Math.round(a.metal_confidence * 100)}%)`)}
-      ${kvRow('Gemstone Guess', `${a.gemstone_guess} (${Math.round(a.gemstone_confidence * 100)}%)`)}
-      ${kvRow('Specular Glare', `${a.specular_glare_pct}%`)}
-      ${kvRow('Scale Calibrated', a.scale_calibrated ? `YES (${a.mm_per_pixel} mm/px)` : 'NO (INFERRED)')}
-      <div style="margin-top:6px;color:var(--warn);font-size:11px;">${a.warnings.join('<br/>')}</div>
-      <div style="margin-top:6px;color:var(--muted);font-size:10.5px;"><b>UNKNOWN dimensions:</b> ${a.unknown_dimensions.join(', ') || 'None'}</div>
-    `;
-    out.innerHTML = html;
-    document.getElementById('btnApplyInferred').style.display = 'block';
+    applyDesignToForm(data.analysis.recommended_spec);
+    await triggerBuild('Reconstructed from uploaded photo', data.analysis.recommended_spec);
   } catch (err) {
     out.textContent = `Photo analysis error: ${err.message}`;
   }
 });
 
-document.getElementById('btnApplyInferred').addEventListener('click', () => {
-  if (!state.lastAnalysis) return;
-  applyDesignToForm(state.lastAnalysis.recommended_spec);
-  triggerBuild('Reconstructed from photo analysis');
-});
-
-document.getElementById('btnRepair').addEventListener('click', async () => {
-  try {
-    const res = await apiJson(`/api/projects/${state.projectId}/repair`, { method: 'POST' });
-    alert(`Repair complete on v${res.version}: ${res.repairs.length} repair action(s) logged. Post-repair watertight: ${res.after.is_watertight}`);
-  } catch (err) {
-    alert(`Repair error: ${err.message}`);
-  }
-});
-
 document.getElementById('btnApproveReview').addEventListener('click', async () => {
   const name = document.getElementById('inpReviewerName').value.trim();
-  const notes = document.getElementById('inpReviewerNotes').value.trim();
-  if (!name) {
-    alert('Enter reviewer name for Level 5 Human Engineering Sign-Off.');
-    return;
-  }
+  if (!name) return alert('Enter engineer name.');
   await apiJson(`/api/projects/${state.projectId}/review`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ reviewer_name: name, reviewer_role: 'Jewelry Manufacturing Engineer', approved: true, notes: notes || 'Approved for production' }),
+    body: JSON.stringify({
+      reviewer_name: name,
+      reviewer_role: 'Jewelry Manufacturing Engineer',
+      approved: true,
+      notes: document.getElementById('inpReviewerNotes').value.trim() || 'Approved',
+    }),
   });
-  await triggerBuild(`Level 5 Engineering Sign-Off by ${name}`);
+  await triggerBuild(`Level 5 Sign-Off by ${name}`);
 });
 
 document.getElementById('btnNewProject').addEventListener('click', async () => {
@@ -801,7 +755,7 @@ async function loadProjects(selectId = null) {
   for (const p of projects) {
     const opt = document.createElement('option');
     opt.value = p.project_id;
-    opt.textContent = `${p.name} (${p.project_id})`;
+    opt.textContent = p.name;
     sel.appendChild(opt);
   }
   state.projectId = selectId || projects[0].project_id;
@@ -825,16 +779,12 @@ async function init() {
   };
 
   fillSel('selCategory', cats.categories, (x) => x.replaceAll('_', ' ').toUpperCase());
-  fillSel('selMetal', mats.metals, (m) => `${m.name} (${m.density_g_cm3} g/cm³)`, (m) => m.id);
+  fillSel('selMetal', mats.metals, (m) => m.name, (m) => m.id);
   fillSel('selSecondaryMetal', mats.metals, (m) => m.name, (m) => m.id);
-  fillSel('selGemstone', mats.gemstones, (g) => `${g.name} (RI ${g.refractive_index})`, (g) => g.id);
+  fillSel('selGemstone', mats.gemstones, (g) => g.name, (g) => g.id);
   fillSel('selCut', cats.gemstone_cuts, (x) => x.replaceAll('_', ' ').toUpperCase());
   fillSel('selProfile', cats.ring_profiles, (x) => x.replaceAll('_', ' ').toUpperCase());
   fillSel('selMfgProfile', cats.manufacturing_profiles, (p) => p.name, (p) => p.id);
-
-  document.getElementById('selCategory').value = 'ring_solitaire';
-  document.getElementById('selMetal').value = 'gold_18k_yellow';
-  document.getElementById('selGemstone').value = 'diamond';
 
   const loadedExisting = await loadProjects();
   if (!loadedExisting) {
@@ -843,5 +793,5 @@ async function init() {
 }
 
 init().catch((err) => {
-  document.getElementById('buildStatus').textContent = `Init error: ${err.message}`;
+  setHud(`Init error: ${err.message}`, true);
 });

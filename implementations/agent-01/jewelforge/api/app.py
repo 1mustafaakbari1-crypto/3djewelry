@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import threading
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -38,6 +39,7 @@ FRONTEND_DIR = BASE_DIR / "frontend"
 THREE_MODULES_DIR = FRONTEND_DIR / "node_modules" / "three"
 
 store = ProjectStore(DATA_DIR)
+_BUILD_LOCK = threading.Lock()
 
 app = FastAPI(
     title="JewelForge Industrial API",
@@ -184,6 +186,25 @@ async def api_upload_photo(
 
 
 def _run_full_pipeline_for_design(
+    project_id: str,
+    design: JewelryDesignSpec,
+    manufacturing_profile_id: str,
+    pinch_load_n: float = 25.0,
+    prong_snag_load_n: float = 10.0,
+    note: str = "Build",
+) -> Dict[str, Any]:
+    with _BUILD_LOCK:
+        return _run_full_pipeline_unlocked(
+            project_id,
+            design,
+            manufacturing_profile_id,
+            pinch_load_n=pinch_load_n,
+            prong_snag_load_n=prong_snag_load_n,
+            note=note,
+        )
+
+
+def _run_full_pipeline_unlocked(
     project_id: str,
     design: JewelryDesignSpec,
     manufacturing_profile_id: str,

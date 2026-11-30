@@ -199,7 +199,7 @@ Total suite runtime: 116.3 s on 2 CPUs.
 
 Seven defects were found by running the system (details in `agents/agent-07/logs/failures-and-fixes.md`): CadQuery ABI, a valid-looking zero-volume revolve, open gemstone shells, azimuth stitching on non-star-shaped outlines, seat cuts discarded by a later fuse, a QC limit that rejected 1 mm stones, and wrong domed/D-shape profiles. Two of these (the seat-cut ordering and the QC limit) were only visible because the benchmarks report measured geometry rather than a pass/fail badge.
 
-Known limitations are enumerated in `docs/LIMITATIONS.md`; the most important are: prong azimuth leaves a front gap, signet and pendant are solid approximations, no FEA, no casting simulation, no multi-metal, and no browser screenshot evidence.
+Known limitations are enumerated in `docs/LIMITATIONS.md`; the most important are: the prong pattern's phase is fixed at 0/90/180/270 degrees with no rotated variant, the signet and pendant bodies are solid approximations rather than shelled, no FEA, no casting simulation, no multi-metal assembly, and no browser screenshot evidence.
 
 ## P. Reproducibility and provenance
 

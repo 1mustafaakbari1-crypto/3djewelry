@@ -39,6 +39,7 @@ class PreparationReport:
     notes: list[str] = field(default_factory=list)
     mesh: MeshData | None = None
     shape: object = None
+    healed: bool = False
 
     def to_dict(self) -> dict:
         return {
@@ -47,6 +48,7 @@ class PreparationReport:
             "subtracted": self.subtracted, "solid_count": self.solid_count,
             "brep_valid": self.brep_valid, "volume_mm3": self.volume_mm3,
             "body_count_after_fuse": self.body_count_after_fuse,
+            "healed": self.healed,
             "notes": self.notes,
         }
 
@@ -112,13 +114,20 @@ def build_manufacturing_solid(assembly: Assembly, *, tess_tol: float = 0.02,
                 rep.notes.append(f"could not subtract {p.name}: {exc}")
 
     fused = K.unify_same_domain(fused)
+    # NOTE: automatic healing was tried here and REJECTED. `K.heal` (ShapeFix_Shape)
+    # does not return on the topology a prong/basket fusion produces: it ran for
+    # more than 10 minutes without finishing (measured), and because it is a C++
+    # call it cannot even be interrupted by a SIGALRM. It is therefore a manual,
+    # explicitly-invoked tool (see `core.manufacturing.prepare.repair_solid`) and
+    # never runs inside the default pipeline. An invalid solid stays invalid and
+    # fails the gate - which is the honest outcome.
     rep.shape = fused
     rep.solid_count = K.solid_count(fused)
     rep.brep_valid = K.is_valid(fused)
     rep.body_count_after_fuse = rep.solid_count
     rep.volume_mm3 = round(K.volume_mm3(fused), 4)
     rep.mesh = K.tessellate(fused, tess_tol, 0.3)
-    rep.ok = bool(rep.brep_valid and rep.solid_count >= 1)
+    rep.ok = bool(rep.brep_valid and rep.solid_count >= 1 and not rep.healed)
     if rep.solid_count > 1:
         rep.notes.append(
             f"the fusion produced {rep.solid_count} separate bodies. This is not a single "

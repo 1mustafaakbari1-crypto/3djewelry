@@ -18,7 +18,8 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 
-FAST = ["test_standards", "test_stones", "test_physics"]
+FAST = ["test_standards", "test_stones", "test_physics", "test_spec_validation",
+        "test_api_routes"]
 SLOW = ["test_cad_kernel", "test_validate", "test_ring", "test_export", "test_manufacturing",
         "test_resize_family", "test_benchmarks"]
 ALL = FAST + SLOW

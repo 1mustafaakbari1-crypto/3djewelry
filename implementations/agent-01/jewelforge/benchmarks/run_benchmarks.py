@@ -576,7 +576,29 @@ def main(argv=None):
     os.makedirs(args.out, exist_ok=True)
     wanted = list(BENCHES) if not args.only else [c.strip().upper() for c in
                                                  args.only.split(",") if c.strip()]
+    path = os.path.join(args.out, "benchmarks.json")
+    # Load any previous results so categories can be run in separate processes.
+    # WHY: categories D/E/I/M allocate a lot of voxel memory; running A-R in one
+    # process got the run OOM-killed at M and lost EVERY result because the JSON
+    # was only written at the end. Each category is now flushed to disk as soon as
+    # it finishes, and a re-run merges into what is already there.
     results = {}
+    if os.path.exists(path):
+        try:
+            with open(path) as fh:
+                results = json.load(fh).get("categories", {})
+        except Exception:
+            results = {}
+
+    def _flush():
+        payload = {"schema": "jewelforge.benchmarks/1",
+                   "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                   "platform": sys.platform, "python": sys.version.split()[0],
+                   "categories": results}
+        with open(path, "w") as fh:
+            json.dump(payload, fh, indent=1, default=str)
+        return payload
+
     for key in wanted:
         fn = BENCHES.get(key)
         if fn is None and key == "J":
@@ -594,14 +616,9 @@ def main(argv=None):
                     "traceback": traceback.format_exc(limit=4)}
         data["seconds"] = round(time.perf_counter() - t0, 2)
         results[key] = data
+        _flush()
         print(f"[{key}] {data['status']} in {data['seconds']}s", flush=True)
-    payload = {"schema": "jewelforge.benchmarks/1",
-               "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-               "platform": sys.platform, "python": sys.version.split()[0],
-               "categories": results}
-    path = os.path.join(args.out, "benchmarks.json")
-    with open(path, "w") as fh:
-        json.dump(payload, fh, indent=1, default=str)
+    payload = _flush()
     print("wrote", path)
     return payload
 

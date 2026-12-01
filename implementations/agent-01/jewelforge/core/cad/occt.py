@@ -295,6 +295,46 @@ def isEmpty(shape) -> bool:
     return _shape(shape).IsNull() or TopExp_Explorer(_shape(shape), TopAbs_ShapeEnum.TopAbs_SOLID).More() is False
 
 
+def heal(shape, tol: float = 1e-5, max_iterations: int = 3) -> TopoDS_Shape:
+    """Repair a solid after a boolean (the standard CAD "healing" step).
+
+    A fusion of two tangent or near-tangent solids can leave the result with a
+    tiny self-intersecting face or a gap. OCCT's `BRepCheck_Analyzer` then calls
+    it invalid, and an invalid solid must never be exported as production data.
+    Rather than relaxing the check, the solid is healed:
+
+    1. `ShapeFix_Shape` with a tolerance (fixes wire/face/edge errors),
+    2. `BRepLib.SameParameter` + `UpdateTolerances` (consistent edge parameters),
+    3. `ShapeUpgrade_UnifySameDomain` (merge the sliver faces the boolean left),
+    4. re-check; repeat up to `max_iterations` times.
+
+    Returns the healed shape whether or not it became valid - the caller still
+    checks `is_valid`, so healing is never able to turn a failure into a pass.
+    """
+    from OCP.ShapeFix import ShapeFix_Shape
+    shp = _shape(shape)
+    if is_valid(shp):
+        return shp
+    for _ in range(max(1, max_iterations)):
+        try:
+            fix = ShapeFix_Shape(shp)
+            fix.SetPrecision(float(tol))
+            fix.SetMaxTolerance(float(tol) * 100.0)
+            fix.Perform()
+            shp = fix.Shape()
+        except Exception:
+            return shp
+        try:
+            BRepLib.SameParameter(shp, float(tol), False)
+            BRepLib.UpdateTolerances(shp, True)
+        except Exception:
+            pass
+        shp = unify_same_domain(shp)
+        if is_valid(shp):
+            break
+    return shp
+
+
 def is_valid(shape) -> bool:
     return bool(BRepCheck_Analyzer(_shape(shape)).IsValid())
 
@@ -355,9 +395,22 @@ def fillet_edges(shape, edges, radius: float) -> TopoDS_Shape:
 
 
 def unify_same_domain(shape, tol: float = 1e-6) -> TopoDS_Shape:
-    up = ShapeUpgrade_UnifySameDomain(_shape(shape), True, True, True)
-    up.Build()
-    return up.Shape()
+    """Merge coplanar/cocircular faces after booleans.
+
+    HARDENED: ShapeUpgrade_UnifySameDomain raises Standard_OutOfRange on some
+    complex fused results (measured on a fine-quality solitaire with 48 loft
+    sections). Unifying faces is a COSMETIC cleanup, not a correctness step, so a
+    failure must not destroy an otherwise valid solid: the input is returned
+    unchanged instead. Callers that care can compare face counts.
+    """
+    shp = _shape(shape)
+    try:
+        up = ShapeUpgrade_UnifySameDomain(shp, True, True, True)
+        up.Build()
+        out = up.Shape()
+        return out if not out.IsNull() else shp
+    except Exception:
+        return shp
 
 
 def sew(faces, tol: float = 1e-4):

@@ -851,12 +851,11 @@ class SpecError(ValueError):
 def validate_spec(spec: "RingSpec") -> None:
     """Reject impossible specifications BEFORE any geometry is built.
 
-    WHY: without this, `RingSpec(width_mm=-2)` or a 40 mm stone on a 17 mm ring
-    was silently built into nonsense geometry (found by benchmark category N).
-    The checks are physical, not arbitrary: a negative dimension has no meaning,
-    a band thinner than 0.3 mm cannot be cast or worn, a stone wider than the
-    band's outer diameter cannot be set on it, and a band narrower than 0.4 mm
-    has no bearing surface.
+    Found by benchmark category N: `RingSpec(width_mm=-2)`, a zero thickness, a
+    ring size of 140 and a 40 mm stone on a 17 mm ring were all silently built
+    into nonsense geometry. The checks are physical, not arbitrary: a negative
+    dimension has no meaning, a band thinner than 0.3 mm cannot be cast or worn,
+    a stone wider than the band's outer diameter cannot be set on it.
 
     These are *sanity* bounds, not manufacturing limits - manufacturing limits
     belong to a process profile (see core/manufacturing/profiles.py).

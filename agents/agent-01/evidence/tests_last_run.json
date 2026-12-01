@@ -1,0 +1,17 @@
+{
+  "modules": [
+    "test_standards",
+    "test_stones",
+    "test_physics",
+    "test_spec_validation",
+    "test_api_routes"
+  ],
+  "tests": 46,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "duration_s": 0.61,
+  "ok": true,
+  "failed_tests": [],
+  "timestamp_utc": "2026-12-01T08:48:28Z"
+}

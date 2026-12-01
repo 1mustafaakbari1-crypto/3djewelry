@@ -1,6 +1,6 @@
 {
  "schema": "jewelforge.benchmarks/1",
- "generated_utc": "2026-11-30T10:46:21Z",
+ "generated_utc": "2026-12-01T08:44:08Z",
  "platform": "linux",
  "python": "3.11.2",
  "categories": {
@@ -91,6 +91,217 @@
    "status": "ok",
    "seconds": 0.0
   },
+  "B": {
+   "rows": [
+    {
+     "profile": "flat",
+     "ok": true,
+     "seconds": 5.5396,
+     "volume_mm3": 218.334,
+     "solids": 1,
+     "valid": true,
+     "width_mm": 2.231,
+     "outer_diameter_mm": 20.731
+    },
+    {
+     "profile": "rounded",
+     "ok": true,
+     "seconds": 8.8653,
+     "volume_mm3": 168.861,
+     "solids": 1,
+     "valid": true,
+     "width_mm": 2.226,
+     "outer_diameter_mm": 20.725
+    },
+    {
+     "profile": "comfort_fit",
+     "ok": true,
+     "seconds": 7.8268,
+     "volume_mm3": 204.431,
+     "solids": 1,
+     "valid": true,
+     "width_mm": 2.23,
+     "outer_diameter_mm": 20.73
+    },
+    {
+     "profile": "knife_edge",
+     "ok": true,
+     "seconds": 8.7563,
+     "volume_mm3": 106.87,
+     "solids": 1,
+     "valid": true,
+     "width_mm": 2.143,
+     "outer_diameter_mm": 20.623
+    },
+    {
+     "profile": "wide_band",
+     "ok": true,
+     "seconds": 7.6987,
+     "volume_mm3": 226.462,
+     "solids": 1,
+     "valid": true,
+     "width_mm": 2.431,
+     "outer_diameter_mm": 20.727
+    }
+   ],
+   "all_valid": true,
+   "status": "ok",
+   "seconds": 43.14
+  },
+  "C": {
+   "rows": [
+    {
+     "cut": "round_brilliant",
+     "diameter_mm": 6.5,
+     "volume_mm3": 58.3704,
+     "carat_modelled": 0.2052,
+     "carat_trade_rule": 0.2577,
+     "ratio": 0.7961
+    },
+    {
+     "cut": "round_brilliant",
+     "diameter_mm": 4.0,
+     "volume_mm3": 13.6029,
+     "carat_modelled": 0.0478,
+     "carat_trade_rule": 0.0976,
+     "ratio": 0.4899
+    },
+    {
+     "cut": "round_brilliant",
+     "diameter_mm": 8.0,
+     "volume_mm3": 108.8234,
+     "carat_modelled": 0.3825,
+     "carat_trade_rule": 0.3904,
+     "ratio": 0.9798
+    }
+   ],
+   "note": "the trade rule d^2 x 0.0061 is an industry approximation for a well-proportioned brilliant; the model's own proportions (table/crown/pavilion from core/cad/stones.py) explain the ratio",
+   "status": "ok",
+   "seconds": 2.56
+  },
+  "D": {
+   "rows": [
+    {
+     "setting": "four_prong",
+     "ok": true,
+     "seconds": 68.9493,
+     "parts": {
+      "shank": 1,
+      "prong": 4,
+      "head": 1,
+      "stone": 1
+     },
+     "worst_interference_mm3": 0.0004,
+     "interference_ok": true
+    },
+    {
+     "setting": "six_prong",
+     "ok": true,
+     "seconds": 71.887,
+     "parts": {
+      "shank": 1,
+      "prong": 6,
+      "head": 1,
+      "stone": 1
+     },
+     "worst_interference_mm3": 0.0004,
+     "interference_ok": true
+    },
+    {
+     "setting": "bezel",
+     "ok": true,
+     "seconds": 3.8136,
+     "parts": {
+      "shank": 1,
+      "bezel": 1,
+      "stone": 1
+     },
+     "worst_interference_mm3": 0.0,
+     "interference_ok": true
+    }
+   ],
+   "status": "ok",
+   "seconds": 146.8
+  },
+  "E": {
+   "rows": [
+    {
+     "from_us": 7,
+     "to_us": 9,
+     "delta_r_mm": 0.8,
+     "volume_change_mm3": 18.2903,
+     "law_prediction_mm3": 18.7993,
+     "rel_error": 0.0271
+    },
+    {
+     "from_us": 7,
+     "to_us": 11,
+     "delta_r_mm": 1.65,
+     "volume_change_mm3": 37.7238,
+     "law_prediction_mm3": 38.7735,
+     "rel_error": 0.0271
+    },
+    {
+     "from_us": 6,
+     "to_us": 8,
+     "delta_r_mm": 0.8,
+     "volume_change_mm3": 18.2903,
+     "law_prediction_mm3": 18.7993,
+     "rel_error": 0.0271
+    }
+   ],
+   "stone_dims_us7": [
+    6.5,
+    3.8856,
+    6.5
+   ],
+   "stone_dims_us9": [
+    6.5,
+    3.8856,
+    6.5
+   ],
+   "stone_unchanged": true,
+   "status": "ok",
+   "seconds": 167.51
+  },
+  "F": {
+   "brep_volume_mm3": 218.3344,
+   "rows": [
+    {
+     "deflection_mm": 0.2,
+     "triangles": 1536,
+     "mesh_volume_mm3": 218.3344,
+     "rel_error": 0.0
+    },
+    {
+     "deflection_mm": 0.1,
+     "triangles": 1536,
+     "mesh_volume_mm3": 218.3344,
+     "rel_error": 0.0
+    },
+    {
+     "deflection_mm": 0.05,
+     "triangles": 1536,
+     "mesh_volume_mm3": 218.3344,
+     "rel_error": 0.0
+    },
+    {
+     "deflection_mm": 0.02,
+     "triangles": 1536,
+     "mesh_volume_mm3": 218.3344,
+     "rel_error": 0.0
+    },
+    {
+     "deflection_mm": 0.01,
+     "triangles": 1536,
+     "mesh_volume_mm3": 218.3344,
+     "rel_error": 0.0
+    }
+   ],
+   "monotone_error": true,
+   "status": "ok",
+   "seconds": 9.16
+  },
   "G": {
    "cube": {
     "Ixx_g_mm2": 16.66667,
@@ -112,7 +323,260 @@
     "inertia": "trimesh.moment_inertia (unit density) scaled by density"
    },
    "status": "ok",
-   "seconds": 1.36
+   "seconds": 2.79
+  },
+  "H": {
+   "rows": [
+    {
+     "true_thickness_mm": 0.6,
+     "measured_p01_mm": 0.72,
+     "measured_median_mm": 0.72,
+     "error_mm": 0.12,
+     "rel_error": 0.2,
+     "pitch_mm": 0.12
+    },
+    {
+     "true_thickness_mm": 0.9,
+     "measured_p01_mm": 0.96,
+     "measured_median_mm": 1.0733,
+     "error_mm": 0.06,
+     "rel_error": 0.0667,
+     "pitch_mm": 0.12
+    },
+    {
+     "true_thickness_mm": 1.3,
+     "measured_p01_mm": 1.3994,
+     "measured_median_mm": 1.44,
+     "error_mm": 0.0994,
+     "rel_error": 0.0765,
+     "pitch_mm": 0.12
+    },
+    {
+     "true_thickness_mm": 1.8,
+     "measured_p01_mm": 1.8745,
+     "measured_median_mm": 1.9349,
+     "error_mm": 0.0745,
+     "rel_error": 0.0414,
+     "pitch_mm": 0.12
+    },
+    {
+     "true_thickness_mm": 2.4,
+     "measured_p01_mm": 2.3637,
+     "measured_median_mm": 2.5512,
+     "error_mm": -0.0363,
+     "rel_error": -0.0151,
+     "pitch_mm": 0.12
+    }
+   ],
+   "max_abs_rel_error": 0.2,
+   "method": "local thickness = 2 x inscribed sphere radius on medial voxels",
+   "status": "ok",
+   "seconds": 39.04
+  },
+  "I": {
+   "volume_mm3": 468.24,
+   "rows": [
+    {
+     "profile": "formlabs_castable_wax_resin_v1",
+     "verification": "vendor_documented",
+     "release_status": "FAILS_PROCESS_CONSTRAINTS",
+     "release_level": 3,
+     "failed": [
+      "manifold_solid"
+     ],
+     "not_applicable": [
+      "prong_size",
+      "wire_size",
+      "internal_radius"
+     ]
+    },
+    {
+     "profile": "formlabs_castable_wax_40",
+     "verification": "vendor_documented",
+     "release_status": "FAILS_PROCESS_CONSTRAINTS",
+     "release_level": 3,
+     "failed": [
+      "manifold_solid"
+     ],
+     "not_applicable": [
+      "prong_size",
+      "wire_size",
+      "internal_radius"
+     ]
+    },
+    {
+     "profile": "formlabs_true_cast_resin",
+     "verification": "vendor_documented",
+     "release_status": "FAILS_PROCESS_CONSTRAINTS",
+     "release_level": 3,
+     "failed": [
+      "manifold_solid"
+     ],
+     "not_applicable": [
+      "prong_size",
+      "wire_size",
+      "internal_radius"
+     ]
+    },
+    {
+     "profile": "lpbf_direct_metal_generic",
+     "verification": "configurable_unverified",
+     "release_status": "FAILS_PROCESS_CONSTRAINTS",
+     "release_level": 3,
+     "failed": [
+      "manifold_solid"
+     ],
+     "not_applicable": [
+      "prong_size",
+      "max_thickness",
+      "wire_size",
+      "internal_radius"
+     ]
+    },
+    {
+     "profile": "cnc_milling_generic",
+     "verification": "configurable_unverified",
+     "release_status": "FAILS_PROCESS_CONSTRAINTS",
+     "release_level": 3,
+     "failed": [
+      "manifold_solid"
+     ],
+     "not_applicable": [
+      "prong_size",
+      "max_thickness",
+      "wire_size"
+     ]
+    },
+    {
+     "profile": "traditional_lost_wax_casting",
+     "verification": "standards_derived",
+     "release_status": "FAILS_PROCESS_CONSTRAINTS",
+     "release_level": 3,
+     "failed": [
+      "manifold_solid"
+     ],
+     "not_applicable": [
+      "prong_size",
+      "max_thickness",
+      "wire_size",
+      "internal_radius"
+     ]
+    },
+    {
+     "profile": "wax_milling",
+     "verification": "configurable_unverified",
+     "release_status": "FAILS_PROCESS_CONSTRAINTS",
+     "release_level": 3,
+     "failed": [
+      "manifold_solid"
+     ],
+     "not_applicable": [
+      "prong_size",
+      "max_thickness",
+      "wire_size"
+     ]
+    },
+    {
+     "profile": "injection_moulding_rubber",
+     "verification": "configurable_unverified",
+     "release_status": "FAILS_PROCESS_CONSTRAINTS",
+     "release_level": 3,
+     "failed": [
+      "manifold_solid"
+     ],
+     "not_applicable": [
+      "prong_size",
+      "max_thickness",
+      "wire_size",
+      "internal_radius"
+     ]
+    }
+   ],
+   "all_require_approval": true,
+   "status": "ok",
+   "seconds": 131.33
+  },
+  "K": {
+   "initial_failed": [],
+   "repair_attempted": false,
+   "rounds": 0,
+   "applied": [],
+   "resolved": false,
+   "final_levels": {
+    "LEVEL_1_geometry_valid": true,
+    "LEVEL_2_design_intent": false,
+    "LEVEL_3_manufacturable_for_profile": true,
+    "LEVEL_4_exports_verified": true,
+    "LEVEL_5_production_release": false
+   },
+   "status": "ok",
+   "seconds": 27.14
+  },
+  "L": {
+   "rows": [
+    {
+     "size_px": 420,
+     "category": "ring",
+     "bbox_err_px": 1,
+     "hole_measured": 0.521,
+     "hole_expected_in_bbox": 0.1498,
+     "symmetry": 0.9755
+    },
+    {
+     "size_px": 320,
+     "category": "ring",
+     "bbox_err_px": 1,
+     "hole_measured": 0.5289,
+     "hole_expected_in_bbox": 0.128,
+     "symmetry": 0.9645
+    },
+    {
+     "size_px": 600,
+     "category": "ring",
+     "bbox_err_px": 1,
+     "hole_measured": 0.503,
+     "hole_expected_in_bbox": 0.16,
+     "symmetry": 0.9841
+    }
+   ],
+   "note": "synthetic images with known geometry: this measures the PIPELINE, not accuracy on real photographs",
+   "status": "ok",
+   "seconds": 2.17
+  },
+  "M": {
+   "rows": [
+    {
+     "shell_wall_mm": 0.9,
+     "seconds": 44.9845,
+     "bodies": 1,
+     "openings_open": 16,
+     "openings_planned": 16,
+     "measured_p01_mm": 0.845,
+     "measured_median_mm": 1.3958
+    },
+    {
+     "shell_wall_mm": 1.0,
+     "seconds": 44.4558,
+     "bodies": 1,
+     "openings_open": 16,
+     "openings_planned": 16,
+     "measured_p01_mm": 0.7776,
+     "measured_median_mm": 1.3958
+    },
+    {
+     "shell_wall_mm": 1.2,
+     "seconds": 44.835,
+     "bodies": 1,
+     "openings_open": 16,
+     "openings_planned": 16,
+     "measured_p01_mm": 0.5796,
+     "measured_median_mm": 1.4663
+    }
+   ],
+   "all_open": true,
+   "all_one_body": true,
+   "status": "ok",
+   "seconds": 180.4
   },
   "N": {
    "rows": [
@@ -144,7 +608,128 @@
    ],
    "all_reject": true,
    "status": "ok",
-   "seconds": 0.01
+   "seconds": 1.48
+  },
+  "O": {
+   "rows": [
+    {
+     "quality": "draft",
+     "sections": 16,
+     "tess_tol": 0.12,
+     "build_s": 48.63,
+     "prepare_s": 28.97,
+     "qc_s": 3.74,
+     "export_s": 0.02,
+     "total_s": 81.36,
+     "volume_mm3": 105.11,
+     "triangles": 3610
+    },
+    {
+     "quality": "standard",
+     "sections": 32,
+     "tess_tol": 0.05,
+     "build_s": 48.2,
+     "prepare_s": 32.94,
+     "qc_s": 2.76,
+     "export_s": 0.02,
+     "total_s": 83.92,
+     "volume_mm3": 222.71,
+     "triangles": 7016
+    },
+    {
+     "quality": "fine",
+     "sections": 48,
+     "tess_tol": 0.03,
+     "build_s": 48.02,
+     "prepare_s": 34.47,
+     "qc_s": 0.8,
+     "export_s": 0.02,
+     "total_s": 83.32,
+     "volume_mm3": 5.88,
+     "triangles": 5950
+    }
+   ],
+   "status": "ok",
+   "seconds": 250.03
+  },
+  "P": {
+   "peak_rss_mb": 1703.6,
+   "delta_mb": 1333.8,
+   "note": "ru_maxrss is the process peak (KB on Linux); the voxel wall-thickness pass dominates",
+   "status": "ok",
+   "seconds": 73.5
+  },
+  "Q": {
+   "hashes": [
+    "cde6300e32c1871e21c2848e61be9ee619bbe54d8864a0fb303dd8adff4475e8",
+    "cde6300e32c1871e21c2848e61be9ee619bbe54d8864a0fb303dd8adff4475e8"
+   ],
+   "identical": true,
+   "volumes": [
+    217.1054,
+    217.1054
+   ],
+   "volume_identical": true,
+   "note": "byte-identical output is required for traceability: two runs of the same spec must produce the same file",
+   "status": "ok",
+   "seconds": 312.67
+  },
+  "R": {
+   "rows": [
+    {
+     "rule": "manifold_solid",
+     "status": "fail",
+     "has_method": true,
+     "has_details": true
+    },
+    {
+     "rule": "wall_thickness",
+     "status": "pass",
+     "has_method": true,
+     "has_details": true
+    },
+    {
+     "rule": "feature_size",
+     "status": "pass",
+     "has_method": true,
+     "has_details": true
+    },
+    {
+     "rule": "prong_size",
+     "status": "not_applicable",
+     "has_method": false,
+     "has_details": true
+    },
+    {
+     "rule": "max_thickness",
+     "status": "not_applicable",
+     "has_method": false,
+     "has_details": true
+    },
+    {
+     "rule": "wire_size",
+     "status": "not_applicable",
+     "has_method": false,
+     "has_details": true
+    },
+    {
+     "rule": "internal_radius",
+     "status": "requires_review",
+     "has_method": true,
+     "has_details": true
+    },
+    {
+     "rule": "human_approval",
+     "status": "requires_review",
+     "has_method": true,
+     "has_details": true
+    }
+   ],
+   "non_pass_all_explained": true,
+   "non_pass_count": 6,
+   "disclaimer_present": true,
+   "status": "ok",
+   "seconds": 87.96
   }
  }
 }

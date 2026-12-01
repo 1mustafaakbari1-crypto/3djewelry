@@ -436,19 +436,6 @@ def job(job_id: str):
     return JSONResponse(json.loads(json.dumps(j, default=str)))
 
 
-@app.get("/api/job/{job_id}/{filename}")
-def job_file(job_id: str, filename: str):
-    p = (JOBS / job_id / filename).resolve()
-    if not str(p).startswith(str(JOBS.resolve())) or not p.exists():
-        raise HTTPException(404, "not found")
-    media = {
-        ".glb": "model/gltf-binary", ".stl": "model/stl", ".step": "application/step",
-        ".3mf": "model/3mf", ".obj": "text/plain", ".png": "image/png",
-        ".json": "application/json",
-    }.get(p.suffix.lower(), "application/octet-stream")
-    return FileResponse(str(p), media_type=media, filename=p.name)
-
-
 @app.get("/api/job/{job_id}/report")
 def job_report(job_id: str):
     p = JOBS / job_id / "report.json"
@@ -509,6 +496,32 @@ def job_delete(job_id: str):
         _jobs.pop(job_id, None)
     return {"deleted": job_id}
 
+
+
+
+# --------------------------------------------------------------------------
+# GENERIC JOB FILE ROUTE
+# --------------------------------------------------------------------------
+# MUST be registered AFTER every specific `/api/job/{id}/...` route (so `/report`
+# and `/verify` win) and BEFORE the static `Mount("/")` (so the mount does not
+# swallow it). Both halves of that were measured failures:
+#   * registered before `/report`: a finished job answered {"detail":"not found"}
+#     for a report.json that existed on disk, because Starlette does not fall
+#     through on a 404 raised inside a handler;
+#   * registered after the static mount: every model file answered 404 because
+#     `Mount("/")` matches every path.
+# tests/test_api_routes.py asserts the resulting ORDER explicitly.
+@app.get("/api/job/{job_id}/{filename}")
+def job_file(job_id: str, filename: str):
+    p = (JOBS / job_id / filename).resolve()
+    if not str(p).startswith(str(JOBS.resolve())) or not p.exists():
+        raise HTTPException(404, "not found")
+    media = {
+        ".glb": "model/gltf-binary", ".stl": "model/stl", ".step": "application/step",
+        ".3mf": "model/3mf", ".obj": "text/plain", ".png": "image/png",
+        ".json": "application/json",
+    }.get(p.suffix.lower(), "application/octet-stream")
+    return FileResponse(str(p), media_type=media, filename=p.name)
 
 # ---------------------------------------------------------------------------
 # static site (mounted last so /api wins)

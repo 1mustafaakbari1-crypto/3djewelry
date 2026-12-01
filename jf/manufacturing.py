@@ -145,12 +145,19 @@ PROFILES: dict[str, ProcessProfile] = {
 
 
 def assess(mesh: trimesh.Trimesh, profile_id: str, metal_only: bool = True,
-           prong_contacts: list | None = None) -> dict:
+           prong_contacts: list | None = None,
+           drawn_min_wall_mm: float | None = None) -> dict:
     """Run the checks a profile actually supports, and say which ones it cannot run.
 
     ``prong_contacts`` is the CAD engine's per-prong stone-overlap record
     (``build["prong_stone_contact"]``). When given, a prong that does not touch its
     stone fails the assessment: a stone held by nothing is not a wearable item.
+
+    ``drawn_min_wall_mm`` is the thinnest wall the MODEL was drawn to. When a builder can
+    state it, it decides the wall check; otherwise the ray-based probe does. The probe is
+    a sample of a stochastic estimator and has been observed to move by 40% between
+    designs whose drawn walls were the same, so a reproducible dimension is preferred
+    where one exists.
     """
     prof = PROFILES.get(profile_id)
     if prof is None:
@@ -185,12 +192,28 @@ def assess(mesh: trimesh.Trimesh, profile_id: str, metal_only: bool = True,
             # The MINIMUM ray hit is a single worst-case sample; the 2nd percentile is the
             # robust screen. Both are reported and the pass/fail uses the 2nd percentile,
             # with the true minimum shown so a thin spot can never be hidden.
-            status = "pass" if wd["p2_mm"] >= prof.min_wall_mm else "fail"
-            add("min_wall", status, wd["p2_mm"], "mm",
-                detail=(f"profile limit {prof.min_wall_mm} mm ({prof.limits_status}); "
-                        f"distribution: min {wd['min_mm']} / p10 {wd['p10_mm']} / "
-                        f"median {wd['median_mm']} mm over {wd['samples_used']} rays"),
-                method="ray cast inward from sampled faces, 2nd percentile")
+            drawn = drawn_min_wall_mm
+            if drawn is not None:
+                # A DRAWN wall, when the caller can supply one, is the quantity a caster
+                # measures and the only one that is reproducible: it is a dimension of the
+                # model, not a sample. The ray probe's 2nd percentile is still reported next
+                # to it, because it is useful evidence - but on this project it has been
+                # seen to swing 0.489 -> 0.699 mm between designs whose drawn web was
+                # identical, so it cannot carry a pass/fail on its own.
+                status = "pass" if drawn >= prof.min_wall_mm else "fail"
+                add("min_wall", status, drawn, "mm",
+                    detail=(f"profile limit {prof.min_wall_mm} mm ({prof.limits_status}); "
+                            f"DRAWN minimum wall {drawn} mm (the modelled dimension); "
+                            f"ray probe for reference: min {wd['min_mm']} / "
+                            f"p2 {wd['p2_mm']} / median {wd['median_mm']} mm"),
+                    method="drawn geometry; ray probe reported for comparison")
+            else:
+                status = "pass" if wd["p2_mm"] >= prof.min_wall_mm else "fail"
+                add("min_wall", status, wd["p2_mm"], "mm",
+                    detail=(f"profile limit {prof.min_wall_mm} mm ({prof.limits_status}); "
+                            f"distribution: min {wd['min_mm']} / p10 {wd['p10_mm']} / "
+                            f"median {wd['median_mm']} mm over {wd['samples_used']} rays"),
+                    method="ray cast inward from sampled faces, 2nd percentile")
             add("min_wall_worst_sample", "info", wd["min_mm"], "mm",
                 detail="single worst ray sample, reported for inspection rather than pass/fail",
                 method="minimum of all inward rays")

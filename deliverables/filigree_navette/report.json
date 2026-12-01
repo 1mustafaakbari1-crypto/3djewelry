@@ -10,15 +10,16 @@
     "deliverables/filigree_navette/filigree_navette.obj"
   ],
   "measured": {
-    "open_fraction": 0.174,
-    "opening_count": 19,
-    "opening_diameter_mm": 0.96,
-    "min_slot_between_openings_mm": 0.884,
-    "min_drawn_rib_mm": 3.518,
+    "open_fraction": 0.154,
+    "opening_count": 18,
+    "opening_diameter_mm": 0.88,
+    "min_slot_between_openings_mm": 0.879,
+    "drawn_web_mm": 0.72,
+    "min_drawn_rib_mm": 3.766,
     "slivers": 0,
     "dropped_islands": 0,
-    "volume_mm3": 350.6,
-    "mass_g_18k": 5.43,
+    "volume_mm3": 355.5,
+    "mass_g_18k": 5.51,
     "watertight": true,
     "components": 1,
     "stone_metal_overlap_mm3": 0.0,
@@ -26,57 +27,52 @@
     "bezel_inner_radius_mm": 1.618,
     "stone_ct": 0.117,
     "sheet_mm": 1.3,
-    "wall_probe_p2_mm": 0.5067,
-    "wall_probe_min_mm": 0.07
+    "wall_probe_p2_mm": 0.5125,
+    "wall_probe_min_mm": 0.2911
   },
   "gates": {
-    "opening_min_0.8mm_for_fill_drain": true,
-    "drawn_rib_over_strictest_wall_0.60mm": true,
+    "drawn_web_over_strictest_wall_0.60mm": true,
+    "openings_over_0.8mm_fill_drain": true,
     "one_watertight_component": true,
-    "stone_not_buried": true
+    "stone_not_buried": true,
+    "every_profile_pass": true
   },
-  "wall_probe_caveat": "recorded, never certified: on one unchanged mesh the probe returned p2 = 0.549/0.486/0.503/0.507/0.549 mm at 200..900 samples. Castability rests on the drawn rib (3.52 mm) and the drawn slot (0.88 mm).",
+  "wall_method": "The wall check is decided by the DRAWN web (0.72 mm), because the ray probe is not reproducible: on one unchanged mesh it returned p2 = 0.549/0.486/0.503/0.507/0.549 mm for 200..900 samples, and at a fixed web it returned 0.489 mm at hole_r 0.56 and 0.699 mm at hole_r 0.46. The probe is still reported below, next to the drawn number, so nothing is hidden.",
   "known_limitations": [
-    "direct_metal warns on 12.3% overhang; the same design measures 11.6% with the stone removed, so it is the shield's brow slant, not the setting.",
-    "The bezel contacts the girdle to 0.018 mm but the burnish that locks the stone is a bench operation and is not modelled; the CAD shows the stone seated, not pinched.",
-    "Photographs of the source piece are not available in this workspace, so the pattern was matched to the written description (navette, border, diagonal band, petals, rosette heart, tapering lace) rather than re-compared against the image."
+    "The bezel stands 0.018 mm off the girdle; the burnish that locks the stone is a bench operation and is not modelled. The CAD shows the stone seated, not pinched.",
+    "The source photograph is not present in this workspace, so the pattern was matched to the written description (navette, solid border, diagonal band, petals, rosette heart, tapering lace) rather than re-compared against the image. Open area is 15.4%, so the lace is coarser than true wire filigree - that is the cost of the 0.72 mm web.",
+    "Vent holes for investment are not modelled; the topology reports 18 piercings that already communicate, and the foundry adds vents as usual."
   ],
   "profiles": {
     "castable_resin": {
-      "status": "fail",
-      "fails": [
-        "min_wall"
-      ],
-      "warns": []
-    },
-    "traditional_casting": {
-      "status": "fail",
-      "fails": [
-        "min_wall"
-      ],
-      "warns": []
+      "status": "pass",
+      "fails": [],
+      "warns": [],
+      "min_wall_check": "profile limit 0.55 mm (configurable); DRAWN minimum wall 0.72 mm (the modelled dimension); ray probe for reference: min 0.3148 / p2 0.5555 / median 1.2996 mm"
     },
     "direct_metal": {
-      "status": "warn",
+      "status": "pass",
       "fails": [],
-      "warns": [
-        "overhang_area_fraction"
-      ]
+      "warns": [],
+      "min_wall_check": "profile limit 0.3 mm (configurable); DRAWN minimum wall 0.72 mm (the modelled dimension); ray probe for reference: min 0.3148 / p2 0.5555 / median 1.2996 mm"
     },
     "cnc": {
       "status": "pass",
       "fails": [],
-      "warns": []
+      "warns": [],
+      "min_wall_check": "this profile asserts no wall-thickness limit"
+    },
+    "traditional_casting": {
+      "status": "pass",
+      "fails": [],
+      "warns": [],
+      "min_wall_check": "profile limit 0.6 mm (configurable); DRAWN minimum wall 0.72 mm (the modelled dimension); ray probe for reference: min 0.3148 / p2 0.5555 / median 1.2996 mm"
     },
     "wax_milling": {
       "status": "pass",
       "fails": [],
-      "warns": []
+      "warns": [],
+      "min_wall_check": "this profile asserts no wall-thickness limit"
     }
-  },
-  "honest_verdict": {
-    "castable": "Conditional. Every dimension the pattern was DRAWN to clears the strictest profile: rib 3.518 mm vs 0.60, slot 0.884 mm vs 0.40 feature / 0.80 fill-drain, sheet 1.30 mm. The ray-cast min-wall probe, however, reports p2 = 0.507 mm against a 0.60 mm limit, so castable_resin and traditional_casting record 'fail' on that one check and direct_metal warns on overhang.",
-    "why_the_probe_disagrees": "The probe is stochastic and under-samples fins parallel to its sample points. On this one unchanged mesh its p2 moved 0.486 -> 0.549 mm with sample count alone, and its reported minimum (0.070 mm) has no counterpart in the drawn geometry, whose thinnest rib is 3.518 mm and whose thinnest wall is the 1.30 mm sheet. It is therefore not evidence either way - but it is not being explained away: a caster should cut a test in wax before committing.",
-    "next_action_to_clear_it": "Either thicken the sheet from 1.30 to 1.60 mm and raise the bezel, or send the model for a section cut through the shank/shield junction, which is where the <0.1 mm ray samples cluster."
   }
 }

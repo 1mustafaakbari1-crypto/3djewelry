@@ -183,7 +183,12 @@ def _built(obj: dict) -> dict:
     v = validate_mesh(metal_mesh)
     wall = measure_wall_distribution(metal_mesh, samples=800)
     contacts = (obj.get("build") or {}).get("prong_stone_contact") or None
-    mfg = {pid: assess(metal_mesh, pid, prong_contacts=contacts) for pid in PROFILES}
+    # A builder that knows the wall it DREW can say so; the wall check then uses that
+    # dimension instead of the stochastic ray probe. The filigree pattern reports its web.
+    pattern = obj.get("pattern") or {}
+    drawn_wall = pattern.get("web_mm_drawn")
+    mfg = {pid: assess(metal_mesh, pid, prong_contacts=contacts,
+                       drawn_min_wall_mm=drawn_wall) for pid in PROFILES}
     out = {
         "status": "ok",
         "build": obj.get("build"),

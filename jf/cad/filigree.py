@@ -189,15 +189,19 @@ class FiligreeDesign:
     # --- the lace -----------------------------------------------------------
     # The pattern is drawn by placing HOLES: a staggered grid of round openings whose size
     # and spacing set the lace. Every number here is a number a caster measures.
-    # 0.48 mm radius: the openings are 0.96 mm across, i.e. 20% wider than the 0.8 mm
-    # fill/drain minimum, and small enough to read as lace rather than as a pierced plate.
-    # At 0.85 mm the same web allowed only 15 openings; at 0.48 it fits 19.
-    hole_r_mm: float = 0.48         # radius of a pierced opening
+    # 0.50 mm radius: openings 1.0 mm across, 25% wider than the 0.8 mm fill/drain minimum.
+    #
+    # The web below is the number that matters, and it is set by MARGIN, not by the ray
+    # probe. The probe was shown to be noise: at an identical web it returned 0.489 mm at
+    # hole_r 0.56 and 0.699 mm at hole_r 0.46. Choosing on that would be choosing on dice.
+    # The drawn web is a real dimension, so the design keeps a 20% margin on the strictest
+    # limit (0.72 vs 0.60 mm) rather than the 3% it used to have at web 0.62.
+    hole_r_mm: float = 0.44         # radius of a pierced opening
     # The web is the SLOT between two openings, and the strictest profile supported here
     # (traditional_casting) casts a 0.60 mm wall. Drawing it at 0.70 threw away a third of
     # the openings that would fit and still only measured 0.88 mm; at 0.64 the lace fits
     # more openings and the slot still measures 0.81 mm, i.e. 35% past the limit.
-    web_mm: float = 0.62
+    web_mm: float = 0.72
     min_hole_r_mm: float = 0.30   # the smallest opening the lace may taper to
     band_angle_deg: float = 32.0
     band_zone_mm: float = 2.6       # width of the solid diagonal band
@@ -446,9 +450,17 @@ def _band_zone(d: FiligreeDesign, u_max: float, h: float, z_base: float) -> sg.P
     # rotated by 32 deg, so away from the rotation centre its far corners swing far outside
     # the navette; without this it curled around the ring and poked 0.45 mm into the finger's
     # bore (measured: vertices at r = 8.20 against a bore of 8.65).
-    box = sg.box(-u_max * 1.6, -d.band_zone_mm / 2, u_max * 1.6, d.band_zone_mm / 2)
-    band = _translate(_rotate(box, d.band_angle_deg, origin=(0, 0)), cx, cy)
-    return band.intersection(sg.box(-u_max, z_base - 1.0, u_max, z_base + h * 1.1))
+    # The box is CLIPPED TO THE FIELD, and that clip is load-bearing. The band is a long
+    # rectangle rotated 32 deg, so its low end swings outside the navette and below the
+    # point where the shield's inner face meets the bore (the dome is zero there). The
+    # resulting tip was a wedge whose own thickness tends to zero against the shank - the
+    # ray probe found 0.039 mm at radius 3.3 mm, and thickening the sheet to 1.9 mm did
+    # not help (p2 went 0.507 -> 0.431), which is what identified it as a wedge and not a
+    # thin wall. Clipping to the field keeps the band on the shield.
+    box = _translate(_rotate(sg.box(-u_max * 1.6, -d.band_zone_mm / 2,
+                                    u_max * 1.6, d.band_zone_mm / 2),
+                             d.band_angle_deg, origin=(0, 0)), cx, cy)
+    return box.intersection(sg.box(-u_max, z_base - 1.0, u_max, z_base + h * 1.1))
 
 
 def _band_piercings(d: FiligreeDesign, u_max: float, h: float, z_base: float) -> sg.Polygon:

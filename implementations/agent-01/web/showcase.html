@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>22K Gold Ring — Original Photo vs Converted 3D Comparison</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='11' fill='none' stroke='%23f0c44b' stroke-width='4'/></svg>" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -127,7 +128,10 @@
     /* Right Window: Live 3D WebGL Viewport */
     #viewport {
       flex: 1; min-height: 0; width: 100%; height: 100%;
-      position: relative; cursor: grab;
+      position: relative; cursor: grab; overflow: hidden;
+    }
+    #viewport canvas {
+      width: 100% !important; height: 100% !important; display: block;
     }
     #viewport:active { cursor: grabbing; }
 
@@ -196,11 +200,12 @@
     <!-- WINDOW 1 (LEFT): ORIGINAL PHOTOGRAPH -->
     <section class="pane" id="paneLeft">
       <div class="pane-header">
-        <div class="label">WINDOW 1 · ORIGINAL IMAGE <span style="opacity:0.55;font-weight:400;" id="origCaption"></span></div>
+        <div class="label">WINDOW 1 · ORIGINAL IMAGE <span class="badge" id="dateBadge" style="background:rgba(215,177,91,0.16);color:#f0cf7b;border-color:rgba(215,177,91,0.4);">POST-2020</span></div>
         <div class="pane-tools">
           <button id="imgZoomOut" title="Zoom Out">−</button>
           <button id="imgZoomReset" title="Reset Zoom">100%</button>
           <button id="imgZoomIn" title="Zoom In">+</button>
+          <button id="splitReset" title="Reset 50/50 Windows">50/50</button>
         </div>
       </div>
       <div class="photo-stage" id="photoStage">
@@ -323,8 +328,9 @@
       const h = Math.max(100, viewport.clientHeight);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      renderer.setSize(w, h, false);
+      renderer.setSize(w, h, true);
     }
+    document.getElementById('splitReset').onclick = () => { paneLeft.style.width = '50%'; resizeRenderer(); };
     resizeRenderer();
     window.addEventListener('resize', resizeRenderer);
     new ResizeObserver(resizeRenderer).observe(viewport);
@@ -476,8 +482,8 @@
       activeItem = item;
       document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.id === item.id));
       document.getElementById('ringTitle').textContent = item.title;
-      document.getElementById('origCaption').textContent = '· ' + item.short;
-      origImg.src = item.ref_url + '?v=4';
+      document.getElementById('dateBadge').textContent = item.verified_date ? ('PHOTO · ' + item.verified_date) : 'VERIFIED';
+      origImg.src = item.ref_url + '?v=5';
       resetPhotoView();
 
       document.getElementById('ringSpecs').innerHTML = `
@@ -501,7 +507,7 @@
       loaderTxt.textContent = `Loading ${item.short}…`;
       loaderEl.classList.remove('done');
       gltfLoader.load(
-        item.glb_url + '?v=4',
+        item.glb_url + '?v=5',
         (gltf) => {
           glbCache.set(item.id, gltf.scene);
           if (activeItem?.id === item.id) mountRingScene(gltf.scene, item);
@@ -513,7 +519,7 @@
       );
     }
 
-    fetch('/showcase-assets/collection.json?v=4')
+    fetch('/showcase-assets/collection.json?v=5')
       .then((r) => r.json())
       .then((items) => {
         const tabsEl = document.getElementById('ringTabs');

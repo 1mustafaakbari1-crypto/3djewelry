@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Dict, Any, List, Optional
 from fastapi import FastAPI, HTTPException, UploadFile, File, Form
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -61,6 +61,33 @@ if (WEB_DIR / "static").exists():
     app.mount("/static", StaticFiles(directory=str(WEB_DIR / "static")), name="static")
 SHOWCASE_DIR = BASE_DIR / "data" / "showcase"
 SHOWCASE_DIR.mkdir(parents=True, exist_ok=True)
+
+
+@app.get("/showcase-assets/{ring_id}/model.obj")
+def stream_showcase_obj(ring_id: str):
+    """Stream Wavefront OBJ on demand from the high-res GLB/STL to keep disk footprint lean."""
+    safe_id = Path(ring_id).name
+    rdir = SHOWCASE_DIR / safe_id
+    static_obj = rdir / "model.obj"
+    if static_obj.exists():
+        return FileResponse(str(static_obj), media_type="text/plain", filename=f"{safe_id}.obj")
+    src = rdir / "model.glb" if (rdir / "model.glb").exists() else rdir / "castable.stl"
+    if not src.exists():
+        raise HTTPException(status_code=404, detail=f"Ring {safe_id} not found")
+    import trimesh
+    mesh = trimesh.load(str(src), force="mesh")
+    obj_text = mesh.export(file_type="obj")
+    if isinstance(obj_text, bytes):
+        obj_bytes = obj_text
+    else:
+        obj_bytes = obj_text.encode("utf-8")
+    return Response(
+        content=obj_bytes,
+        media_type="text/plain; charset=utf-8",
+        headers={"Content-Disposition": f'attachment; filename="{safe_id}.obj"'},
+    )
+
+
 app.mount("/showcase-assets", StaticFiles(directory=str(SHOWCASE_DIR)), name="showcase-assets")
 
 
@@ -193,7 +220,10 @@ def _execute_and_persist_version(
 @app.get("/", response_class=HTMLResponse)
 def serve_index():
     showcase = WEB_DIR / "showcase.html"
-    if showcase.exists() and (SHOWCASE_DIR / "marquise_filigree_ring.glb").exists():
+    if showcase.exists() and (
+        (SHOWCASE_DIR / "collection.json").exists()
+        or (SHOWCASE_DIR / "marquise_filigree_ring.glb").exists()
+    ):
         return HTMLResponse(showcase.read_text(encoding="utf-8"))
     idx = WEB_DIR / "index.html"
     if not idx.exists():

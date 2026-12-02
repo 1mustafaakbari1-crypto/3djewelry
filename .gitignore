@@ -48,3 +48,16 @@ secrets.json
 # ---- OS noise
 .DS_Store
 Thumbs.db
+
+# ---- gallery: the three GLBs ARE committed - they are what the live viewer
+#      streams, and they are ~1.3 MB total. Everything else heavy is not.
+!implementations/agent-01/jewelforge/gallery/model/
+!implementations/agent-01/jewelforge/gallery/model/*.glb
+
+# ---- gallery: keep renders, measurements and the GLB the viewer streams,
+#      but not the heavy per-format working files (regenerate with
+#      benchmarks/build_gallery.py)
+implementations/agent-01/jewelforge/gallery/export/*.step
+implementations/agent-01/jewelforge/gallery/export/*.obj
+implementations/agent-01/jewelforge/gallery/export/*.mtl
+implementations/agent-01/jewelforge/gallery/export/*.3mf

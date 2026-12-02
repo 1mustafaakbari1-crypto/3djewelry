@@ -1,0 +1,346 @@
+{
+ "trinity": {
+  "title": "Trinity ring",
+  "house": "Cartier",
+  "year": 1924,
+  "reference_image": "image-search/cartier-trinity-ring-1924-three-gold-ban-1.jpg",
+  "reference_note": "three interlaced bands in three golds; the design is the linking, not any stone or ornament",
+  "design_facts": [
+   "three separate valid solids, topologically linked",
+   "each band is a circular torus of the same major radius",
+   "each band can rotate about its own axis - that is the design"
+  ],
+  "render": "render/trinity.png",
+  "parts": [
+   {
+    "part": "band_1",
+    "material": "gold_18k_yellow",
+    "material_in_library": true,
+    "volume_mm3": 419.17,
+    "density_g_cm3": 15.58,
+    "mass_g": 6.53,
+    "solids": 1,
+    "closed": true,
+    "brep_valid": true,
+    "triangles": 6936,
+    "bbox_mm": [
+     23.1,
+     23.1,
+     2.899
+    ]
+   },
+   {
+    "part": "band_2",
+    "material": "gold_18k_rose",
+    "material_in_library": true,
+    "volume_mm3": 419.17,
+    "density_g_cm3": 15.25,
+    "mass_g": 6.39,
+    "solids": 1,
+    "closed": true,
+    "brep_valid": true,
+    "triangles": 6936,
+    "bbox_mm": [
+     2.899,
+     23.1,
+     23.1
+    ]
+   },
+   {
+    "part": "band_3",
+    "material": "gold_18k_white",
+    "material_in_library": true,
+    "volume_mm3": 419.17,
+    "density_g_cm3": 15.35,
+    "mass_g": 6.43,
+    "solids": 1,
+    "closed": true,
+    "brep_valid": true,
+    "triangles": 6936,
+    "bbox_mm": [
+     23.1,
+     2.899,
+     23.1
+    ]
+   }
+  ],
+  "total_mass_g": 19.36,
+  "metadata": {
+   "design": "trinity_1924",
+   "reference": "Cartier Trinity, 1924, three interlaced bands",
+   "reconstruction": "dimensions reconstructed from photographs; not manufacturer CAD",
+   "metals": [
+    "gold_18k_yellow",
+    "gold_18k_rose",
+    "gold_18k_white"
+   ],
+   "topology": "three separate valid solids that are topologically linked (each passes through the hole of the other two); solid_count == 3 is CORRECT for this design",
+   "dimensions": {
+    "major_radius_mm": 10.1,
+    "wire_diameter_mm": 2.9,
+    "overall_width_mm": 32.67,
+    "inner_diameter_each_band_mm": 17.3
+   }
+  },
+  "exports": {
+   "glb": {
+    "bytes": 381264,
+    "verified": true,
+    "details": {
+     "kind": "glb",
+     "path": "/home/user/3djewelry/implementations/agent-01/jewelforge/gallery/export/trinity.glb",
+     "bytes": 381264,
+     "sha256": "b97da56cd5f5cc46f6fe14e6e250f4e3d5d02c9362018939e7437faeb4dc9377",
+     "verified": true
+    }
+   },
+   "step": {
+    "bytes": 14148,
+    "verified": true,
+    "details": {
+     "kind": "step",
+     "path": "/home/user/3djewelry/implementations/agent-01/jewelforge/gallery/export/trinity.step",
+     "bytes": 14148,
+     "sha256": "5bb672300109d3e1a371e751414c668234d816062799b9490b3967cd4add9b43",
+     "verified": true
+    }
+   },
+   "3mf": {
+    "bytes": 200545,
+    "verified": true,
+    "details": {
+     "kind": "3mf",
+     "path": "/home/user/3djewelry/implementations/agent-01/jewelforge/gallery/export/trinity.3mf",
+     "bytes": 200545,
+     "sha256": "1383a4199203da3bea0ee09d7b96727c4247ddf43160585fd6637f7fe2b021d5",
+     "verified": true
+    }
+   },
+   "obj": {
+    "bytes": 684251,
+    "verified": true,
+    "details": {
+     "kind": "obj",
+     "path": "/home/user/3djewelry/implementations/agent-01/jewelforge/gallery/export/trinity.obj",
+     "bytes": 684251,
+     "sha256": "e133b486eff620b2048bf303b100f23380f3d1893b7d3ee7891c4da3fa2474ee",
+     "verified": true
+    }
+   }
+  },
+  "honesty": "Dimensions are reconstructions from the photograph and published sizes, not manufacturer CAD. These are studies of form, not replicas; trademarks belong to their owners."
+ },
+ "forever": {
+  "title": "Forever band",
+  "house": "Tiffany & Co.",
+  "year": 1993,
+  "reference_image": "image-search/tiffany-forever-band-ring-platinum-1993--1.jpg",
+  "reference_note": "unbroken half-round crown, flat inner bore, 6 mm wide",
+  "design_facts": [
+   "one revolved section, one solid",
+   "the crown is a superellipse, not a semicircle: a true semicircle would need a 3 mm wall on a 6 mm band",
+   "width is exact to 1e-9 mm (asserted in tests)"
+  ],
+  "render": "render/forever.png",
+  "parts": [
+   {
+    "part": "band",
+    "material": "platinum_950",
+    "material_in_library": true,
+    "volume_mm3": 991.7,
+    "density_g_cm3": 20.6,
+    "mass_g": 20.43,
+    "solids": 1,
+    "closed": true,
+    "brep_valid": true,
+    "triangles": 18892,
+    "bbox_mm": [
+     22.9,
+     22.888,
+     6.0
+    ]
+   }
+  ],
+  "total_mass_g": 20.43,
+  "metadata": {
+   "design": "forever_band",
+   "reference": "Tiffany & Co. Forever band, 1990s, 6 mm platinum",
+   "reconstruction": "dimensions reconstructed from the photograph; not manufacturer CAD",
+   "section": "half-round (elliptical) crown, flat inner bore",
+   "crown": {
+    "crown_height_mm": 2.8,
+    "half_width_mm": 3.0,
+    "ellipticity": 0.933,
+    "note": "a true semicircular crown would need crown_height == half_width; this crown is flatter by construction"
+   }
+  },
+  "exports": {
+   "glb": {
+    "bytes": 455188,
+    "verified": true,
+    "details": {
+     "kind": "glb",
+     "path": "/home/user/3djewelry/implementations/agent-01/jewelforge/gallery/export/forever.glb",
+     "bytes": 455188,
+     "sha256": "a0c11df3bc71e90336f3e81a08d9d20c6ecae015a89759189b31fc40ff4fa532",
+     "verified": true
+    }
+   },
+   "step": {
+    "bytes": 254987,
+    "verified": true,
+    "details": {
+     "kind": "step",
+     "path": "/home/user/3djewelry/implementations/agent-01/jewelforge/gallery/export/forever.step",
+     "bytes": 254987,
+     "sha256": "9a0a2e9a8384ff30cd4a7e4a0f848d2ddaa1e0e75f6cbaa4e266ccd854b5cf32",
+     "verified": true
+    }
+   },
+   "3mf": {
+    "bytes": 182590,
+    "verified": true,
+    "details": {
+     "kind": "3mf",
+     "path": "/home/user/3djewelry/implementations/agent-01/jewelforge/gallery/export/forever.3mf",
+     "bytes": 182590,
+     "sha256": "f036d7d012863d98f6b91211248d80a95b26e7788e653c1a36a1435fd81ec8a0",
+     "verified": true
+    }
+   },
+   "obj": {
+    "bytes": 932994,
+    "verified": true,
+    "details": {
+     "kind": "obj",
+     "path": "/home/user/3djewelry/implementations/agent-01/jewelforge/gallery/export/forever.obj",
+     "bytes": 932994,
+     "sha256": "80c63ff063fda0607e78221cec454c7e8db8a4099de5ad5b7a61849293fdc19e",
+     "verified": true
+    }
+   }
+  },
+  "honesty": "Dimensions are reconstructions from the photograph and published sizes, not manufacturer CAD. These are studies of form, not replicas; trademarks belong to their owners."
+ },
+ "bzero1": {
+  "title": "B.zero1 ring",
+  "house": "Bvlgari",
+  "year": 1999,
+  "reference_image": "image-search/bulgari-b-zero1-ring-1999-spiral-band-2.png",
+  "reference_note": "two proud rims with the inscription, a recessed ceramic core, and a helical barrel across the gap",
+  "design_facts": [
+   "two materials: rose gold rims + ceramic core",
+   "the spiral is a genuine swept helix, not a texture",
+   "the inscription is APPROXIMATED as raised blocks; the logo is not reproduced"
+  ],
+  "render": "render/bzero1.png",
+  "parts": [
+   {
+    "part": "rims",
+    "material": "gold_18k_rose",
+    "material_in_library": true,
+    "volume_mm3": 878.13,
+    "density_g_cm3": 15.25,
+    "mass_g": 13.39,
+    "solids": 1,
+    "closed": true,
+    "brep_valid": true,
+    "triangles": 1532,
+    "bbox_mm": [
+     23.493,
+     22.7,
+     7.8
+    ]
+   },
+   {
+    "part": "ceramic_core",
+    "material": "ceramic_zirconia_black",
+    "material_in_library": false,
+    "volume_mm3": 168.85,
+    "density_g_cm3": 6.05,
+    "mass_g": 1.02,
+    "solids": 1,
+    "closed": true,
+    "brep_valid": true,
+    "triangles": 460,
+    "bbox_mm": [
+     19.186,
+     19.193,
+     3.1
+    ]
+   },
+   {
+    "part": "spiral_barrel",
+    "material": "gold_18k_rose",
+    "material_in_library": true,
+    "volume_mm3": 32.94,
+    "density_g_cm3": 15.25,
+    "mass_g": 0.5,
+    "solids": 1,
+    "closed": true,
+    "brep_valid": true,
+    "triangles": 14676,
+    "bbox_mm": [
+     20.8,
+     20.8,
+     3.939
+    ]
+   }
+  ],
+  "total_mass_g": 14.92,
+  "metadata": {
+   "design": "bzero1_1999",
+   "reference": "Bvlgari B.zero1, 1999",
+   "reconstruction": "dimensions reconstructed from the photograph; not manufacturer CAD",
+   "materials_note": "rose gold rims + ceramic core, as in the reference",
+   "inscription_status": "built: 24 raised blocks"
+  },
+  "exports": {
+   "glb": {
+    "bytes": 495272,
+    "verified": true,
+    "details": {
+     "kind": "glb",
+     "path": "/home/user/3djewelry/implementations/agent-01/jewelforge/gallery/export/bzero1.glb",
+     "bytes": 495272,
+     "sha256": "8cf626a31eeeacbf2c32a329a7115b3936e13ded5e6e898a58b389460f0b753a",
+     "verified": true
+    }
+   },
+   "step": {
+    "bytes": 18015683,
+    "verified": true,
+    "details": {
+     "kind": "step",
+     "path": "/home/user/3djewelry/implementations/agent-01/jewelforge/gallery/export/bzero1.step",
+     "bytes": 18015683,
+     "sha256": "9a1e0c993b2acf55b3b0b9926ecc9c5fd53bdf561ee29b83f3eee7b291a28d52",
+     "verified": true
+    }
+   },
+   "3mf": {
+    "bytes": 250269,
+    "verified": true,
+    "details": {
+     "kind": "3mf",
+     "path": "/home/user/3djewelry/implementations/agent-01/jewelforge/gallery/export/bzero1.3mf",
+     "bytes": 250269,
+     "sha256": "9b46abb45a7d1b23d26142764a3262f59b2ad2cdc603e7ce72f48ae13dc1562c",
+     "verified": true
+    }
+   },
+   "obj": {
+    "bytes": 1055687,
+    "verified": true,
+    "details": {
+     "kind": "obj",
+     "path": "/home/user/3djewelry/implementations/agent-01/jewelforge/gallery/export/bzero1.obj",
+     "bytes": 1055687,
+     "sha256": "fcd1870767eed1a4b8729d0f817a28942eed56969b972abd70d8d06adf6f8972",
+     "verified": true
+    }
+   }
+  },
+  "honesty": "Dimensions are reconstructions from the photograph and published sizes, not manufacturer CAD. These are studies of form, not replicas; trademarks belong to their owners."
+ }
+}

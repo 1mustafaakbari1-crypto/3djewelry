@@ -524,9 +524,43 @@ def job_file(job_id: str, filename: str):
     return FileResponse(str(p), media_type=media, filename=p.name)
 
 # ---------------------------------------------------------------------------
+# iconic pre-2020 gallery (real B-rep reconstructions)
+# ---------------------------------------------------------------------------
+GALLERY = ROOT / "gallery"
+
+
+@app.get("/api/gallery")
+def gallery():
+    """The three pre-2020 rings, with the measured numbers behind each render.
+
+    Served from `gallery/measurements.json`, which is written by
+    `benchmarks/build_gallery.py` from the geometry itself - not typed in. A ring
+    whose render exists but whose measurements do not is reported as
+    `render_only` rather than guessed.
+    """
+    man = GALLERY / "measurements.json"
+    if not man.exists():
+        raise HTTPException(404, "gallery has not been built; run "
+                                 "python benchmarks/build_gallery.py")
+    data = json.loads(man.read_text())
+    for key, item in data.items():
+        item["render_url"] = f"/gallery/render/{key}.png"
+        item["model_url"] = f"/gallery/model/{key}.glb"
+        item["exports"] = {
+            fmt: f"/gallery/export/{key}.{fmt}"
+            for fmt in ("step", "stl", "3mf", "obj", "glb")
+        }
+    return {"rings": data, "order": ["trinity", "forever", "bzero1"]}
+
+
+# ---------------------------------------------------------------------------
 # static site (mounted last so /api wins)
 # ---------------------------------------------------------------------------
 _static = ROOT / "web"
+# `/gallery` is mounted BEFORE `/` because Starlette matches mounts in order and
+# `Mount("/")` swallows every path. (Same failure mode as the job-file route.)
+if GALLERY.exists():
+    app.mount("/gallery", StaticFiles(directory=str(GALLERY), html=True), name="gallery")
 if _static.exists():
     app.mount("/", StaticFiles(directory=str(_static), html=True), name="web")
 

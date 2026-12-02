@@ -62,10 +62,55 @@ class ExportResult:
 # ---------------------------------------------------------------------------
 # STEP
 # ---------------------------------------------------------------------------
+def _count_solids(shape) -> int:
+    from OCP.TopAbs import TopAbs_ShapeEnum
+    from OCP.TopExp import TopExp_Explorer
+    from ..cad import occt as K
+    exp = TopExp_Explorer(K._shape(shape), TopAbs_ShapeEnum.TopAbs_SOLID)
+    n = 0
+    while exp.More():
+        n += 1
+        exp.Next()
+    return n
+
+
+def _as_compound(shape):
+    """Coerce an Assembly / list / bare shape into one OCCT shape for a writer.
+
+    Multiple solids are compounded rather than fused: a STEP file may legally hold
+    an assembly of separate solids, and fusing the three linked Trinity bands
+    would either fail or destroy the design.
+    """
+    from ..cad import occt as K
+    if shape is None:
+        raise ValueError("export_step: nothing to write")
+    if hasattr(shape, "parts"):              # an Assembly
+        shapes = [p.shape for p in shape.parts if p.shape is not None]
+    elif isinstance(shape, (list, tuple)):
+        shapes = [s for s in shape if s is not None]
+    else:
+        return K._shape(shape)
+    if not shapes:
+        raise ValueError("export_step: the assembly has no solids with geometry")
+    if len(shapes) == 1:
+        return K._shape(shapes[0])
+    return K.compound(shapes)
+
+
 def export_step(shape, path: str) -> ExportResult:
+    """Write a STEP file, then re-read it with a fresh reader and verify it.
+
+    `shape` may be a TopoDS_Shape, an Assembly, or a list of solids. Passing the
+    Assembly through unchanged is what a caller naturally does - and it used to
+    hand a Python object straight to `STEPControl_Writer.Transfer`, which raised a
+    bare `TypeError` from pybind11 (measured on all three gallery rings). The
+    conversion is done here so every caller is safe.
+    """
     from OCP.IFSelect import IFSelect_ReturnStatus
     from OCP.STEPControl import STEPControl_AsIs, STEPControl_Reader, STEPControl_Writer
+    from ..cad import occt as K
 
+    shape = _as_compound(shape)
     writer = STEPControl_Writer()
     writer.Transfer(shape, STEPControl_AsIs)
     status = writer.Write(str(path))
@@ -125,12 +170,22 @@ def export_step(shape, path: str) -> ExportResult:
                     repair_note = f"read-back repair failed: {type(exc).__name__}: {exc}"
     from ..cad import occt as K2
     source_vol = round(K2.volume_mm3(shape), 4)
-    verified = bool(read_ok and transfer_ok and valid and solids == 1)
-    rel_err = None if vol in (None, 0) else abs(vol - source_vol) / source_vol
+    # `solids == 1` was the old acceptance rule and it was WRONG: a design may
+    # legitimately be several solids (the three linked Trinity bands; a ceramic
+    # insert). Demanding one solid reported a perfectly good STEP for a three-band
+    # ring as unverified. What must match is the SOLID COUNT READ BACK against the
+    # solid count written, plus validity and volume within tolerance.
+    source_solids = _count_solids(shape)
+    solids_match = (source_solids == solids)
+    rel_err = None if not vol else abs(vol - source_vol) / source_vol
+    verified = bool(read_ok and transfer_ok and valid and solids_match
+                    and rel_err is not None and rel_err <= 1e-3)
     return _result("step", path, verified, {
         "writer": "STEPControl_Writer (AsIs / AP214)",
         "read_back_ok": read_ok, "transfer_ok": transfer_ok,
-        "solids_in_file": solids, "brep_valid_after_read": valid,
+        "solids_written": source_solids, "solids_in_file": solids,
+        "solid_count_matches": bool(solids_match),
+        "brep_valid_after_read": valid,
         "volume_source_mm3": source_vol, "volume_reread_mm3": vol,
         "relative_volume_error": None if rel_err is None else round(rel_err, 9),
         "readback_repair": repair_note,

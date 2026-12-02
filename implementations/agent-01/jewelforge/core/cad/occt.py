@@ -85,6 +85,12 @@ def _shape(obj) -> TopoDS_Shape:
 # primitives
 # --------------------------------------------------------------------------
 def box(dx: float, dy: float, dz: float) -> TopoDS_Shape:
+    """Axis-aligned box spanning (0,0,0) to (dx, dy, dz).
+
+    NOT CENTRED. Translating by what looks like a centre puts the part half a box
+    off in every axis - measured while placing the B.zero1 inscription, which then
+    floated clear of the rim and refused to fuse.
+    """
     return BRepPrimAPI_MakeBox(float(dx), float(dy), float(dz)).Shape()
 
 
@@ -249,6 +255,31 @@ def _apply_boolean(op_cls, a, b, name: str) -> TopoDS_Shape:
     if isEmpty(out):
         raise SolidError(f"boolean {name} produced an empty result")
     return out
+
+
+def compound(shapes) -> TopoDS_Shape:
+    """Group solids into one TopoDS_Compound WITHOUT fusing them.
+
+    Needed for exports of designs whose parts must stay separate (the linked
+    Trinity bands, a ceramic insert). Fusing them would either fail or change the
+    design; a compound keeps every solid intact and still writes as one STEP/3MF
+    entity.
+    """
+    from OCP.BRep import BRep_Builder
+    from OCP.TopoDS import TopoDS_Compound
+
+    builder = BRep_Builder()
+    comp = TopoDS_Compound()
+    builder.MakeCompound(comp)
+    n = 0
+    for s in shapes:
+        if s is None:
+            continue
+        builder.Add(comp, _shape(s))
+        n += 1
+    if n == 0:
+        raise SolidError("compound: no shapes")
+    return comp
 
 
 def fuse(*shapes) -> TopoDS_Shape:

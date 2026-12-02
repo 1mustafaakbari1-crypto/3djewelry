@@ -200,3 +200,63 @@ requires a change in the loft builder that needs its own validation round.
 
 **Interim position**: the pipeline reports `INVALID` at level 2 and does not offer
 the part as production-ready. That is the correct behaviour given the evidence.
+
+---
+
+## DEF-010 — STEP export crashed on an Assembly (FIXED)
+
+`export_step(shape, path)` handed its argument straight to
+`STEPControl_Writer.Transfer`. Callers naturally pass an `Assembly`, and pybind11
+raised a bare `TypeError` listing OCCT overloads — on all three gallery rings at
+once. `_as_compound()` now coerces an Assembly / list / bare shape, compounding
+several solids rather than fusing them (a STEP file may legally hold an assembly,
+and fusing the three linked Trinity bands would destroy the design).
+
+## DEF-011 — STEP "verified" required exactly one solid (FIXED)
+
+`verified = ... and solids == 1` marked a perfectly good three-band STEP as
+unverified. The acceptance rule is now: validity after read-back, **solid count
+read back == solid count written**, and relative volume change ≤ 1e-3. That is
+what "verified" should have meant; the old rule was checking the wrong thing.
+
+## DEF-012 — pipe shell silently truncates a helix (OPEN, MEDIUM)
+
+`BRepOffsetAPI_MakePipeShell` with a **helical spine** returns a valid solid of the
+correct cross-section but only ~1/100 of the correct length:
+
+| sweep | measured volume | analytic | ratio |
+|---|---|---|---|
+| helix, r=0.36 mm, 1 turn, R=8.35 | 0.073 mm³ | 21.4 mm³ | 0.003 |
+| same, r=0.72 | 0.290 mm³ | 85.4 mm³ | 0.003 |
+| same, r=3.0 | 5.04 mm³ | 1483 mm³ | 0.003 |
+| straight spine control, r=0.36 | 1.190 mm³ | 1.221 mm³ | 0.97 |
+
+The error scales exactly with r², i.e. a correct section swept along a short
+length. Fitting the spine to a B-spline and setting an explicit `gp_Ax2`
+transport frame changed nothing.
+
+**Workaround in use:** `_helix_tubes` builds the barrel as a fused chain of
+tapered tubes (measured 20.24 mm³ vs 21.36 mm³ analytic — 5 % low because the
+polyline chords sit inside the true helix). Correct for this part, and cheap.
+
+**Not diagnosed further.** The next step would be to test the same pipe shell
+with a manually parameterised helix edge rather than a polyline-derived spine,
+to separate "helical spine" from "long spine" as the cause.
+
+## DEF-013 — inscribed blocks were tangent, not biting (FIXED)
+
+The B.zero1 inscription blocks were placed with their centre at
+`r_rim_out + h/2`, i.e. touching the rim's outer face at a line. A 0.025 mm
+overlap still returned an EMPTY intersection and the fuse left **13 separate
+solids**; the ring looked right and was wrong. The blocks now bite in by 22 % of
+their height, and `tests/test_iconic.py::test_rims_are_one_solid` asserts the
+result is one solid.
+
+**Generalisation worth keeping:** in OCCT a tangential or near-tangential contact
+is not a fusion. Overlap by ~10 % of the smaller feature's thickness.
+
+## DEF-014 — `K.box` builds from the origin, not centred (documented)
+
+`K.box(dx, dy, dz)` spans `(0,0,0)` to `(dx,dy,dz)`. Translating by what looks like
+a centre puts a part half a box off. This cost a debugging cycle on the
+inscription; `core/cad/occt.py` now says so in the docstring.

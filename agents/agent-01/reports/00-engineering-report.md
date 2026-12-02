@@ -127,10 +127,32 @@ Read this before trusting anything above.
    (DEF-007: fine quality reports 5.88 mm3 for a 200+ mm3 band, because the fused
    solid is multi-body - DEF-001).
 
+## 5b. Iconic pre-2020 reconstructions (gallery)
+
+Three designs rebuilt as real solids, browsable at `/gallery.html`:
+
+| ring | year | parts | solids | mass | exports verified |
+|---|---|---|---|---|---|
+| Cartier Trinity | 1924 | 3 bands, 3 golds | 3 (correctly: linked, not fused) | 19.36 g | 4/4 |
+| Tiffany Forever band | 1993 | 1 | 1 | 20.43 g | 4/4 |
+| Bvlgari B.zero1 | 1999 | rims + ceramic core + helix | 3 | 14.92 g | 4/4 |
+
+Every number is computed from the solid by `benchmarks/build_gallery.py`, which
+also writes `gallery/measurements.json`; the web page reads only that file, so it
+cannot drift from the geometry. The reconstructions are **studies of form**, not
+replicas: dimensions are taken from the photographs and published sizes, not from
+manufacturer CAD, and no logo or hallmark is reproduced.
+
+Four defects were found and fixed by building these (DEF-010 … DEF-013):
+a STEP export that crashed on an `Assembly`, a "verified" rule that demanded
+exactly one solid, inscription blocks that were tangent instead of biting, and a
+helical pipe shell that silently truncated to 1/100 of its length.
+
 ## 6. Repository map
 
 ```
-core/cad/          OCCT wrapper, ring builder, filigree shield builder
+core/cad/          OCCT wrapper, ring builder, filigree shield builder,
+                   iconic pre-2020 reconstructions (iconic.py)
 core/geometry/     manifold, interference, medial-axis wall thickness
 core/physics/      mass, inertia, bending, thermal, build orientation
 core/manufacturing/ fusing, healing policy, 8 process profiles

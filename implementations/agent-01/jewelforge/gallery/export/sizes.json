@@ -1,0 +1,92 @@
+{
+ "trinity": {
+  "glb": {
+   "bytes": 425616,
+   "verified": true,
+   "solids_written": null,
+   "solids_in_file": null,
+   "rel_err": null
+  },
+  "step": {
+   "bytes": 14148,
+   "verified": true,
+   "solids_written": null,
+   "solids_in_file": null,
+   "rel_err": null
+  },
+  "3mf": {
+   "bytes": 217930,
+   "verified": true,
+   "solids_written": null,
+   "solids_in_file": null,
+   "rel_err": null
+  },
+  "obj": {
+   "bytes": 771984,
+   "verified": true,
+   "solids_written": null,
+   "solids_in_file": null,
+   "rel_err": null
+  }
+ },
+ "forever": {
+  "glb": {
+   "bytes": 354172,
+   "verified": true,
+   "solids_written": null,
+   "solids_in_file": null,
+   "rel_err": null
+  },
+  "step": {
+   "bytes": 254987,
+   "verified": true,
+   "solids_written": null,
+   "solids_in_file": null,
+   "rel_err": null
+  },
+  "3mf": {
+   "bytes": 147908,
+   "verified": true,
+   "solids_written": null,
+   "solids_in_file": null,
+   "rel_err": null
+  },
+  "obj": {
+   "bytes": 718725,
+   "verified": true,
+   "solids_written": null,
+   "solids_in_file": null,
+   "rel_err": null
+  }
+ },
+ "bzero1": {
+  "glb": {
+   "bytes": 507128,
+   "verified": true,
+   "solids_written": null,
+   "solids_in_file": null,
+   "rel_err": null
+  },
+  "step": {
+   "bytes": 18295981,
+   "verified": true,
+   "solids_written": null,
+   "solids_in_file": null,
+   "rel_err": null
+  },
+  "3mf": {
+   "bytes": 255714,
+   "verified": true,
+   "solids_written": null,
+   "solids_in_file": null,
+   "rel_err": null
+  },
+  "obj": {
+   "bytes": 1081845,
+   "verified": true,
+   "solids_written": null,
+   "solids_in_file": null,
+   "rel_err": null
+  }
+ }
+}

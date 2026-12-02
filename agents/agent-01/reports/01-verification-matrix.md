@@ -34,6 +34,11 @@ Rule: a capability with no reproduce line is not claimed.
 | 25 | Full photo reconstruction | — | not implemented | **NOT MET** |
 | 26 | Wall p01 monotone in wall thickness | 0.845 / 0.778 / 0.580 mm for 0.9/1.0/1.2 mm | `--only M` | **NOT MET** (DEF-006) |
 | 27 | Volume monotone in quality | fine quality reports 5.88 mm3 | `--only O` | **NOT MET** (DEF-007) |
+| 28 | Trinity: 3 linked bands, mutually orthogonal | axes on all 3 world axes, boxes interlace | `tests.test_iconic` | MEASURED |
+| 29 | Forever band width is exact | 6.000 mm on the mesh (1e-3) | `tests.test_iconic` | MEASURED |
+| 30 | B.zero1 rims are ONE solid after the inscription | `solid_count == 1` | `tests.test_iconic` | MEASURED |
+| 31 | Gallery exports verified | **12/12** files (3 rings x 4 formats) re-read | `benchmarks/build_gallery.py` | MEASURED |
+| 32 | Helix swept by pipe shell | **NO** — truncates to 1/100 length | DEF-012 | **NOT MET** (worked around) |
 
 ## What "OBSERVED" means here
 

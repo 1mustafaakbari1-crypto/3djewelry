@@ -57,12 +57,19 @@ def render(mesh: MeshData | list[MeshData], *, width: int = 900, height: int = 7
            eye=(40, -70, 45), target=(0, 0, 0), fov_deg: float = 30.0,
            base_colour=(0.86, 0.68, 0.28), background=(0.06, 0.07, 0.09),
            metallic: float = 0.9, roughness: float = 0.25,
-           supersample: int = 2, edges: bool = False):
+           supersample: int = 2, edges: bool = False,
+           colours=None, roughnesses=None, metallicities=None):
     """Render one or more meshes into an RGB float array (and optionally a depth).
 
     Colours are drawn with a simple environment approximation: a key light, a
     fill light and a sky gradient reflection, modulated by roughness. This is
     enough to read form and piercing; it is NOT a physically based glTF render.
+
+    `colours`, `roughnesses` and `metallicities` may each be a sequence parallel to
+    `meshes` (or None). Per-mesh colour is REQUIRED to read a multi-material
+    design: the Cartier Trinity is three different golds, and B.zero1 is rose gold
+    plus black ceramic. Rendering all parts in one colour made those designs
+    unreadable (measured - the first Trinity render was three identical brasses).
     """
     meshes = mesh if isinstance(mesh, (list, tuple)) else [mesh]
     W, H = width * supersample, height * supersample
@@ -76,7 +83,16 @@ def render(mesh: MeshData | list[MeshData], *, width: int = 900, height: int = 7
     ground = np.array([0.10, 0.09, 0.08])
     base = np.array(base_colour, float)
 
-    for m in meshes:
+    def _pick(seq, i, default):
+        if seq is None:
+            return default
+        try:
+            v = seq[i]
+        except (IndexError, TypeError):
+            return default
+        return default if v is None else v
+
+    for mi, m in enumerate(meshes):
         if m is None or m.tri_count == 0:
             continue
         v = np.asarray(m.vertices, float)
@@ -90,6 +106,9 @@ def render(mesh: MeshData | list[MeshData], *, width: int = 900, height: int = 7
         cam_centres = ((a + b + c) / 3.0) @ view[:3, :3].T + view[:3, 3]
         facing = fn @ view[:3, :3].T
         visible = (facing[:, 2] < 0)  # normal points towards the camera
+        base = np.array(_pick(colours, mi, base_colour), float)
+        rough = float(_pick(roughnesses, mi, roughness))
+        metal = float(_pick(metallicities, mi, metallic))
         order = np.argsort(-p[f[:, 0], 2])
         for fi in order:
             if not visible[fi]:
@@ -127,11 +146,11 @@ def render(mesh: MeshData | list[MeshData], *, width: int = 900, height: int = 7
             ndf = max(0.0, float(n @ fill_dir)) * 0.35
             vdir = -_normalise(np.asarray(eye, float) - (a[fi] + b[fi] + c[fi]) / 3.0)
             half = _normalise(light_dir + vdir)
-            spec = max(0.0, float(n @ half)) ** (2 + 60 * (1 - roughness))
+            spec = max(0.0, float(n @ half)) ** (2 + 60 * (1 - rough))
             # cheap environment: sky above / ground below, mixed by the normal
             env = sky * max(0.0, n[2] * 0.5 + 0.5) + ground * max(0.0, -n[2] * 0.5 + 0.5)
-            col = (base * (0.20 + 0.75 * ndl + ndf) + spec * (0.35 + 0.65 * metallic) * 1.1
-                   + env * (0.16 + 0.34 * metallic) * base)
+            col = (base * (0.20 + 0.75 * ndl + ndf) + spec * (0.35 + 0.65 * metal) * 1.1
+                   + env * (0.16 + 0.34 * metal) * base)
             img[ymin:ymax + 1, xmin:xmax + 1][upd] = np.clip(col, 0, 1)
 
     if edges:

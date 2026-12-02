@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jewelforge — iconic rings, rebuilt as real geometry</title>
+<link rel="stylesheet" href="/css/style.css">
+<script type="importmap">
+{"imports": {
+  "three": "/vendor/three/three.module.min.js",
+  "three/addons/": "/vendor/three/examples/"
+}}
+</script>
+<style>
+  .gal-wrap { max-width: 1280px; margin: 0 auto; padding: 18px 22px 60px; }
+  .gal-intro { color: var(--ink-dim, #9aa3b2); font-size: 13.5px; line-height: 1.65;
+               max-width: 74ch; margin: 6px 0 22px; }
+  .gal-intro strong { color: #e8c069; }
+  .card { background: #10141b; border: 1px solid #232a36; border-radius: 12px;
+          overflow: hidden; margin-bottom: 26px; }
+  .card-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+               padding: 16px 20px 12px; border-bottom: 1px solid #1c222c; }
+  .card-head h2 { margin: 0; font-size: 20px; letter-spacing: .01em; }
+  .badge { font-size: 11px; padding: 2px 8px; border-radius: 99px;
+           border: 1px solid #2f3a4a; color: #9fb0c6; }
+  .badge.year { color: #e8c069; border-color: #4a3d1d; }
+  .card-body { display: grid; grid-template-columns: 1.15fr 1fr; gap: 0; }
+  @media (max-width: 900px) { .card-body { grid-template-columns: 1fr; } }
+  .viewer-host { position: relative; background: #080b10; min-height: 380px; }
+  .viewer-host canvas { display: block; width: 100%; height: 100%; }
+  .viewer-note { position: absolute; left: 10px; bottom: 8px; font-size: 10.5px;
+                 color: #4d5b6e; pointer-events: none; }
+  .ref-strip { position: absolute; right: 10px; top: 10px; width: 128px;
+               border-radius: 8px; overflow: hidden;
+               border: 1px solid #2a3342; background: #000; }
+  .ref-strip img { width: 100%; display: block; }
+  .ref-strip span { display: block; font-size: 9.5px; color: #6d7a8c;
+                    padding: 3px 5px; background: #0d1117; }
+  .facts { padding: 16px 20px 18px; font-size: 13px; }
+  .fact-row { display: flex; justify-content: space-between; gap: 14px;
+              padding: 5px 0; border-bottom: 1px dashed #1b212b; }
+  .fact-row span:first-child { color: #8d9aab; }
+  .fact-row span:last-child { font-variant-numeric: tabular-nums; }
+  .facts ul { margin: 10px 0 0; padding-left: 17px; color: #a9b6c6; line-height: 1.6; }
+  .exports { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .exports a { font-size: 11.5px; text-decoration: none; color: #0b0e13;
+               background: #cfae63; padding: 4px 10px; border-radius: 5px;
+               font-weight: 600; }
+  .exports a.dim { background: #26303d; color: #93a2b5; }
+  .verified { color: #64c07d; }
+  .unverified { color: #d2694a; }
+  .glyph { font-size: 11px; }
+  table.meas { width: 100%; border-collapse: collapse; font-size: 11.5px;
+               margin-top: 12px; }
+  table.meas th { text-align: left; color: #7d8b9d; font-weight: 500;
+                  border-bottom: 1px solid #232a36; padding: 4px 6px; }
+  table.meas td { padding: 4px 6px; border-bottom: 1px solid #171c24;
+                  font-variant-numeric: tabular-nums; }
+  .honest { font-size: 11.5px; color: #b98a5e; padding: 10px 20px 16px;
+            border-top: 1px solid #1c222c; line-height: 1.6; }
+  .toplink { font-size: 12px; color: #cfae63; text-decoration: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="mark"></span>
+    <div>
+      <h1>JEWELFORGE</h1>
+      <p class="sub">iconic rings · rebuilt as real B-rep geometry</p>
+    </div>
+  </div>
+  <div class="status" id="health"><a class="toplink" href="/">← design tool</a></div>
+</header>
+
+<div class="gal-wrap">
+  <p class="gal-intro">
+    Three pre-2020 designs, each rebuilt from its published form rather than
+    traced from a picture. Every model below is a <strong>real solid</strong> —
+    measured, exported, and re-read — and every number next to it comes from that
+    solid. Dimensions are <strong>reconstructions</strong> from the reference
+    photographs and published sizes, not manufacturer CAD: these are studies of
+    form, not replicas.
+  </p>
+  <div id="cards"></div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/RoomEnvironment.js';
+
+const fmt = (v, d = 2) => (v === null || v === undefined) ? '—' : Number(v).toFixed(d);
+
+function viewer(host) {
+  const w = host.clientWidth || 560, h = 380;
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(w, h);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  host.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x080b10);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+  const camera = new THREE.PerspectiveCamera(32, w / h, 0.5, 800);
+  camera.position.set(34, 26, 34);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.autoRotate = true;
+  controls.autoRotateSpeed = 0.9;
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.25));
+  const key = new THREE.DirectionalLight(0xffffff, 2.1); key.position.set(30, 40, 30);
+  const fill = new THREE.DirectionalLight(0xbfd4ff, 0.8); fill.position.set(-30, -16, -24);
+  scene.add(key, fill);
+
+  const note = document.createElement('div');
+  note.className = 'viewer-note';
+  note.textContent = 'live three.js · drag to orbit · real geometry, not a photo';
+  host.appendChild(note);
+
+  let pending = null;
+  const loader = new GLTFLoader();
+  function load(url) {
+    pending = url;
+    loader.load(url, (g) => {
+      if (pending !== url) return;
+      const obj = g.scene;
+      const box = new THREE.Box3().setFromObject(obj);
+      const size = box.getSize(new THREE.Vector3()).length();
+      const centre = box.getCenter(new THREE.Vector3());
+      obj.position.sub(centre);
+      scene.add(obj);
+      camera.position.setLength(size * 1.45);
+      controls.target.set(0, 0, 0);
+      controls.update();
+      note.textContent = 'live three.js · drag to orbit · ' + url.split('/').pop();
+    }, undefined, (err) => {
+      note.textContent = 'could not load ' + url;
+      console.error(err);
+    });
+  }
+
+  (function tick() {
+    requestAnimationFrame(tick);
+    controls.update();
+    renderer.render(scene, camera);
+  })();
+  return { load, resize: () => {
+    const nw = host.clientWidth || w;
+    renderer.setSize(nw, h);
+    camera.aspect = nw / h; camera.updateProjectionMatrix();
+  }};
+}
+
+async function main() {
+  const res = await fetch('/api/gallery');
+  if (!res.ok) {
+    document.getElementById('cards').innerHTML =
+      '<p class="gal-intro">The gallery has not been built yet. Run '
+      + '<code>../../.venv/bin/python benchmarks/build_gallery.py</code>.</p>';
+    return;
+  }
+  const data = await res.json();
+  const cards = document.getElementById('cards');
+
+  for (const key of data.order) {
+    const r = data.rings[key];
+    if (!r) continue;
+    const card = document.createElement('section');
+    card.className = 'card';
+
+    const parts = r.parts || [];
+    const tris = parts.reduce((a, p) => a + (p.triangles || 0), 0);
+    const solids = parts.reduce((a, p) => a + (p.solids || 0), 0);
+    const allValid = parts.every(p => p.brep_valid) && parts.every(p => p.closed);
+    const exp = r.exports || {};
+    const verifiedCount = Object.values(exp).filter(e => e && e.verified).length;
+
+    const rows = parts.map(p => `
+      <tr>
+        <td>${p.part}</td>
+        <td>${p.material}</td>
+        <td>${fmt(p.volume_mm3, 1)}</td>
+        <td>${p.mass_g === null ? '—' : fmt(p.mass_g) + ' g'}</td>
+        <td>${p.solids}${p.closed ? ' ✓' : ' ✗'}</td>
+      </tr>`).join('');
+
+    const exportLinks = ['step', '3mf', 'obj', 'glb'].map(f => {
+      const e = exp[f] || {};
+      const ok = e.verified;
+      const bytes = e.bytes ? (e.bytes / 1024).toFixed(0) + ' kB' : '';
+      return `<a class="${ok ? '' : 'dim'}" href="${(r.exports_urls || {})[f] ||
+        `/gallery/export/${key}.${f}`}" download>
+        ${f.toUpperCase()} ${ok ? '✓' : '?'}</a>`;
+    }).join('');
+
+    card.innerHTML = `
+      <div class="card-head">
+        <h2>${r.title}</h2>
+        <span class="badge year">${r.year}</span>
+        <span class="badge">${r.house}</span>
+        <span class="badge">${parts.length} part${parts.length === 1 ? '' : 's'} ·
+          ${solids} solid${solids === 1 ? '' : 's'} ·
+          ${tris.toLocaleString()} triangles</span>
+        <span class="badge ${allValid ? 'verified' : 'unverified'}">
+          ${allValid ? 'all solids valid + closed' : 'INVALID GEOMETRY'}</span>
+      </div>
+      <div class="card-body">
+        <div class="viewer-host" id="v-${key}"></div>
+        <div class="facts">
+          <div class="fact-row"><span>Total mass</span>
+            <span>${fmt(r.total_mass_g)} g</span></div>
+          <div class="fact-row"><span>Bounding</span>
+            <span>${(parts[0]?.bbox_mm || []).map(v => fmt(v, 1)).join(' × ')} mm</span></div>
+          <div class="fact-row"><span>Exports verified</span>
+            <span class="${verifiedCount === 4 ? 'verified' : 'unverified'}">
+              ${verifiedCount}/4 re-read and checked</span></div>
+          <ul>${(r.design_facts || []).map(f => `<li>${f}</li>`).join('')}</ul>
+          <table class="meas">
+            <tr><th>part</th><th>material</th><th>mm³</th><th>mass</th><th>solids</th></tr>
+            ${rows}
+          </table>
+          <div class="exports">${exportLinks}</div>
+        </div>
+      </div>
+      <div class="honest">${r.honesty || ''}
+        Reference: ${r.reference_note || ''}</div>`;
+
+    cards.appendChild(card);
+    const v = viewer(card.querySelector('#v-' + key));
+    v.load(`/gallery/model/${key}.glb`);
+    addEventListener('resize', v.resize);
+  }
+}
+
+main().catch(err => {
+  console.error(err);
+  document.getElementById('cards').innerHTML =
+    '<p class="gal-intro">Could not load the gallery: ' + err.message + '</p>';
+});
+</script>
+</body>
+</html>

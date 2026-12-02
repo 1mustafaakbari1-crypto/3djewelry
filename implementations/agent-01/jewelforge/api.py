@@ -154,6 +154,8 @@ class ShowcaseCustomizeRequest(BaseModel):
     stone_material: Optional[str] = None
     stone_size_mm: Optional[float] = None
     metal_material: Optional[str] = None
+    alloy: Optional[str] = None
+    part_transforms: Optional[Dict[str, Any]] = None
     fast_qc: bool = True
 
 
@@ -201,10 +203,13 @@ def customize_showcase_ring(req: ShowcaseCustomizeRequest):
     for k in (
         "scale_xy", "sheet_thickness_mm", "band_width_mm", "band_thickness_mm",
         "dome_height_mm", "stone_mode", "stone_material", "stone_size_mm", "metal_material",
+        "part_transforms",
     ):
         val = getattr(req, k)
         if val is not None:
             overrides[k] = val
+    if req.metal_material is None and req.alloy is not None:
+        overrides["metal_material"] = req.alloy
 
     rdir = SHOWCASE_DIR / safe_id
     try:

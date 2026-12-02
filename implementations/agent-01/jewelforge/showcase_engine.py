@@ -1579,11 +1579,352 @@ def _build_ring_5_floral_diamond(r_in: float, cfg: Dict[str, Any]) -> Tuple[List
     return nodes, gems
 
 
+def _build_ring_6_artdeco_1920(r_in: float, cfg: Dict[str, Any]) -> Tuple[List[ComponentNode], List[trimesh.Trimesh]]:
+    """Pre-2020 Heritage Masterpiece: Circa 1920s Art Deco 0.35ct Old-Mine Diamond Filigree Ring.
+
+    Photo-faithful to all 3 HD studio views (Top View, Side Scroll Gallery, 3/4 Profile) of
+    The Verma Group circa-1920s 18K White Gold Art Deco filigree ring (2.2g, US 7).
+    Engineered as 6 cleanly separated, individually controllable CAD components:
+      1. shank                — Slender comfort-fit cathedral band with upper engraved accent
+      2. outer_cushion_frame  — Stepped rounded-square Art Deco outer bezel + milgrain edge
+      3. inner_box_bezel      — Recessed inner square diamond seat bezel + 4 cardinal bridges
+      4. scroll_gallery       — Front/Back C-scroll & Gothic-arch gallery walls + pierced trefoil shoulders
+      5. bead_prongs          — 8 paired corner bead prongs (4 pairs of 2) holding the diamond
+      6. gemstone_1           — Old-Mine / Round Brilliant center diamond (crisp flat facets)
+    """
+    sc = float(cfg["scale_xy"])
+    st = max(0.36, float(cfg["sheet_thickness_mm"]))
+    bw = max(1.30, float(cfg["band_width_mm"]))
+    bt = max(0.92, float(cfg["band_thickness_mm"]))
+    alloy = str(cfg.get("metal_material", "gold_18k_white_polished"))
+
+    y_top = r_in + 4.35 * sc  # Authentic 1920s Art Deco cathedral elevation (~4.35 mm above finger)
+    y_frame_bot = y_top - 0.82 * sc
+
+    def _rounded_square(half_w: float, r_c: float, n_pts: int = 96) -> Polygon:
+        inner = max(0.05, half_w - r_c)
+        base = Polygon([(-inner, -inner), (inner, -inner), (inner, inner), (-inner, inner)])
+        return base.buffer(r_c, join_style=1, quad_segs=20)
+
+    # ── PART 1: Slender Comfort-Fit 18K White Gold Shank + Under-Bridge ──
+    # Full continuous comfort-fit ring circle passing cleanly under the cathedral gallery!
+    shank_ring = _make_curved_bar(
+        r_in,
+        0.0,
+        TWO_PI,
+        z_fn=lambda u: 0.0,
+        w_fn=lambda u: bw * (0.94 + 0.16 * (math.sin(PI * u) ** 2)),
+        t_fn=lambda u: bt * (0.94 + 0.12 * (math.sin(PI * u) ** 2)),
+        n_arc=180,
+        n_prof=40,
+    )
+    # Close seam cleanly (continuous ring via slight overlap loop)
+    shank_main = _make_curved_bar(
+        r_in,
+        PI * 0.5 + 0.34,
+        PI * 2.5 - 0.34,
+        z_fn=lambda u: 0.0,
+        w_fn=lambda u: bw * (0.96 + 0.18 * ((abs(u - 0.5) * 2.0) ** 1.8)),
+        t_fn=lambda u: bt * (0.96 + 0.10 * ((abs(u - 0.5) * 2.0) ** 1.8)),
+        n_arc=160,
+        n_prof=36,
+    )
+    # Arched under-gallery finger bridge connecting the two shank shoulders cleanly beneath the crown
+    under_bridge = _make_curved_bar(
+        r_in,
+        PI * 0.5 - 0.42,
+        PI * 0.5 + 0.42,
+        z_fn=lambda u: 0.0,
+        w_fn=lambda u: bw * 1.15,
+        t_fn=lambda u: bt * 0.85,
+        n_arc=48,
+        n_prof=24,
+    )
+    # Subtle engraved milgrain shoulder beads along the upper band edges (visible in 3/4 & side views)
+    sh_beads = []
+    b_tiny = trimesh.creation.icosphere(subdivisions=2, radius=0.14 * sc)
+    for sgn_x in (-1.0, 1.0):
+        for ang_off in np.linspace(0.56, 1.08, 10):
+            th = PI * 0.5 + sgn_x * ang_off
+            rr = r_in + bt * 0.96
+            for sgn_z in (-1.0, 1.0):
+                bm = b_tiny.copy()
+                bm.apply_translation([rr * math.cos(th), rr * math.sin(th), sgn_z * bw * 0.44])
+                sh_beads.append(bm)
+    shank_m = _keep_largest(csg_union([shank_main, under_bridge] + sh_beads))
+
+    # ── PART 2: Outer Stepped Cushion Milgrain Frame (Top View Signature!) ──
+    outer_poly = _rounded_square(4.30 * sc, 1.38 * sc).difference(_rounded_square(3.22 * sc, 0.88 * sc))
+    outer_frame_sheet = build_beveled_flow_sheet(
+        outer_poly,
+        surface_fn=lambda u, v, h: np.array([u, y_top + h, v], dtype=np.float64),
+        thickness_fn=lambda u, v: (-0.84 * sc, 0.0),
+        bevel_xy=0.055 * sc,
+        bevel_z=0.075 * sc,
+        max_edge=0.38,
+        fillet_r=0.015,
+    )
+    # Continuous fine milgrain bead border along the inner edge of the outer cushion frame
+    outer_milgrain = []
+    b_mil = trimesh.creation.icosphere(subdivisions=2, radius=0.145 * sc)
+    mil_ring = _rounded_square(3.48 * sc, 0.98 * sc).exterior
+    n_mil_out = 52
+    for i in range(n_mil_out):
+        pt = mil_ring.interpolate(i / n_mil_out, normalized=True)
+        bm = b_mil.copy()
+        bm.apply_translation([pt.x, y_top + 0.03 * sc, pt.y])
+        outer_milgrain.append(bm)
+    outer_cushion_m = _keep_largest(csg_union([outer_frame_sheet] + outer_milgrain))
+
+    # ── PART 3: Inner Square Recessed Diamond Bezel + 4 Cardinal Struts ──
+    inner_sq = _rounded_square(2.68 * sc, 0.52 * sc).difference(_rounded_square(2.12 * sc, 0.34 * sc))
+    bridges = unary_union([
+        LineString([(-3.45 * sc, 0.0), (-2.45 * sc, 0.0)]).buffer(0.24 * sc, cap_style=2, quad_segs=12),
+        LineString([(2.45 * sc, 0.0), (3.45 * sc, 0.0)]).buffer(0.24 * sc, cap_style=2, quad_segs=12),
+        LineString([(0.0, -3.45 * sc), (0.0, -2.45 * sc)]).buffer(0.24 * sc, cap_style=2, quad_segs=12),
+        LineString([(0.0, 2.45 * sc), (0.0, 3.45 * sc)]).buffer(0.24 * sc, cap_style=2, quad_segs=12),
+    ])
+    inner_poly = unary_union([inner_sq, bridges])
+    inner_bezel_sheet = build_beveled_flow_sheet(
+        inner_poly,
+        surface_fn=lambda u, v, h: np.array([u, (y_top - 0.14 * sc) + h, v], dtype=np.float64),
+        thickness_fn=lambda u, v: (-1.15 * sc, 0.0),
+        bevel_xy=0.040 * sc,
+        bevel_z=0.055 * sc,
+        max_edge=0.35,
+        fillet_r=0.010,
+    )
+    inner_milgrain = []
+    b_mil_in = trimesh.creation.icosphere(subdivisions=2, radius=0.12 * sc)
+    mil_in_ring = _rounded_square(2.42 * sc, 0.44 * sc).exterior
+    for i in range(40):
+        pt = mil_in_ring.interpolate(i / 40, normalized=True)
+        bm = b_mil_in.copy()
+        bm.apply_translation([pt.x, y_top - 0.12 * sc, pt.y])
+        inner_milgrain.append(bm)
+    inner_bezel_m = _keep_largest(csg_union([inner_bezel_sheet] + inner_milgrain))
+
+    # ── PART 4: Front/Back Baroque C-Scroll & Gothic-Arch Cathedral Gallery + Pierced Trefoil Shoulders ──
+    # Exact trapezoidal filigree wall matching Side Gallery View (View 2) — terminates FLUSH on the shank!
+    gal_parts = []
+    h_gal = 3.50 * sc
+    w_top = 3.85 * sc
+    w_bot = 5.60 * sc
+    y_gal_base = y_frame_bot - h_gal + 0.35 * sc
+    # Outer trapezoid of the side gallery wall in local (u_x, v_y) where v_y in [0, h_gal]
+    trap_pts = [(-w_bot, 0.0), (w_bot, 0.0), (w_top, h_gal), (-w_top, h_gal)]
+    trap_poly = Polygon(trap_pts).buffer(0)
+    # Arch cutout at bottom so gallery conforms tightly & flush to the circular finger bridge!
+    arch_pts = [(-w_bot - 1.0, -2.0), (w_bot + 1.0, -2.0)]
+    for u_x in np.linspace(w_bot + 0.6, -w_bot - 0.6, 56):
+        y_arc = math.sqrt(max(1.0, (r_in + bt * 0.48) ** 2 - u_x * u_x)) - y_gal_base
+        arch_pts.append((u_x, y_arc))
+    finger_arch = Polygon(arch_pts).buffer(0)
+    wall_shell = trap_poly.difference(finger_arch)
+
+    # Outer border frame of the gallery wall
+    wall_frame = wall_shell.difference(wall_shell.buffer(-0.36 * sc, quad_segs=20))
+
+    # Build authentic 1920s Art Deco interior scroll ribs filling the ENTIRE gallery height:
+    # (1) Central pointed Gothic marquise / lancet arch with inner cross-leaf (dead center of View 2!)
+    scroll_ribs = []
+    arch_y0 = h_gal * 0.56
+    pts_l = [(0.0, arch_y0 - 1.05 * sc), (-0.82 * sc, arch_y0 + 0.05 * sc), (0.0, h_gal - 0.12 * sc)]
+    pts_r = [(0.0, arch_y0 - 1.05 * sc), (+0.82 * sc, arch_y0 + 0.05 * sc), (0.0, h_gal - 0.12 * sc)]
+    for side_pts in (pts_l, pts_r):
+        p0, p1, p2 = [np.array(p) for p in side_pts]
+        bz = [(1 - t) ** 2 * p0 + 2 * (1 - t) * t * p1 + t ** 2 * p2 for t in np.linspace(0, 1, 22)]
+        scroll_ribs.append(LineString(bz).buffer(0.17 * sc, cap_style=1, quad_segs=14))
+    scroll_ribs.append(LineString([(-0.46 * sc, arch_y0 + 0.12 * sc), (+0.46 * sc, arch_y0 + 0.12 * sc)]).buffer(0.14 * sc, quad_segs=10))
+    scroll_ribs.append(LineString([(0.0, arch_y0 - 0.85 * sc), (0.0, h_gal - 0.18 * sc)]).buffer(0.14 * sc, quad_segs=10))
+
+    # (2) Symmetric Left & Right Curling Baroque C-Scrolls & S-Volutes filling top & bottom of gallery!
+    for sgn in (-1.0, 1.0):
+        # Upper swirling C-scroll spiral hugging the top bezel rail
+        pts_s1 = []
+        for t in np.linspace(0.0, 1.0, 32):
+            ang = -0.35 * PI + 1.95 * PI * t
+            rad = (0.76 - 0.34 * t) * sc
+            ux = sgn * (1.72 * sc + rad * math.cos(ang))
+            vy = (h_gal * 0.68) + rad * math.sin(ang)
+            pts_s1.append((ux, vy))
+        scroll_ribs.append(LineString(pts_s1).buffer(0.17 * sc, cap_style=1, quad_segs=14))
+
+        # Outer sweeping S-scroll curling cleanly into the lower shoulder corner
+        pts_s2 = []
+        for t in np.linspace(0.0, 1.0, 30):
+            ang = 0.75 * PI - 1.90 * PI * t
+            rad = (0.68 - 0.28 * t) * sc
+            ux = sgn * (2.82 * sc + rad * math.cos(ang))
+            vy = (h_gal * 0.44) + rad * math.sin(ang)
+            pts_s2.append((ux, vy))
+        scroll_ribs.append(LineString(pts_s2).buffer(0.16 * sc, cap_style=1, quad_segs=14))
+
+        # Graceful S-wave connector tying central arch -> upper scroll -> outer corner strut
+        scroll_ribs.append(LineString([
+            (sgn * 0.55 * sc, h_gal * 0.90),
+            (sgn * 1.95 * sc, h_gal * 0.92),
+            (sgn * 3.15 * sc, h_gal * 0.72),
+            (sgn * 4.30 * sc, h_gal * 0.32),
+        ]).buffer(0.16 * sc, cap_style=1, quad_segs=14))
+
+        # Outer lower corner filigree curl nesting flush against the shoulder leg
+        pts_s3 = []
+        for t in np.linspace(0.0, 1.0, 24):
+            ang = 0.15 * PI + 1.60 * PI * t
+            rad = (0.48 - 0.16 * t) * sc
+            ux = sgn * (3.90 * sc + rad * math.cos(ang))
+            vy = (h_gal * 0.24) + rad * math.sin(ang)
+            pts_s3.append((ux, vy))
+        scroll_ribs.append(LineString(pts_s3).buffer(0.15 * sc, cap_style=1, quad_segs=14))
+
+    wall_2d = unary_union([wall_frame, unary_union(scroll_ribs).intersection(wall_shell)])
+    wall_2d = wall_2d.buffer(-0.02, join_style=1, quad_segs=18).buffer(+0.02, join_style=1, quad_segs=18)
+    if isinstance(wall_2d, MultiPolygon):
+        wall_2d = max(wall_2d.geoms, key=lambda g: g.area)
+
+    # Flow BOTH Front (+Z) and Back (-Z) scroll gallery walls with smooth cathedral taper!
+    wall_thick = max(0.42, st * 0.90)
+    for sgn_z in (-1.0, 1.0):
+        def _gal_surf(u, v, h, sz=sgn_z):
+            frac = max(0.0, min(1.0, v / max(0.5, h_gal)))
+            z_mid = sz * ((bw * 0.50) + (3.62 * sc - bw * 0.50) * (frac ** 0.80))
+            return np.array([u, y_gal_base + v, z_mid + sz * h], dtype=np.float64)
+
+        gal_parts.append(build_beveled_flow_sheet(
+            wall_2d,
+            surface_fn=_gal_surf,
+            thickness_fn=lambda u, v: (-wall_thick * 0.5, +wall_thick * 0.5),
+            bevel_xy=0.026 * sc,
+            bevel_z=0.034 * sc,
+            max_edge=0.36,
+            fillet_r=0.008,
+        ))
+
+    # Left & Right Triangular Pierced Trefoil Filigree Shoulders welded FLUSH to the outer cushion frame!
+    sh_len = 5.20 * sc
+    sh_w0 = 3.55 * sc
+    sh_w1 = bw * 0.52
+    sh_tri = Polygon([(0.0, -sh_w0), (0.0, +sh_w0), (sh_len, +sh_w1), (sh_len, -sh_w1)]).buffer(0)
+    sh_border = sh_tri.difference(sh_tri.buffer(-0.36 * sc, quad_segs=18))
+    sh_ribs = [
+        LineString([(0.0, 0.0), (sh_len, 0.0)]).buffer(0.17 * sc, quad_segs=12),
+        LineString([(0.2 * sc, 0.0), (1.65 * sc, +1.05 * sc), (3.0 * sc, 0.0), (1.65 * sc, -1.05 * sc), (0.2 * sc, 0.0)]).buffer(0.16 * sc, quad_segs=12),
+        LineString([(0.15 * sc, +2.05 * sc), (1.80 * sc, +0.98 * sc), (3.55 * sc, +1.18 * sc)]).buffer(0.16 * sc, quad_segs=12),
+        LineString([(0.15 * sc, -2.05 * sc), (1.80 * sc, -0.98 * sc), (3.55 * sc, -1.18 * sc)]).buffer(0.16 * sc, quad_segs=12),
+        LineString([(2.55 * sc, 0.0), (4.25 * sc, +0.62 * sc)]).buffer(0.15 * sc, quad_segs=10),
+        LineString([(2.55 * sc, 0.0), (4.25 * sc, -0.62 * sc)]).buffer(0.15 * sc, quad_segs=10),
+    ]
+    sh_2d = unary_union([sh_border, unary_union(sh_ribs).intersection(sh_tri)])
+    sh_2d = sh_2d.buffer(-0.02, join_style=1, quad_segs=16).buffer(+0.02, join_style=1, quad_segs=16)
+    if isinstance(sh_2d, MultiPolygon):
+        sh_2d = max(sh_2d.geoms, key=lambda g: g.area)
+
+    for sgn_x in (-1.0, 1.0):
+        def _sh_surf(u, v, h, sx=sgn_x):
+            t = max(0.0, min(1.0, u / max(0.5, sh_len)))
+            # Starts welded cleanly right inside the outer cushion frame side (x = ±3.82, y = y_top - 0.35)!
+            x0, y0 = sx * 3.82 * sc, y_top - 0.38 * sc
+            th1 = PI * 0.5 - sx * 0.66
+            r1 = r_in + bt * 0.62
+            x1, y1 = r1 * math.cos(th1), r1 * math.sin(th1)
+            # Smooth quadratic Bezier cathedral slope from frame edge onto shank!
+            xm, ym = sx * 5.65 * sc, y0 * 0.42 + y1 * 0.58 + 0.35 * sc
+            px = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * xm + t ** 2 * x1
+            py = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * ym + t ** 2 * y1
+            # Outward radial normal for sheet thickness
+            rn = math.hypot(px, py)
+            nx, ny = px / max(1e-6, rn), py / max(1e-6, rn)
+            return np.array([px + nx * h, py + ny * h, v], dtype=np.float64)
+
+        gal_parts.append(build_beveled_flow_sheet(
+            sh_2d,
+            surface_fn=_sh_surf,
+            thickness_fn=lambda u, v: (-st * 0.50, +st * 0.50),
+            bevel_xy=0.026 * sc,
+            bevel_z=0.034 * sc,
+            max_edge=0.38,
+            fillet_r=0.008,
+        ))
+
+    # 4 smooth cathedral corner pillars welding the outer cushion frame cleanly to the gallery & shank
+    for sx in (-1.0, 1.0):
+        for sz in (-1.0, 1.0):
+            p_top_c = np.array([sx * 3.72 * sc, y_top - 0.35 * sc, sz * 3.55 * sc])
+            p_bot_c = np.array([sx * 5.25 * sc, math.sqrt(max(1.0, (r_in + bt * 0.55) ** 2 - (5.25 * sc) ** 2)), sz * bw * 0.52])
+            gal_parts.append(build_curved_tube(np.asarray([p_bot_c, p_top_c]), radii=0.26 * sc, n_radial=14))
+
+    scroll_gallery_m = _keep_largest(csg_union(gal_parts))
+
+    # ── PART 5: 8 Paired Corner Bead Prongs (4 pairs of 2 claws matching Top View!) ──
+    stone_diam = max(3.2, float(cfg.get("stone_size_mm", 4.55)) * 2.0 if float(cfg.get("stone_size_mm", 4.55)) < 2.8 else float(cfg.get("stone_size_mm", 4.55))) * sc
+    stone_diam = min(5.1 * sc, max(3.6 * sc, stone_diam))
+    girdle_y = y_top - 0.38 * sc
+    prong_parts = []
+    # Exact 8 corner bead positions: 2 paired beads flanking each of the 4 inner square corners!
+    corner_angles = [
+        math.radians(28), math.radians(62),
+        math.radians(118), math.radians(152),
+        math.radians(208), math.radians(242),
+        math.radians(298), math.radians(332),
+    ]
+    r_p_base = stone_diam * 0.52
+    r_p_tip = stone_diam * 0.44
+    bead_tip = trimesh.creation.icosphere(subdivisions=2, radius=0.32 * sc)
+    for ang in corner_angles:
+        ca, sa = math.cos(ang), math.sin(ang)
+        p0 = np.array([r_p_base * 1.08 * ca, girdle_y - 1.05 * sc, r_p_base * 1.08 * sa])
+        p1 = np.array([r_p_base * ca, girdle_y + 0.10 * sc, r_p_base * sa])
+        p2 = np.array([r_p_tip * ca, girdle_y + 0.72 * sc, r_p_tip * sa])
+        prong_parts.append(build_curved_tube(np.asarray([p0, p1, p2]), radii=0.26 * sc, n_radial=12))
+        bt_m = bead_tip.copy()
+        bt_m.apply_translation(p2)
+        prong_parts.append(bt_m)
+    prongs_m = csg_union(prong_parts)
+
+    # ── PART 6: Old-Mine / Round Brilliant Center Diamond (0.35ct, Crisp Flat Facets!) ──
+    gems: List[trimesh.Trimesh] = []
+    if cfg.get("stone_mode", "default") != "none":
+        gem = create_gemstone_mesh(cut="round_brilliant", diameter_mm=stone_diam)
+        # round_brilliant has table along +Z -> rotate -90 deg around X so table points along +Y (Up!)
+        gem.apply_transform(trimesh.transformations.rotation_matrix(-PI * 0.5, [1, 0, 0]))
+        gem.apply_translation([0.0, girdle_y + 0.15 * sc, 0.0])
+        gems.append(gem)
+
+    metal_nodes = [
+        ComponentNode("shank", "Band / Shank", "shank", alloy, shank_m),
+        ComponentNode("outer_cushion_frame", "Outer Cushion Frame", "crown", alloy, outer_cushion_m, parent_id="shank"),
+        ComponentNode("inner_box_bezel", "Inner Square Bezel", "crown", alloy, inner_bezel_m, parent_id="outer_cushion_frame"),
+        ComponentNode("scroll_gallery", "Art Deco Scroll Gallery", "crown", alloy, scroll_gallery_m, parent_id="shank"),
+        ComponentNode("bead_prongs", "8 Corner Bead Prongs", "prong", alloy, prongs_m, parent_id="inner_box_bezel"),
+    ]
+    return metal_nodes, gems
+
+
 # =============================================================================
 # 4. Registry, Live Customization Builder & Editable Multi-Part Exporters
 # =============================================================================
 
 RING_CATALOG: Dict[str, Dict[str, Any]] = {
+    "ring_6_artdeco_1920": {
+        "title": "Pre-2020 Heritage (c. 1920s) — Art Deco Old-Mine Diamond Filigree",
+        "short": "c. 1920s Art Deco",
+        "verified_date": "Circa 1920s (Pre-2020)",
+        "source_note": "The Verma Group Estate Archive · Circa 1920s · 18K White Gold · 0.35ct Old Mine Diamond",
+        "builder": _build_ring_6_artdeco_1920,
+        "cam_preset": [15.5, 19.0, 22.0],
+        "ref_views": [
+            {"label": "Top View", "file": "reference.jpg"},
+            {"label": "Side Gallery", "file": "reference_side.jpg"},
+            {"label": "3/4 Profile", "file": "reference_angle.jpg"},
+        ],
+        "defaults": {
+            "scale_xy": 1.00, "sheet_thickness_mm": 0.48, "band_width_mm": 1.65,
+            "band_thickness_mm": 1.10, "dome_height_mm": 4.35,
+            "stone_mode": "default", "stone_material": "diamond", "stone_size_mm": 4.55,
+            "metal_material": "gold_18k_white_polished",
+        },
+    },
     "ring_0_original": {
         "title": "Your Ring — Delicate Marquise Lace & Butterfly Wings",
         "short": "Your Ring · Marquise Lace",
@@ -1738,6 +2079,57 @@ def build_and_export_showcase_ring(
 
     metal_nodes, gem_meshes = spec["builder"](r_in, cfg)
 
+    # Apply individual per-part transforms (bigger/smaller, X/Y/Z scale, Y offset, show/hide, per-part finish!)
+    part_transforms: Dict[str, Any] = cfg.get("part_transforms") or {}
+    part_mat_overrides: Dict[str, str] = {}
+    if isinstance(part_transforms, dict) and part_transforms:
+        def _apply_pt(mesh: trimesh.Trimesh, pt: Dict[str, Any]) -> Optional[trimesh.Trimesh]:
+            if pt.get("visible") is False:
+                return None
+            u_s = max(0.35, min(2.2, float(pt.get("scale", 1.0))))
+            sx = max(0.35, min(2.2, float(pt.get("sx", 1.0)))) * u_s
+            sy = max(0.35, min(2.2, float(pt.get("sy", 1.0)))) * u_s
+            sz = max(0.35, min(2.2, float(pt.get("sz", 1.0)))) * u_s
+            dy = max(-4.0, min(4.0, float(pt.get("dy", 0.0))))
+            if abs(sx - 1.0) < 1e-4 and abs(sy - 1.0) < 1e-4 and abs(sz - 1.0) < 1e-4 and abs(dy) < 1e-4:
+                return mesh
+            m2 = mesh.copy()
+            ctr = m2.bounds.mean(axis=0)
+            verts = (m2.vertices - ctr) * np.array([sx, sy, sz], dtype=np.float64) + ctr
+            verts[:, 1] += dy
+            m2.vertices = verts
+            return m2
+
+        new_metal_nodes = []
+        for n in metal_nodes:
+            pt = part_transforms.get(n.component_id)
+            if isinstance(pt, dict):
+                if pt.get("material"):
+                    part_mat_overrides[n.component_id] = str(pt["material"])
+                m2 = _apply_pt(n.mesh, pt)
+                if m2 is None:
+                    continue
+                new_metal_nodes.append(ComponentNode(n.component_id, n.name, n.component_type, n.material_id, m2, castable=n.castable, parent_id=n.parent_id))
+            else:
+                new_metal_nodes.append(n)
+        if new_metal_nodes:
+            metal_nodes = new_metal_nodes
+
+        new_gems = []
+        for idx, gm in enumerate(gem_meshes):
+            gid = f"gemstone_{idx + 1}"
+            pt = part_transforms.get(gid) or part_transforms.get("gemstones")
+            if isinstance(pt, dict):
+                if pt.get("material"):
+                    part_mat_overrides[gid] = str(pt["material"])
+                g2 = _apply_pt(gm, pt)
+                if g2 is None:
+                    continue
+                new_gems.append(g2)
+            else:
+                new_gems.append(gm)
+        gem_meshes = new_gems
+
     # Merged single-body castable metal solid for wax printing + QC
     castable_solid = _keep_largest(csg_union([n.mesh for n in metal_nodes]))
 
@@ -1808,21 +2200,30 @@ def build_and_export_showcase_ring(
     )
     for node in metal_nodes:
         part_smooth = compute_crease_normals_mesh(node.mesh, crease_deg=34.0)
-        part_smooth.visual = trimesh.visual.TextureVisuals(material=metal_pbr)
+        p_alloy = part_mat_overrides.get(node.component_id, alloy_key)
+        p_mat = trimesh.visual.material.PBRMaterial(
+            name=p_alloy,
+            baseColorFactor=ALLOY_RGB.get(p_alloy, ALLOY_RGB.get(alloy_key, [250, 192, 46, 255])),
+            metallicFactor=1.0,
+            roughnessFactor=0.13,
+        )
+        part_smooth.visual = trimesh.visual.TextureVisuals(material=p_mat)
         scene_glb.add_geometry(part_smooth, node_name=node.component_id, geom_name=node.component_id)
 
     if gem_meshes:
-        gem_pbr = trimesh.visual.material.PBRMaterial(
-            name=f"gem_{stone_mat_key}",
-            baseColorFactor=STONE_RGB.get(stone_mat_key, [248, 252, 255, 230]),
-            metallicFactor=0.05,
-            roughnessFactor=0.02,
-        )
         for idx, gm in enumerate(gem_meshes):
+            gid = f"gemstone_{idx + 1}"
+            g_mat_key = part_mat_overrides.get(gid, stone_mat_key)
+            gem_pbr = trimesh.visual.material.PBRMaterial(
+                name=f"gem_{g_mat_key}",
+                baseColorFactor=STONE_RGB.get(g_mat_key, [248, 252, 255, 230]),
+                metallicFactor=0.05,
+                roughnessFactor=0.02,
+            )
             gm_c = gm.copy()
             gm_c.unmerge_vertices()  # Razor-crisp flat diamond facets (NEVER smooth-averaged oval!)
             gm_c.visual = trimesh.visual.TextureVisuals(material=gem_pbr)
-            scene_glb.add_geometry(gm_c, node_name=f"gemstone_{idx + 1}", geom_name=f"gemstone_{idx + 1}")
+            scene_glb.add_geometry(gm_c, node_name=gid, geom_name=gid)
 
     scene_glb.export(str(out_dir / "model.glb"))
 
@@ -1837,6 +2238,20 @@ def build_and_export_showcase_ring(
 
     # Editable Recipe JSON (re-importable parameters & measurements)
     dt_ms = round((time.perf_counter() - t0) * 1000.0, 1)
+    ref_views_out = [
+        {"label": rv["label"], "url": f"/showcase-assets/{ring_id}/{rv['file']}"}
+        for rv in spec.get("ref_views", [{"label": "Reference", "file": "reference.jpg"}])
+    ]
+    parts_meta = [
+        {"id": n.component_id, "label": n.name, "kind": "metal"}
+        for n in metal_nodes
+    ]
+    for idx in range(len(gem_meshes)):
+        parts_meta.append({
+            "id": f"gemstone_{idx + 1}",
+            "label": "Center Diamond" if len(gem_meshes) == 1 else f"Stone #{idx + 1}",
+            "kind": "gem",
+        })
     rec = {
         "id": ring_id,
         "title": spec["title"],
@@ -1844,6 +2259,8 @@ def build_and_export_showcase_ring(
         "verified_date": spec["verified_date"],
         "source_note": spec["source_note"],
         "cam_preset": spec["cam_preset"],
+        "ref_views": ref_views_out,
+        "parts_meta": parts_meta,
         "build_ms": dt_ms,
         "triangles": int(len(castable_solid.faces) + sum(len(g.faces) for g in gem_meshes)),
         "qc_passed": qc_passed,

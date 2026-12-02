@@ -348,8 +348,28 @@ def test_showcase_v5_api_customize_and_reset():
     r_col = client.get("/api/showcase/collection")
     assert r_col.status_code == 200
     rings = r_col.json()["rings"]
-    assert len(rings) == 6
+    assert len(rings) == 7
     assert all(r["qc_passed"] for r in rings)
+    artdeco = rings[0]
+    assert artdeco["id"] == "ring_6_artdeco_1920"
+    assert len(artdeco["ref_views"]) == 3
+    assert len(artdeco["parts_meta"]) == 6
+
+    # Customize individual parts of the 1920s Art Deco ring (bigger bezel + two-tone metal)
+    r_part = client.post("/api/showcase/customize", json={
+        "ring_id": "ring_6_artdeco_1920",
+        "size_system": "us",
+        "size_value": 7.0,
+        "part_transforms": {
+            "outer_cushion_frame": {"scale": 1.2, "material": "gold_22k_yellow_polished"},
+            "gemstone_1": {"scale": 1.25, "material": "sapphire"},
+        },
+    })
+    assert r_part.status_code == 200
+    assert r_part.json()["qc_passed"] is True
+    r_art_rst = client.post("/api/showcase/reset/ring_6_artdeco_1920")
+    assert r_art_rst.status_code == 200
+    assert r_art_rst.json()["qc_passed"] is True
 
     # Customize ring_5_floral_diamond to US 8.5, 18K Rose Gold, Ruby gemstones
     r_cust = client.post("/api/showcase/customize", json={

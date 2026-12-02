@@ -53,7 +53,7 @@ app.add_middleware(
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
-    expose_headers=["Content-Disposition"],
+    expose_headers=["Content-Disposition", "X-Enhance-Meta"],
 )
 
 if (WEB_DIR / "vendor").exists():
@@ -260,6 +260,59 @@ def enhance_showcase_ring(ring_id: str, req: ShowcaseEnhanceRequest = ShowcaseEn
         )
     except Exception as exc:
         raise HTTPException(status_code=400, detail=f"Enhance failed: {exc}")
+
+
+@app.post("/api/enhance-image")
+async def enhance_input_image(
+    ring_id: Optional[str] = Form(default=None),
+    upscale: float = Form(default=1.5),
+    denoise: float = Form(default=0.45),
+    clarity: float = Form(default=0.50),
+    sharpness: float = Form(default=0.60),
+    white_balance: float = Form(default=0.30),
+    file: Optional[UploadFile] = File(default=None),
+):
+    """Non-destructive Pro Input Image Enhancer (OpenCV Lanczos-4 + Bilateral + CIE-LAB CLAHE + Unsharp)."""
+    from jewelforge.image_enhancer import enhance_jewelry_photo
+
+    raw_bytes: Optional[bytes] = None
+    fname = "enhanced_ring.png"
+    if file is not None:
+        raw_bytes = await file.read()
+        fname = f"{Path(file.filename or 'ring').stem}_enhanced.png"
+    elif ring_id:
+        safe_id = Path(ring_id).name
+        ref_path = SHOWCASE_DIR / safe_id / "reference.jpg"
+        if not ref_path.exists():
+            ref_path = WEB_DIR / "static" / "refs" / f"{safe_id}.jpg"
+        if not ref_path.exists():
+            raise HTTPException(status_code=404, detail=f"Input image not found for '{safe_id}'")
+        raw_bytes = ref_path.read_bytes()
+        fname = f"{safe_id}_enhanced.png"
+    else:
+        raise HTTPException(status_code=400, detail="Provide either 'file' or 'ring_id'")
+
+    try:
+        png_bytes, meta = enhance_jewelry_photo(
+            raw_bytes,
+            upscale=upscale,
+            denoise=denoise,
+            clarity=clarity,
+            sharpness=sharpness,
+            white_balance=white_balance,
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"Image enhance failed: {exc}")
+
+    return Response(
+        content=png_bytes,
+        media_type="image/png",
+        headers={
+            "Content-Disposition": f'inline; filename="{fname}"',
+            "Cache-Control": "no-store",
+            "X-Enhance-Meta": json.dumps(meta),
+        },
+    )
 
 
 app.mount("/showcase-assets", StaticFiles(directory=str(SHOWCASE_DIR)), name="showcase-assets")

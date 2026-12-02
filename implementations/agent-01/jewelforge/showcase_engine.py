@@ -2148,10 +2148,10 @@ def build_and_export_showcase_ring(
             if pt.get("visible") is False:
                 return None
             u_s = max(0.35, min(2.2, float(pt.get("scale", 1.0))))
-            sx = max(0.35, min(2.2, float(pt.get("sx", 1.0)))) * u_s
-            sy = max(0.35, min(2.2, float(pt.get("sy", 1.0)))) * u_s
+            sx = max(0.35, min(2.2, float(pt.get("sx", pt.get("width", 1.0))))) * u_s
+            sy = max(0.35, min(2.2, float(pt.get("sy", pt.get("height", 1.0))))) * u_s
             sz = max(0.35, min(2.2, float(pt.get("sz", 1.0)))) * u_s
-            dy = max(-4.0, min(4.0, float(pt.get("dy", 0.0))))
+            dy = max(-4.0, min(4.0, float(pt.get("dy", pt.get("offset_y", 0.0)))))
             if abs(sx - 1.0) < 1e-4 and abs(sy - 1.0) < 1e-4 and abs(sz - 1.0) < 1e-4 and abs(dy) < 1e-4:
                 return mesh
             m2 = mesh.copy()

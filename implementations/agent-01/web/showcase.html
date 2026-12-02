@@ -1087,8 +1087,20 @@
     };
     const STONE_COLORS = { diamond: 0xf4f8ff, ruby: 0xd0183a, emerald: 0x108852, sapphire: 0x1842b8 };
 
+    const ASSET_VER = Date.now();
+    const withCacheBust = (url) => {
+      if (!url || url.startsWith('blob:') || url.startsWith('data:')) return url || '';
+      return url + (url.includes('?') ? '&' : '?') + 'v=' + ASSET_VER;
+    };
+    const staticFallbackUrl = (url, ringId) => {
+      if (!ringId) return '';
+      if (url && url.includes('reference_side')) return `/static/refs/${ringId}_side.jpg?v=${ASSET_VER}`;
+      if (url && url.includes('reference_angle')) return `/static/refs/${ringId}_angle.jpg?v=${ASSET_VER}`;
+      return `/static/refs/${ringId}.jpg?v=${ASSET_VER}`;
+    };
+
     const itemName = (it) => (it && (it.name || it.short || it.title || it.id)) || 'Ring';
-    const itemRefUrl = (it) => (it && (it.reference_url || it.ref_url)) || '';
+    const itemRefUrl = (it) => withCacheBust((it && (it.reference_url || it.ref_url)) || '');
     const itemParams = (it) => (it && (it.parameters || it.params)) || {};
     const partKey = (p) => (p && (p.id || p.key)) || '';
     function normalizeAlloyKey(k) {
@@ -1434,9 +1446,10 @@
         const card = document.createElement('div');
         card.className = 'asset-card' + (activeItem && activeItem.id === item.id ? ' active' : '');
         const refSrc = itemRefUrl(item);
+        const fallbackSrc = staticFallbackUrl(item.ref_url || item.reference_url, item.id);
         const displayName = itemName(item);
         const thumbHtml = refSrc
-          ? `<img src="${refSrc}" alt="${displayName}" />`
+          ? `<img src="${refSrc}" alt="${displayName}" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src='${fallbackSrc}';}" />`
           : `<span>${item.kind === 'model' ? '3D' : 'IMG'}</span>`;
         const subtitle = item.is_custom
           ? (item.kind === 'model' ? 'Uploaded 3D' : 'Uploaded Image')
@@ -1661,11 +1674,16 @@
       origImg.style.transform = `translate(${imgPanX}px, ${imgPanY}px) scale(${imgZoom})`;
       if (activeViewMode !== 'all') document.getElementById('photoZoomPct').textContent = `${Math.round(imgZoom * 100)}%`;
     }
-    function setSinglePhotoView(url, label) {
+    function setSinglePhotoView(url, label, ringId = null) {
       activeViewMode = 'single';
       triGrid.classList.remove('active');
       origImg.style.display = 'block';
-      origImg.src = url;
+      origImg.dataset.fb = '0';
+      const fb = staticFallbackUrl(url, ringId || (activeItem && activeItem.id));
+      origImg.onerror = () => {
+        if (origImg.dataset.fb !== '1' && fb) { origImg.dataset.fb = '1'; origImg.src = fb; }
+      };
+      origImg.src = withCacheBust(url);
       imgZoom = 1; imgPanX = 0; imgPanY = 0; updatePhotoTransform();
       document.getElementById('photoFootHint').textContent = `${label} · Scroll to zoom · Drag to pan`;
     }
@@ -1690,26 +1708,28 @@
         viewSwitcher.appendChild(allBtn);
 
         views.forEach((v) => {
+          const bustedUrl = withCacheBust(v.url);
+          const fbUrl = staticFallbackUrl(v.url, item.id);
           const pill = document.createElement('button');
           pill.className = 'view-pill';
           pill.textContent = v.label;
           pill.onclick = () => {
             viewSwitcher.querySelectorAll('.view-pill').forEach(b => b.classList.remove('active'));
             pill.classList.add('active');
-            setSinglePhotoView(v.url, v.label);
+            setSinglePhotoView(v.url, v.label, item.id);
           };
           viewSwitcher.appendChild(pill);
 
           const card = document.createElement('div');
           card.className = 'tri-card';
-          card.innerHTML = `<img src="${v.url}" alt="${v.label}" /><span class="tri-label">${v.label}</span>`;
+          card.innerHTML = `<img src="${bustedUrl}" alt="${v.label}" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src='${fbUrl}';}" /><span class="tri-label">${v.label}</span>`;
           card.onclick = () => pill.click();
           triGrid.appendChild(card);
         });
         allBtn.click();
       } else {
         viewSwitcher.classList.remove('active');
-        setSinglePhotoView(itemRefUrl(item) || '/showcase-assets/ring_6_artdeco_1920/reference.jpg', itemName(item));
+        setSinglePhotoView(item.reference_url || item.ref_url || '/static/refs/ring_6_artdeco_1920.jpg', itemName(item), item.id);
       }
     }
 
@@ -1840,7 +1860,7 @@
 
       Object.entries(partNodes).forEach(([pKey, entries]) => {
         const pt = ensurePartState(pKey);
-        entries.forEach(({ node, pivot, isGem, isBand }) => {
+        entries.forEach(({ node, pivot, basePos, isGem, isBand }) => {
           node.visible = pt.visible !== false && (!isGem || liveParams.stone_mode !== 'none');
 
           let sx = pt.scale * pt.width, sy = pt.scale * pt.height, sz = pt.scale;
@@ -1849,7 +1869,11 @@
           else { sx *= scRatio; sy *= (0.55 + 0.45 * thRatio); sz *= scRatio; }
 
           node.scale.set(sx, sy, sz);
-          node.position.set(pivot.x * (1 - sx), pivot.y * (1 - sy) + pt.offset_y, pivot.z * (1 - sz));
+          node.position.set(
+            basePos.x + pivot.x * (1 - sx),
+            basePos.y + pivot.y * (1 - sy) + pt.offset_y,
+            basePos.z + pivot.z * (1 - sz)
+          );
 
           node.traverse((ch) => {
             if (!ch.isMesh || !ch.material) return;
@@ -1931,7 +1955,7 @@
             ch.geometry.computeBoundingBox();
             const c = ch.geometry.boundingBox.getCenter(new THREE.Vector3());
             if (!partNodes[pKey]) partNodes[pKey] = [];
-            partNodes[pKey].push({ node: ch, pivot: c, isGem, isBand });
+            partNodes[pKey].push({ node: ch, pivot: c, basePos: ch.position.clone(), isGem, isBand });
           });
 
           currentGroup = wrapper;
@@ -1970,7 +1994,11 @@
             stone_material: liveParams.stone_material,
             stone_size_mm: liveParams.stone_size_mm,
             metal_material: liveParams.metal_material,
-            part_transforms: partTransforms,
+            part_transforms: Object.fromEntries(
+              Object.entries(partTransforms).map(([k, v]) => [k, {
+                scale: v.scale, sx: v.width, sy: v.height, sz: 1.0, dy: v.offset_y, visible: v.visible !== false,
+              }])
+            ),
             fast_qc: true,
           }),
         });
@@ -2034,7 +2062,7 @@
       } catch (_) {}
     }
 
-    async function triggerNativeDirectDownload(fmt, filename) {
+    function triggerNativeDirectDownload(fmt, filename) {
       if (!activeItem) return;
       document.getElementById('exportMenu').classList.remove('open');
 
@@ -2048,31 +2076,46 @@
       }
 
       const dlUrl = `/api/showcase/download/${encodeURIComponent(activeItem.id)}/${fmt}?dl=${Date.now()}`;
-      showDownloadToast('Preparing CAD Export…', filename, '', '');
-      startPlanCountdown(900, `Packaging ${fmt.toUpperCase()} for Downloads…`);
 
-      try {
-        if (pendingSyncTimer) { clearTimeout(pendingSyncTimer); pendingSyncTimer = null; syncPromise = runBackgroundSync(false); }
-        if (syncPromise) { try { await syncPromise; } catch (_) {} }
-
-        const freshUrl = `/api/showcase/download/${encodeURIComponent(activeItem.id)}/${fmt}?dl=${Date.now()}`;
-        const resp = await fetch(freshUrl, { cache: 'no-store' });
-        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        const blob = await resp.blob();
-        if (activeBlobUrl) URL.revokeObjectURL(activeBlobUrl);
-        activeBlobUrl = URL.createObjectURL(blob);
-
-        const sizeStr = blob.size >= 1048576 ? `${(blob.size / 1048576).toFixed(2)} MB` : `${(blob.size / 1024).toFixed(1)} KB`;
+      // FAST SYNCHRONOUS PATH: preserves browser user-activation gesture so Chrome, Safari, Firefox, Edge
+      // and sandboxed preview iframes save directly into the native Downloads folder on the very first click!
+      if (!pendingSyncTimer && !syncPromise) {
         const a = document.createElement('a');
-        a.href = activeBlobUrl; a.download = filename; a.rel = 'noopener'; a.style.display = 'none';
-        document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 350);
-
-        showDownloadToast(`Download Ready (${sizeStr})`, filename, activeBlobUrl, freshUrl);
-        finishPlanCountdown(450);
-      } catch (err) {
-        finishPlanCountdown(300);
-        showDownloadToast('Export Ready (Direct Link)', filename, '', dlUrl);
+        a.href = dlUrl;
+        a.download = filename;
+        a.rel = 'noopener';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => a.remove(), 350);
+        showDownloadToast('Downloading to Browser Downloads', filename, dlUrl, dlUrl);
+        return;
       }
+
+      // If a slider rebuild is in progress, finish it first then trigger Blob + Direct Attachment download
+      showDownloadToast('Finalizing CAD Export…', filename, '', dlUrl);
+      startPlanCountdown(900, `Packaging ${fmt.toUpperCase()} for Downloads…`);
+      (async () => {
+        try {
+          if (pendingSyncTimer) { clearTimeout(pendingSyncTimer); pendingSyncTimer = null; syncPromise = runBackgroundSync(false); }
+          if (syncPromise) { try { await syncPromise; } catch (_) {} }
+          const freshUrl = `/api/showcase/download/${encodeURIComponent(activeItem.id)}/${fmt}?dl=${Date.now()}`;
+          const resp = await fetch(freshUrl, { cache: 'no-store' });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const blob = await resp.blob();
+          if (activeBlobUrl) URL.revokeObjectURL(activeBlobUrl);
+          activeBlobUrl = URL.createObjectURL(blob);
+          const sizeStr = blob.size >= 1048576 ? `${(blob.size / 1048576).toFixed(2)} MB` : `${(blob.size / 1024).toFixed(1)} KB`;
+          const a = document.createElement('a');
+          a.href = activeBlobUrl; a.download = filename; a.rel = 'noopener'; a.style.display = 'none';
+          document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 350);
+          showDownloadToast(`Download Ready (${sizeStr})`, filename, activeBlobUrl, freshUrl);
+          finishPlanCountdown(450);
+        } catch (err) {
+          finishPlanCountdown(300);
+          showDownloadToast('Export Ready (Direct Link)', filename, dlUrl, dlUrl);
+        }
+      })();
     }
 
     // ── SURFACE PRESETS & CONTROL BINDINGS ──

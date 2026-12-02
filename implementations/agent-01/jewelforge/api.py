@@ -141,6 +141,42 @@ def download_showcase_recipe(ring_id: str):
     return FileResponse(str(p), media_type="application/json", filename=f"{safe_id}_parametric_recipe.json")
 
 
+def _serve_ref_jpg(ring_id: str, fname: str):
+    safe_id = Path(ring_id).name
+    cand = SHOWCASE_DIR / safe_id / fname
+    if not cand.exists():
+        suffix = fname.replace("reference", "").replace(".jpg", "")
+        fallback = WEB_DIR / "static" / "refs" / f"{safe_id}{suffix}.jpg"
+        if fallback.exists():
+            cand = fallback
+        else:
+            raise HTTPException(status_code=404, detail=f"Reference image '{fname}' not found for '{safe_id}'")
+    return FileResponse(
+        str(cand),
+        media_type="image/jpeg",
+        headers={
+            "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+            "Pragma": "no-cache",
+            "Expires": "0",
+        },
+    )
+
+
+@app.get("/showcase-assets/{ring_id}/reference.jpg")
+def serve_showcase_ref_main(ring_id: str):
+    return _serve_ref_jpg(ring_id, "reference.jpg")
+
+
+@app.get("/showcase-assets/{ring_id}/reference_side.jpg")
+def serve_showcase_ref_side(ring_id: str):
+    return _serve_ref_jpg(ring_id, "reference_side.jpg")
+
+
+@app.get("/showcase-assets/{ring_id}/reference_angle.jpg")
+def serve_showcase_ref_angle(ring_id: str):
+    return _serve_ref_jpg(ring_id, "reference_angle.jpg")
+
+
 class ShowcaseCustomizeRequest(BaseModel):
     ring_id: str
     size_system: str = "us"

@@ -2298,11 +2298,24 @@ def build_and_export_showcase_ring(
         scene_3mf.add_geometry(node.mesh, node_name=node.component_id, geom_name=node.component_id)
     scene_3mf.export(str(out_dir / "model.3mf"))
 
+    # Auto-ensure HD reference views exist inside out_dir (copied from web/static/refs/)
+    refs_src_dir = Path(__file__).resolve().parent.parent / "web" / "static" / "refs"
+    ref_views_spec = spec.get("ref_views", [{"label": "Reference", "file": "reference.jpg"}])
+    for rv in ref_views_spec:
+        dst_file = out_dir / rv["file"]
+        if not dst_file.exists():
+            # Map reference.jpg -> {ring_id}.jpg, reference_side.jpg -> {ring_id}_side.jpg, etc.
+            stem_suffix = rv["file"].replace("reference", "").replace(".jpg", "")
+            cand = refs_src_dir / f"{ring_id}{stem_suffix}.jpg"
+            if cand.exists():
+                import shutil
+                shutil.copy2(cand, dst_file)
+
     # Editable Recipe JSON (re-importable parameters & measurements)
     dt_ms = round((time.perf_counter() - t0) * 1000.0, 1)
     ref_views_out = [
         {"label": rv["label"], "url": f"/showcase-assets/{ring_id}/{rv['file']}"}
-        for rv in spec.get("ref_views", [{"label": "Reference", "file": "reference.jpg"}])
+        for rv in ref_views_spec
     ]
     parts_meta = [
         {"id": n.component_id, "label": n.name, "kind": "metal"}

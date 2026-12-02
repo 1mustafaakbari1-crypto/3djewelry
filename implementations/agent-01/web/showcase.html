@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Atelier 3D — Jewelry CAD Studio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #0b0c10;
@@ -26,8 +23,8 @@
       --ok: #3cd093;
       --danger: #f06a6a;
       --radius: 12px;
-      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-display: 'SF Pro Display', 'Segoe UI Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      --font-sans: 'SF Pro Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -863,11 +860,11 @@
               <div class="field">
                 <div class="field-head"><span>Metal Alloy</span></div>
                 <select id="alloySel">
-                  <option value="white_gold_18k">18K White Gold</option>
-                  <option value="gold_22k">22K Yellow Gold</option>
-                  <option value="gold_18k">18K Yellow Gold</option>
-                  <option value="rose_gold_18k">18K Rose Gold</option>
-                  <option value="platinum_950">Platinum 950</option>
+                  <option value="gold_18k_white_polished">18K White Gold</option>
+                  <option value="gold_22k_yellow_polished">22K Yellow Gold</option>
+                  <option value="gold_18k_yellow_polished">18K Yellow Gold</option>
+                  <option value="gold_18k_rose_polished">18K Rose Gold</option>
+                  <option value="platinum_950_polished">Platinum 950</option>
                 </select>
               </div>
             </div>
@@ -938,6 +935,7 @@
               <div class="field">
                 <div class="field-head"><span>Gemstones</span></div>
                 <select id="stoneMode">
+                  <option value="default">Original Stones</option>
                   <option value="none">No Stones</option>
                   <option value="center">Center Diamond</option>
                   <option value="center_halo">Center + Micro Halo</option>
@@ -1075,6 +1073,12 @@
     const UK_TO_MM = { 'H':14.86,'J':15.49,'L':16.30,'N':17.12,'P':17.93,'R':18.75,'T':19.56,'V':20.37 };
 
     const ALLOY_PBR = {
+      gold_22k_yellow_polished: { color: 0xf4cf72, metalness: 0.94, roughness: 0.16, label: '22K Gold' },
+      gold_18k_yellow_polished: { color: 0xebd084, metalness: 0.94, roughness: 0.16, label: '18K Gold' },
+      gold_18k_rose_polished:   { color: 0xe9b09a, metalness: 0.93, roughness: 0.17, label: '18K Rose' },
+      gold_18k_white_polished:  { color: 0xefeff4, metalness: 0.90, roughness: 0.16, label: '18K WG' },
+      platinum_950_polished:    { color: 0xe6e8ee, metalness: 0.91, roughness: 0.15, label: 'PT950' },
+      // Aliases for compatibility
       gold_22k:       { color: 0xf4cf72, metalness: 0.94, roughness: 0.16, label: '22K Gold' },
       gold_18k:       { color: 0xebd084, metalness: 0.94, roughness: 0.16, label: '18K Gold' },
       rose_gold_18k:  { color: 0xe9b09a, metalness: 0.93, roughness: 0.17, label: '18K Rose' },
@@ -1082,6 +1086,22 @@
       platinum_950:   { color: 0xe6e8ee, metalness: 0.91, roughness: 0.15, label: 'PT950' },
     };
     const STONE_COLORS = { diamond: 0xf4f8ff, ruby: 0xd0183a, emerald: 0x108852, sapphire: 0x1842b8 };
+
+    const itemName = (it) => (it && (it.name || it.short || it.title || it.id)) || 'Ring';
+    const itemRefUrl = (it) => (it && (it.reference_url || it.ref_url)) || '';
+    const itemParams = (it) => (it && (it.parameters || it.params)) || {};
+    const partKey = (p) => (p && (p.id || p.key)) || '';
+    function normalizeAlloyKey(k) {
+      if (!k) return 'gold_18k_white_polished';
+      const map = {
+        gold_22k: 'gold_22k_yellow_polished',
+        gold_18k: 'gold_18k_yellow_polished',
+        rose_gold_18k: 'gold_18k_rose_polished',
+        white_gold_18k: 'gold_18k_white_polished',
+        platinum_950: 'platinum_950_polished',
+      };
+      return map[k] || (ALLOY_PBR[k] ? k : 'gold_18k_white_polished');
+    }
 
     function getSizeMm(sys, val) {
       if (sys === 'US') return US_TO_MM[String(val)] || 17.35;
@@ -1109,7 +1129,7 @@
       band_width_mm: 2.0, band_thickness_mm: 1.35,
       edge_softness: 0.62, surface_roughness: 0.17, studio_softness: 0.76,
       stone_mode: 'center', stone_material: 'diamond', stone_size_mm: 4.4,
-      metal_material: 'white_gold_18k',
+      metal_material: 'gold_18k_white_polished',
     };
     let wireMode = false;
     let autoSpin = false;
@@ -1353,12 +1373,12 @@
     };
     document.getElementById('closePlanDrawer').onclick = () => {
       planDrawer.classList.remove('open');
-      btnPlanDrawer.classList.remove('active', false);
+      btnPlanDrawer.classList.remove('active');
     };
 
     btnHistoryDrawer.onclick = () => {
       planDrawer.classList.remove('open');
-      btnPlanDrawer.classList.remove('active', false);
+      btnPlanDrawer.classList.remove('active');
       const open = historyDrawer.classList.toggle('open');
       if (open) loadHistoryList();
     };
@@ -1413,8 +1433,10 @@
       visibleAssets.forEach((item) => {
         const card = document.createElement('div');
         card.className = 'asset-card' + (activeItem && activeItem.id === item.id ? ' active' : '');
-        const thumbHtml = item.reference_url
-          ? `<img src="${item.reference_url}" alt="" />`
+        const refSrc = itemRefUrl(item);
+        const displayName = itemName(item);
+        const thumbHtml = refSrc
+          ? `<img src="${refSrc}" alt="${displayName}" />`
           : `<span>${item.kind === 'model' ? '3D' : 'IMG'}</span>`;
         const subtitle = item.is_custom
           ? (item.kind === 'model' ? 'Uploaded 3D' : 'Uploaded Image')
@@ -1422,7 +1444,7 @@
         card.innerHTML = `
           <div class="asset-thumb">${thumbHtml}</div>
           <div class="asset-info">
-            <span class="asset-name">${item.name}</span>
+            <span class="asset-name">${displayName}</span>
             <span class="asset-kind">${subtitle}</span>
           </div>
           <button class="asset-del" title="Delete (backed up to History)">×</button>
@@ -1448,13 +1470,14 @@
       const idx = visibleAssets.findIndex(x => x.id === id);
       if (idx < 0) return;
       const [removed] = visibleAssets.splice(idx, 1);
+      const rName = itemName(removed);
       deletedAssets.unshift(removed);
-      await recordHistory(`Deleted "${removed.name}"`, { deleted_item: removed });
+      await recordHistory(`Deleted "${rName}"`, { deleted_item: removed });
       renderAssetShelf();
       if (activeItem && activeItem.id === id) {
         selectAsset(visibleAssets[Math.min(idx, visibleAssets.length - 1)].id);
       }
-      showDownloadToast('Removed & Backed Up', `"${removed.name}" saved in History & Backup.`, '', '');
+      showDownloadToast('Removed & Backed Up', `"${rName}" saved in History & Backup.`, '', '');
     }
 
     document.getElementById('btnRestoreDeleted').onclick = () => {
@@ -1514,7 +1537,7 @@
           body: JSON.stringify({
             action,
             ring_id: activeItem.id,
-            ring_name: activeItem.name,
+            ring_name: itemName(activeItem),
             payload: entryPayload,
           }),
         });
@@ -1574,7 +1597,7 @@
 
     document.getElementById('btnSaveSnap').onclick = async () => {
       await recordHistory('Manual Snapshot');
-      showDownloadToast('Snapshot Saved', `${activeItem ? activeItem.name : 'Studio'} backed up to History.`, '', '');
+      showDownloadToast('Snapshot Saved', `${activeItem ? itemName(activeItem) : 'Studio'} backed up to History.`, '', '');
     };
     document.getElementById('btnDownloadBackup').onclick = () => {
       const a = document.createElement('a');
@@ -1686,7 +1709,7 @@
         allBtn.click();
       } else {
         viewSwitcher.classList.remove('active');
-        setSinglePhotoView(item.reference_url || '/showcase-assets/ring_6_artdeco_1920/reference.jpg', item.name);
+        setSinglePhotoView(itemRefUrl(item) || '/showcase-assets/ring_6_artdeco_1920/reference.jpg', itemName(item));
       }
     }
 
@@ -1757,9 +1780,10 @@
       }
       document.getElementById('partEditorBox').style.display = 'flex';
       meta.forEach((p) => {
-        const st = ensurePartState(p.key);
+        const pk = partKey(p);
+        const st = ensurePartState(pk);
         const row = document.createElement('div');
-        row.className = 'part-row' + (selectedPartKey === p.key ? ' selected' : '');
+        row.className = 'part-row' + (selectedPartKey === pk ? ' selected' : '');
         row.innerHTML = `
           <span class="part-row-name">${p.label}</span>
           <span class="part-row-meta">
@@ -1769,7 +1793,7 @@
         `;
         row.onclick = (e) => {
           if (e.target.closest('.part-eye')) return;
-          selectPart(p.key);
+          selectPart(pk);
         };
         row.querySelector('.part-eye').onclick = (e) => {
           e.stopPropagation();
@@ -1783,7 +1807,7 @@
     }
     function selectPart(key) {
       selectedPartKey = key;
-      const meta = ((activeItem && activeItem.parts_meta) || []).find(p => p.key === key);
+      const meta = ((activeItem && activeItem.parts_meta) || []).find(p => partKey(p) === key);
       const st = ensurePartState(key);
       document.getElementById('selPartTitle').textContent = meta ? meta.label : key;
       document.getElementById('pScaleSlider').value = String(st.scale);
@@ -1814,33 +1838,34 @@
 
       currentGroup.scale.set(szRatio, szRatio, szRatio);
 
-      Object.entries(partNodes).forEach(([pKey, entry]) => {
-        const { node, pivot, isGem, isBand } = entry;
+      Object.entries(partNodes).forEach(([pKey, entries]) => {
         const pt = ensurePartState(pKey);
-        node.visible = pt.visible !== false && (!isGem || liveParams.stone_mode !== 'none');
+        entries.forEach(({ node, pivot, isGem, isBand }) => {
+          node.visible = pt.visible !== false && (!isGem || liveParams.stone_mode !== 'none');
 
-        let sx = pt.scale * pt.width, sy = pt.scale * pt.height, sz = pt.scale;
-        if (isBand) { sx *= btRatio; sz *= bwRatio; }
-        else if (isGem) { sx *= gemRatio; sy *= gemRatio; sz *= gemRatio; }
-        else { sx *= scRatio; sy *= (0.55 + 0.45 * thRatio); sz *= scRatio; }
+          let sx = pt.scale * pt.width, sy = pt.scale * pt.height, sz = pt.scale;
+          if (isBand) { sx *= btRatio; sz *= bwRatio; }
+          else if (isGem) { sx *= gemRatio; sy *= gemRatio; sz *= gemRatio; }
+          else { sx *= scRatio; sy *= (0.55 + 0.45 * thRatio); sz *= scRatio; }
 
-        node.scale.set(sx, sy, sz);
-        node.position.set(pivot.x * (1 - sx), pivot.y * (1 - sy) + pt.offset_y, pivot.z * (1 - sz));
+          node.scale.set(sx, sy, sz);
+          node.position.set(pivot.x * (1 - sx), pivot.y * (1 - sy) + pt.offset_y, pivot.z * (1 - sz));
 
-        node.traverse((ch) => {
-          if (!ch.isMesh || !ch.material) return;
-          const mats = Array.isArray(ch.material) ? ch.material : [ch.material];
-          mats.forEach((m) => {
-            m.wireframe = wireMode;
-            if (!isGem && m.color) {
-              m.color.setHex(alloy.color);
-              if (typeof m.metalness === 'number') m.metalness = alloy.metalness;
-              if (typeof m.roughness === 'number') m.roughness = userRough;
-              m.envMapIntensity = 0.94 + liveParams.studio_softness * 0.24;
-            } else if (isGem && m.color) {
-              m.color.setHex(stoneHex);
-            }
-            m.needsUpdate = true;
+          node.traverse((ch) => {
+            if (!ch.isMesh || !ch.material) return;
+            const mats = Array.isArray(ch.material) ? ch.material : [ch.material];
+            mats.forEach((m) => {
+              m.wireframe = wireMode;
+              if (!isGem && m.color) {
+                m.color.setHex(alloy.color);
+                if (typeof m.metalness === 'number') m.metalness = alloy.metalness;
+                if (typeof m.roughness === 'number') m.roughness = userRough;
+                m.envMapIntensity = 0.94 + liveParams.studio_softness * 0.24;
+              } else if (isGem && m.color) {
+                m.color.setHex(stoneHex);
+              }
+              m.needsUpdate = true;
+            });
           });
         });
       });
@@ -1871,17 +1896,17 @@
           root.position.sub(center);
           wrapper.add(root);
           partNodes = {};
-          const metaKeys = new Set(((activeItem && activeItem.parts_meta) || []).map(p => p.key));
+          const metaKeys = ((activeItem && activeItem.parts_meta) || []).map(p => partKey(p)).filter(Boolean);
 
           root.traverse((ch) => {
             if (!ch.isMesh) return;
-            const n = (ch.name || '').toLowerCase();
+            const n = `${ch.name || ''} ${ch.parent?.name || ''}`.toLowerCase();
             let pKey = null;
             for (const mk of metaKeys) { if (n.includes(mk.toLowerCase())) { pKey = mk; break; } }
             if (!pKey) {
-              if (n.includes('gem') || n.includes('diamond')) pKey = 'center_diamond';
-              else if (n.includes('band') || n.includes('shank')) pKey = 'ring_shank';
-              else pKey = 'filigree_crown';
+              if (n.includes('gem') || n.includes('diamond')) pKey = 'gemstone_1';
+              else if (n.includes('band') || n.includes('shank')) pKey = 'shank';
+              else pKey = metaKeys[0] || 'filigree_crown';
             }
             ch.userData.partKey = pKey;
             const isGem = pKey.includes('gem') || pKey.includes('diamond') || n.includes('gem');
@@ -1896,7 +1921,7 @@
                   envMapIntensity: 2.6, flatShading: true,
                 });
               } else {
-                const a = ALLOY_PBR[liveParams.metal_material] || ALLOY_PBR.white_gold_18k;
+                const a = ALLOY_PBR[liveParams.metal_material] || ALLOY_PBR.gold_18k_white_polished;
                 m.color.setHex(a.color); m.metalness = a.metalness;
                 m.roughness = liveParams.surface_roughness;
                 m.envMapIntensity = 0.98 + liveParams.studio_softness * 0.24;
@@ -1905,7 +1930,8 @@
             });
             ch.geometry.computeBoundingBox();
             const c = ch.geometry.boundingBox.getCenter(new THREE.Vector3());
-            if (!partNodes[pKey]) partNodes[pKey] = { node: ch, pivot: c, isGem, isBand };
+            if (!partNodes[pKey]) partNodes[pKey] = [];
+            partNodes[pKey].push({ node: ch, pivot: c, isGem, isBand });
           });
 
           currentGroup = wrapper;
@@ -1932,7 +1958,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             ring_id: activeItem.id,
-            size_system: liveParams.size_system,
+            size_system: String(liveParams.size_system || 'us').toLowerCase(),
             size_value: String(liveParams.size_value),
             scale_xy: liveParams.scale_xy,
             sheet_thickness_mm: liveParams.sheet_thickness_mm,
@@ -1951,7 +1977,7 @@
         if (!resp.ok) throw new Error(await resp.text());
         const updated = await resp.json();
         Object.assign(activeItem, updated);
-        baseItemDefaults = { ...(updated.params || liveParams) };
+        baseItemDefaults = { ...itemParams(updated) };
         if (reloadMesh && updated.glb_url_live) await loadGlb(updated.glb_url_live, true);
         refreshExportStats(activeItem.id);
         finishPlanCountdown(performance.now() - t0);
@@ -2088,21 +2114,24 @@
     }
 
     function syncControlsFromItem(item, keepParams = false) {
-      const p = item.params || {};
+      const p = itemParams(item);
       baseItemDefaults = { ...p };
       if (!keepParams) {
         liveParams = {
-          size_system: p.size_system || 'US', size_value: String(p.size_value || '7'),
+          size_system: (p.size_system || 'US').toUpperCase(),
+          size_value: String(p.size_value || '7'),
           scale_xy: p.scale_xy ?? 1.0, sheet_thickness_mm: p.sheet_thickness_mm ?? 0.62,
           band_width_mm: p.band_width_mm ?? 2.0, band_thickness_mm: p.band_thickness_mm ?? 1.35,
           edge_softness: p.edge_softness ?? 0.62, surface_roughness: p.surface_roughness ?? 0.17,
           studio_softness: 0.76,
           stone_mode: p.stone_mode || 'center', stone_material: p.stone_material || 'diamond',
-          stone_size_mm: p.stone_size_mm ?? 4.4, metal_material: p.metal_material || 'white_gold_18k',
+          stone_size_mm: p.stone_size_mm ?? 4.4,
+          metal_material: normalizeAlloyKey(p.metal_material),
         };
         partTransforms = {};
         (item.parts_meta || []).forEach(pm => {
-          partTransforms[pm.key] = { scale: 1.0, width: 1.0, height: 1.0, offset_y: 0.0, visible: true };
+          const pk = partKey(pm);
+          if (pk) partTransforms[pk] = { scale: 1.0, width: 1.0, height: 1.0, offset_y: 0.0, visible: true };
         });
       }
 
@@ -2114,7 +2143,7 @@
       document.getElementById('roughVal').textContent = `${liveParams.surface_roughness < 0.14 ? 'Mirror' : 'Satin'} ${Math.round(liveParams.surface_roughness * 100)}%`;
       document.getElementById('lightSoftSlider').value = String(liveParams.studio_softness);
       document.getElementById('lightSoftVal').textContent = `${Math.round(liveParams.studio_softness * 100)}%`;
-      document.getElementById('alloySel').value = liveParams.metal_material;
+      document.getElementById('alloySel').value = normalizeAlloyKey(liveParams.metal_material);
 
       document.getElementById('sizeSys').value = liveParams.size_system;
       populateSizes(liveParams.size_system, liveParams.size_value);
@@ -2130,10 +2159,10 @@
       document.getElementById('stoneSizeVal').textContent = `${Number(liveParams.stone_size_mm).toFixed(1)} mm`;
 
       buildSoftStudioEnv(liveParams.studio_softness);
-      selectedPartKey = (item.parts_meta && item.parts_meta[0]) ? item.parts_meta[0].key : null;
+      selectedPartKey = (item.parts_meta && item.parts_meta[0]) ? partKey(item.parts_meta[0]) : null;
       renderPartsList();
       if (selectedPartKey) selectPart(selectedPartKey);
-      document.getElementById('planModelSubtitle').textContent = `${item.name} · Precision CAD`;
+      document.getElementById('planModelSubtitle').textContent = `${itemName(item)} · Precision CAD`;
     }
 
     async function selectAsset(id, keepParams = false) {
@@ -2260,12 +2289,19 @@
 
     // ── BOOT ──
     async function init() {
-      const resp = await fetch('/api/showcase/collection', { cache: 'no-store' });
-      const data = await resp.json();
-      allCollection = data.rings || [];
-      visibleAssets = [...allCollection];
-      renderAssetShelf();
-      if (visibleAssets.length > 0) await selectAsset(visibleAssets[0].id);
+      try {
+        const resp = await fetch('/api/showcase/collection', { cache: 'no-store' });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        allCollection = data.rings || [];
+        visibleAssets = [...allCollection];
+        renderAssetShelf();
+        if (visibleAssets.length > 0) await selectAsset(visibleAssets[0].id);
+        else document.getElementById('stageLoader').classList.add('hidden');
+      } catch (err) {
+        console.error('Studio boot failed:', err);
+        document.getElementById('loaderMsg').textContent = `Load error: ${err.message || err}`;
+      }
     }
     init();
   </script>

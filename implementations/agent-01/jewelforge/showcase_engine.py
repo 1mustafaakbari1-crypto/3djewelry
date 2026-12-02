@@ -29,7 +29,9 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 import mapbox_earcut
 import numpy as np
+import shapely
 import trimesh
+from scipy.spatial import Delaunay
 from shapely.geometry import LineString, MultiPolygon, Point, Polygon
 from shapely.ops import unary_union
 
@@ -117,54 +119,209 @@ def _subdivide_all_edges(
     return np.asarray(v_list, dtype=np.float64), f_arr
 
 
+def _triangulate_pure_2d(sp: Polygon, max_edge: float = 0.40) -> Tuple[np.ndarray, np.ndarray]:
+    """Build a scratch-free, near-equilateral, 2-manifold 2D triangulation of `sp`.
+
+    Primary path: Resampled smooth boundaries + hexagonal interior Steiner points +
+    SciPy Delaunay + 3-pass vectorized interior Laplacian relaxation (eliminates ALL
+    long diagonal needle slivers and earcut fold spikes).
+    Exact fallback: GEOS C++ `shapely.constrained_delaunay_triangles` + conformal
+    subdivision + Laplacian relaxation (guaranteed 100% boundary-exact on ultra-thin lace).
+    """
+    spacing = max(0.32, min(0.46, float(max_edge)))
+
+    def _resample_ring(coords, step: float) -> np.ndarray:
+        pts = np.asarray(coords, dtype=np.float64)[:, :2]
+        out = []
+        for i in range(len(pts) - 1):
+            a, b = pts[i], pts[i + 1]
+            d = float(np.linalg.norm(b - a))
+            if d < 1e-6:
+                continue
+            n = max(1, int(math.ceil(d / step)))
+            for k in range(n):
+                out.append(a + (b - a) * (k / n))
+        return np.asarray(out, dtype=np.float64) if out else np.empty((0, 2), dtype=np.float64)
+
+    def _relax_interior(v_np: np.ndarray, f_arr: np.ndarray, passes: int = 3) -> np.ndarray:
+        if len(f_arr) == 0:
+            return v_np
+        he: Dict[Tuple[int, int], int] = {}
+        for f in f_arr:
+            for a, b in ((int(f[0]), int(f[1])), (int(f[1]), int(f[2])), (int(f[2]), int(f[0]))):
+                k = (a, b) if a < b else (b, a)
+                he[k] = he.get(k, 0) + 1
+        is_bnd = np.zeros(len(v_np), dtype=bool)
+        for (a, b), cnt in he.items():
+            if cnt == 1:
+                is_bnd[a] = True
+                is_bnd[b] = True
+        if np.all(is_bnd):
+            return v_np
+        e_a = np.concatenate([f_arr[:, 0], f_arr[:, 1], f_arr[:, 2], f_arr[:, 1], f_arr[:, 2], f_arr[:, 0]])
+        e_b = np.concatenate([f_arr[:, 1], f_arr[:, 2], f_arr[:, 0], f_arr[:, 0], f_arr[:, 1], f_arr[:, 2]])
+        deg = np.maximum(np.bincount(e_a, minlength=len(v_np)).astype(np.float64), 1.0)
+        v_cur = v_np.copy()
+        for _ in range(passes):
+            sx = np.bincount(e_a, weights=v_cur[e_b, 0], minlength=len(v_cur)) / deg
+            sy = np.bincount(e_a, weights=v_cur[e_b, 1], minlength=len(v_cur)) / deg
+            cand = v_cur.copy()
+            cand[~is_bnd, 0] = 0.42 * v_cur[~is_bnd, 0] + 0.58 * sx[~is_bnd]
+            cand[~is_bnd, 1] = 0.42 * v_cur[~is_bnd, 1] + 0.58 * sy[~is_bnd]
+            c0, c1, c2 = cand[f_arr[:, 0]], cand[f_arr[:, 1]], cand[f_arr[:, 2]]
+            ca2 = (c1[:, 0] - c0[:, 0]) * (c2[:, 1] - c0[:, 1]) - (c1[:, 1] - c0[:, 1]) * (c2[:, 0] - c0[:, 0])
+            if np.all(ca2 > 1e-8):
+                v_cur = cand
+        return v_cur
+
+    def _is_valid_manifold(v_np: np.ndarray, f_arr: np.ndarray, target_area: float) -> bool:
+        if len(f_arr) == 0:
+            return False
+        p0, p1, p2 = v_np[f_arr[:, 0]], v_np[f_arr[:, 1]], v_np[f_arr[:, 2]]
+        mesh_area = 0.5 * float(np.sum((p1[:, 0] - p0[:, 0]) * (p2[:, 1] - p0[:, 1]) - (p1[:, 1] - p0[:, 1]) * (p2[:, 0] - p0[:, 0])))
+        if abs(mesh_area - target_area) > max(0.03, target_area * 0.015):
+            return False
+        he: Dict[Tuple[int, int], int] = {}
+        for f in f_arr:
+            for a, b in ((int(f[0]), int(f[1])), (int(f[1]), int(f[2])), (int(f[2]), int(f[0]))):
+                k = (a, b) if a < b else (b, a)
+                he[k] = he.get(k, 0) + 1
+                if he[k] > 2:
+                    return False
+        bnd_deg: Dict[int, int] = {}
+        for (a, b), cnt in he.items():
+            if cnt == 1:
+                bnd_deg[a] = bnd_deg.get(a, 0) + 1
+                bnd_deg[b] = bnd_deg.get(b, 0) + 1
+        return bool(bnd_deg) and all(d == 2 for d in bnd_deg.values())
+
+    # Attempt 1: Hexagonal Steiner-Delaunay (fastest + near-equilateral zero-scratch mesh!)
+    try:
+        rings = [_resample_ring(sp.exterior.coords, step=spacing * 0.65)]
+        for hole in sp.interiors:
+            if Polygon(hole).area >= 0.03:
+                rings.append(_resample_ring(hole.coords, step=spacing * 0.62))
+        bnd_pts = np.vstack([r for r in rings if len(r) >= 3])
+        inner = sp.buffer(-spacing * 0.44)
+        int_pts = np.empty((0, 2), dtype=np.float64)
+        if not inner.is_empty:
+            minx, miny, maxx, maxy = inner.bounds
+            dy = spacing * math.sqrt(3.0) * 0.5
+            ys = np.arange(miny, maxy + dy, dy)
+            xs_base = np.arange(minx, maxx + spacing, spacing)
+            grid = [
+                (x + (0.5 * spacing if (ri % 2 == 1) else 0.0), y)
+                for ri, y in enumerate(ys)
+                for x in xs_base
+            ]
+            if grid:
+                g_arr = np.asarray(grid, dtype=np.float64)
+                mask = shapely.contains_xy(inner, g_arr[:, 0], g_arr[:, 1])
+                int_pts = g_arr[mask]
+        all_pts = np.vstack([bnd_pts, int_pts]) if len(int_pts) > 0 else bnd_pts
+        # Deduplicate close points cleanly
+        _, uniq_idx = np.unique(np.round(all_pts, 5), axis=0, return_index=True)
+        all_pts = all_pts[np.sort(uniq_idx)]
+        if len(all_pts) >= 3:
+            tri = Delaunay(all_pts)
+            simps = tri.simplices.copy()
+            p0, p1, p2 = all_pts[simps[:, 0]], all_pts[simps[:, 1]], all_pts[simps[:, 2]]
+            a2 = (p1[:, 0] - p0[:, 0]) * (p2[:, 1] - p0[:, 1]) - (p1[:, 1] - p0[:, 1]) * (p2[:, 0] - p0[:, 0])
+            flip = a2 < 0
+            if np.any(flip):
+                simps[flip] = simps[flip][:, [0, 2, 1]]
+                p0, p1, p2 = all_pts[simps[:, 0]], all_pts[simps[:, 1]], all_pts[simps[:, 2]]
+                a2 = np.abs(a2)
+            cent = (p0 + p1 + p2) / 3.0
+            m01 = 0.5 * (p0 + p1)
+            m12 = 0.5 * (p1 + p2)
+            m20 = 0.5 * (p2 + p0)
+            sp_tol = sp.buffer(1e-4)
+            keep = (
+                (a2 > 1e-7)
+                & shapely.contains_xy(sp, cent[:, 0], cent[:, 1])
+                & shapely.contains_xy(sp_tol, m01[:, 0], m01[:, 1])
+                & shapely.contains_xy(sp_tol, m12[:, 0], m12[:, 1])
+                & shapely.contains_xy(sp_tol, m20[:, 0], m20[:, 1])
+            )
+            f_cand = simps[keep]
+            if len(f_cand) > 0:
+                used = np.unique(f_cand)
+                remap = np.full(len(all_pts), -1, dtype=np.int64)
+                remap[used] = np.arange(len(used), dtype=np.int64)
+                v_cand = all_pts[used].copy()
+                f_cand = remap[f_cand]
+                if _is_valid_manifold(v_cand, f_cand, sp.area):
+                    v_cand = _relax_interior(v_cand, f_cand, passes=3)
+                    return v_cand, f_cand
+    except Exception:
+        pass
+
+    # Fallback: Exact C++ GEOS Constrained Delaunay Triangulation (zero earcut spikes!)
+    cdt = shapely.constrained_delaunay_triangles(sp)
+    v_map: Dict[Tuple[float, float], int] = {}
+    v_list: List[List[float]] = []
+    tris: List[List[int]] = []
+    for g in cdt.geoms:
+        coords = list(g.exterior.coords)[:3]
+        if len(coords) != 3:
+            continue
+        idx = []
+        for x, y in coords:
+            key = (round(float(x), 6), round(float(y), 6))
+            vi = v_map.get(key)
+            if vi is None:
+                vi = len(v_list)
+                v_map[key] = vi
+                v_list.append([float(x), float(y)])
+            idx.append(vi)
+        if idx[0] == idx[1] or idx[1] == idx[2] or idx[2] == idx[0]:
+            continue
+        p0, p1, p2 = v_list[idx[0]], v_list[idx[1]], v_list[idx[2]]
+        area2 = (p1[0] - p0[0]) * (p2[1] - p0[1]) - (p1[1] - p0[1]) * (p2[0] - p0[0])
+        if area2 < -1e-10:
+            idx = [idx[0], idx[2], idx[1]]
+            area2 = -area2
+        if area2 > 1e-10:
+            tris.append(idx)
+    if not tris:
+        return np.empty((0, 2), dtype=np.float64), np.empty((0, 3), dtype=np.int64)
+    v_sub, f_sub = _subdivide_all_edges(
+        np.asarray(v_list, dtype=np.float64),
+        np.asarray(tris, dtype=np.int64),
+        max_edge=max_edge,
+        max_iters=4,
+    )
+    v_sub = _relax_interior(v_sub, f_sub, passes=3)
+    return v_sub, f_sub
+
+
 def build_beveled_flow_sheet(
     poly_geom,
     surface_fn: Callable[[float, float, float], np.ndarray],
     thickness_fn: Callable[[float, float], Tuple[float, float]],
-    bevel_xy: float = 0.045,
-    bevel_z: float = 0.055,
-    max_edge: float = 0.48,
-    fillet_r: float = 0.015,
+    bevel_xy: float = 0.036,
+    bevel_z: float = 0.048,
+    max_edge: float = 0.42,
+    fillet_r: float = 0.012,
 ) -> trimesh.Trimesh:
-    """100% watertight micro-beveled 3D solid flowed conformally onto surface_fn(u, v, h)."""
+    """100% watertight, scratch-free, micro-beveled 3D solid flowed conformally onto surface_fn(u, v, h)."""
     if poly_geom.is_empty:
         raise ValueError("Empty polygon in build_beveled_flow_sheet")
     p_clean = poly_geom
     if fillet_r > 0:
-        p_clean = p_clean.buffer(-fillet_r, join_style=1, quad_segs=8).buffer(+fillet_r, join_style=1, quad_segs=8)
-    p_clean = p_clean.simplify(0.010, preserve_topology=True)
+        p_clean = p_clean.buffer(-fillet_r, join_style=1, quad_segs=20).buffer(+fillet_r, join_style=1, quad_segs=20)
+    p_clean = p_clean.simplify(0.0025, preserve_topology=True)
     polys = list(p_clean.geoms) if isinstance(p_clean, MultiPolygon) else [p_clean]
     meshes = []
 
     for sp in polys:
         if sp.area < 0.05:
             continue
-        ext = _ensure_ccw(np.asarray(sp.exterior.coords)[:-1, :2], ccw=True)
-        if len(ext) < 3:
+        cap_v2d, cap_faces = _triangulate_pure_2d(sp, max_edge=max_edge)
+        if len(cap_faces) == 0:
             continue
-        rings = [ext]
-        for interior in sp.interiors:
-            if Polygon(interior).area < 0.04:
-                continue
-            hp = _ensure_ccw(np.asarray(interior.coords)[:-1, :2], ccw=False)
-            if len(hp) >= 3:
-                rings.append(hp)
-        ring_ends = []
-        cnt = 0
-        for r in rings:
-            cnt += len(r)
-            ring_ends.append(cnt)
-        verts_raw = np.vstack(rings)
-        tris_raw = mapbox_earcut.triangulate_float64(verts_raw, np.asarray(ring_ends, dtype=np.uint32)).reshape(-1, 3)
-        if len(tris_raw) == 0:
-            continue
-        v0, v1, v2 = verts_raw[tris_raw[:, 0]], verts_raw[tris_raw[:, 1]], verts_raw[tris_raw[:, 2]]
-        area2 = (v1[:, 0] - v0[:, 0]) * (v2[:, 1] - v0[:, 1]) - (v1[:, 1] - v0[:, 1]) * (v2[:, 0] - v0[:, 0])
-        flip = area2 < 0
-        if np.any(flip):
-            tris_raw[flip] = tris_raw[flip][:, [0, 2, 1]]
 
-        cap_v2d, cap_faces = _subdivide_all_edges(verts_raw, tris_raw, max_edge=max_edge, max_iters=4)
         he_counts: Dict[Tuple[int, int], int] = {}
         for f in cap_faces:
             for a, b in ((int(f[0]), int(f[1])), (int(f[1]), int(f[2])), (int(f[2]), int(f[0]))):
@@ -199,7 +356,9 @@ def build_beveled_flow_sheet(
             nv = out_n[bi]
             nl = float(np.linalg.norm(nv))
             if nl > 1e-6:
-                step = min(bevel_xy * min(1.0, nl * 0.5), min_len[bi] * 0.28)
+                # Miter-safe shrink at sharp corners so bevel NEVER folds into a spike!
+                sharp_factor = min(1.0, (nl * 0.5) ** 2)
+                step = min(bevel_xy * sharp_factor, min_len[bi] * 0.22)
                 outer_v2d[bi] = cap_v2d[vi] + (nv / nl) * step
             else:
                 outer_v2d[bi] = cap_v2d[vi]
@@ -431,7 +590,7 @@ def _build_slim_comfort_shank(r_in: float, u_join: float, bw: float, bt: float) 
         z_fn=lambda u: 0.0,
         w_fn=lambda u: bw * (0.94 + 0.14 * ((abs(u - 0.5) * 2.0) ** 2.0)),
         t_fn=lambda u: bt * (0.96 + 0.06 * ((abs(u - 0.5) * 2.0) ** 2.0)),
-        n_arc=150, n_prof=32,
+        n_arc=180, n_prof=40,
     )
 
 
@@ -702,8 +861,8 @@ def _build_ring_0_original(r_in: float, cfg: Dict[str, Any]) -> Tuple[List[Compo
                     continue
                 if abs(v) > 10.2 * sc and abs(u) < 2.2 * sc:
                     continue
-                eye_s.append(Point(u, v).buffer(r_o, resolution=20))
-                eye_h.append(Point(u, v).buffer(r_i, resolution=20))
+                eye_s.append(Point(u, v).buffer(r_o, resolution=32))
+                eye_h.append(Point(u, v).buffer(r_i, resolution=32))
     lace = unary_union(eye_s).intersection(marquise_full).difference(unary_union(eye_h)).difference(rosette_out.buffer(-0.28 * sc))
 
     # Almond tip plaques & frames
@@ -713,7 +872,7 @@ def _build_ring_0_original(r_in: float, cfg: Dict[str, Any]) -> Tuple[List[Compo
                 sgn * 12.25 * sc + 2.65 * sc * math.sin(TWO_PI * i / 56)) for i in range(56)]
         tp = Polygon(pts).intersection(marquise_full)
         tip_p.append(tp)
-        tip_f.append(tp.difference(tp.buffer(-0.42 * sc, resolution=20)))
+        tip_f.append(tp.difference(tp.buffer(-0.42 * sc, resolution=32)))
 
     # 8-petal openwork floral rosette
     r_pet, r_cut = [], []
@@ -725,11 +884,11 @@ def _build_ring_0_original(r_in: float, cfg: Dict[str, Any]) -> Tuple[List[Compo
                     (2.82 * sc + 1.15 * sc * math.cos(TWO_PI * j / 28)) * sa + 0.78 * sc * math.sin(TWO_PI * j / 28) * ca)
                    for j in range(28)]
             r_pet.append(Polygon(pts))
-            r_cut.append(Point(2.82 * sc * ca, 2.82 * sc * sa).buffer(0.38 * sc, resolution=16))
+            r_cut.append(Point(2.82 * sc * ca, 2.82 * sc * sa).buffer(0.38 * sc, resolution=32))
         else:
             r_pet.append(LineString([(1.35 * sc * ca, 1.35 * sc * sa), (4.15 * sc * ca, 4.15 * sc * sa)]).buffer(0.28 * sc, resolution=10))
-            r_pet.append(Point(2.82 * sc * ca, 2.82 * sc * sa).buffer(0.82 * sc, resolution=20))
-            r_cut.append(Point(2.82 * sc * ca, 2.82 * sc * sa).buffer(0.43 * sc, resolution=16))
+            r_pet.append(Point(2.82 * sc * ca, 2.82 * sc * sa).buffer(0.82 * sc, resolution=32))
+            r_cut.append(Point(2.82 * sc * ca, 2.82 * sc * sa).buffer(0.43 * sc, resolution=32))
     rosette = unary_union([rosette_halo, center_disc] + r_pet).difference(unary_union(r_cut))
 
     # Sculpted delicate butterfly wings
@@ -744,7 +903,7 @@ def _build_ring_0_original(r_in: float, cfg: Dict[str, Any]) -> Tuple[List[Compo
                 (sgn * 9.9 * sc, vsgn * 0.30 * sc),
                 (sgn * 11.2 * sc, 0.0),
                 (sgn * 7.0 * sc, 0.0),
-            ]).buffer(0.12 * sc, resolution=14))
+            ]).buffer(0.12 * sc, resolution=28))
             el = LineString([(sgn * 7.8 * sc, vsgn * 4.25 * sc), (sgn * 10.15 * sc, vsgn * 3.32 * sc), (sgn * 10.95 * sc, vsgn * 1.30 * sc)])
             for m in range(10):
                 pt = el.interpolate(m * el.length / 9.0)
@@ -752,7 +911,7 @@ def _build_ring_0_original(r_in: float, cfg: Dict[str, Any]) -> Tuple[List[Compo
         wings.append(Polygon([(sgn * 9.8 * sc, -bw * 0.52), (sgn * 12.2 * sc, -bw * 0.48), (sgn * 12.2 * sc, bw * 0.48), (sgn * 9.8 * sc, bw * 0.52)]))
 
     base_2d = unary_union([outer_rim, diag_layer, lace, *tip_p, rosette, *wings, *wbeads])
-    base_2d = base_2d.buffer(-0.06, join_style=1, quad_segs=8).buffer(+0.06, join_style=1, quad_segs=8)
+    base_2d = base_2d.buffer(-0.06, join_style=1, quad_segs=22).buffer(+0.06, join_style=1, quad_segs=22)
     if isinstance(base_2d, MultiPolygon):
         base_2d = max(base_2d.geoms, key=lambda g: g.area)
     proud_2d = unary_union([diag_layer, *tip_f, rosette]).intersection(base_2d)
@@ -864,7 +1023,7 @@ def _build_ring_1_sunburst(r_in: float, cfg: Dict[str, Any]) -> Tuple[List[Compo
             across = p_hw * s * ((max(0.0, 1.0 - 0.88 * c * c)) ** 0.28)
             pts.append((u0 + dir_u * along + pu * across, v0 + dir_v * along + pv * across))
         leaf = Polygon(pts).buffer(0)
-        leaf_hole = leaf.buffer(-0.42 * sc, resolution=16)
+        leaf_hole = leaf.buffer(-0.42 * sc, resolution=32)
         petals_b.append(leaf)
         if not leaf_hole.is_empty:
             petals_p.append(leaf.difference(leaf_hole))
@@ -872,7 +1031,7 @@ def _build_ring_1_sunburst(r_in: float, cfg: Dict[str, Any]) -> Tuple[List[Compo
 
     # NO chunky square shoulder tabs! Triple-split shank connects DIRECTLY to the inner rim & side petals!
     base_2d = unary_union([inner_frame, ladder, *petals_b])
-    base_2d = base_2d.buffer(-0.05, join_style=1, quad_segs=8).buffer(+0.05, join_style=1, quad_segs=8)
+    base_2d = base_2d.buffer(-0.05, join_style=1, quad_segs=22).buffer(+0.05, join_style=1, quad_segs=22)
     if isinstance(base_2d, MultiPolygon):
         base_2d = max(base_2d.geoms, key=lambda g: g.area)
     proud_2d = unary_union([inner_frame, *petals_p]).intersection(base_2d)
@@ -970,7 +1129,7 @@ def _build_ring_2_scalloped(r_in: float, cfg: Dict[str, Any]) -> Tuple[List[Comp
 
     # ZERO square shoulder tabs!! Base is pure scalloped border + spokes + sharp inner frame + 4-leaf cross!
     base_2d = unary_union([outer_ring, inner_ring, spokes_u, star_2d])
-    base_2d = base_2d.buffer(-0.04, join_style=1, quad_segs=8).buffer(+0.04, join_style=1, quad_segs=8)
+    base_2d = base_2d.buffer(-0.04, join_style=1, quad_segs=22).buffer(+0.04, join_style=1, quad_segs=22)
     if isinstance(base_2d, MultiPolygon):
         base_2d = max(base_2d.geoms, key=lambda g: g.area)
 
@@ -1103,11 +1262,11 @@ def _build_ring_3_mandala(r_in: float, cfg: Dict[str, Any]) -> Tuple[List[Compon
         ang = k * TWO_PI / 16.0
         ca, sa = math.cos(ang), math.sin(ang)
         quad_p.append(LineString([(1.9 * sc * ca, 1.9 * sc * sa), (5.9 * sc * ca, 5.9 * sc * sa)]).buffer(0.22 * sc, resolution=6))
-        quad_p.append(Point(3.30 * sc * ca, 3.30 * sc * sa).buffer(0.52 * sc, resolution=14))
-        quad_p.append(Point(5.05 * sc * ca, 5.05 * sc * sa).buffer(0.48 * sc, resolution=14))
+        quad_p.append(Point(3.30 * sc * ca, 3.30 * sc * sa).buffer(0.52 * sc, resolution=28))
+        quad_p.append(Point(5.05 * sc * ca, 5.05 * sc * sa).buffer(0.48 * sc, resolution=28))
 
     base_2d = unary_union([*halo_wires, *collars, center_disc, *waves, cross_u, *quad_p])
-    base_2d = base_2d.buffer(-0.04, join_style=1, quad_segs=8).buffer(+0.04, join_style=1, quad_segs=8)
+    base_2d = base_2d.buffer(-0.04, join_style=1, quad_segs=22).buffer(+0.04, join_style=1, quad_segs=22)
     if isinstance(base_2d, MultiPolygon):
         base_2d = max(base_2d.geoms, key=lambda g: g.area)
     proud_2d = unary_union([collars[0], collars[3], cross_u, center_disc]).intersection(base_2d)
@@ -1189,19 +1348,20 @@ def _build_ring_4_marquise_diamond(r_in: float, cfg: Dict[str, Any]) -> Tuple[Li
 
     # 1. Wide sculpted vintage filigree shoulder sleeve tapering smoothly into the bottom shank
     pts_sleeve = []
-    u_lim = 12.2 * sc
-    for u_val in np.linspace(-u_lim, u_lim, 64):
+    u_lim = 12.6 * sc
+    for u_val in np.linspace(-u_lim, u_lim, 96):
         frac = min(1.0, abs(u_val) / u_lim)
-        hw_v = (bw * 0.50) + (3.65 * sc - bw * 0.50) * (math.cos(PI * 0.5 * frac) ** 0.95)
+        hw_v = (bw * 0.50) + (3.85 * sc - bw * 0.50) * (math.cos(PI * 0.5 * frac) ** 0.92)
         pts_sleeve.append((u_val, +hw_v))
-    for u_val in np.linspace(u_lim, -u_lim, 64):
+    for u_val in np.linspace(u_lim, -u_lim, 96):
         frac = min(1.0, abs(u_val) / u_lim)
-        hw_v = (bw * 0.50) + (3.65 * sc - bw * 0.50) * (math.cos(PI * 0.5 * frac) ** 0.95)
+        hw_v = (bw * 0.50) + (3.85 * sc - bw * 0.50) * (math.cos(PI * 0.5 * frac) ** 0.92)
         pts_sleeve.append((u_val, -hw_v))
     sleeve_full = Polygon(pts_sleeve).buffer(0)
 
-    # Open light-aperture under the diamond + vintage scrollwork cutouts along both cathedral shoulders
-    def _ew_marquise_poly(half_u: float, half_v: float, n_pts: int = 120) -> Polygon:
+    # Open light-aperture under the diamond + lush interlocking S-scroll & crescent scrollwork filigree
+    # matching the vintage baroque cathedral lace in the reference photo (ZERO chunky random dots!)
+    def _ew_marquise_poly(half_u: float, half_v: float, n_pts: int = 160) -> Polygon:
         pts = []
         for i in range(n_pts):
             a = TWO_PI * i / n_pts
@@ -1210,64 +1370,94 @@ def _build_ring_4_marquise_diamond(r_in: float, cfg: Dict[str, Any]) -> Tuple[Li
         return Polygon(pts).buffer(0)
 
     center_aperture = _ew_marquise_poly(stone_l * 0.42, stone_w * 0.40)
-    marquise_seat_ring = _ew_marquise_poly(stone_l * 0.56, stone_w * 0.56).difference(center_aperture)
-    scroll_holes = [center_aperture]
-    for sgn in (-1.0, 1.0):
-        for uk, rk in [(6.4, 0.65), (7.9, 0.58), (9.3, 0.48), (10.5, 0.38)]:
-            scroll_holes.append(Point(sgn * uk * sc, 0.0).buffer(rk * sc, resolution=16))
-            scroll_holes.append(Point(sgn * (uk - 0.45) * sc, +1.55 * sc).buffer(rk * 0.58 * sc, resolution=14))
-            scroll_holes.append(Point(sgn * (uk - 0.45) * sc, -1.55 * sc).buffer(rk * 0.58 * sc, resolution=14))
-    filigree_2d = sleeve_full.difference(unary_union(scroll_holes))
-    outer_border = sleeve_full.difference(sleeve_full.buffer(-0.52 * sc, resolution=20))
-    base_2d = unary_union([filigree_2d, outer_border, marquise_seat_ring])
-    base_2d = base_2d.buffer(-0.04, join_style=1, quad_segs=8).buffer(+0.04, join_style=1, quad_segs=8)
+    marquise_seat_ring = _ew_marquise_poly(stone_l * 0.57, stone_w * 0.57).difference(center_aperture)
+    outer_border = sleeve_full.difference(sleeve_full.buffer(-0.48 * sc, quad_segs=28))
+    inner_window = sleeve_full.buffer(-0.44 * sc, quad_segs=28)
+
+    # Build delicate sculpted baroque C-scroll & crescent vine filigree inside both shoulders
+    # (clean curving crescent & paisley openings matching the reference photo's antique lace!)
+    scroll_cutouts = [center_aperture]
+    for sgn_u in (-1.0, 1.0):
+        # Tiered curved crescent/teardrop apertures nestled cleanly along the cathedral shoulder
+        crescent_specs = [
+            (6.5, 0.0, 0.72, 0.44, 0.0),
+            (7.9, 0.0, 0.64, 0.38, 0.0),
+            (9.2, 0.0, 0.54, 0.32, 0.0),
+            (10.3, 0.0, 0.40, 0.24, 0.0),
+            (6.0, +1.75, 0.62, 0.36, +0.35),
+            (6.0, -1.75, 0.62, 0.36, -0.35),
+            (7.4, +1.45, 0.56, 0.32, +0.28),
+            (7.4, -1.45, 0.56, 0.32, -0.28),
+            (8.8, +1.12, 0.46, 0.26, +0.22),
+            (8.8, -1.12, 0.46, 0.26, -0.22),
+            (10.0, +0.78, 0.34, 0.20, +0.18),
+            (10.0, -0.78, 0.34, 0.20, -0.18),
+        ]
+        for cu, cv, rx, ry, rot in crescent_specs:
+            pts_e = []
+            ca, sa = math.cos(rot), math.sin(rot)
+            for k in range(36):
+                a = TWO_PI * k / 36
+                lx = rx * sc * math.cos(a)
+                ly = ry * sc * math.sin(a) * (1.0 - 0.22 * math.cos(a))
+                uu = sgn_u * (cu * sc + lx * ca - ly * sa)
+                vv = cv * sc + lx * sa + ly * ca
+                pts_e.append((uu, vv))
+            scroll_cutouts.append(Polygon(pts_e).buffer(0))
+
+    filigree_2d = sleeve_full.difference(unary_union(scroll_cutouts))
+    base_2d = unary_union([filigree_2d, outer_border, marquise_seat_ring]).difference(center_aperture)
+    base_2d = base_2d.buffer(-0.025, join_style=1, quad_segs=20).buffer(+0.025, join_style=1, quad_segs=20)
     if isinstance(base_2d, MultiPolygon):
         base_2d = max(base_2d.geoms, key=lambda g: g.area)
 
-    gallery_m = build_beveled_flow_sheet(base_2d, surface_fn, lambda u, v: (-st * 0.50, +st * 0.65), bevel_xy=0.045, bevel_z=0.055, max_edge=0.45)
+    gallery_m = build_beveled_flow_sheet(base_2d, surface_fn, lambda u, v: (-st * 0.50, +st * 0.65), bevel_xy=0.032, bevel_z=0.044, max_edge=0.38)
 
-    # 2. Raised solid gold basket rim + 42-bead continuous MILGRAIN HALO hugging the marquise diamond girdle!
+    # 2. Raised solid gold basket rim + 48-bead PROUD MILGRAIN HALO hugging the marquise diamond girdle!
     p_center, tu0, tv0, n0 = frame_fn(0.0, 0.0)
-    girdle_y_offset = st * 0.65 + 0.85 * sc  # Low & flush right above the curved filigree gallery!
+    girdle_y_offset = st * 0.65 + 0.80 * sc  # Low & flush right above the curved filigree gallery!
     rim_pts_bot, rim_pts_top = [], []
     halo_beads = []
     bp = trimesh.creation.icosphere(subdivisions=2, radius=0.34 * sc)
-    n_halo = 42
+    bp_rail = trimesh.creation.icosphere(subdivisions=2, radius=0.22 * sc)
+    n_halo = 48
     for k in range(n_halo):
         ang = k * TWO_PI / n_halo
         c, s = math.cos(ang), math.sin(ang)
-        u_b = (stone_l * 0.53) * c
-        v_b = (stone_w * 0.54) * s * ((max(0.0, 1.0 - 0.90 * c * c)) ** 0.30)
+        u_b = (stone_l * 0.555) * c
+        v_b = (stone_w * 0.575) * s * ((max(0.0, 1.0 - 0.90 * c * c)) ** 0.30)
         p_surf = surface_fn(u_b, v_b, st * 0.45)
-        p_top = p_center + tu0 * u_b + tv0 * v_b + n0 * (girdle_y_offset - 0.12 * sc)
+        p_top = p_center + tu0 * u_b + tv0 * v_b + n0 * (girdle_y_offset - 0.14 * sc)
         rim_pts_bot.append(p_surf)
         rim_pts_top.append(p_top)
         b = bp.copy()
-        b.apply_translation(p_top + n0 * (0.06 * sc))
+        b.apply_translation(p_top + n0 * (0.20 * sc))
         halo_beads.append(b)
     # Continuous raised milgrain collar tube + vertical gallery support posts tying basket into curved shoulders
-    collar_top = build_curved_tube(np.asarray(rim_pts_top + [rim_pts_top[0]]), radii=0.36 * sc, n_radial=12)
+    collar_top = build_curved_tube(np.asarray(rim_pts_top + [rim_pts_top[0]]), radii=0.24 * sc, n_radial=16)
     collar_posts = []
     for k in range(0, n_halo, 3):
-        collar_posts.append(build_curved_tube(np.asarray([rim_pts_bot[k] - n0 * 0.15, rim_pts_top[k]]), radii=0.30 * sc, n_radial=10))
-    # Dual milgrain side-beading along the outer edges of the vintage filigree shoulders!
+        collar_posts.append(build_curved_tube(np.asarray([rim_pts_bot[k] - n0 * 0.15, rim_pts_top[k]]), radii=0.26 * sc, n_radial=12))
+    # Continuous double milgrain side-beading running ALL along both outer shoulder edges (matches photo!)
     for sgn_v in (-1.0, 1.0):
-        for u_val in np.linspace(-10.8 * sc, 10.8 * sc, 26):
+        for u_val in np.linspace(-12.2 * sc, 12.2 * sc, 52):
             frac = min(1.0, abs(u_val) / u_lim)
-            hw_v = (bw * 0.50) + (3.65 * sc - bw * 0.50) * (math.cos(PI * 0.5 * frac) ** 0.95) - 0.22 * sc
-            b = bp.copy()
-            b.apply_translation(surface_fn(u_val, sgn_v * hw_v, st * 0.65 + 0.08))
+            hw_v = (bw * 0.50) + (3.85 * sc - bw * 0.50) * (math.cos(PI * 0.5 * frac) ** 0.92) - 0.18 * sc
+            b = bp_rail.copy()
+            b.apply_translation(surface_fn(u_val, sgn_v * hw_v, st * 0.65 + 0.07))
             halo_beads.append(b)
 
     crown_m = _keep_largest(csg_union([gallery_m, collar_top, *collar_posts] + halo_beads))
-    shank_m = _build_slim_comfort_shank(r_in, u_join=11.4 * sc, bw=bw, bt=bt)
+    shank_m = _build_slim_comfort_shank(r_in, u_join=11.6 * sc, bw=bw, bt=bt)
 
     # 3. East-West Marquise Diamond seated FLUSH inside the milgrain collar + 8 crisp claw prongs!
     gems: List[trimesh.Trimesh] = []
     prongs: List[trimesh.Trimesh] = []
     if cfg["stone_mode"] != "none":
         gem = create_gemstone_mesh(cut="marquise", diameter_mm=stone_w, length_mm=stone_l, width_mm=stone_w)
-        # gemstones.py marquise has length along +X, width along +Y, table along +Z -> rotate -90 deg around X so length=X (East-West!), table=+Y (up!), width=Z!
+        # gemstones.py marquise has width=X, length=Y, table=+Z.
+        # Rotate +90 deg around Z -> length=X (East-West!), width=Y; then -90 deg around X -> length=X (East-West!), table=+Y (Up!), width=Z!
+        gem.apply_transform(trimesh.transformations.rotation_matrix(PI * 0.5, [0, 0, 1]))
         gem.apply_transform(trimesh.transformations.rotation_matrix(-PI * 0.5, [1, 0, 0]))
         T_gem = np.eye(4, dtype=np.float64)
         T_gem[:3, 0] = tu0
@@ -1279,13 +1469,13 @@ def _build_ring_4_marquise_diamond(r_in: float, cfg: Dict[str, Any]) -> Tuple[Li
         gem.apply_transform(T_gem)
         gems.append(gem)
 
-        # 8 precision claw prongs curving straight up from the milgrain basket collar over the marquise crown!
+        # 8 evenly spaced precision claw prongs matching photo: 2 tip claws (East/West) + 3 front + 3 back!
         prong_r = 0.28 * sc
         prong_specs = [
-            0.0, PI,  # East & West protective tip claws!
-            0.38, PI - 0.38, PI + 0.38, TWO_PI - 0.38,  # 4 shoulder claws
-            1.12, PI - 1.12, PI + 1.12, TWO_PI - 1.12,  # 4 belly claws -> take 8 cleanest!
-        ][:8]
+            0.0, PI,                              # East & West protective tip claws
+            0.78, PI * 0.5, PI - 0.78,            # 3 evenly spaced front claws
+            PI + 0.78, PI * 1.5, TWO_PI - 0.78,   # 3 evenly spaced back claws
+        ]
         p_parts = []
         for ang in prong_specs:
             c, s = math.cos(ang), math.sin(ang)
@@ -1617,7 +1807,7 @@ def build_and_export_showcase_ring(
         roughnessFactor=0.13,
     )
     for node in metal_nodes:
-        part_smooth = compute_crease_normals_mesh(node.mesh, crease_deg=28.0)
+        part_smooth = compute_crease_normals_mesh(node.mesh, crease_deg=34.0)
         part_smooth.visual = trimesh.visual.TextureVisuals(material=metal_pbr)
         scene_glb.add_geometry(part_smooth, node_name=node.component_id, geom_name=node.component_id)
 
@@ -1630,6 +1820,7 @@ def build_and_export_showcase_ring(
         )
         for idx, gm in enumerate(gem_meshes):
             gm_c = gm.copy()
+            gm_c.unmerge_vertices()  # Razor-crisp flat diamond facets (NEVER smooth-averaged oval!)
             gm_c.visual = trimesh.visual.TextureVisuals(material=gem_pbr)
             scene_glb.add_geometry(gm_c, node_name=f"gemstone_{idx + 1}", geom_name=f"gemstone_{idx + 1}")
 
@@ -1697,17 +1888,29 @@ def export_editable_grouped_obj(out_dir: Path) -> bytes:
         return txt if isinstance(txt, bytes) else txt.encode("utf-8")
 
     sc = trimesh.load(str(src_3mf), force="scene")
-    lines = ["# JEWELFORGE Editable Multi-Part Ring CAD (Units: millimeters)\n"]
+    lines = ["# JEWELFORGE Editable Multi-Part Ring CAD (Units: millimeters, Smooth Crease Normals)\n"]
     v_offset = 1
     for name, geom in sc.geometry.items():
         if not isinstance(geom, trimesh.Trimesh):
             continue
-        lines.append(f"o {name}\ng {name}\n")
-        for v in geom.vertices:
+        is_gem = "gem" in name.lower()
+        if is_gem:
+            export_m = geom.copy()
+            export_m.unmerge_vertices()
+        else:
+            export_m = compute_crease_normals_mesh(geom, crease_deg=34.0)
+        v_arr = export_m.vertices
+        n_arr = export_m.vertex_normals
+        f_arr = export_m.faces
+        lines.append(f"o {name}\ng {name}\ns {'off' if is_gem else '1'}\n")
+        for v in v_arr:
             lines.append(f"v {v[0]:.5f} {v[1]:.5f} {v[2]:.5f}\n")
-        for f in geom.faces:
-            lines.append(f"f {f[0]+v_offset} {f[1]+v_offset} {f[2]+v_offset}\n")
-        v_offset += len(geom.vertices)
+        for vn in n_arr:
+            lines.append(f"vn {vn[0]:.5f} {vn[1]:.5f} {vn[2]:.5f}\n")
+        for f in f_arr:
+            a, b, c = int(f[0]) + v_offset, int(f[1]) + v_offset, int(f[2]) + v_offset
+            lines.append(f"f {a}//{a} {b}//{b} {c}//{c}\n")
+        v_offset += len(v_arr)
     return "".join(lines).encode("utf-8")
 
 

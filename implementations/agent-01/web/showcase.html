@@ -1,624 +1,652 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>22K Gold &amp; Diamond 3D Studio</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='11' fill='none' stroke='%23f0c44b' stroke-width='4'/></svg>" />
+  <title>Atelier 3D — Gold &amp; Diamond Ring Studio</title>
   <style>
+    :root {
+      --bg: #0a0a0c;
+      --surface: #111114;
+      --surface-2: #17171b;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --gold: #dfc07b;
+      --gold-dim: rgba(223, 192, 123, 0.16);
+      --gold-border: rgba(223, 192, 123, 0.38);
+      --text: #f3f1ec;
+      --text-2: rgba(243, 241, 236, 0.62);
+      --text-3: rgba(243, 241, 236, 0.38);
+      --danger: #e47d7d;
+      --radius: 10px;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%; height: 100%; overflow: hidden;
-      background: #0b0a09;
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
-      color: #f5efe0;
-      display: flex; flex-direction: column;
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      font-size: 13px;
     }
 
-    /* Clean Top Bar */
-    .topbar {
-      height: 50px; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 0 14px;
-      background: #12100e;
-      border-bottom: 1px solid rgba(215, 177, 91, 0.22);
-      z-index: 25;
+    /* ── Top Navigation Bar (Clean, Quiet Luxury) ── */
+    header {
+      height: 50px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(12, 12, 15, 0.96);
+      border-bottom: 1px solid var(--border);
     }
-    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .brand .dot { width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, #ffd76a, #b88424); flex-shrink: 0; }
-    .brand .title { font-size: 12.5px; font-weight: 600; color: #fbf4e3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px; }
-    .reopen-btns { display: flex; align-items: center; gap: 5px; }
+
+    .brand-group {
+      display: flex; align-items: center; gap: 12px; flex-shrink: 0;
+    }
+    .brand {
+      font-size: 13px; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gold);
+    }
+    .reopen-bar { display: flex; gap: 6px; }
     .reopen-btn {
-      display: none; appearance: none;
-      border: 1px solid rgba(215, 177, 91, 0.45);
-      background: rgba(215, 177, 91, 0.14); color: #f5d887;
-      font-size: 10.8px; font-weight: 600; padding: 4px 9px; border-radius: 7px; cursor: pointer; white-space: nowrap;
+      display: none; align-items: center; gap: 4px;
+      padding: 5px 10px; border-radius: 7px; cursor: pointer;
+      font-size: 11.5px; font-weight: 500;
+      background: var(--gold-dim); border: 1px solid var(--gold-border);
+      color: var(--gold); transition: background .15s;
     }
-    .reopen-btn.visible { display: inline-flex; align-items: center; gap: 4px; }
-    .reopen-btn:hover { background: rgba(215, 177, 91, 0.28); color: #fff; }
+    .reopen-btn.visible { display: inline-flex; }
+    .reopen-btn:hover { background: rgba(223, 192, 123, 0.28); }
 
-    /* Ring Switcher Tabs */
-    .tabs { display: flex; align-items: center; gap: 5px; overflow-x: auto; scrollbar-width: none; }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tab {
-      appearance: none; border: 1px solid rgba(215, 177, 91, 0.22);
-      background: rgba(255, 255, 255, 0.03); color: rgba(245, 239, 224, 0.80);
-      font-size: 11px; font-weight: 500; padding: 5px 10px; border-radius: 999px;
-      cursor: pointer; white-space: nowrap; transition: all 0.16s ease;
+    /* Ring Selector Strip */
+    .ring-strip {
+      display: flex; align-items: center; gap: 4px;
+      padding: 3px; border-radius: 9px;
+      background: var(--surface); border: 1px solid var(--border);
+      overflow-x: auto; scrollbar-width: none;
     }
-    .tab:hover { border-color: rgba(215, 177, 91, 0.55); color: #fff; }
-    .tab.active {
-      background: linear-gradient(135deg, #e5be5f, #b9892f);
-      border-color: #f0ce78; color: #12100e; font-weight: 700;
+    .ring-strip::-webkit-scrollbar { display: none; }
+    .ring-tab {
+      display: flex; align-items: center; gap: 7px;
+      padding: 4px 10px 4px 4px; border-radius: 6px;
+      border: 1px solid transparent; background: transparent;
+      color: var(--text-2); font-size: 11.5px; font-weight: 500;
+      cursor: pointer; white-space: nowrap; transition: all .15s;
+    }
+    .ring-tab img {
+      width: 22px; height: 22px; border-radius: 5px; object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .ring-tab:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
+    .ring-tab.active {
+      color: var(--text); background: var(--surface-2);
+      border-color: var(--gold-border);
     }
 
-    /* Export Actions */
-    .actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; position: relative; }
-    .actions button {
-      font-size: 10.8px; font-weight: 600; padding: 5px 9px; border-radius: 7px; cursor: pointer;
-      border: 1px solid rgba(215, 177, 91, 0.34); color: #ebd08c;
-      background: rgba(215, 177, 91, 0.08); transition: all 0.16s ease; white-space: nowrap;
+    /* Export Actions (Top Right) */
+    .top-actions {
+      display: flex; align-items: center; gap: 6px; flex-shrink: 0; position: relative;
     }
-    .actions button:hover { background: rgba(215, 177, 91, 0.24); color: #fff; }
-    .actions button.primary-dl {
-      background: linear-gradient(135deg, #e5be5f, #ba872c);
-      color: #14110e; border-color: #f4d685; font-weight: 700;
+    .btn {
+      height: 30px; padding: 0 11px; border-radius: 7px;
+      border: 1px solid var(--border-strong); background: var(--surface);
+      color: var(--text-2); font-size: 11.5px; font-weight: 500;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      transition: all .15s; white-space: nowrap;
     }
-    .actions button.primary-dl:hover { filter: brightness(1.08); color: #0c0a08; }
+    .btn:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.24); background: var(--surface-2); }
+    .btn.gold {
+      background: var(--gold); border-color: var(--gold);
+      color: #11100d; font-weight: 600;
+    }
+    .btn.gold:hover { background: #ead093; border-color: #ead093; color: #11100d; }
+    .btn:disabled { opacity: 0.45; cursor: wait; }
 
-    /* Export Dropdown Popover */
-    .export-pop {
-      display: none; position: absolute; right: 0; top: 38px; width: 274px;
-      background: #171411; border: 1px solid rgba(215, 177, 91, 0.42);
-      border-radius: 10px; padding: 10px; z-index: 70;
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72);
+    .export-popover {
+      display: none; position: absolute; right: 0; top: 36px; width: 224px; z-index: 80;
+      padding: 6px; border-radius: 10px;
+      background: #151519; border: 1px solid var(--border-strong);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
     }
-    .export-pop.open { display: block; }
-    .export-pop h4 { font-size: 10px; letter-spacing: 0.1em; color: #e8c468; text-transform: uppercase; margin-bottom: 8px; }
-    .export-item {
-      width: 100%; text-align: left;
+    .export-popover.open { display: flex; flex-direction: column; gap: 2px; }
+    .export-popover button {
+      width: 100%; text-align: left; padding: 8px 10px; border-radius: 7px;
+      border: none; background: transparent; color: var(--text);
+      font-size: 12px; cursor: pointer;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 7px 8px; border-radius: 7px; cursor: pointer;
-      color: #f4edd9; font-size: 11.5px; border: 1px solid transparent;
-      margin-bottom: 4px; background: rgba(255,255,255,0.03);
     }
-    .export-item:hover { background: rgba(215, 177, 91, 0.14); border-color: rgba(215, 177, 91, 0.35); }
-    .export-item small { display: block; font-size: 9.8px; color: rgba(245, 239, 224, 0.58); font-weight: 400; }
-    .export-item .ext { font-size: 10px; font-weight: 700; color: #f0cf7b; padding: 2px 6px; border-radius: 5px; background: rgba(215,177,91,0.14); }
-    .parts-list { margin-top: 7px; padding-top: 7px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 10px; color: rgba(245,239,224,0.65); line-height: 1.45; }
-    .parts-list code { color: #ebd08c; background: rgba(215,177,91,0.12); padding: 1px 4px; border-radius: 4px; font-size: 9.5px; }
+    .export-popover button span { font-size: 10.5px; color: var(--text-3); }
+    .export-popover button:hover { background: rgba(255, 255, 255, 0.06); }
+    .export-popover hr { border: none; border-top: 1px solid var(--border); margin: 4px 0; }
 
-    /* TWO-WINDOW SPLIT WORKSPACE */
-    .split-wrap { flex: 1; min-height: 0; display: flex; width: 100%; position: relative; }
-    .pane { position: relative; height: 100%; min-width: 240px; display: flex; flex-direction: column; overflow: hidden; }
-    .pane.closed { display: none !important; }
-    #paneLeft {
-      width: 45%;
-      background: radial-gradient(circle at 50% 48%, #1d1b18 0%, #100f0d 100%);
-      border-right: 1px solid rgba(215, 177, 91, 0.25);
+    /* ── Main Two-Window Workspace ── */
+    .workspace {
+      height: calc(100vh - 50px);
+      display: flex;
+      width: 100%;
+      background: var(--bg);
     }
-    #paneLeft.full { width: 100% !important; border-right: none; }
-    #paneRight {
-      flex: 1;
-      background: radial-gradient(circle at 50% 44%, #201c16 0%, #0e0d0c 68%, #070708 100%);
+    .pane {
+      position: relative; display: flex; flex-direction: column;
+      min-width: 240px; height: 100%; overflow: hidden;
     }
+    .pane.hidden { display: none !important; }
+    #paneLeft { width: 42%; background: #0c0c0f; }
+    #paneRight { flex: 1; background: #09090b; }
 
-    /* Draggable Center Divider */
     .divider {
-      width: 6px; cursor: col-resize; flex-shrink: 0;
-      background: #171411;
-      border-left: 1px solid rgba(215, 177, 91, 0.22);
-      border-right: 1px solid rgba(215, 177, 91, 0.22);
-      display: flex; align-items: center; justify-content: center;
-      z-index: 15; transition: background 0.15s ease;
+      width: 5px; cursor: col-resize; position: relative;
+      background: var(--border); transition: background .15s; flex-shrink: 0;
     }
+    .divider:hover, .divider.dragging { background: var(--gold-border); }
     .divider.hidden { display: none !important; }
-    .divider:hover, .divider.dragging { background: rgba(229, 190, 95, 0.38); }
-    .divider::after { content: ""; width: 2px; height: 34px; border-radius: 2px; background: rgba(229, 190, 95, 0.65); }
 
-    /* Minimal Luxury Window Headers */
-    .pane-header {
-      height: 36px; flex-shrink: 0; padding: 0 10px 0 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      background: rgba(15, 14, 12, 0.94);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 10.8px; letter-spacing: 0.10em; text-transform: uppercase;
-      z-index: 6;
+    /* Window Headers */
+    .pane-bar {
+      height: 40px; padding: 0 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: rgba(14, 14, 18, 0.92);
+      border-bottom: 1px solid var(--border);
+      z-index: 10; flex-shrink: 0;
     }
-    .pane-header .label { color: #e6c36d; font-weight: 600; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .pane-title {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 500; color: var(--text-2);
+    }
     .sync-dot {
-      width: 6px; height: 6px; border-radius: 50%; background: transparent; transition: background 0.2s ease;
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--gold); opacity: 0; transition: opacity .2s;
     }
-    .sync-dot.busy { background: #f2c85b; box-shadow: 0 0 8px #f2c85b; animation: pulse 0.7s ease-in-out infinite alternate; }
-    @keyframes pulse { from { opacity: 0.35; } to { opacity: 1; } }
+    .sync-dot.busy { opacity: 1; animation: pulse 1s infinite; }
+    @keyframes pulse { 0%,100% { opacity: .25; } 50% { opacity: 1; } }
 
     .pane-tools { display: flex; align-items: center; gap: 4px; }
-    .pane-tools button {
-      appearance: none; border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.05); color: rgba(245, 239, 224, 0.86);
-      font-size: 10.4px; padding: 3px 8px; border-radius: 6px; cursor: pointer; white-space: nowrap;
+    .tool-btn {
+      height: 25px; padding: 0 8px; border-radius: 6px;
+      border: 1px solid transparent; background: transparent;
+      color: var(--text-2); font-size: 11px; font-weight: 500;
+      cursor: pointer; transition: all .14s;
     }
-    .pane-tools button:hover { border-color: rgba(215, 177, 91, 0.6); color: #fff; }
-    .pane-tools button.active { background: #d7b15b; color: #12100e; border-color: #e6c36d; font-weight: 700; }
-    .pane-tools button.win-close {
-      margin-left: 4px; width: 24px; height: 22px; padding: 0;
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 14px; line-height: 1; color: rgba(245, 239, 224, 0.65);
-      border-color: rgba(255, 255, 255, 0.12);
+    .tool-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+    .tool-btn.active {
+      color: var(--gold); background: var(--gold-dim);
+      border-color: var(--gold-border);
     }
-    .pane-tools button.win-close:hover { background: rgba(220, 72, 72, 0.25); border-color: rgba(240, 105, 105, 0.55); color: #fff; }
+    .close-win-btn {
+      height: 25px; padding: 0 9px; margin-left: 6px; border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-2); font-size: 11px; font-weight: 500;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+      transition: all .14s;
+    }
+    .close-win-btn:hover {
+      background: rgba(220, 72, 72, 0.18);
+      border-color: rgba(235, 100, 100, 0.48);
+      color: #ffd7d7;
+    }
 
-    /* Left Window: Original Photo Stage */
+    /* Window 1: Original Reference Photo */
     .photo-stage {
-      flex: 1; min-height: 0; position: relative; overflow: hidden;
+      flex: 1; position: relative; overflow: hidden;
       display: flex; align-items: center; justify-content: center;
       cursor: grab; user-select: none;
+      background: radial-gradient(circle at 50% 45%, #16161b 0%, #0b0b0e 100%);
     }
-    .photo-stage:active { cursor: grabbing; }
+    .photo-stage.panning { cursor: grabbing; }
     .photo-stage img {
-      max-width: 92%; max-height: 92%; object-fit: contain;
-      border-radius: 8px; box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65);
-      transform-origin: center center; transition: transform 0.06s linear; pointer-events: none;
+      max-width: 88%; max-height: 88%; object-fit: contain;
+      border-radius: 8px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      transform-origin: center center; pointer-events: none;
+      transition: transform 0.05s linear;
     }
 
-    /* Right Window Interior: 3D Stage + Dock */
-    .right-body { flex: 1; min-height: 0; display: flex; position: relative; overflow: hidden; }
-    .viewport-wrap { flex: 1; min-width: 0; height: 100%; position: relative; overflow: hidden; }
-    #viewport { width: 100%; height: 100%; position: relative; cursor: grab; overflow: hidden; }
-    #viewport canvas { width: 100% !important; height: 100% !important; display: block; }
-    #viewport:active { cursor: grabbing; }
+    /* Window 2: 3D Stage */
+    .stage-3d {
+      flex: 1; position: relative; overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #1a1920 0%, #09090c 78%);
+    }
+    #canvas3d { width: 100%; height: 100%; display: block; outline: none; }
 
-    /* Right Dock (Controls + Pro Enhancer Tabs) */
-    .customizer {
-      width: 274px; flex-shrink: 0; height: 100%; overflow-y: auto;
-      background: rgba(16, 14, 12, 0.97);
-      border-left: 1px solid rgba(215, 177, 91, 0.22);
-      padding: 9px 10px 14px;
-      display: flex; flex-direction: column; gap: 9px;
-      transition: width 0.16s ease, padding 0.16s ease;
+    /* Minimal Quiet Bottom Bar */
+    .pane-foot {
+      height: 30px; padding: 0 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid var(--border);
+      background: rgba(12, 12, 15, 0.94);
+      font-size: 11px; color: var(--text-3);
+      flex-shrink: 0;
     }
-    .customizer.collapsed { width: 0; padding: 0; border-left: none; overflow: hidden; }
-    .dock-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: rgba(255,255,255,0.04); padding: 3px; border-radius: 8px; }
-    .dock-tab {
-      appearance: none; border: none; border-radius: 6px; padding: 6px 6px;
-      background: transparent; color: rgba(245, 239, 224, 0.72);
-      font-size: 10.8px; font-weight: 600; cursor: pointer;
+    .spec-readout {
+      display: flex; align-items: center; gap: 14px;
+      color: var(--text-2); font-variant-numeric: tabular-nums;
     }
-    .dock-tab.active { background: #e5be5f; color: #12100e; font-weight: 700; }
-    .dock-pane { display: none; flex-direction: column; gap: 9px; }
-    .dock-pane.active { display: flex; }
+    .spec-readout strong { color: var(--gold); font-weight: 600; }
 
-    .ctrl-card {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(215, 177, 91, 0.16);
-      border-radius: 9px; padding: 9px 10px;
+    /* ── Clean Floating Inspector Panel ── */
+    .inspector {
+      position: absolute; top: 12px; right: 12px; bottom: 12px; width: 278px;
+      background: rgba(15, 15, 19, 0.90);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      display: flex; flex-direction: column; overflow: hidden;
+      z-index: 25;
+      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.55);
     }
-    .ctrl-title {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
-      color: #e8c468; margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center;
+    .inspector.collapsed { display: none; }
+
+    .insp-tabs {
+      display: grid; grid-template-columns: 1fr 1fr;
+      padding: 6px; gap: 4px;
+      border-bottom: 1px solid var(--border);
     }
-    .ctrl-title .pill {
-      font-size: 9.8px; color: #f5de9a; background: rgba(215, 177, 91, 0.14);
-      padding: 1px 6px; border-radius: 99px; letter-spacing: 0.02em; text-transform: none;
+    .insp-tab {
+      height: 28px; border-radius: 7px; border: none;
+      background: transparent; color: var(--text-2);
+      font-size: 11.5px; font-weight: 500; cursor: pointer;
+      transition: all .15s;
     }
-    .ctrl-row { margin-bottom: 7px; }
-    .ctrl-row:last-child { margin-bottom: 0; }
-    .ctrl-row label {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 10.8px; color: rgba(245, 239, 224, 0.84); margin-bottom: 3px;
+    .insp-tab:hover { color: var(--text); }
+    .insp-tab.active {
+      background: var(--surface-2); color: var(--gold);
+      box-shadow: inset 0 0 0 1px var(--gold-border);
     }
-    .ctrl-row label strong { color: #f4d685; font-weight: 600; }
-    .ctrl-row input[type="range"] { width: 100%; accent-color: #e5be5f; cursor: pointer; height: 4px; }
-    .ctrl-row select {
-      width: 100%; background: #1c1915; color: #f6efe0;
-      border: 1px solid rgba(215, 177, 91, 0.28); border-radius: 6px;
-      padding: 5px 7px; font-size: 11px; outline: none;
+
+    .insp-body {
+      flex: 1; overflow-y: auto; padding: 14px;
+      display: flex; flex-direction: column; gap: 14px;
+      scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
     }
-    .ctrl-row select:focus { border-color: #f0cf7b; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .preset-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 7px; }
+    .tab-view { display: none; flex-direction: column; gap: 13px; }
+    .tab-view.active { display: flex; }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field-head {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11px; color: var(--text-2); font-weight: 500;
+    }
+    .field-val {
+      color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums;
+      font-size: 11.5px;
+    }
+
+    select {
+      width: 100%; height: 32px; padding: 0 9px; border-radius: 7px;
+      border: 1px solid var(--border-strong); background: var(--surface-2);
+      color: var(--text); font-size: 11.5px; outline: none; cursor: pointer;
+    }
+    select:focus { border-color: var(--gold-border); }
+
+    /* Sleek Tactile Sliders (Drag OR Scroll Wheel!) */
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none;
+      width: 100%; height: 4px; border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14);
+      outline: none; cursor: ew-resize;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--gold); border: 2px solid #121216;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+      cursor: grab; transition: transform .1s;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+    input[type="range"]::-moz-range-thumb {
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--gold); border: 2px solid #121216; cursor: grab;
+    }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .divider-h { height: 1px; background: var(--border); margin: 2px 0; }
+
+    .insp-footer {
+      padding: 10px 14px 12px;
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: 1fr auto; gap: 8px;
+      background: rgba(12, 12, 15, 0.65);
+    }
+    .insp-footer .btn { height: 33px; justify-content: center; }
+
+    .preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .preset-btn {
-      appearance: none; border: 1px solid rgba(215, 177, 91, 0.26);
-      background: rgba(215, 177, 91, 0.07); color: #f0d797;
-      font-size: 10px; font-weight: 600; padding: 5px 4px; border-radius: 6px;
-      cursor: pointer; text-align: center; line-height: 1.2;
+      height: 30px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text-2);
+      font-size: 11px; font-weight: 500; cursor: pointer; transition: all .14s;
     }
-    .preset-btn:hover { background: rgba(215, 177, 91, 0.22); color: #fff; }
-    .preset-btn.active { background: #e5be5f; color: #12100e; border-color: #f3d584; }
+    .preset-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .preset-btn.active {
+      background: var(--gold-dim); border-color: var(--gold-border); color: var(--gold);
+    }
 
-    /* Visual Bore Circle Preview */
-    .bore-preview {
-      display: flex; align-items: center; gap: 10px; margin-top: 4px;
-      padding: 6px 8px; border-radius: 7px; background: rgba(0, 0, 0, 0.30);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+    /* Export Ready Toast (Guaranteed Download & Fallback Link) */
+    .export-toast {
+      position: fixed; right: 18px; bottom: 18px; z-index: 120;
+      width: 310px; padding: 13px 14px; border-radius: 11px;
+      background: #16161b; border: 1px solid var(--gold-border);
+      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.72);
+      display: none; flex-direction: column; gap: 9px;
     }
-    .bore-circle-box { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .bore-circle { border-radius: 50%; border: 2px solid #e8c468; transition: width 0.08s linear, height 0.08s linear; }
-    .bore-meta { font-size: 10.2px; line-height: 1.4; color: rgba(245, 239, 224, 0.80); }
-    .bore-meta strong { color: #f4d685; }
+    .export-toast.show { display: flex; }
+    .toast-head {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; font-weight: 600; color: var(--text);
+    }
+    .toast-meta {
+      font-size: 11px; color: var(--text-2); word-break: break-all;
+    }
+    .toast-btns { display: flex; gap: 6px; }
+    .toast-btns a {
+      flex: 1; text-align: center; text-decoration: none;
+      padding: 7px 10px; border-radius: 7px; font-size: 11.5px; font-weight: 600;
+    }
+    .toast-save { background: var(--gold); color: #12110e; }
+    .toast-open {
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
 
-    .btn-gold {
-      width: 100%; appearance: none; border: none; border-radius: 8px;
-      background: linear-gradient(135deg, #ecc566, #ba872c);
-      color: #13100d; font-size: 11.2px; font-weight: 700; padding: 8px 10px; cursor: pointer;
+    /* Minimal Loading Indicator */
+    .stage-loader {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: rgba(10, 10, 13, 0.55); z-index: 30;
+      transition: opacity .2s;
     }
-    .btn-gold:hover { filter: brightness(1.08); }
-    .btn-gold:disabled { opacity: 0.5; cursor: wait; }
-    .btn-subtle {
-      width: 100%; appearance: none; border: 1px solid rgba(215, 177, 91, 0.28);
-      background: rgba(255, 255, 255, 0.05); color: #efe7d5;
-      font-size: 11px; font-weight: 600; padding: 7px 10px; border-radius: 8px; cursor: pointer;
-    }
-    .btn-subtle:hover { background: rgba(215, 177, 91, 0.16); color: #fff; }
-    .note-tiny { font-size: 10px; color: rgba(245, 239, 224, 0.62); line-height: 1.38; }
-
-    /* Bottom Specs + Camera Strip */
-    .pane-footer {
-      height: 40px; flex-shrink: 0; padding: 0 11px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: rgba(14, 13, 12, 0.94);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 11px; color: rgba(245, 239, 224, 0.80);
-      overflow-x: auto;
-    }
-    .specs-inline { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
-    .specs-inline strong { color: #f0cf7b; font-weight: 600; }
-    .cam-btns { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
-    .cam-btns button {
-      appearance: none; border: 1px solid rgba(215, 177, 91, 0.24);
-      background: transparent; color: rgba(245, 239, 224, 0.84);
-      font-size: 10.5px; padding: 3px 8px; border-radius: 99px; cursor: pointer;
-    }
-    .cam-btns button:hover { background: rgba(215, 177, 91, 0.16); color: #fff; }
-    .cam-btns button.active { background: #d7b15b; color: #12100e; font-weight: 600; border-color: #e8c670; }
-
-    /* Initial Load Overlay Only */
-    #loader {
-      position: absolute; inset: 0; z-index: 12;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: rgba(12, 11, 10, 0.80); transition: opacity 0.18s ease;
-    }
-    #loader.done { opacity: 0; pointer-events: none; }
-    .ring-spin {
-      width: 34px; height: 34px; border-radius: 50%;
-      border: 2px solid rgba(215, 177, 91, 0.2); border-top-color: #e8c670;
-      animation: spin 0.8s linear infinite; margin-bottom: 10px;
+    .stage-loader.hidden { opacity: 0; pointer-events: none; }
+    .spinner {
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      border-top-color: var(--gold);
+      animation: spin .75s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
-    #loader .txt { font-size: 10.8px; letter-spacing: 0.10em; color: #e4bf68; text-transform: uppercase; }
-
-    /* Bulletproof Export Toast (works in EVERY browser + strict sandboxed iframes!) */
-    .export-toast {
-      position: fixed; right: 16px; bottom: 52px; z-index: 95;
-      min-width: 260px; max-width: 360px;
-      background: #171411; border: 1px solid rgba(229, 190, 95, 0.55);
-      border-radius: 10px; padding: 10px 12px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.72);
-      display: none; flex-direction: column; gap: 7px;
-      font-size: 11.5px; color: #f6efe0;
-    }
-    .export-toast.open { display: flex; }
-    .export-toast-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .export-toast-head strong { color: #f2cf78; font-size: 11.5px; }
-    .export-toast-close {
-      appearance: none; background: transparent; border: none; color: rgba(245,239,224,0.65);
-      font-size: 15px; cursor: pointer; line-height: 1;
-    }
-    .export-toast-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-    .export-toast-actions a, .export-toast-actions button {
-      text-decoration: none; font-size: 10.8px; font-weight: 600;
-      padding: 5px 10px; border-radius: 6px; cursor: pointer;
-      border: 1px solid rgba(215, 177, 91, 0.40);
-      background: rgba(215, 177, 91, 0.14); color: #f6de9c;
-    }
-    .export-toast-actions a.save-primary {
-      background: linear-gradient(135deg, #ecc566, #ba872c); color: #12100d; border-color: #f4d685; font-weight: 700;
-    }
-
-    @media (max-width: 960px) {
-      .split-wrap { flex-direction: column; }
-      #paneLeft { width: 100% !important; height: 38%; border-right: none; border-bottom: 1px solid rgba(215, 177, 91, 0.3); }
-      .divider { display: none; }
-      .customizer { width: 235px; }
-    }
   </style>
 </head>
 <body>
-  <!-- TOP BAR -->
-  <header class="topbar">
-    <div class="brand">
-      <div class="dot"></div>
-      <div class="title" id="ringTitle">22K Gold &amp; Diamond 3D Studio</div>
-      <div class="reopen-btns">
-        <button id="reopenLeft" class="reopen-btn">+ Original</button>
-        <button id="reopenRight" class="reopen-btn">+ 3D Model</button>
+
+  <header>
+    <div class="brand-group">
+      <div class="brand">Atelier 3D</div>
+      <div class="reopen-bar">
+        <button id="reopenLeft" class="reopen-btn">+ Window 1</button>
+        <button id="reopenRight" class="reopen-btn">+ Window 2</button>
       </div>
     </div>
 
-    <div class="tabs" id="ringTabs"></div>
+    <div class="ring-strip" id="ringTabs"></div>
 
-    <div class="actions">
-      <button id="dlBundle" class="primary-dl" title="Download All-in-One Editable CAD Bundle ZIP">Export ZIP</button>
-      <button id="dlObj" title="Export Multi-Part Editable OBJ">OBJ</button>
-      <button id="dlStl" title="Export Castable Metal STL">STL</button>
-      <button id="btnExportMenu" title="All Export Formats">More ▾</button>
+    <div class="top-actions">
+      <button id="dlBundle" class="btn gold">Export</button>
+      <button id="dlObj" class="btn">OBJ</button>
+      <button id="dlStl" class="btn">STL</button>
+      <button id="btnExportMenu" class="btn">Formats ▾</button>
 
-      <div class="export-pop" id="exportPop">
-        <h4>Export CAD &amp; Render</h4>
-        <button id="popBundle" class="export-item">
-          <div><strong>Complete Editable Bundle</strong><small>OBJ + 3MF + STL + GLB + STEP + Recipe</small></div>
-          <span class="ext">.ZIP</span>
-        </button>
-        <button id="popObj" class="export-item">
-          <div><strong>Multi-Part Editable OBJ</strong><small>Separate shank, crown, prongs &amp; stones</small></div>
-          <span class="ext">.OBJ</span>
-        </button>
-        <button id="pop3mf" class="export-item">
-          <div><strong>Multi-Part Assembly 3MF</strong><small>Preserves part tree in millimeters</small></div>
-          <span class="ext">.3MF</span>
-        </button>
-        <button id="popStl" class="export-item">
-          <div><strong>Castable Metal STL</strong><small>Watertight solid for wax casting</small></div>
-          <span class="ext">.STL</span>
-        </button>
-        <button id="popStep" class="export-item">
-          <div><strong>CAD Exchange STEP</strong><small>ISO 10303-214 transfer file</small></div>
-          <span class="ext">.STEP</span>
-        </button>
-        <button id="popGlb" class="export-item">
-          <div><strong>Multi-Node 3D GLB</strong><small>Separate gold &amp; diamond meshes</small></div>
-          <span class="ext">.GLB</span>
-        </button>
-        <button id="popRecipe" class="export-item">
-          <div><strong>Parametric JSON Recipe</strong><small>Exact ring size, thickness &amp; stones</small></div>
-          <span class="ext">.JSON</span>
-        </button>
-        <button id="popPng" class="export-item">
-          <div><strong>Enhanced Studio Snapshot</strong><small>High-resolution 3D render image</small></div>
-          <span class="ext">.PNG</span>
-        </button>
-        <div class="parts-list" id="editablePartsList">
-          Parts: <code>shank</code> <code>filigree_crown</code>
-        </div>
+      <div id="exportMenu" class="export-popover">
+        <button id="mZip">All CAD Formats <span>ZIP</span></button>
+        <button id="mObj">Editable Multi-Part <span>OBJ</span></button>
+        <button id="mStl">Castable Metal <span>STL</span></button>
+        <button id="m3mf">Multi-Part <span>3MF</span></button>
+        <button id="mStep">Solid CAD <span>STEP</span></button>
+        <button id="mGlb">3D Scene <span>GLB</span></button>
+        <button id="mJson">Parameters <span>JSON</span></button>
+        <hr />
+        <button id="mPng">Studio Snapshot <span>PNG</span></button>
       </div>
     </div>
   </header>
 
-  <!-- TWO CLOSABLE SIDE-BY-SIDE WINDOWS -->
-  <main class="split-wrap" id="splitWrap">
-    <!-- WINDOW 1 (LEFT): ORIGINAL IMAGE -->
+  <main class="workspace" id="workspace">
+    <!-- WINDOW 1: ORIGINAL PHOTO -->
     <section class="pane" id="paneLeft">
-      <div class="pane-header">
-        <div class="label">Original</div>
+      <div class="pane-bar">
+        <div class="pane-title">Window 1 · Original</div>
         <div class="pane-tools">
-          <button id="imgZoomOut" title="Zoom Out">−</button>
-          <button id="imgZoomReset" title="Reset Zoom">100%</button>
-          <button id="imgZoomIn" title="Zoom In">+</button>
-          <button id="splitReset" title="50/50 Split">50/50</button>
-          <button id="closeLeft" class="win-close" title="Close Original Window">×</button>
+          <button id="imgZoomOut" class="tool-btn" title="Zoom Out">−</button>
+          <button id="imgZoomReset" class="tool-btn" title="Reset Zoom">100%</button>
+          <button id="imgZoomIn" class="tool-btn" title="Zoom In">+</button>
+          <button id="splitReset" class="tool-btn" title="Split View">50/50</button>
+          <button id="closeLeft" class="close-win-btn" title="Close Window 1">× Close</button>
         </div>
       </div>
+
       <div class="photo-stage" id="photoStage">
-        <img id="origImg" src="/showcase-assets/ring_0_original/reference.jpg" alt="Original Ring" />
+        <img id="origImg" src="/showcase-assets/ring_0_original/reference.jpg" alt="Original Ring Reference" />
       </div>
-      <div class="pane-footer">
-        <span style="opacity:0.62;">Zoom &amp; pan reference image</span>
-        <span id="photoZoomPct" style="color:#e6c36d;font-weight:600;">100%</span>
+
+      <div class="pane-foot">
+        <span>Scroll to zoom · Drag to pan</span>
+        <span id="photoZoomPct">100%</span>
       </div>
     </section>
 
-    <div class="divider" id="divider" title="Drag to resize windows"></div>
+    <div class="divider" id="divider" title="Drag to adjust split"></div>
 
-    <!-- WINDOW 2 (RIGHT): 3D MODEL + REAL-TIME CONTROLS + PRO ENHANCER -->
+    <!-- WINDOW 2: INTERACTIVE 3D MODEL -->
     <section class="pane" id="paneRight">
-      <div class="pane-header">
-        <div class="label">3D Model <span class="sync-dot" id="syncDot" title="Syncing CAD"></span></div>
+      <div class="pane-bar">
+        <div class="pane-title">
+          Window 2 · 3D Model
+          <span id="syncDot" class="sync-dot" title="Updating CAD"></span>
+        </div>
         <div class="pane-tools">
-          <button id="btnRotate">Spin</button>
-          <button id="btnWire">Wire</button>
-          <button id="btnOpenEnhance">Pro Enhancer</button>
-          <button id="btnToggleCustom" class="active">Controls</button>
-          <button id="closeRight" class="win-close" title="Close 3D Window">×</button>
+          <button id="btnRotate" class="tool-btn">Spin</button>
+          <button id="btnWire" class="tool-btn">Wire</button>
+          <button id="btnOpenEnhance" class="tool-btn">Enhance</button>
+          <button id="btnToggleCustom" class="tool-btn active">Controls</button>
+          <button id="closeRight" class="close-win-btn" title="Close Window 2">× Close</button>
         </div>
       </div>
 
-      <div class="right-body">
-        <div class="viewport-wrap">
-          <div id="viewport"></div>
-          <div id="loader">
-            <div class="ring-spin"></div>
-            <div class="txt" id="loaderTxt">Loading 3D Model…</div>
-          </div>
+      <div class="stage-3d" id="stage3d">
+        <canvas id="canvas3d"></canvas>
+
+        <div class="stage-loader" id="stageLoader">
+          <div class="spinner"></div>
         </div>
 
-        <!-- RIGHT DOCK: LIVE RING CONTROLS + PRO ENHANCER -->
-        <aside class="customizer" id="customizerPanel">
-          <div class="dock-tabs">
-            <button class="dock-tab active" data-dock="controls">Ring Controls</button>
-            <button class="dock-tab" data-dock="enhancer">Pro Enhancer</button>
+        <!-- Minimal Floating Inspector (Design | Enhance) -->
+        <aside class="inspector" id="inspector">
+          <div class="insp-tabs">
+            <button id="tabDesign" class="insp-tab active">Design</button>
+            <button id="tabEnhance" class="insp-tab">Pro Enhancer</button>
           </div>
 
-          <!-- PANE A: REAL-TIME 60 FPS RING CONTROLS -->
-          <div class="dock-pane active" id="dockControls">
-            <!-- 1. RING CIRCLE / FINGER SIZE -->
-            <div class="ctrl-card">
-              <div class="ctrl-title">Ring Size <span class="pill" id="sizePill">US 7.0</span></div>
-              <div class="ctrl-row grid-2">
-                <div>
-                  <label>System</label>
-                  <select id="sizeSystem">
-                    <option value="us" selected>US / Canada</option>
-                    <option value="eu">EU / ISO</option>
-                    <option value="uk">UK / AU</option>
-                    <option value="diameter_mm">Bore mm</option>
-                  </select>
-                </div>
-                <div>
-                  <label>Finger Preset</label>
-                  <select id="sizePreset">
-                    <option value="">Custom</option>
-                    <option value="4.5">Petite (US 4.5)</option>
-                    <option value="6.0">Slim (US 6)</option>
-                    <option value="7.0" selected>Standard (US 7)</option>
-                    <option value="8.5">Medium (US 8.5)</option>
-                    <option value="10.0">Large (US 10)</option>
-                    <option value="12.0">XL (US 12)</option>
-                  </select>
-                </div>
-              </div>
-              <div class="ctrl-row">
-                <label>Inner Circle <strong id="sizeValLbl">US 7.0 (17.32 mm)</strong></label>
-                <input id="sizeSlider" type="range" min="3.0" max="14.0" step="0.25" value="7.0" />
-              </div>
-              <div class="bore-preview">
-                <div class="bore-circle-box"><div class="bore-circle" id="boreCircle" style="width:26px;height:26px;"></div></div>
-                <div class="bore-meta" id="boreMeta">Bore: <strong>17.32 mm</strong><br/>EU <strong>54.4</strong> · UK <strong>N½</strong></div>
-              </div>
-            </div>
-
-            <!-- 2. WEIGHT & DELICATE EDGES -->
-            <div class="ctrl-card">
-              <div class="ctrl-title">Weight &amp; Edges <span class="pill" id="massPill">2.26 g</span></div>
-              <div class="preset-row">
-                <button class="preset-btn" data-preset="ultrafine">Ultra-Fine<br/>~2g</button>
-                <button class="preset-btn active" data-preset="shop">Shop Light<br/>~2.5–4.5g</button>
-                <button class="preset-btn" data-preset="bridal">Bridal<br/>~6–8.5g</button>
-              </div>
-              <div class="ctrl-row">
-                <label>Crown Scale <strong id="scaleLbl">0.90×</strong></label>
-                <input id="scaleSlider" type="range" min="0.72" max="1.15" step="0.01" value="0.90" />
-              </div>
-              <div class="ctrl-row">
-                <label>Edge Thickness <strong id="thickLbl">0.52 mm</strong></label>
-                <input id="thickSlider" type="range" min="0.34" max="0.92" step="0.01" value="0.52" />
-              </div>
-              <div class="ctrl-row">
-                <label>Band Width <strong id="bandLbl">1.75 mm</strong></label>
-                <input id="bandSlider" type="range" min="1.25" max="3.40" step="0.05" value="1.75" />
-              </div>
-              <div class="ctrl-row">
-                <label>Metal Alloy</label>
+          <div class="insp-body">
+            <!-- TAB 1: REAL-TIME DESIGN CONTROLS -->
+            <div id="viewDesign" class="tab-view active">
+              <div class="field">
+                <div class="field-head"><span>Metal</span></div>
                 <select id="alloySelect">
-                  <option value="gold_22k_yellow_polished" selected>22K Yellow Gold</option>
+                  <option value="gold_22k_yellow_polished">22K Yellow Gold</option>
+                  <option value="gold_21k_yellow_polished">21K Gulf Gold</option>
                   <option value="gold_18k_yellow_polished">18K Yellow Gold</option>
                   <option value="gold_18k_rose_polished">18K Rose Gold</option>
-                  <option value="gold_18k_white_rhodium">18K White Gold</option>
+                  <option value="gold_18k_white_polished">18K White Gold</option>
+                  <option value="gold_14k_yellow_polished">14K Yellow Gold</option>
                   <option value="platinum_950_polished">Platinum 950</option>
-                  <option value="silver_925_sterling">925 Sterling Silver</option>
                 </select>
               </div>
-            </div>
 
-            <!-- 3. SMALL DIAMONDS / STONES -->
-            <div class="ctrl-card">
-              <div class="ctrl-title">Stones &amp; Diamonds <span class="pill" id="stonePill">0 pcs</span></div>
-              <div class="ctrl-row">
-                <label>Setting Layout</label>
-                <select id="stoneMode">
-                  <option value="none">No Stones</option>
-                  <option value="default">Original Design</option>
-                  <option value="center_diamond">+ Center Diamond</option>
-                  <option value="halo_pave">+ 10 Pavé Halo</option>
-                  <option value="center_and_pave">+ Center + 10 Pavé</option>
-                </select>
-              </div>
-              <div class="ctrl-row grid-2">
-                <div>
-                  <label>Gemstone</label>
-                  <select id="stoneMaterial">
-                    <option value="diamond" selected>Diamond</option>
-                    <option value="moissanite">Moissanite</option>
-                    <option value="ruby">Ruby</option>
-                    <option value="sapphire_blue">Sapphire</option>
-                    <option value="emerald">Emerald</option>
-                    <option value="amethyst">Amethyst</option>
+              <div class="field">
+                <div class="field-head">
+                  <span>Ring Size</span>
+                  <span id="sizeReadout" class="field-val">US 7 · 17.3 mm</span>
+                </div>
+                <div class="row-2">
+                  <select id="sizeSystem">
+                    <option value="us">US</option>
+                    <option value="eu">EU / ISO</option>
+                    <option value="uk">UK</option>
+                    <option value="uae">UAE / India</option>
+                    <option value="mm">Inner mm</option>
+                  </select>
+                  <select id="sizePreset">
+                    <option value="">Quick Size…</option>
+                    <option value="5">US 5 (EU 49)</option>
+                    <option value="6">US 6 (EU 52)</option>
+                    <option value="7">US 7 (EU 54)</option>
+                    <option value="8">US 8 (EU 57)</option>
+                    <option value="9">US 9 (EU 60)</option>
+                    <option value="10">US 10 (EU 62)</option>
                   </select>
                 </div>
-                <div>
-                  <label>Size <strong id="stoneSzLbl">2.2 mm</strong></label>
-                  <input id="stoneSizeSlider" type="range" min="1.4" max="4.2" step="0.1" value="2.2" />
+                <input id="sizeSlider" type="range" min="3" max="14" step="0.25" value="7" title="Drag or scroll wheel to resize live" />
+              </div>
+
+              <div class="divider-h"></div>
+
+              <div class="field">
+                <div class="field-head">
+                  <span>Crown Scale</span>
+                  <span id="scaleVal" class="field-val">100%</span>
+                </div>
+                <input id="scaleSlider" type="range" min="0.65" max="1.35" step="0.01" value="1.00" title="Drag or scroll wheel" />
+              </div>
+
+              <div class="field">
+                <div class="field-head">
+                  <span>Edge Thickness</span>
+                  <span id="thickVal" class="field-val">0.50 mm</span>
+                </div>
+                <input id="thickSlider" type="range" min="0.34" max="0.95" step="0.01" value="0.50" title="Drag or scroll wheel" />
+              </div>
+
+              <div class="field">
+                <div class="field-head">
+                  <span>Band Width</span>
+                  <span id="bandVal" class="field-val">1.80 mm</span>
+                </div>
+                <input id="bandSlider" type="range" min="1.20" max="4.20" step="0.05" value="1.80" title="Drag or scroll wheel" />
+              </div>
+
+              <div class="divider-h"></div>
+
+              <div class="field">
+                <div class="field-head"><span>Diamonds &amp; Stones</span></div>
+                <div class="row-2">
+                  <select id="stoneMode">
+                    <option value="default">Default</option>
+                    <option value="none">Gold Only</option>
+                    <option value="center_diamond">Center Stone</option>
+                    <option value="halo_pave">Pavé Accents</option>
+                    <option value="center_and_pave">Center + Pavé</option>
+                  </select>
+                  <select id="stoneMat">
+                    <option value="diamond">Diamond</option>
+                    <option value="ruby">Ruby</option>
+                    <option value="emerald">Emerald</option>
+                    <option value="sapphire">Sapphire</option>
+                    <option value="moissanite">Moissanite</option>
+                  </select>
                 </div>
               </div>
+
+              <div class="field">
+                <div class="field-head">
+                  <span>Stone Size</span>
+                  <span id="stoneSizeVal" class="field-val">1.6 mm</span>
+                </div>
+                <input id="stoneSizeSlider" type="range" min="1.0" max="3.4" step="0.1" value="1.6" title="Drag or scroll wheel" />
+              </div>
             </div>
 
-            <button id="btnResetDefaults" class="btn-subtle">Reset Defaults</button>
+            <!-- TAB 2: PRO NON-DESTRUCTIVE ENHANCER -->
+            <div id="viewEnhance" class="tab-view">
+              <div class="field">
+                <div class="field-head"><span>Studio Lighting</span></div>
+                <div class="preset-grid" id="envPresets">
+                  <button class="preset-btn active" data-env="jeweler">Jeweler Dark</button>
+                  <button class="preset-btn" data-env="khronos">Khronos Room</button>
+                  <button class="preset-btn" data-env="warm">Warm 22K</button>
+                  <button class="preset-btn" data-env="bright">Daylight Box</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-head">
+                  <span>Mirror Polish</span>
+                  <span id="enhRoughVal" class="field-val">0.08</span>
+                </div>
+                <input id="enhRough" type="range" min="0.03" max="0.28" step="0.01" value="0.08" />
+              </div>
+
+              <div class="field">
+                <div class="field-head">
+                  <span>Specular Glint</span>
+                  <span id="enhBloomVal" class="field-val">0.20</span>
+                </div>
+                <input id="enhBloom" type="range" min="0.00" max="0.65" step="0.02" value="0.20" />
+              </div>
+
+              <div class="field">
+                <div class="field-head">
+                  <span>Reflections</span>
+                  <span id="enhEnvVal" class="field-val">1.65×</span>
+                </div>
+                <input id="enhEnv" type="range" min="0.80" max="2.60" step="0.05" value="1.65" />
+              </div>
+
+              <div class="field">
+                <div class="field-head">
+                  <span>Exposure</span>
+                  <span id="enhExpVal" class="field-val">1.18</span>
+                </div>
+                <input id="enhExp" type="range" min="0.80" max="1.60" step="0.02" value="1.18" />
+              </div>
+
+              <div class="field">
+                <div class="field-head">
+                  <span>Clearcoat Luster</span>
+                  <span id="enhCoatVal" class="field-val">0.48</span>
+                </div>
+                <input id="enhCoat" type="range" min="0.00" max="1.00" step="0.04" value="0.48" />
+              </div>
+
+              <div class="divider-h"></div>
+
+              <button id="btnTaubinPolish" class="btn" style="height:33px;justify-content:center;border-color:var(--gold-border);color:var(--gold);">
+                Micro-Polish Mesh (≤ 9 µm)
+              </button>
+              <button id="btnSnapPng" class="btn" style="height:32px;justify-content:center;">
+                Save Studio PNG
+              </button>
+            </div>
           </div>
 
-          <!-- PANE B: PRO NON-DESTRUCTIVE ENHANCER (REAL PBR STUDIO + UNREAL BLOOM + TAUBIN MICRO-POLISH) -->
-          <div class="dock-pane" id="dockEnhancer">
-            <div class="ctrl-card">
-              <div class="ctrl-title">Optical Studio Enhancer <span class="pill" id="enhPill">Active</span></div>
-              <div class="ctrl-row">
-                <label>Calibrated Environment</label>
-                <select id="envPreset">
-                  <option value="blackflag" selected>Jeweler Black-Flag Studio</option>
-                  <option value="room">Khronos Room Studio (Neutral)</option>
-                  <option value="showroom">Warm 22K Showroom</option>
-                  <option value="softbox">Bright Softbox Daylight</option>
-                </select>
-              </div>
-              <div class="ctrl-row">
-                <label>Mirror Polish (Roughness) <strong id="polishLbl">92%</strong></label>
-                <input id="polishSlider" type="range" min="0" max="100" step="1" value="92" />
-              </div>
-              <div class="ctrl-row">
-                <label>Specular Glint Bloom <strong id="bloomLbl">18%</strong></label>
-                <input id="bloomSlider" type="range" min="0" max="60" step="1" value="18" />
-              </div>
-              <div class="ctrl-row">
-                <label>Reflection Intensity <strong id="reflLbl">2.1×</strong></label>
-                <input id="reflSlider" type="range" min="1.0" max="3.4" step="0.1" value="2.1" />
-              </div>
-              <div class="ctrl-row">
-                <label>Exposure <strong id="expLbl">1.22</strong></label>
-                <input id="expSlider" type="range" min="0.80" max="1.65" step="0.02" value="1.22" />
-              </div>
-              <div class="ctrl-row">
-                <label>Clearcoat Luster <strong id="coatLbl">45%</strong></label>
-                <input id="coatSlider" type="range" min="0" max="100" step="5" value="45" />
-              </div>
-            </div>
-
-            <div class="ctrl-card">
-              <div class="ctrl-title">Surface Micro-Polish <span class="pill">≤ 9 µm</span></div>
-              <p class="note-tiny" style="margin-bottom:8px;">
-                Taubin volume-preserving fairing removes micro-facet roughness without changing any shape, cutout, or gemstone facet.
-              </p>
-              <button id="btnTaubinPolish" class="btn-gold">Apply Taubin Micro-Polish</button>
-              <div id="polishStatus" class="note-tiny" style="margin-top:6px;color:#ebd08c;"></div>
-            </div>
-
-            <div class="ctrl-card">
-              <div class="ctrl-title">Studio Capture</div>
-              <button id="btnSnapshotPng" class="btn-subtle">Export Enhanced Studio PNG</button>
-            </div>
-
-            <button id="btnResetEnhancer" class="btn-subtle">Reset Optical Settings</button>
+          <!-- Clean Inspector Bottom Actions (Export + Reset ONLY — No Rebuild Button!) -->
+          <div class="insp-footer">
+            <button id="btnDockExport" class="btn gold">Export CAD</button>
+            <button id="btnResetDefaults" class="btn">Reset</button>
           </div>
         </aside>
       </div>
 
-      <div class="pane-footer">
-        <div class="specs-inline" id="ringSpecs"></div>
-        <div class="cam-btns">
-          <button id="btnPhotoAngle" class="active">Match</button>
-          <button id="btnMacro">Macro</button>
-          <button id="btnTop">Top</button>
-          <button id="btnSide">Side</button>
-          <button id="btnBore">Bore</button>
+      <div class="pane-foot">
+        <div class="spec-readout">
+          <span>Weight <strong id="specMass">—</strong></span>
+          <span>Size <strong id="specSize">—</strong></span>
+          <span>Edge <strong id="specEdge">—</strong></span>
+          <span id="specStonesWrap" style="display:none;">Stones <strong id="specStones">0</strong></span>
         </div>
+        <span>Drag to orbit · Scroll sliders to resize live</span>
       </div>
     </section>
   </main>
 
-  <!-- BULLETPROOF EXPORT TOAST -->
-  <div class="export-toast" id="exportToast">
-    <div class="export-toast-head">
-      <strong id="exportToastTitle">Preparing Export…</strong>
-      <button class="export-toast-close" id="exportToastClose">×</button>
+  <!-- Reliable Export Confirmation & Direct Fallback Toast -->
+  <div id="exportToast" class="export-toast">
+    <div class="toast-head">
+      <span id="toastTitle">Export Ready</span>
+      <button id="toastClose" class="tool-btn" style="height:20px;padding:0 6px;">×</button>
     </div>
-    <div id="exportToastSub" style="font-size:10.5px;color:rgba(245,239,224,0.72);"></div>
-    <div class="export-toast-actions" id="exportToastActions"></div>
+    <div id="toastMeta" class="toast-meta"></div>
+    <div class="toast-btns">
+      <a id="toastSaveLink" class="toast-save" href="#" download>Save File</a>
+      <a id="toastOpenLink" class="toast-open" href="#" target="_blank" rel="noopener">Open ↗</a>
+    </div>
   </div>
 
   <script type="module">
@@ -633,1120 +661,732 @@
       OutputPass,
     } from '/vendor/three-bundle.js';
 
-    // --- 1. Window 1 & Window 2 Close / Reopen & Split Divider ---
-    const splitWrap = document.getElementById('splitWrap');
+    const ALLOY_HEX = {
+      gold_22k_yellow_polished: 0xfac12e,
+      gold_21k_yellow_polished: 0xf4bd34,
+      gold_18k_yellow_polished: 0xebbc48,
+      gold_18k_rose_polished:   0xe8a894,
+      gold_18k_white_polished:  0xe7e7ea,
+      gold_14k_yellow_polished: 0xe2bc62,
+      platinum_950_polished:    0xdde0e6,
+    };
+    const STONE_STYLE = {
+      diamond:    { color: 0xf9fcff, ior: 2.417, transmission: 0.90, roughness: 0.01 },
+      moissanite: { color: 0xf5faff, ior: 2.65,  transmission: 0.90, roughness: 0.01 },
+      ruby:       { color: 0xdc1e42, ior: 1.77,  transmission: 0.72, roughness: 0.02 },
+      emerald:    { color: 0x169c56, ior: 1.58,  transmission: 0.72, roughness: 0.02 },
+      sapphire:   { color: 0x1b4de0, ior: 1.77,  transmission: 0.74, roughness: 0.02 },
+    };
+
+    const UK_LETTERS = ['F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z'];
+    const usToMm = (us) => 11.63 + 0.8128 * us;
+    const mmToUs = (mm) => (mm - 11.63) / 0.8128;
+    const usToEu = (us) => Math.PI * usToMm(us);
+    const euToUs = (eu) => mmToUs(eu / Math.PI);
+    const usToUae = (us) => us * 2.25 - 1.5;
+    const uaeToUs = (uae) => (uae + 1.5) / 2.25;
+    const usToUkIdx = (us) => Math.max(0, Math.min(UK_LETTERS.length - 1, Math.round((us - 3.0) * 2.0)));
+    const ukIdxToUs = (idx) => 3.0 + idx * 0.5;
+
+    let collection = [];
+    let activeItem = null;
+    let currentGroup = null;
+    let wireframe = false;
+    let autoRotate = false;
+    let isLeftClosed = false;
+    let isRightClosed = false;
+    let pendingSyncTimer = null;
+    let syncPromise = null;
+    let isSyncing = false;
+    let latestSeq = 0;
+    let activeBlobUrl = null;
+    let currentEnvMode = 'jeweler';
+
+    // DOM References
     const paneLeft = document.getElementById('paneLeft');
     const paneRight = document.getElementById('paneRight');
     const divider = document.getElementById('divider');
     const reopenLeft = document.getElementById('reopenLeft');
     const reopenRight = document.getElementById('reopenRight');
+    const syncDot = document.getElementById('syncDot');
+    const stageLoader = document.getElementById('stageLoader');
+    const inspector = document.getElementById('inspector');
 
-    let leftOpen = true, rightOpen = true;
+    const alloySelect = document.getElementById('alloySelect');
+    const sizeSystemEl = document.getElementById('sizeSystem');
+    const sizePresetEl = document.getElementById('sizePreset');
+    const sizeSliderEl = document.getElementById('sizeSlider');
+    const sizeReadout = document.getElementById('sizeReadout');
+    const scaleSlider = document.getElementById('scaleSlider');
+    const scaleVal = document.getElementById('scaleVal');
+    const thickSlider = document.getElementById('thickSlider');
+    const thickVal = document.getElementById('thickVal');
+    const bandSlider = document.getElementById('bandSlider');
+    const bandVal = document.getElementById('bandVal');
+    const stoneModeEl = document.getElementById('stoneMode');
+    const stoneMatEl = document.getElementById('stoneMat');
+    const stoneSizeSlider = document.getElementById('stoneSizeSlider');
+    const stoneSizeVal = document.getElementById('stoneSizeVal');
+
+    const enhRough = document.getElementById('enhRough');
+    const enhBloom = document.getElementById('enhBloom');
+    const enhEnv = document.getElementById('enhEnv');
+    const enhExp = document.getElementById('enhExp');
+    const enhCoat = document.getElementById('enhCoat');
+
+    // ── Window 1 & Window 2 Close / Reopen ──
     function syncWindowLayout() {
-      paneLeft.classList.toggle('closed', !leftOpen);
-      paneRight.classList.toggle('closed', !rightOpen);
-      paneLeft.classList.toggle('full', leftOpen && !rightOpen);
-      divider.classList.toggle('hidden', !(leftOpen && rightOpen));
-      reopenLeft.classList.toggle('visible', !leftOpen);
-      reopenRight.classList.toggle('visible', !rightOpen);
+      paneLeft.classList.toggle('hidden', isLeftClosed);
+      paneRight.classList.toggle('hidden', isRightClosed);
+      divider.classList.toggle('hidden', isLeftClosed || isRightClosed);
+      reopenLeft.classList.toggle('visible', isLeftClosed);
+      reopenRight.classList.toggle('visible', isRightClosed);
+      if (!isLeftClosed && isRightClosed) {
+        paneLeft.style.width = '100%';
+      } else if (!isLeftClosed && !isRightClosed && paneLeft.style.width === '100%') {
+        paneLeft.style.width = '42%';
+      }
       requestAnimationFrame(resize3D);
     }
-
     document.getElementById('closeLeft').onclick = () => {
-      if (!rightOpen) { rightOpen = true; } // Keep at least one window open
-      leftOpen = false;
+      if (isRightClosed) isRightClosed = false;
+      isLeftClosed = true;
       syncWindowLayout();
     };
     document.getElementById('closeRight').onclick = () => {
-      if (!leftOpen) { leftOpen = true; }
-      rightOpen = false;
+      if (isLeftClosed) isLeftClosed = false;
+      isRightClosed = true;
       syncWindowLayout();
     };
-    reopenLeft.onclick = () => { leftOpen = true; paneLeft.style.width = '45%'; syncWindowLayout(); };
-    reopenRight.onclick = () => { rightOpen = true; syncWindowLayout(); };
+    reopenLeft.onclick = () => { isLeftClosed = false; syncWindowLayout(); };
+    reopenRight.onclick = () => { isRightClosed = false; syncWindowLayout(); };
 
-    let isDraggingSplit = false;
-    divider.addEventListener('pointerdown', (e) => {
-      isDraggingSplit = true;
-      divider.classList.add('dragging');
-      divider.setPointerCapture(e.pointerId);
-    });
-    window.addEventListener('pointermove', (e) => {
-      if (!isDraggingSplit) return;
-      const rect = splitWrap.getBoundingClientRect();
-      const pct = Math.min(72, Math.max(24, ((e.clientX - rect.left) / rect.width) * 100));
-      paneLeft.style.width = pct + '%';
-      resize3D();
-    });
-    window.addEventListener('pointerup', () => {
-      if (isDraggingSplit) {
-        isDraggingSplit = false;
-        divider.classList.remove('dragging');
-        resize3D();
-      }
-    });
-
-    // --- 2. Export Dropdown & Bulletproof Fetch-Blob Export Engine ---
-    const exportPop = document.getElementById('exportPop');
-    document.getElementById('btnExportMenu').addEventListener('click', (e) => {
-      e.stopPropagation();
-      exportPop.classList.toggle('open');
-    });
-    document.addEventListener('click', (e) => {
-      if (!exportPop.contains(e.target)) exportPop.classList.remove('open');
-    });
-
-    const exportToast = document.getElementById('exportToast');
-    const exportToastTitle = document.getElementById('exportToastTitle');
-    const exportToastSub = document.getElementById('exportToastSub');
-    const exportToastActions = document.getElementById('exportToastActions');
-    let lastBlobUrl = null;
-    let toastTimer = null;
-    document.getElementById('exportToastClose').onclick = () => exportToast.classList.remove('open');
-
-    function showToast(title, sub, actionsHtml = '', autoHideMs = 0) {
-      if (toastTimer) clearTimeout(toastTimer);
-      exportToastTitle.textContent = title;
-      exportToastSub.textContent = sub;
-      exportToastActions.innerHTML = actionsHtml;
-      exportToast.classList.add('open');
-      if (autoHideMs > 0) toastTimer = setTimeout(() => exportToast.classList.remove('open'), autoHideMs);
+    // ── Inspector Tabs & Toggle ──
+    function setInspectorTab(name) {
+      const isDesign = name === 'design';
+      document.getElementById('tabDesign').classList.toggle('active', isDesign);
+      document.getElementById('tabEnhance').classList.toggle('active', !isDesign);
+      document.getElementById('viewDesign').classList.toggle('active', isDesign);
+      document.getElementById('viewEnhance').classList.toggle('active', !isDesign);
+      document.getElementById('btnOpenEnhance').classList.toggle('active', !isDesign && !inspector.classList.contains('collapsed'));
     }
-
-    async function triggerRealExport(url, filename) {
-      exportPop.classList.remove('open');
-      if (!activeItem || !url) return;
-
-      // Flush any pending live slider CAD sync so downloaded file matches current 3D view 100%!
-      if (syncTimer) {
-        clearTimeout(syncTimer);
-        syncTimer = null;
-        showToast('Syncing Your Live Edits…', 'Updating watertight CAD before export.');
-        await runBackgroundCadSync();
-      } else if (pendingSyncPromise) {
-        showToast('Finishing CAD Sync…', 'Preparing your latest ring geometry.');
-        try { await pendingSyncPromise; } catch (_) {}
-      }
-
-      const freshUrl = url + (url.includes('?') ? '&' : '?') + 'dl=' + Date.now();
-      showToast(`Exporting ${filename}`, 'Fetching verified CAD bytes…');
-      try {
-        const resp = await fetch(freshUrl, { cache: 'no-store' });
-        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        const blob = await resp.blob();
-        if (!blob || blob.size === 0) throw new Error('Empty file response');
-
-        if (lastBlobUrl) URL.revokeObjectURL(lastBlobUrl);
-        lastBlobUrl = URL.createObjectURL(blob);
-
-        // Try File System Access API / Blob anchor click (works reliably across iframes!)
-        let savedViaPicker = false;
-        if (window.showSaveFilePicker && window.self === window.top) {
-          try {
-            const handle = await window.showSaveFilePicker({ suggestedName: filename });
-            const writable = await handle.createWritable();
-            await writable.write(blob);
-            await writable.close();
-            savedViaPicker = true;
-          } catch (pickerErr) {
-            if (pickerErr?.name === 'AbortError') {
-              exportToast.classList.remove('open');
-              return;
-            }
-          }
-        }
-
-        if (!savedViaPicker) {
-          const a = document.createElement('a');
-          a.href = lastBlobUrl;
-          a.download = filename;
-          a.rel = 'noopener';
-          a.style.display = 'none';
-          document.body.appendChild(a);
-          a.click();
-          setTimeout(() => a.remove(), 1500);
-        }
-
-        const sizeStr = blob.size >= 1048576
-          ? (blob.size / 1048576).toFixed(2) + ' MB'
-          : (blob.size / 1024).toFixed(1) + ' KB';
-
-        // Always offer direct Save/Open link in toast in case strict preview iframe blocks programmatic click!
-        showToast(
-          `Export Ready · ${sizeStr}`,
-          filename,
-          `<a class="save-primary" href="${lastBlobUrl}" download="${filename}">Save File</a>
-           <a href="${freshUrl}" target="_blank" rel="noopener">Open in New Tab ↗</a>`,
-          14000
-        );
-      } catch (err) {
-        showToast('Export Failed', err.message || String(err),
-          `<a href="${freshUrl}" target="_blank" rel="noopener">Direct Download ↗</a>`, 10000);
-      }
-    }
-
-    function exportEnhancedPngSnapshot() {
-      exportPop.classList.remove('open');
-      if (!activeItem) return;
-      renderFrame();
-      renderer.domElement.toBlob((blob) => {
-        if (!blob) return;
-        if (lastBlobUrl) URL.revokeObjectURL(lastBlobUrl);
-        lastBlobUrl = URL.createObjectURL(blob);
-        const fname = `${activeItem.id}_studio_enhanced.png`;
-        const a = document.createElement('a');
-        a.href = lastBlobUrl;
-        a.download = fname;
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(() => a.remove(), 1200);
-        const kb = (blob.size / 1024).toFixed(0);
-        showToast(
-          `Studio PNG Ready · ${kb} KB`,
-          fname,
-          `<a class="save-primary" href="${lastBlobUrl}" download="${fname}">Save PNG</a>
-           <a href="${lastBlobUrl}" target="_blank" rel="noopener">Open Image ↗</a>`,
-          12000
-        );
-      }, 'image/png', 1.0);
-    }
-
-    // --- 3. Left Window: Interactive Zoom/Pan Original Photo ---
-    const photoStage = document.getElementById('photoStage');
-    const origImg = document.getElementById('origImg');
-    const photoZoomPct = document.getElementById('photoZoomPct');
-    let imgScale = 1, imgTx = 0, imgTy = 0, imgDragging = false, imgStartX = 0, imgStartY = 0;
-
-    function applyPhotoTransform() {
-      origImg.style.transform = `translate(${imgTx}px, ${imgTy}px) scale(${imgScale})`;
-      photoZoomPct.textContent = Math.round(imgScale * 100) + '%';
-    }
-    function resetPhotoView() { imgScale = 1; imgTx = 0; imgTy = 0; applyPhotoTransform(); }
-
-    photoStage.addEventListener('wheel', (e) => {
-      e.preventDefault();
-      imgScale = Math.min(6, Math.max(0.5, imgScale * (e.deltaY < 0 ? 1.14 : 0.88)));
-      applyPhotoTransform();
-    }, { passive: false });
-    photoStage.addEventListener('pointerdown', (e) => {
-      imgDragging = true; imgStartX = e.clientX - imgTx; imgStartY = e.clientY - imgTy;
-      photoStage.setPointerCapture(e.pointerId);
-    });
-    photoStage.addEventListener('pointermove', (e) => {
-      if (!imgDragging) return;
-      imgTx = e.clientX - imgStartX; imgTy = e.clientY - imgStartY; applyPhotoTransform();
-    });
-    photoStage.addEventListener('pointerup', () => { imgDragging = false; });
-    document.getElementById('imgZoomIn').onclick = () => { imgScale = Math.min(6, imgScale * 1.25); applyPhotoTransform(); };
-    document.getElementById('imgZoomOut').onclick = () => { imgScale = Math.max(0.5, imgScale * 0.8); applyPhotoTransform(); };
-    document.getElementById('imgZoomReset').onclick = resetPhotoView;
-    document.getElementById('splitReset').onclick = () => {
-      leftOpen = true; rightOpen = true; paneLeft.style.width = '50%'; syncWindowLayout();
+    document.getElementById('tabDesign').onclick = () => setInspectorTab('design');
+    document.getElementById('tabEnhance').onclick = () => setInspectorTab('enhance');
+    document.getElementById('btnOpenEnhance').onclick = () => {
+      inspector.classList.remove('collapsed');
+      document.getElementById('btnToggleCustom').classList.add('active');
+      setInspectorTab('enhance');
+    };
+    document.getElementById('btnToggleCustom').onclick = (e) => {
+      const hidden = inspector.classList.toggle('collapsed');
+      e.target.classList.toggle('active', !hidden);
+      if (hidden) document.getElementById('btnOpenEnhance').classList.remove('active');
     };
 
-    // --- 4. Right Window: Three.js PBR + Pro EffectComposer + UnrealBloomPass + RoomEnvironment ---
-    const viewport = document.getElementById('viewport');
-    const loaderEl = document.getElementById('loader');
-    const loaderTxt = document.getElementById('loaderTxt');
-    const syncDot = document.getElementById('syncDot');
-
+    // ── Three.js Pro Renderer + EffectComposer + UnrealBloom + RoomEnvironment ──
+    const canvas = document.getElementById('canvas3d');
+    const stage3d = document.getElementById('stage3d');
     const renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      alpha: true,
-      preserveDrawingBuffer: true,
-      powerPreference: 'high-performance',
+      canvas, antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: 'high-performance',
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.22;
+    renderer.toneMappingExposure = 1.18;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    viewport.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 600);
-    camera.position.set(-28, 34, 28);
+    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 500);
+    camera.position.set(16, 17, 26);
 
-    const controls = new OrbitControls(camera, renderer.domElement);
+    const controls = new OrbitControls(camera, canvas);
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
-    controls.minDistance = 8;
-    controls.maxDistance = 120;
-    controls.autoRotate = false;
-    controls.autoRotateSpeed = 1.3;
+    controls.minDistance = 7;
+    controls.maxDistance = 95;
 
-    // Official Three.js Post-Processing Stack: RenderPass -> UnrealBloomPass (specular glints only!) -> OutputPass
     const composer = new EffectComposer(renderer);
-    const renderPass = new RenderPass(scene, camera);
-    const bloomPass = new UnrealBloomPass(new THREE.Vector2(640, 640), 0.18, 0.32, 0.88);
-    const outputPass = new OutputPass();
-    composer.addPass(renderPass);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(800, 600), 0.20, 0.42, 0.88);
     composer.addPass(bloomPass);
-    composer.addPass(outputPass);
+    composer.addPass(new OutputPass());
 
-    // 4 Real Calibrated Jewelry Studio Environments (including Official Khronos RoomEnvironment!)
-    const pmremGen = new THREE.PMREMGenerator(renderer);
-    function buildCustomStudioEnv(mode) {
-      const c = document.createElement('canvas');
-      c.width = 1024; c.height = 512;
-      const g = c.getContext('2d');
-      const bg = g.createLinearGradient(0, 0, 0, 512);
-      if (mode === 'blackflag') {
-        bg.addColorStop(0.0, '#100e0c'); bg.addColorStop(0.32, '#241e16');
-        bg.addColorStop(0.50, '#12100d'); bg.addColorStop(0.75, '#070606'); bg.addColorStop(1.0, '#040404');
-      } else if (mode === 'showroom') {
-        bg.addColorStop(0.0, '#2a1f10'); bg.addColorStop(0.40, '#5a4320');
-        bg.addColorStop(0.60, '#21180d'); bg.addColorStop(1.0, '#0d0a07');
-      } else {
-        bg.addColorStop(0.0, '#fff7e8'); bg.addColorStop(0.45, '#ead8b6');
-        bg.addColorStop(0.60, '#5a4d3c'); bg.addColorStop(1.0, '#1c1814');
+    // Calibrated Jewelry Studio Environments
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envCache = {};
+    function buildStudioEnv(mode) {
+      if (envCache[mode]) return envCache[mode];
+      if (mode === 'khronos') {
+        const tex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        envCache[mode] = tex;
+        return tex;
       }
-      g.fillStyle = bg; g.fillRect(0, 0, 1024, 512);
-      const strips = [
-        [80, 32, 340, 76, '#fffdf7', 0.98], [580, 44, 300, 68, '#ffefc8', 0.94],
-        [24, 170, 150, 165, '#ffe5a8', 0.85], [470, 140, 210, 120, '#ffffff', 0.96],
-        [800, 165, 190, 145, '#ffe19c', 0.86], [280, 310, 420, 44, '#f5c768', 0.56],
-      ];
-      for (const [x, y, w, h, col, alpha] of strips) {
-        g.save(); g.globalAlpha = alpha;
-        const rg = g.createRadialGradient(x + w/2, y + h/2, 6, x + w/2, y + h/2, Math.max(w, h) * 0.62);
-        rg.addColorStop(0, col); rg.addColorStop(1, 'rgba(255,240,200,0)');
-        g.fillStyle = rg; g.fillRect(x - 45, y - 45, w + 90, h + 90);
-        g.restore();
-      }
-      if (mode === 'blackflag') {
-        g.fillStyle = 'rgba(4,4,5,0.92)';
-        g.fillRect(365, 85, 58, 250);
-        g.fillRect(725, 95, 54, 240);
-      }
-      const tex = new THREE.CanvasTexture(c);
-      tex.mapping = THREE.EquirectangularReflectionMapping;
-      tex.colorSpace = THREE.SRGBColorSpace;
-      const env = pmremGen.fromEquirectangular(tex).texture;
-      tex.dispose();
-      return env;
+      const envScene = new THREE.Scene();
+      const palettes = {
+        jeweler: { bg: 0x0b0b0f, key: 0xfff8ea, keyI: 7.2, fill: 0xffe4ae, fillI: 4.4, rim: 0xffffff, rimI: 5.5, floor: 0x161412 },
+        warm:    { bg: 0x140e07, key: 0xffe9b5, keyI: 8.2, fill: 0xffd078, fillI: 5.0, rim: 0xfff5db, rimI: 5.0, floor: 0x241a0d },
+        bright:  { bg: 0x2a2b30, key: 0xffffff, keyI: 9.0, fill: 0xf4f6ff, fillI: 6.2, rim: 0xfff6e5, rimI: 6.5, floor: 0x3b3b40 },
+      };
+      const p = palettes[mode] || palettes.jeweler;
+      envScene.background = new THREE.Color(p.bg);
+      const addPanel = (pos, rot, w, h, color, intensity) => {
+        const m = new THREE.Mesh(
+          new THREE.PlaneGeometry(w, h),
+          new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(intensity), side: THREE.DoubleSide })
+        );
+        m.position.set(...pos); m.rotation.set(...rot); envScene.add(m);
+      };
+      addPanel([0, 14, 2], [Math.PI / 2, 0, 0], 18, 12, p.key, p.keyI);
+      addPanel([-13, 6, 8], [0, Math.PI / 3, 0], 11, 10, p.fill, p.fillI);
+      addPanel([14, 7, -6], [0, -Math.PI * 0.65, 0], 10, 9, p.rim, p.rimI);
+      addPanel([0, 3, 15], [0, Math.PI, 0], 9, 4, 0xffffff, p.keyI * 0.68);
+      addPanel([0, -10, 0], [-Math.PI / 2, 0, 0], 26, 26, p.floor, 1.0);
+      // Black jeweler contrast flags for crisp liquid-gold reflections
+      addPanel([7, 4, 10], [0, -0.5, 0], 2.5, 11, 0x050507, 1.0);
+      addPanel([-7, 5, -9], [0, 0.5, 0], 2.8, 11, 0x050507, 1.0);
+      const tex = pmrem.fromScene(envScene, 0.032).texture;
+      envCache[mode] = tex;
+      return tex;
     }
+    scene.environment = buildStudioEnv('jeweler');
 
-    const studioEnvs = {
-      blackflag: buildCustomStudioEnv('blackflag'),
-      room: pmremGen.fromScene(new RoomEnvironment(), 0.04).texture,
-      showroom: buildCustomStudioEnv('showroom'),
-      softbox: buildCustomStudioEnv('softbox'),
-    };
-    scene.environment = studioEnvs.blackflag;
-
-    const keyLight = new THREE.DirectionalLight(0xfff5de, 2.7);
-    keyLight.position.set(34, 52, 34);
-    keyLight.castShadow = true;
-    keyLight.shadow.mapSize.set(1024, 1024);
-    scene.add(keyLight);
-    const rimLight = new THREE.DirectionalLight(0xffe09c, 1.8);
-    rimLight.position.set(-34, 22, -26);
-    scene.add(rimLight);
-    const sparkleLight = new THREE.PointLight(0xffffff, 52, 120);
-    sparkleLight.position.set(12, 30, 18);
-    scene.add(sparkleLight);
-    scene.add(new THREE.HemisphereLight(0xfff4d6, 0x16120e, 0.55));
-
-    const floor = new THREE.Mesh(
-      new THREE.CircleGeometry(46, 72),
-      new THREE.ShadowMaterial({ opacity: 0.34 })
-    );
-    floor.rotation.x = -Math.PI / 2;
-    floor.receiveShadow = true;
-    scene.add(floor);
-
-    const ALLOY_SPECS = {
-      gold_22k_yellow_polished: { color: 0xffcd4d, metalness: 0.99, roughness: 0.085, env: 2.10, density: 17.75, label: '22K' },
-      gold_18k_yellow_polished: { color: 0xf4c762, metalness: 0.98, roughness: 0.095, env: 2.00, density: 15.58, label: '18K' },
-      gold_18k_rose_polished:   { color: 0xe6a183, metalness: 0.98, roughness: 0.095, env: 2.00, density: 15.40, label: '18K Rose' },
-      gold_18k_white_rhodium:   { color: 0xe8ebf0, metalness: 0.99, roughness: 0.075, env: 2.15, density: 15.60, label: '18K White' },
-      platinum_950_polished:    { color: 0xdce0e6, metalness: 0.99, roughness: 0.085, env: 2.05, density: 20.10, label: 'Pt950' },
-      silver_925_sterling:      { color: 0xf0f2f5, metalness: 0.98, roughness: 0.090, env: 2.05, density: 10.36, label: 'Silver' },
-    };
-    const GEM_SPECS = {
-      diamond:       { color: 0xf4f9ff, ior: 2.417, atten: 0xffffff, trans: 0.86, rough: 0.015 },
-      moissanite:    { color: 0xf6fbff, ior: 2.65,  atten: 0xfff8ff, trans: 0.86, rough: 0.015 },
-      ruby:          { color: 0xe0114f, ior: 1.77,  atten: 0xb80838, trans: 0.78, rough: 0.025 },
-      sapphire_blue: { color: 0x1649c9, ior: 1.77,  atten: 0x0d2d94, trans: 0.78, rough: 0.025 },
-      emerald:       { color: 0x0ea858, ior: 1.58,  atten: 0x066e38, trans: 0.76, rough: 0.030 },
-      amethyst:      { color: 0x8d42d9, ior: 1.54,  atten: 0x6224a8, trans: 0.80, rough: 0.025 },
-    };
-
-    // Pro Optical Enhancer State (non-destructive!)
-    const opticalState = {
-      env: 'blackflag',
-      polishPct: 92,
-      bloomPct: 18,
-      reflIntensity: 2.1,
-      exposure: 1.22,
-      clearcoatPct: 45,
-    };
-
-    function makeMetalMaterial(alloyId) {
-      const s = ALLOY_SPECS[alloyId] || ALLOY_SPECS.gold_22k_yellow_polished;
-      const rough = Math.max(0.035, 0.24 - (opticalState.polishPct / 100) * 0.195);
-      return new THREE.MeshPhysicalMaterial({
-        color: new THREE.Color(s.color),
-        metalness: s.metalness,
-        roughness: rough,
-        clearcoat: opticalState.clearcoatPct / 100,
-        clearcoatRoughness: 0.04,
-        reflectivity: 1.0,
-        envMapIntensity: opticalState.reflIntensity,
-      });
-    }
-    function makeGemMaterial(gemId) {
-      const s = GEM_SPECS[gemId] || GEM_SPECS.diamond;
-      return new THREE.MeshPhysicalMaterial({
-        color: new THREE.Color(s.color),
-        metalness: 0.04,
-        roughness: s.rough,
-        transmission: s.trans,
-        ior: s.ior,
-        thickness: 2.4,
-        attenuationColor: new THREE.Color(s.atten),
-        attenuationDistance: 4.5,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.01,
-        reflectivity: 1.0,
-        envMapIntensity: Math.max(2.4, opticalState.reflIntensity * 1.45),
-        flatShading: true,
-      });
-    }
-
-    const wireMat = new THREE.MeshBasicMaterial({ color: 0xf2c968, wireframe: true });
-
-    let activeMetalMat = makeMetalMaterial('gold_22k_yellow_polished');
-    let activeGemMat = makeGemMaterial('diamond');
-    let isWireframe = false;
-
-    const ringGroup = new THREE.Group();
-    scene.add(ringGroup);
-    const liveStonePreviewGroup = new THREE.Group();
-    ringGroup.add(liveStonePreviewGroup);
-
-    let mountedParts = [];
-    let mountedRoot = null;
-    let mountedCenter = new THREE.Vector3();
-    let mountedBaseState = null;
-    let crownTopY = 10.5, crownHalfX = 6.0, crownHalfZ = 8.0;
-
-    let collection = [];
-    let activeItem = null;
-    const glbCache = new Map();
-    const gltfLoader = new GLTFLoader();
+    const keyLight = new THREE.DirectionalLight(0xfff5e0, 2.2); keyLight.position.set(14, 24, 16); scene.add(keyLight);
+    const fillLight = new THREE.DirectionalLight(0xffdf9b, 1.25); fillLight.position.set(-18, 10, 12); scene.add(fillLight);
+    const rimLight = new THREE.DirectionalLight(0xffffff, 1.35); rimLight.position.set(2, -10, -20); scene.add(rimLight);
+    scene.add(new THREE.AmbientLight(0xfff0d4, 0.28));
 
     function resize3D() {
-      if (!rightOpen) return;
-      const rect = viewport.getBoundingClientRect();
-      const w = Math.max(120, Math.floor(rect.width));
-      const h = Math.max(120, Math.floor(rect.height));
+      const w = stage3d.clientWidth || 1, h = stage3d.clientHeight || 1;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      renderer.setSize(w, h, true);
+      renderer.setSize(w, h, false);
       composer.setSize(w, h);
-      bloomPass.resolution.set(w, h);
+      bloomPass.setSize(w, h);
     }
-    new ResizeObserver(resize3D).observe(viewport);
     window.addEventListener('resize', resize3D);
     resize3D();
 
-    let camTargetPos = null, camTargetLook = new THREE.Vector3(0, 1.0, 0);
-    function setCameraPreset(preset, immediate = false) {
-      const p = activeItem?.cam_preset || [-26, 32, 27];
-      if (preset === 'photo') {
-        camTargetPos = new THREE.Vector3(p[0], p[1], p[2]);
-        camTargetLook.set(0, 1.0, 0);
-      } else if (preset === 'macro') {
-        camTargetPos = new THREE.Vector3(p[0] * 0.44, p[1] * 0.48 + 4, p[2] * 0.44);
-        camTargetLook.set(0, 5.2, 0);
-      } else if (preset === 'top') {
-        camTargetPos = new THREE.Vector3(0.01, 46, 5.0);
-        camTargetLook.set(0, 0.5, 0);
-      } else if (preset === 'side') {
-        camTargetPos = new THREE.Vector3(0.1, 7, 46);
-        camTargetLook.set(0, 0.5, 0);
-      } else if (preset === 'bore') {
-        camTargetPos = new THREE.Vector3(44, 8, 12);
-        camTargetLook.set(0, 0, 0);
-      }
-      document.querySelectorAll('.cam-btns button').forEach((b) => b.classList.remove('active'));
-      const btnMap = { photo: 'btnPhotoAngle', macro: 'btnMacro', top: 'btnTop', side: 'btnSide', bore: 'btnBore' };
-      document.getElementById(btnMap[preset])?.classList.add('active');
-      if (immediate) {
-        camera.position.copy(camTargetPos);
-        controls.target.copy(camTargetLook);
-        controls.update();
-        camTargetPos = null;
-      }
+    // ── Sizing Helpers ──
+    function configureSizeSlider(sys, usVal) {
+      if (sys === 'us') { sizeSliderEl.min = 3; sizeSliderEl.max = 14; sizeSliderEl.step = 0.25; sizeSliderEl.value = usVal.toFixed(2); }
+      else if (sys === 'eu') { sizeSliderEl.min = 44; sizeSliderEl.max = 72; sizeSliderEl.step = 0.5; sizeSliderEl.value = usToEu(usVal).toFixed(1); }
+      else if (sys === 'uk') { sizeSliderEl.min = 0; sizeSliderEl.max = UK_LETTERS.length - 1; sizeSliderEl.step = 1; sizeSliderEl.value = usToUkIdx(usVal); }
+      else if (sys === 'uae') { sizeSliderEl.min = 5; sizeSliderEl.max = 30; sizeSliderEl.step = 0.5; sizeSliderEl.value = usToUae(usVal).toFixed(1); }
+      else { sizeSliderEl.min = 14.0; sizeSliderEl.max = 23.2; sizeSliderEl.step = 0.1; sizeSliderEl.value = usToMm(usVal).toFixed(1); }
+      updateSizeLabel();
+    }
+    function getSizePayload() {
+      const sys = sizeSystemEl.value, raw = parseFloat(sizeSliderEl.value);
+      let us = 7.0, value = raw;
+      if (sys === 'us') us = raw;
+      else if (sys === 'eu') us = euToUs(raw);
+      else if (sys === 'uk') { const i = Math.round(raw); us = ukIdxToUs(i); value = UK_LETTERS[i]; }
+      else if (sys === 'uae') us = uaeToUs(raw);
+      else us = mmToUs(raw);
+      return { system: sys, value, us, mm: usToMm(us), eu: usToEu(us) };
+    }
+    function updateSizeLabel() {
+      const s = getSizePayload();
+      const disp = s.system === 'uk' ? `UK ${s.value}` : s.system === 'eu' ? `EU ${Number(s.value).toFixed(1)}` : s.system === 'uae' ? `UAE ${Number(s.value).toFixed(1)}` : s.system === 'mm' ? `${Number(s.value).toFixed(1)} mm` : `US ${Number(s.value).toFixed(2).replace(/\.00$/, '')}`;
+      sizeReadout.textContent = `${disp} · ${s.mm.toFixed(1)} mm`;
+      document.getElementById('specSize').textContent = disp;
     }
 
-    function computeWeldedNormals(geom) {
-      const pos = geom.attributes.position.array;
-      const nrm = geom.attributes.normal?.array;
-      const count = pos.length / 3;
-      const accum = new Map();
-      const keys = new Array(count);
-      for (let i = 0; i < count; i++) {
-        const i3 = i * 3;
-        const k = `${Math.round(pos[i3] * 1000)},${Math.round(pos[i3 + 1] * 1000)},${Math.round(pos[i3 + 2] * 1000)}`;
-        keys[i] = k;
-        let v = accum.get(k);
-        if (!v) { v = [0, 0, 0]; accum.set(k, v); }
-        if (nrm) { v[0] += nrm[i3]; v[1] += nrm[i3 + 1]; v[2] += nrm[i3 + 2]; }
-      }
-      const welded = new Float32Array(pos.length);
-      for (let i = 0; i < count; i++) {
-        const v = accum.get(keys[i]);
-        const len = Math.hypot(v[0], v[1], v[2]) || 1.0;
-        const i3 = i * 3;
-        welded[i3] = v[0] / len;
-        welded[i3 + 1] = v[1] / len;
-        welded[i3 + 2] = v[2] / len;
-      }
-      return welded;
-    }
+    // ── Apply Physical Studio Materials + Crisp Diamond Facets ──
+    function applyOpticalMaterials() {
+      const rough = parseFloat(enhRough.value);
+      const envI = parseFloat(enhEnv.value);
+      const coat = parseFloat(enhCoat.value);
+      const alloyHex = ALLOY_HEX[alloySelect.value] || 0xfac12e;
+      const st = STONE_STYLE[stoneMatEl.value] || STONE_STYLE.diamond;
 
-    function createBrilliantGemGeometry(diamMm) {
-      const r = diamMm * 0.5, hCrown = diamMm * 0.17, hGirdle = diamMm * 0.03, hPav = diamMm * 0.43;
-      const segs = 16, verts = [], indices = [];
-      verts.push(0, hCrown + hGirdle * 0.5, 0);
-      for (let i = 0; i < segs; i++) { const a = (i / segs) * Math.PI * 2; verts.push(Math.cos(a) * r * 0.56, hCrown + hGirdle * 0.5, Math.sin(a) * r * 0.56); }
-      for (let i = 0; i < segs; i++) { const a = ((i + 0.5) / segs) * Math.PI * 2; verts.push(Math.cos(a) * r, hGirdle * 0.5, Math.sin(a) * r); }
-      for (let i = 0; i < segs; i++) { const a = ((i + 0.5) / segs) * Math.PI * 2; verts.push(Math.cos(a) * r, -hGirdle * 0.5, Math.sin(a) * r); }
-      const culetIdx = verts.length / 3;
-      verts.push(0, -hPav - hGirdle * 0.5, 0);
-      for (let i = 0; i < segs; i++) {
-        const n = (i + 1) % segs;
-        const t0 = 1 + i, t1 = 1 + n, g0 = 1 + segs + i, g1 = 1 + segs + n, b0 = 1 + 2 * segs + i, b1 = 1 + 2 * segs + n;
-        indices.push(0, t1, t0, t0, t1, g0, t1, g1, g0, g0, g1, b0, g1, b1, b0, b0, b1, culetIdx);
-      }
-      const g = new THREE.BufferGeometry();
-      g.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
-      g.setIndex(indices);
-      g.computeVertexNormals();
-      return g;
-    }
+      bloomPass.strength = parseFloat(enhBloom.value);
+      renderer.toneMappingExposure = parseFloat(enhExp.value);
+      document.getElementById('enhRoughVal').textContent = rough.toFixed(2);
+      document.getElementById('enhBloomVal').textContent = bloomPass.strength.toFixed(2);
+      document.getElementById('enhEnvVal').textContent = `${envI.toFixed(2)}×`;
+      document.getElementById('enhExpVal').textContent = renderer.toneMappingExposure.toFixed(2);
+      document.getElementById('enhCoatVal').textContent = coat.toFixed(2);
 
-    function addInstantStoneWithProngs(parent, x, y, z, diamMm, tiltX = 0, tiltZ = 0) {
-      const grp = new THREE.Group();
-      grp.position.set(x, y, z);
-      grp.rotation.set(tiltX, 0, tiltZ);
-      const gemMesh = new THREE.Mesh(createBrilliantGemGeometry(diamMm), isWireframe ? wireMat : activeGemMat);
-      gemMesh.position.y = diamMm * 0.25;
-      grp.add(gemMesh);
-      const r = diamMm * 0.50, pr = Math.max(0.18, diamMm * 0.12);
-      const seatMesh = new THREE.Mesh(new THREE.TorusGeometry(r * 0.85, pr * 0.85, 8, 18), isWireframe ? wireMat : activeMetalMat);
-      seatMesh.rotation.x = Math.PI * 0.5; seatMesh.position.y = 0.04; grp.add(seatMesh);
-      const prongGeo = new THREE.CylinderGeometry(pr * 0.72, pr * 1.05, diamMm * 0.55, 8);
-      const tipGeo = new THREE.SphereGeometry(pr * 0.85, 8, 8);
-      for (let k = 0; k < 4; k++) {
-        const a = Math.PI * 0.25 + k * Math.PI * 0.5;
-        const pm = new THREE.Mesh(prongGeo, isWireframe ? wireMat : activeMetalMat);
-        pm.position.set(Math.cos(a) * (r + pr * 0.25), diamMm * 0.16, Math.sin(a) * (r + pr * 0.25));
-        grp.add(pm);
-        const tm = new THREE.Mesh(tipGeo, isWireframe ? wireMat : activeMetalMat);
-        tm.position.set(Math.cos(a) * (r * 0.90), diamMm * 0.42, Math.sin(a) * (r * 0.90));
-        grp.add(tm);
-      }
-      parent.add(grp);
-    }
-
-    function applyCurrentMaterials() {
-      mountedParts.forEach((p) => {
-        p.mesh.material = isWireframe ? wireMat : (p.partType === 'gem' ? activeGemMat : activeMetalMat);
-      });
-      liveStonePreviewGroup.traverse((obj) => {
-        if (obj.isMesh) {
-          const isGem = obj.geometry?.index?.count > 100 && obj.geometry.type === 'BufferGeometry';
-          obj.material = isWireframe ? wireMat : (isGem ? activeGemMat : activeMetalMat);
+      if (!currentGroup) return;
+      currentGroup.traverse((o) => {
+        if (!o.isMesh) return;
+        const nm = (o.name || '').toLowerCase();
+        const isGem = nm.includes('gem');
+        if (isGem) {
+          o.material = new THREE.MeshPhysicalMaterial({
+            color: st.color, metalness: 0.0, roughness: st.roughness,
+            transmission: st.transmission, ior: st.ior, thickness: 2.4,
+            envMapIntensity: Math.min(3.5, envI * 1.9),
+            clearcoat: 1.0, clearcoatRoughness: 0.01,
+            flatShading: true, // Razor-crisp brilliant diamond facets!
+            wireframe,
+          });
+        } else {
+          o.material = new THREE.MeshPhysicalMaterial({
+            color: alloyHex, metalness: 1.0, roughness: rough,
+            envMapIntensity: envI,
+            clearcoat: coat, clearcoatRoughness: Math.max(0.02, rough * 0.55),
+            wireframe,
+          });
         }
       });
     }
 
-    function mountRingScene(root, item, keepCam = false) {
-      if (mountedRoot) ringGroup.remove(mountedRoot);
-      while (liveStonePreviewGroup.children.length) liveStonePreviewGroup.remove(liveStonePreviewGroup.children[0]);
-      mountedParts = [];
-
-      const cloned = root.clone(true);
-      const rawBox = new THREE.Box3().setFromObject(cloned);
-      mountedCenter = rawBox.getCenter(new THREE.Vector3());
-      cloned.position.sub(mountedCenter);
-
-      const p = item.parameters || {};
-      activeMetalMat = makeMetalMaterial(p.metal_material || 'gold_22k_yellow_polished');
-      activeGemMat = makeGemMaterial(p.stone_material || item.stone_material || 'diamond');
-
-      let crownBox = new THREE.Box3(), hasCrownBox = false;
-      cloned.traverse((obj) => {
-        if (obj.isMesh) {
-          obj.geometry = obj.geometry.clone();
-          const fullNm = ((obj.name || '') + ' ' + (obj.parent?.name || '')).toLowerCase();
-          let partType = 'crown';
-          if (fullNm.includes('gemstone') || fullNm.includes('diamond')) partType = 'gem';
-          else if (fullNm.includes('shank')) partType = 'shank';
-          else if (fullNm.includes('prong')) partType = 'prongs';
-
-          obj.material = isWireframe ? wireMat : (partType === 'gem' ? activeGemMat : activeMetalMat);
-          obj.castShadow = partType !== 'gem';
-          obj.receiveShadow = true;
-
-          const posAttr = obj.geometry.attributes.position;
-          const origPos = new Float32Array(posAttr.array);
-          const weldedNorm = partType !== 'gem' ? computeWeldedNormals(obj.geometry) : null;
-          obj.geometry.computeBoundingBox();
-          const partCenter = obj.geometry.boundingBox.getCenter(new THREE.Vector3());
-          mountedParts.push({ mesh: obj, partType, origPos, weldedNorm, partCenter });
-          if (partType === 'crown') { crownBox.union(obj.geometry.boundingBox); hasCrownBox = true; }
-        }
-      });
-
-      if (hasCrownBox) {
-        crownTopY = crownBox.max.y;
-        crownHalfX = Math.max(2.5, (crownBox.max.x - crownBox.min.x) * 0.5);
-        crownHalfZ = Math.max(2.5, (crownBox.max.z - crownBox.min.z) * 0.5);
-      } else {
-        crownTopY = rawBox.max.y; crownHalfX = 5.5; crownHalfZ = 7.5;
-      }
-
-      mountedRoot = cloned;
-      ringGroup.add(cloned);
-      floor.position.y = new THREE.Box3().setFromObject(cloned).min.y - 0.15;
-
-      mountedBaseState = {
-        ring_id: item.id,
-        diam: item.inner_diameter_mm || 17.32,
-        scale: parseFloat(p.scale_xy ?? 0.90),
-        thick: parseFloat(p.sheet_thickness_mm ?? 0.52),
-        band: parseFloat(p.band_width_mm ?? 1.75),
-        mass: item.mass_22k_g || 2.5,
-        density: item.metal_density_g_cm3 || (ALLOY_SPECS[p.metal_material]?.density ?? 17.75),
-        stone_mode: p.stone_mode || (item.stone_count > 0 ? 'default' : 'none'),
-        stone_size: parseFloat(p.stone_size_mm ?? 2.2),
-        stone_count: item.stone_count || 0,
-        stone_carats: item.stone_carats || 0,
-      };
-      if (!keepCam) setCameraPreset('photo', true);
-      loaderEl.classList.add('done');
-    }
-
-    // --- 5. Real-Time 60 FPS Geometry + Edge Thinning + Bore Sizing + Live Diamonds ---
+    // ── 60 FPS Live Real-Time Deformation (Drag OR Scroll Wheel!) ──
+    let baseMetrics = null;
     function applyRealtimeDeformation() {
-      if (!mountedBaseState || !mountedParts.length) return;
-      const sz = getSelectedSizePayload();
-      const targetScale = parseFloat(scaleSlider.value);
-      const targetThick = parseFloat(thickSlider.value);
-      const targetBand = parseFloat(bandSlider.value);
-      const targetAlloy = alloySelect.value;
-      const targetStoneMode = stoneModeEl.value;
-      const targetStoneSize = parseFloat(stoneSizeSlider.value);
+      updateSizeLabel();
+      scaleVal.textContent = `${Math.round(parseFloat(scaleSlider.value) * 100)}%`;
+      thickVal.textContent = `${parseFloat(thickSlider.value).toFixed(2)} mm`;
+      bandVal.textContent = `${parseFloat(bandSlider.value).toFixed(2)} mm`;
+      stoneSizeVal.textContent = `${parseFloat(stoneSizeSlider.value).toFixed(1)} mm`;
+      document.getElementById('specEdge').textContent = `${parseFloat(thickSlider.value).toFixed(2)} mm`;
+      if (!currentGroup || !baseMetrics) return;
 
-      const base = mountedBaseState;
-      const rRatio = sz.diam / base.diam;
-      const dRadius = (sz.diam - base.diam) * 0.5;
-      const scaleRatio = targetScale / base.scale;
-      const bandRatio = targetBand / base.band;
-      const rawThickDiff = targetThick - base.thick;
-      const thickDelta = Math.max(-0.15, Math.min(0.24, rawThickDiff * 0.42));
-      const sheetYScale = Math.max(0.65, Math.min(1.45, 1.0 + rawThickDiff * 0.55));
-      const stoneSizeRatio = targetStoneSize / Math.max(0.8, base.stone_size);
-      const boreR0 = base.diam * 0.5;
-      const crownAnchorY = boreR0 + 1.0;
+      const s = getSizePayload();
+      const rScale = s.mm / Math.max(12.0, baseMetrics.mm);
+      const crownMul = parseFloat(scaleSlider.value) / Math.max(0.4, baseMetrics.scale);
+      const thickMul = parseFloat(thickSlider.value) / Math.max(0.25, baseMetrics.thick);
+      const bandMul = parseFloat(bandSlider.value) / Math.max(0.8, baseMetrics.band);
+      const stoneMul = parseFloat(stoneSizeSlider.value) / Math.max(0.8, baseMetrics.stoneSize);
+      const hideStones = stoneModeEl.value === 'none';
 
-      for (const part of mountedParts) {
-        const posAttr = part.mesh.geometry.attributes.position;
-        const dst = posAttr.array, src = part.origPos, nrm = part.weldedNorm, len = src.length;
-        if (part.partType === 'shank') {
-          for (let i = 0; i < len; i += 3) {
-            dst[i]     = (src[i] + nrm[i] * thickDelta * 0.72) * rRatio;
-            dst[i + 1] = (src[i + 1] + nrm[i + 1] * thickDelta * 0.72) * rRatio;
-            dst[i + 2] = (src[i + 2] + nrm[i + 2] * thickDelta * 0.30) * bandRatio;
-          }
-          posAttr.needsUpdate = true;
-        } else if (part.partType === 'crown') {
-          for (let i = 0; i < len; i += 3) {
-            const ox = src[i] + nrm[i] * thickDelta;
-            const oy = src[i + 1] + nrm[i + 1] * thickDelta;
-            const oz = src[i + 2] + nrm[i + 2] * thickDelta;
-            dst[i]     = ox * scaleRatio;
-            dst[i + 1] = crownAnchorY + dRadius + (oy - crownAnchorY) * scaleRatio * sheetYScale;
-            dst[i + 2] = oz * scaleRatio;
-          }
-          posAttr.needsUpdate = true;
-        } else if (part.partType === 'prongs') {
-          part.mesh.visible = targetStoneMode !== 'none';
-          if (part.mesh.visible) {
-            for (let i = 0; i < len; i += 3) {
-              dst[i]     = (src[i] + nrm[i] * thickDelta * 0.45) * scaleRatio;
-              dst[i + 1] = crownAnchorY + dRadius + ((src[i + 1] + nrm[i + 1] * thickDelta * 0.45) - crownAnchorY) * scaleRatio;
-              dst[i + 2] = (src[i + 2] + nrm[i + 2] * thickDelta * 0.45) * scaleRatio;
-            }
-            posAttr.needsUpdate = true;
-          }
-        } else if (part.partType === 'gem') {
-          part.mesh.visible = targetStoneMode !== 'none';
-          if (part.mesh.visible) {
-            const gx = part.partCenter.x, gy = part.partCenter.y, gz = part.partCenter.z;
-            for (let i = 0; i < len; i += 3) {
-              dst[i]     = (gx + (src[i] - gx) * stoneSizeRatio) * scaleRatio;
-              dst[i + 1] = crownAnchorY + dRadius + ((gy + (src[i + 1] - gy) * stoneSizeRatio) - crownAnchorY) * scaleRatio;
-              dst[i + 2] = (gz + (src[i + 2] - gz) * stoneSizeRatio) * scaleRatio;
-            }
-            posAttr.needsUpdate = true;
-          }
+      currentGroup.traverse((o) => {
+        if (!o.isMesh || !o.userData.basePos) return;
+        const nm = (o.name || '').toLowerCase();
+        if (nm.includes('shank')) {
+          o.scale.set(rScale, rScale, bandMul);
+          o.position.copy(o.userData.basePos).multiply(new THREE.Vector3(rScale, rScale, 1));
+        } else if (nm.includes('gem')) {
+          o.visible = !hideStones;
+          const gs = crownMul * stoneMul;
+          o.scale.set(gs, gs, gs);
+          o.position.set(
+            o.userData.basePos.x * rScale,
+            o.userData.basePos.y * rScale + (thickMul - 1.0) * 0.35,
+            o.userData.basePos.z * crownMul
+          );
+        } else if (nm.includes('prong')) {
+          o.visible = !hideStones;
+          o.scale.set(crownMul, Math.max(0.75, Math.min(1.45, thickMul)), crownMul);
+          o.position.set(o.userData.basePos.x * rScale, o.userData.basePos.y * rScale, o.userData.basePos.z * crownMul);
+        } else {
+          o.scale.set(
+            rScale * (0.35 + 0.65 * crownMul),
+            rScale * (0.85 + 0.15 * thickMul),
+            crownMul
+          );
+          o.position.set(o.userData.basePos.x * rScale, o.userData.basePos.y * rScale, o.userData.basePos.z * crownMul);
         }
-      }
+      });
 
-      while (liveStonePreviewGroup.children.length) liveStonePreviewGroup.remove(liveStonePreviewGroup.children[0]);
-      if (targetStoneMode !== base.stone_mode && (targetStoneMode === 'center_diamond' || targetStoneMode === 'halo_pave' || targetStoneMode === 'center_and_pave')) {
-        const topWorldY = (crownAnchorY + dRadius + (crownTopY - crownAnchorY) * scaleRatio) - mountedCenter.y;
-        const cx = -mountedCenter.x, cz = -mountedCenter.z;
-        if (targetStoneMode === 'center_diamond' || targetStoneMode === 'center_and_pave') {
-          addInstantStoneWithProngs(liveStonePreviewGroup, cx, topWorldY - 0.12, cz, targetStoneSize, 0, 0);
-        }
-        if (targetStoneMode === 'halo_pave' || targetStoneMode === 'center_and_pave') {
-          const rx = Math.min(4.8, crownHalfX * 0.52) * scaleRatio;
-          const rz = Math.min(6.8, crownHalfZ * 0.52) * scaleRatio;
-          const meleeDiam = Math.max(1.15, targetStoneSize * 0.58);
-          for (let k = 0; k < 10; k++) {
-            const a = (k / 10) * Math.PI * 2;
-            const drop = 0.25;
-            addInstantStoneWithProngs(liveStonePreviewGroup, cx + Math.cos(a) * rx, topWorldY - 0.25 - drop, cz + Math.sin(a) * rz, meleeDiam, Math.sin(a) * 0.18, -Math.cos(a) * 0.18);
-          }
-        }
-      }
-
-      const alloySpec = ALLOY_SPECS[targetAlloy] || ALLOY_SPECS.gold_22k_yellow_polished;
-      const estMass = Math.max(
-        0.65,
-        base.mass * (alloySpec.density / base.density)
-          * Math.pow(scaleRatio, 1.55)
-          * Math.pow(targetThick / base.thick, 0.72)
-          * Math.pow(bandRatio, 0.30)
-          * Math.pow(rRatio, 0.45)
-      );
-      let estStones = base.stone_count, estCarats = base.stone_carats;
-      if (targetStoneMode === 'none') { estStones = 0; estCarats = 0; }
-      else if (targetStoneMode === 'center_diamond') { estStones = 1; estCarats = 0.04 * Math.pow(targetStoneSize / 2.2, 3); }
-      else if (targetStoneMode === 'halo_pave') { estStones = 10; estCarats = 0.11 * Math.pow(targetStoneSize / 2.2, 3); }
-      else if (targetStoneMode === 'center_and_pave') { estStones = 11; estCarats = 0.15 * Math.pow(targetStoneSize / 2.2, 3); }
-
-      document.getElementById('massPill').textContent = `${estMass.toFixed(2)} g`;
-      document.getElementById('stonePill').textContent = estStones > 0 ? `${estStones} pcs (${estCarats.toFixed(2)} ct)` : '0 pcs';
-      const stoneTxt = estStones > 0 ? `<span><strong>${estStones}</strong> stones (${estCarats.toFixed(2)} ct)</span>` : '';
-      document.getElementById('ringSpecs').innerHTML = `
-        <span><strong>${estMass.toFixed(2)} g</strong> ${alloySpec.label}</span>
-        <span><strong>US ${sz.us.toFixed(1)}</strong> (${sz.diam.toFixed(2)} mm)</span>
-        <span>Edge <strong>${targetThick.toFixed(2)} mm</strong></span>
-        ${stoneTxt}
-      `;
+      const estMass = baseMetrics.mass * Math.pow(rScale, 1.15) * Math.pow(crownMul, 1.15) * (0.45 + 0.55 * thickMul) * (0.72 + 0.28 * bandMul);
+      document.getElementById('specMass').textContent = `${estMass.toFixed(2)} g`;
+      applyOpticalMaterials();
     }
 
-    // --- 6. Silent Background CAD Auto-Sync ---
-    let syncTimer = null, activeAbort = null, pendingSyncPromise = null;
-    function scheduleAutoCadSync() {
+    // ── Silent Background Exact CAD Sync (Zero Button Needed!) ──
+    function scheduleBackgroundSync(delayMs = 520) {
+      if (pendingSyncTimer) clearTimeout(pendingSyncTimer);
+      pendingSyncTimer = setTimeout(() => {
+        pendingSyncTimer = null;
+        syncPromise = runBackgroundSync();
+      }, delayMs);
+    }
+
+    async function runBackgroundSync() {
       if (!activeItem) return;
+      const seq = ++latestSeq;
+      isSyncing = true;
       syncDot.classList.add('busy');
-      if (syncTimer) clearTimeout(syncTimer);
-      syncTimer = setTimeout(() => runBackgroundCadSync(), 550);
-    }
-
-    async function runBackgroundCadSync() {
-      if (!activeItem) return;
-      if (activeAbort) activeAbort.abort();
-      activeAbort = new AbortController();
-      const mySignal = activeAbort.signal;
-      const targetRingId = activeItem.id;
-      const sz = getSelectedSizePayload();
+      const s = getSizePayload();
       const payload = {
-        ring_id: targetRingId,
-        size_system: sz.size_system,
-        size_value: sz.size_value,
+        ring_id: activeItem.id,
+        size_system: s.system,
+        size_value: s.value,
+        alloy: alloySelect.value,
         scale_xy: parseFloat(scaleSlider.value),
         sheet_thickness_mm: parseFloat(thickSlider.value),
         band_width_mm: parseFloat(bandSlider.value),
-        band_thickness_mm: Math.max(0.70, parseFloat(thickSlider.value) * 1.65),
+        band_thickness_mm: Math.max(0.90, Math.min(1.50, parseFloat(bandSlider.value) * 0.55)),
         stone_mode: stoneModeEl.value,
         stone_material: stoneMatEl.value,
         stone_size_mm: parseFloat(stoneSizeSlider.value),
-        metal_material: alloySelect.value,
-        fast_qc: true,
       };
-      syncDot.classList.add('busy');
-      const run = (async () => {
-        try {
-          const res = await fetch('/api/showcase/customize', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
-            signal: mySignal,
-          });
-          if (!res.ok) throw new Error(await res.text());
-          const updated = await res.json();
-          if (mySignal.aborted || activeItem?.id !== targetRingId) return;
-          collection = collection.map((it) => it.id === updated.id ? updated : it);
-          activeItem = updated;
-          updateItemReadouts(updated);
-          gltfLoader.load(updated.glb_url_live, (gltf) => {
-            if (mySignal.aborted || activeItem?.id !== targetRingId) return;
-            glbCache.set(updated.id, gltf.scene);
-            mountRingScene(gltf.scene, updated, true);
-            syncDot.classList.remove('busy');
-          });
-        } catch (err) {
-          if (err?.name !== 'AbortError') syncDot.classList.remove('busy');
-        } finally {
-          if (pendingSyncPromise === run) pendingSyncPromise = null;
-        }
-      })();
-      pendingSyncPromise = run;
-      return run;
-    }
-
-    // --- 7. Pro Optical Enhancer Controls (Real EffectComposer + UnrealBloomPass + RoomEnvironment + Taubin Polish) ---
-    function applyOpticalEnhancer() {
-      scene.environment = studioEnvs[opticalState.env] || studioEnvs.blackflag;
-      renderer.toneMappingExposure = opticalState.exposure;
-      bloomPass.strength = opticalState.bloomPct / 100;
-      activeMetalMat = makeMetalMaterial(alloySelect.value);
-      activeGemMat = makeGemMaterial(stoneMatEl.value);
-      applyCurrentMaterials();
-    }
-
-    const envPresetEl = document.getElementById('envPreset');
-    const polishSlider = document.getElementById('polishSlider');
-    const bloomSlider = document.getElementById('bloomSlider');
-    const reflSlider = document.getElementById('reflSlider');
-    const expSlider = document.getElementById('expSlider');
-    const coatSlider = document.getElementById('coatSlider');
-
-    function syncEnhancerLabels() {
-      document.getElementById('polishLbl').textContent = opticalState.polishPct + '%';
-      document.getElementById('bloomLbl').textContent = opticalState.bloomPct + '%';
-      document.getElementById('reflLbl').textContent = opticalState.reflIntensity.toFixed(1) + '×';
-      document.getElementById('expLbl').textContent = opticalState.exposure.toFixed(2);
-      document.getElementById('coatLbl').textContent = opticalState.clearcoatPct + '%';
-    }
-    envPresetEl.addEventListener('change', () => { opticalState.env = envPresetEl.value; applyOpticalEnhancer(); });
-    polishSlider.addEventListener('input', () => { opticalState.polishPct = parseInt(polishSlider.value, 10); syncEnhancerLabels(); applyOpticalEnhancer(); });
-    bloomSlider.addEventListener('input', () => { opticalState.bloomPct = parseInt(bloomSlider.value, 10); syncEnhancerLabels(); applyOpticalEnhancer(); });
-    reflSlider.addEventListener('input', () => { opticalState.reflIntensity = parseFloat(reflSlider.value); syncEnhancerLabels(); applyOpticalEnhancer(); });
-    expSlider.addEventListener('input', () => { opticalState.exposure = parseFloat(expSlider.value); syncEnhancerLabels(); applyOpticalEnhancer(); });
-    coatSlider.addEventListener('input', () => { opticalState.clearcoatPct = parseInt(coatSlider.value, 10); syncEnhancerLabels(); applyOpticalEnhancer(); });
-
-    document.getElementById('btnResetEnhancer').onclick = () => {
-      Object.assign(opticalState, { env: 'blackflag', polishPct: 92, bloomPct: 18, reflIntensity: 2.1, exposure: 1.22, clearcoatPct: 45 });
-      envPresetEl.value = 'blackflag'; polishSlider.value = '92'; bloomSlider.value = '18';
-      reflSlider.value = '2.1'; expSlider.value = '1.22'; coatSlider.value = '45';
-      syncEnhancerLabels(); applyOpticalEnhancer();
-    };
-
-    const btnTaubin = document.getElementById('btnTaubinPolish');
-    const polishStatus = document.getElementById('polishStatus');
-    btnTaubin.onclick = async () => {
-      if (!activeItem) return;
-      btnTaubin.disabled = true;
-      syncDot.classList.add('busy');
-      polishStatus.textContent = 'Polishing metal surfaces (≤ 9 µm)…';
       try {
+        const res = await fetch('/api/showcase/customize', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error(await res.text());
+        const rec = await res.json();
+        if (seq !== latestSeq) return;
+        const idx = collection.findIndex((x) => x.id === rec.id);
+        if (idx >= 0) collection[idx] = rec;
+        activeItem = rec;
+        updateReadouts(rec);
+        await loadModelGlb(`${rec.glb_url}?v=${Date.now()}`, false);
+      } catch (err) {
+        console.error('CAD sync failed:', err);
+      } finally {
+        if (seq === latestSeq) {
+          isSyncing = false;
+          syncDot.classList.remove('busy');
+        }
+      }
+    }
+
+    // ── Bulletproof Fetch-Blob Export Engine (Works in All Browsers & Iframes!) ──
+    const exportToast = document.getElementById('exportToast');
+    const toastTitle = document.getElementById('toastTitle');
+    const toastMeta = document.getElementById('toastMeta');
+    const toastSaveLink = document.getElementById('toastSaveLink');
+    const toastOpenLink = document.getElementById('toastOpenLink');
+    document.getElementById('toastClose').onclick = () => exportToast.classList.remove('show');
+
+    async function flushPendingSync() {
+      if (pendingSyncTimer) {
+        clearTimeout(pendingSyncTimer);
+        pendingSyncTimer = null;
+        syncPromise = runBackgroundSync();
+      }
+      if (syncPromise) { try { await syncPromise; } catch (_) {} }
+    }
+
+    async function triggerRealExport(url, filename) {
+      if (!activeItem || !url) return;
+      document.getElementById('exportMenu').classList.remove('open');
+      toastTitle.textContent = 'Preparing Export…';
+      toastMeta.textContent = filename;
+      toastSaveLink.style.display = 'none';
+      toastOpenLink.style.display = 'none';
+      exportToast.classList.add('show');
+
+      try {
+        await flushPendingSync();
+        const freshUrl = `${url}${url.includes('?') ? '&' : '?'}dl=${Date.now()}`;
+        const resp = await fetch(freshUrl, { cache: 'no-store' });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const blob = await resp.blob();
+        if (activeBlobUrl) URL.revokeObjectURL(activeBlobUrl);
+        activeBlobUrl = URL.createObjectURL(blob);
+
+        const sizeStr = blob.size >= 1048576
+          ? `${(blob.size / 1048576).toFixed(2)} MB`
+          : `${(blob.size / 1024).toFixed(1)} KB`;
+
+        // Auto-trigger browser save
+        const a = document.createElement('a');
+        a.href = activeBlobUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+
+        // Keep direct Save & Open fallback links ready
+        toastTitle.textContent = `Export Ready (${sizeStr})`;
+        toastMeta.textContent = filename;
+        toastSaveLink.href = activeBlobUrl;
+        toastSaveLink.download = filename;
+        toastSaveLink.style.display = 'inline-block';
+        toastOpenLink.href = freshUrl;
+        toastOpenLink.style.display = 'inline-block';
+      } catch (err) {
+        toastTitle.textContent = 'Export Error';
+        toastMeta.textContent = err.message || 'Could not export file.';
+      }
+    }
+
+    function exportStudioPng() {
+      document.getElementById('exportMenu').classList.remove('open');
+      composer.render();
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        if (activeBlobUrl) URL.revokeObjectURL(activeBlobUrl);
+        activeBlobUrl = URL.createObjectURL(blob);
+        const fname = `${activeItem?.id || 'ring'}_studio.png`;
+        const a = document.createElement('a');
+        a.href = activeBlobUrl; a.download = fname;
+        document.body.appendChild(a); a.click(); a.remove();
+        toastTitle.textContent = `PNG Saved (${(blob.size / 1024).toFixed(0)} KB)`;
+        toastMeta.textContent = fname;
+        toastSaveLink.href = activeBlobUrl; toastSaveLink.download = fname;
+        toastSaveLink.style.display = 'inline-block';
+        toastOpenLink.href = activeBlobUrl; toastOpenLink.style.display = 'inline-block';
+        exportToast.classList.add('show');
+      }, 'image/png');
+    }
+
+    // Wire ALL Export Buttons
+    const exportZip = () => triggerRealExport(activeItem?.bundle_url, `${activeItem?.id}_editable_cad.zip`);
+    document.getElementById('dlBundle').onclick = exportZip;
+    document.getElementById('btnDockExport').onclick = exportZip;
+    document.getElementById('dlObj').onclick = () => triggerRealExport(activeItem?.obj_url, `${activeItem?.id}.obj`);
+    document.getElementById('dlStl').onclick = () => triggerRealExport(activeItem?.stl_url, `${activeItem?.id}_castable.stl`);
+    document.getElementById('mZip').onclick = exportZip;
+    document.getElementById('mObj').onclick = () => triggerRealExport(activeItem?.obj_url, `${activeItem?.id}.obj`);
+    document.getElementById('mStl').onclick = () => triggerRealExport(activeItem?.stl_url, `${activeItem?.id}_castable.stl`);
+    document.getElementById('m3mf').onclick = () => triggerRealExport(activeItem?.tmf_url, `${activeItem?.id}.3mf`);
+    document.getElementById('mStep').onclick = () => triggerRealExport(activeItem?.step_url, `${activeItem?.id}.step`);
+    document.getElementById('mGlb').onclick = () => triggerRealExport(activeItem?.glb_url, `${activeItem?.id}.glb`);
+    document.getElementById('mJson').onclick = () => triggerRealExport(activeItem?.recipe_url, `${activeItem?.id}_recipe.json`);
+    document.getElementById('mPng').onclick = exportStudioPng;
+    document.getElementById('btnSnapPng').onclick = exportStudioPng;
+
+    const exportMenu = document.getElementById('exportMenu');
+    document.getElementById('btnExportMenu').onclick = (e) => {
+      e.stopPropagation();
+      exportMenu.classList.toggle('open');
+    };
+    window.addEventListener('click', () => exportMenu.classList.remove('open'));
+
+    // ── Load Multi-Node GLB ──
+    const loader = new GLTFLoader();
+    function loadModelGlb(url, resetCam = true) {
+      return new Promise((resolve, reject) => {
+        if (resetCam) stageLoader.classList.remove('hidden');
+        loader.load(url, (gltf) => {
+          if (currentGroup) scene.remove(currentGroup);
+          const group = gltf.scene;
+          const box = new THREE.Box3().setFromObject(group);
+          const center = box.getCenter(new THREE.Vector3());
+          group.position.sub(center);
+          group.traverse((o) => {
+            if (o.isMesh) {
+              o.userData.basePos = o.position.clone();
+            }
+          });
+          currentGroup = group;
+          scene.add(group);
+
+          const cfg = activeItem?.config || {};
+          baseMetrics = {
+            mm: activeItem?.inner_diameter_mm || 17.3,
+            scale: cfg.scale_xy || 1.0,
+            thick: cfg.sheet_thickness_mm || 0.50,
+            band: cfg.band_width_mm || 1.80,
+            stoneSize: cfg.stone_size_mm || 1.6,
+            mass: activeItem?.mass_22k_g || 2.8,
+          };
+          applyOpticalMaterials();
+
+          if (resetCam) {
+            const p = activeItem?.cam_preset || [16, 17, 26];
+            camera.position.set(p[0], p[1], p[2]);
+            controls.target.set(0, 0, 0);
+            controls.update();
+          }
+          stageLoader.classList.add('hidden');
+          resolve();
+        }, undefined, (err) => {
+          stageLoader.classList.add('hidden');
+          reject(err);
+        });
+      });
+    }
+
+    function updateReadouts(item) {
+      document.getElementById('specMass').textContent = `${Number(item.mass_22k_g || 0).toFixed(2)} g`;
+      document.getElementById('specEdge').textContent = `${Number(item.config?.sheet_thickness_mm || 0.50).toFixed(2)} mm`;
+      const sc = Number(item.stone_count || 0);
+      const wrap = document.getElementById('specStonesWrap');
+      wrap.style.display = sc > 0 ? 'inline' : 'none';
+      document.getElementById('specStones').textContent = `${sc}`;
+    }
+
+    function hydrateControls(item) {
+      const cfg = item.config || {};
+      alloySelect.value = cfg.alloy || 'gold_22k_yellow_polished';
+      sizeSystemEl.value = cfg.size_system || 'us';
+      configureSizeSlider(sizeSystemEl.value, item.ring_size_us || 7.0);
+      sizePresetEl.value = '';
+      scaleSlider.value = (cfg.scale_xy ?? 1.0).toFixed(2);
+      thickSlider.value = (cfg.sheet_thickness_mm ?? 0.50).toFixed(2);
+      bandSlider.value = (cfg.band_width_mm ?? 1.80).toFixed(2);
+      stoneModeEl.value = cfg.stone_mode || 'default';
+      stoneMatEl.value = cfg.stone_material || 'diamond';
+      stoneSizeSlider.value = (cfg.stone_size_mm ?? 1.6).toFixed(1);
+      scaleVal.textContent = `${Math.round(parseFloat(scaleSlider.value) * 100)}%`;
+      thickVal.textContent = `${parseFloat(thickSlider.value).toFixed(2)} mm`;
+      bandVal.textContent = `${parseFloat(bandSlider.value).toFixed(2)} mm`;
+      stoneSizeVal.textContent = `${parseFloat(stoneSizeSlider.value).toFixed(1)} mm`;
+    }
+
+    async function selectRing(item) {
+      if (pendingSyncTimer) { clearTimeout(pendingSyncTimer); pendingSyncTimer = null; }
+      activeItem = item;
+      document.querySelectorAll('.ring-tab').forEach((t) => t.classList.toggle('active', t.dataset.id === item.id));
+      document.getElementById('origImg').src = `${item.ref_url}?v=${Date.now()}`;
+      resetPhotoZoom();
+      hydrateControls(item);
+      updateReadouts(item);
+      await loadModelGlb(`${item.glb_url}?v=${Date.now()}`, true);
+    }
+
+    // ── Live Real-Time Controls (Drag AND Scroll Wheel on Every Bar!) ──
+    function onLiveControlChange() {
+      applyRealtimeDeformation();
+      scheduleBackgroundSync(480);
+    }
+
+    sizeSystemEl.addEventListener('change', () => {
+      configureSizeSlider(sizeSystemEl.value, getSizePayload().us);
+      applyRealtimeDeformation();
+    });
+    sizeSliderEl.addEventListener('input', () => { sizePresetEl.value = ''; onLiveControlChange(); });
+    sizePresetEl.addEventListener('change', () => {
+      if (!sizePresetEl.value) return;
+      configureSizeSlider(sizeSystemEl.value, parseFloat(sizePresetEl.value));
+      onLiveControlChange();
+    });
+
+    [scaleSlider, thickSlider, bandSlider, stoneSizeSlider].forEach((el) => {
+      el.addEventListener('input', onLiveControlChange);
+    });
+
+    // Smooth mouse-wheel / trackpad scrolling over ANY sizing/thickness bar resizes live in real time!
+    [sizeSliderEl, scaleSlider, thickSlider, bandSlider, stoneSizeSlider, enhRough, enhBloom, enhEnv, enhExp, enhCoat].forEach((el) => {
+      el.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const step = parseFloat(el.step) || 0.05;
+        const dir = (e.deltaY < 0 || e.deltaX > 0) ? 1 : -1;
+        const next = Math.min(parseFloat(el.max), Math.max(parseFloat(el.min), parseFloat(el.value) + dir * step));
+        el.value = String(Number(next.toFixed(4)));
+        if (el === sizeSliderEl) sizePresetEl.value = '';
+        if ([enhRough, enhBloom, enhEnv, enhExp, enhCoat].includes(el)) {
+          applyOpticalMaterials();
+        } else {
+          onLiveControlChange();
+        }
+      }, { passive: false });
+    });
+
+    stoneModeEl.addEventListener('change', onLiveControlChange);
+    alloySelect.addEventListener('change', () => { applyOpticalMaterials(); scheduleBackgroundSync(420); });
+    stoneMatEl.addEventListener('change', () => { applyOpticalMaterials(); scheduleBackgroundSync(420); });
+
+    // Pro Enhancer Live Controls
+    [enhRough, enhBloom, enhEnv, enhExp, enhCoat].forEach((el) => el.addEventListener('input', applyOpticalMaterials));
+    document.querySelectorAll('#envPresets .preset-btn').forEach((btn) => {
+      btn.onclick = () => {
+        currentEnvMode = btn.dataset.env;
+        document.querySelectorAll('#envPresets .preset-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        scene.environment = buildStudioEnv(currentEnvMode);
+        applyOpticalMaterials();
+      };
+    });
+
+    // Non-Destructive Taubin Surface Micro-Polish (<= 9 microns)
+    document.getElementById('btnTaubinPolish').onclick = async (e) => {
+      if (!activeItem) return;
+      const btn = e.target;
+      const orig = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Polishing…';
+      syncDot.classList.add('busy');
+      try {
+        await flushPendingSync();
         const res = await fetch(`/api/showcase/enhance/${activeItem.id}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ iterations: 4, max_delta_mm: 0.009 }),
         });
         if (!res.ok) throw new Error(await res.text());
-        const d = await res.json();
-        gltfLoader.load(d.glb_url_live, (gltf) => {
-          glbCache.set(activeItem.id, gltf.scene);
-          mountRingScene(gltf.scene, activeItem, true);
-          syncDot.classList.remove('busy');
-          polishStatus.textContent = `Polished · max shift ${(d.max_vertex_shift_mm * 1000).toFixed(1)} µm (${(d.elapsed_ms / 1000).toFixed(1)}s)`;
-        });
+        await loadModelGlb(`${activeItem.glb_url}?v=${Date.now()}`, false);
+        btn.textContent = 'Polished (≤ 9 µm)';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
       } catch (err) {
-        polishStatus.textContent = 'Polish error: ' + (err.message || err);
-        syncDot.classList.remove('busy');
+        btn.textContent = orig;
       } finally {
-        btnTaubin.disabled = false;
+        btn.disabled = false;
+        syncDot.classList.remove('busy');
       }
     };
-    document.getElementById('btnSnapshotPng').onclick = exportEnhancedPngSnapshot;
 
-    // --- 8. Ring Size, Weight & Stones Controls Wiring ---
-    const sizeSystemEl = document.getElementById('sizeSystem');
-    const sizePresetEl = document.getElementById('sizePreset');
-    const sizeSliderEl = document.getElementById('sizeSlider');
-    const sizeValLbl = document.getElementById('sizeValLbl');
-    const sizePill = document.getElementById('sizePill');
-    const boreCircle = document.getElementById('boreCircle');
-    const boreMeta = document.getElementById('boreMeta');
-
-    const UK_LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-    function usToDiameterMm(us) { return 11.63 + 0.8128 * us; }
-    function diameterToUs(d) { return (d - 11.63) / 0.8128; }
-    function usToUk(us) {
-      const idx = Math.max(0, Math.min(25, Math.round((us - 0.5) * 2)));
-      const letter = UK_LETTERS[Math.min(25, Math.floor(idx / 2) + 5)] || 'Z';
-      return (idx % 2 === 1) ? (letter + '½') : letter;
-    }
-
-    function configureSizeSliderForSystem(sys, curUs) {
-      const d = usToDiameterMm(curUs);
-      if (sys === 'us') { sizeSliderEl.min = 3.0; sizeSliderEl.max = 14.0; sizeSliderEl.step = 0.25; sizeSliderEl.value = Math.min(14, Math.max(3, curUs)).toFixed(2); }
-      else if (sys === 'eu') { sizeSliderEl.min = 44.0; sizeSliderEl.max = 72.0; sizeSliderEl.step = 0.5; sizeSliderEl.value = Math.min(72, Math.max(44, Math.PI * d)).toFixed(1); }
-      else if (sys === 'uk') { sizeSliderEl.min = 0; sizeSliderEl.max = 42; sizeSliderEl.step = 1; sizeSliderEl.value = Math.min(42, Math.max(0, Math.round((curUs - 3.0) * 4))); }
-      else { sizeSliderEl.min = 14.0; sizeSliderEl.max = 23.2; sizeSliderEl.step = 0.1; sizeSliderEl.value = Math.min(23.2, Math.max(14.0, d)).toFixed(1); }
-      updateSizeReadout();
-    }
-
-    function getSelectedSizePayload() {
-      const sys = sizeSystemEl.value, v = parseFloat(sizeSliderEl.value);
-      if (sys === 'us') return { size_system: 'us', size_value: v, us: v, diam: usToDiameterMm(v) };
-      if (sys === 'eu') { const diam = v / Math.PI; return { size_system: 'eu', size_value: v, us: diameterToUs(diam), diam }; }
-      if (sys === 'uk') { const us = 3.0 + v * 0.25; return { size_system: 'us', size_value: us, us, diam: usToDiameterMm(us) }; }
-      return { size_system: 'diameter_mm', size_value: v, us: diameterToUs(v), diam: v };
-    }
-
-    function updateSizeReadout() {
-      const s = getSelectedSizePayload(), eu = Math.PI * s.diam, uk = usToUk(s.us), sys = sizeSystemEl.value;
-      const primaryTxt = sys === 'eu' ? `EU ${eu.toFixed(1)}` : sys === 'uk' ? `UK ${uk}` : sys === 'diameter_mm' ? `${s.diam.toFixed(2)} mm` : `US ${s.us.toFixed(2).replace(/\.00$/, '.0')}`;
-      sizePill.textContent = primaryTxt;
-      sizeValLbl.textContent = `${primaryTxt} (${s.diam.toFixed(2)} mm)`;
-      boreMeta.innerHTML = `Bore: <strong>${s.diam.toFixed(2)} mm</strong><br/>US <strong>${s.us.toFixed(1)}</strong> · EU <strong>${eu.toFixed(1)}</strong> · UK <strong>${uk}</strong>`;
-      const px = Math.round(16 + ((s.diam - 14.0) / 9.2) * 20);
-      boreCircle.style.width = px + 'px'; boreCircle.style.height = px + 'px';
-    }
-
-    const scaleSlider = document.getElementById('scaleSlider');
-    const thickSlider = document.getElementById('thickSlider');
-    const bandSlider = document.getElementById('bandSlider');
-    const alloySelect = document.getElementById('alloySelect');
-    const stoneModeEl = document.getElementById('stoneMode');
-    const stoneMatEl = document.getElementById('stoneMaterial');
-    const stoneSizeSlider = document.getElementById('stoneSizeSlider');
-
-    function refreshSliderLabels() {
-      document.getElementById('scaleLbl').textContent = parseFloat(scaleSlider.value).toFixed(2) + '×';
-      document.getElementById('thickLbl').textContent = parseFloat(thickSlider.value).toFixed(2) + ' mm';
-      document.getElementById('bandLbl').textContent = parseFloat(bandSlider.value).toFixed(2) + ' mm';
-      document.getElementById('stoneSzLbl').textContent = parseFloat(stoneSizeSlider.value).toFixed(1) + ' mm';
-    }
-
-    function onAnyLiveChange() {
-      updateSizeReadout();
-      refreshSliderLabels();
-      applyRealtimeDeformation();
-      scheduleAutoCadSync();
-    }
-
-    sizeSystemEl.addEventListener('change', () => { configureSizeSliderForSystem(sizeSystemEl.value, getSelectedSizePayload().us); applyRealtimeDeformation(); });
-    sizeSliderEl.addEventListener('input', () => { sizePresetEl.value = ''; onAnyLiveChange(); });
-    sizePresetEl.addEventListener('change', () => { if (!sizePresetEl.value) return; configureSizeSliderForSystem(sizeSystemEl.value, parseFloat(sizePresetEl.value)); onAnyLiveChange(); });
-    [scaleSlider, thickSlider, bandSlider, stoneSizeSlider].forEach((el) => el.addEventListener('input', onAnyLiveChange));
-    stoneModeEl.addEventListener('change', onAnyLiveChange);
-    alloySelect.addEventListener('change', () => { activeMetalMat = makeMetalMaterial(alloySelect.value); applyCurrentMaterials(); onAnyLiveChange(); });
-    stoneMatEl.addEventListener('change', () => { activeGemMat = makeGemMaterial(stoneMatEl.value); applyCurrentMaterials(); onAnyLiveChange(); });
-
-    document.querySelectorAll('.preset-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        const p = btn.dataset.preset;
-        if (p === 'ultrafine') { scaleSlider.value = '0.80'; thickSlider.value = '0.40'; bandSlider.value = '1.40'; }
-        else if (p === 'shop') { scaleSlider.value = '0.90'; thickSlider.value = '0.52'; bandSlider.value = '1.75'; }
-        else { scaleSlider.value = '1.05'; thickSlider.value = '0.74'; bandSlider.value = '2.45'; }
-        onAnyLiveChange();
-      });
-    });
-
-    function syncControlsFromItem(item) {
-      const p = item.parameters || {};
-      sizeSystemEl.value = 'us';
-      configureSizeSliderForSystem('us', item.ring_size_us || 7.0);
-      scaleSlider.value = String(p.scale_xy ?? 0.90);
-      thickSlider.value = String(p.sheet_thickness_mm ?? 0.52);
-      bandSlider.value = String(p.band_width_mm ?? 1.75);
-      alloySelect.value = p.metal_material || 'gold_22k_yellow_polished';
-      stoneModeEl.value = p.stone_mode || (item.stone_count > 0 ? 'default' : 'none');
-      stoneMatEl.value = p.stone_material || item.stone_material || 'diamond';
-      stoneSizeSlider.value = String(p.stone_size_mm ?? 2.2);
-      refreshSliderLabels();
-      updateSizeReadout();
-    }
-
-    function updateItemReadouts(item) {
-      document.getElementById('ringTitle').textContent = item.short || item.title;
-      document.getElementById('massPill').textContent = `${item.mass_22k_g.toFixed(2)} g`;
-      document.getElementById('stonePill').textContent = item.stone_count > 0 ? `${item.stone_count} pcs (${item.stone_carats.toFixed(2)} ct)` : '0 pcs';
-      const stoneTxt = item.stone_count > 0 ? `<span><strong>${item.stone_count}</strong> stones (${item.stone_carats.toFixed(2)} ct)</span>` : '';
-      const edgeMm = (item.parameters?.sheet_thickness_mm ?? item.wall_p5_mm).toFixed(2);
-      document.getElementById('ringSpecs').innerHTML = `
-        <span><strong>${item.mass_22k_g.toFixed(2)} g</strong> ${(item.alloy_label || '22K').split(' ')[0]}</span>
-        <span><strong>US ${item.ring_size_us.toFixed(1)}</strong> (${item.inner_diameter_mm.toFixed(2)} mm)</span>
-        <span>Edge <strong>${edgeMm} mm</strong></span>
-        ${stoneTxt}
-      `;
-      const parts = item.editable_parts || ['shank', 'filigree_crown'];
-      document.getElementById('editablePartsList').innerHTML = 'Parts: ' + parts.map((pt) => `<code>${pt}</code>`).join(' ');
-    }
-
-    // Wire ALL Export Buttons to Bulletproof Fetch-Blob Engine!
-    document.getElementById('dlBundle').onclick = () => triggerRealExport(activeItem?.bundle_url, `${activeItem?.id}_editable_cad_bundle.zip`);
-    document.getElementById('popBundle').onclick = () => triggerRealExport(activeItem?.bundle_url, `${activeItem?.id}_editable_cad_bundle.zip`);
-    document.getElementById('dlObj').onclick = () => triggerRealExport(activeItem?.obj_url, `${activeItem?.id}_editable.obj`);
-    document.getElementById('popObj').onclick = () => triggerRealExport(activeItem?.obj_url, `${activeItem?.id}_editable.obj`);
-    document.getElementById('pop3mf').onclick = () => triggerRealExport(activeItem?.tmf_url, `${activeItem?.id}_multipart.3mf`);
-    document.getElementById('dlStl').onclick = () => triggerRealExport(activeItem?.stl_url, `${activeItem?.id}_castable_metal.stl`);
-    document.getElementById('popStl').onclick = () => triggerRealExport(activeItem?.stl_url, `${activeItem?.id}_castable_metal.stl`);
-    document.getElementById('popStep').onclick = () => triggerRealExport(activeItem?.step_url, `${activeItem?.id}_cad.step`);
-    document.getElementById('popGlb').onclick = () => triggerRealExport(activeItem?.glb_url, `${activeItem?.id}_multinode.glb`);
-    document.getElementById('popRecipe').onclick = () => triggerRealExport(activeItem?.recipe_url, `${activeItem?.id}_recipe.json`);
-    document.getElementById('popPng').onclick = exportEnhancedPngSnapshot;
-
-    function selectRing(item, bust = 8) {
-      if (syncTimer) clearTimeout(syncTimer);
-      if (activeAbort) activeAbort.abort();
-      syncDot.classList.remove('busy');
-      activeItem = item;
-      polishStatus.textContent = '';
-      document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.id === item.id));
-      origImg.src = item.ref_url + '?v=8';
-      resetPhotoView();
-      syncControlsFromItem(item);
-      updateItemReadouts(item);
-
-      if (glbCache.has(item.id)) {
-        mountRingScene(glbCache.get(item.id), item);
-        return;
-      }
-      loaderTxt.textContent = `Loading ${item.short}…`;
-      loaderEl.classList.remove('done');
-      gltfLoader.load(
-        item.glb_url + '?v=' + bust,
-        (gltf) => {
-          glbCache.set(item.id, gltf.scene);
-          if (activeItem?.id === item.id) mountRingScene(gltf.scene, item);
-        },
-        undefined,
-        (err) => { loaderTxt.textContent = 'Load failed: ' + (err?.message || err); }
-      );
-    }
-
-    document.getElementById('btnResetDefaults').addEventListener('click', async () => {
+    // Reset Current Ring Defaults
+    document.getElementById('btnResetDefaults').onclick = async () => {
       if (!activeItem) return;
-      if (syncTimer) clearTimeout(syncTimer);
-      if (activeAbort) activeAbort.abort();
       syncDot.classList.add('busy');
       try {
         const res = await fetch(`/api/showcase/reset/${activeItem.id}`, { method: 'POST' });
         if (!res.ok) throw new Error(await res.text());
-        const updated = await res.json();
-        collection = collection.map((it) => it.id === updated.id ? updated : it);
-        activeItem = updated;
-        syncControlsFromItem(updated);
-        updateItemReadouts(updated);
-        gltfLoader.load(updated.glb_url_live, (gltf) => {
-          glbCache.set(updated.id, gltf.scene);
-          mountRingScene(gltf.scene, updated, true);
-          syncDot.classList.remove('busy');
-        });
-      } catch (_) { syncDot.classList.remove('busy'); }
+        const rec = await res.json();
+        const idx = collection.findIndex((x) => x.id === rec.id);
+        if (idx >= 0) collection[idx] = rec;
+        await selectRing(rec);
+      } finally {
+        syncDot.classList.remove('busy');
+      }
+    };
+
+    // Viewer Toggles
+    document.getElementById('btnRotate').onclick = (e) => { autoRotate = !autoRotate; e.target.classList.toggle('active', autoRotate); };
+    document.getElementById('btnWire').onclick = (e) => { wireframe = !wireframe; e.target.classList.toggle('active', wireframe); applyOpticalMaterials(); };
+
+    // Photo Zoom & Pan (Window 1)
+    let pZoom = 1, pX = 0, pY = 0, panning = false, psX = 0, psY = 0;
+    const origImg = document.getElementById('origImg');
+    const photoStage = document.getElementById('photoStage');
+    function applyPhotoTx() {
+      origImg.style.transform = `translate(${pX}px, ${pY}px) scale(${pZoom})`;
+      document.getElementById('photoZoomPct').textContent = `${Math.round(pZoom * 100)}%`;
+    }
+    function resetPhotoZoom() { pZoom = 1; pX = 0; pY = 0; applyPhotoTx(); }
+    document.getElementById('imgZoomIn').onclick = () => { pZoom = Math.min(5, pZoom * 1.25); applyPhotoTx(); };
+    document.getElementById('imgZoomOut').onclick = () => { pZoom = Math.max(0.5, pZoom / 1.25); applyPhotoTx(); };
+    document.getElementById('imgZoomReset').onclick = resetPhotoZoom;
+    document.getElementById('splitReset').onclick = () => { paneLeft.style.width = '50%'; resize3D(); };
+    photoStage.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      pZoom = Math.max(0.5, Math.min(5, pZoom * (e.deltaY < 0 ? 1.12 : 0.89)));
+      applyPhotoTx();
+    }, { passive: false });
+    photoStage.addEventListener('mousedown', (e) => { panning = true; psX = e.clientX - pX; psY = e.clientY - pY; photoStage.classList.add('panning'); });
+    window.addEventListener('mousemove', (e) => { if (!panning) return; pX = e.clientX - psX; pY = e.clientY - psY; applyPhotoTx(); });
+    window.addEventListener('mouseup', () => { panning = false; photoStage.classList.remove('panning'); });
+
+    // Resizable Split Divider
+    let dragDiv = false;
+    divider.addEventListener('mousedown', () => { dragDiv = true; divider.classList.add('dragging'); });
+    window.addEventListener('mousemove', (e) => {
+      if (!dragDiv) return;
+      const pct = Math.max(20, Math.min(78, (e.clientX / window.innerWidth) * 100));
+      paneLeft.style.width = `${pct}%`;
+      resize3D();
     });
+    window.addEventListener('mouseup', () => { dragDiv = false; divider.classList.remove('dragging'); });
 
-    // Load 6-ring collection
-    fetch('/showcase-assets/collection.json?v=8')
-      .then((r) => r.json())
-      .then((items) => {
-        collection = items;
-        const tabsEl = document.getElementById('ringTabs');
-        tabsEl.innerHTML = '';
-        items.forEach((item) => {
-          const btn = document.createElement('button');
-          btn.className = 'tab';
-          btn.dataset.id = item.id;
-          btn.textContent = item.short;
-          btn.onclick = () => selectRing(item);
-          tabsEl.appendChild(btn);
-        });
-        if (items.length) selectRing(items[0]);
-      })
-      .catch((err) => { loaderTxt.textContent = 'Load error: ' + err.message; });
-
-    // Dock Tab Switcher + Header Shortcuts
-    const customizerPanel = document.getElementById('customizerPanel');
-    const btnToggleCustom = document.getElementById('btnToggleCustom');
-    const btnOpenEnhance = document.getElementById('btnOpenEnhance');
-
-    function setDockTab(tabName) {
-      document.querySelectorAll('.dock-tab').forEach((b) => b.classList.toggle('active', b.dataset.dock === tabName));
-      document.getElementById('dockControls').classList.toggle('active', tabName === 'controls');
-      document.getElementById('dockEnhancer').classList.toggle('active', tabName === 'enhancer');
-      btnOpenEnhance.classList.toggle('active', !customizerPanel.classList.contains('collapsed') && tabName === 'enhancer');
-      btnToggleCustom.classList.toggle('active', !customizerPanel.classList.contains('collapsed') && tabName === 'controls');
-    }
-    document.querySelectorAll('.dock-tab').forEach((b) => { b.onclick = () => setDockTab(b.dataset.dock); });
-
-    btnToggleCustom.onclick = () => {
-      if (customizerPanel.classList.contains('collapsed')) {
-        customizerPanel.classList.remove('collapsed');
-        setDockTab('controls');
-      } else if (document.getElementById('dockControls').classList.contains('active')) {
-        customizerPanel.classList.add('collapsed');
-        btnToggleCustom.classList.remove('active');
-        btnOpenEnhance.classList.remove('active');
-      } else {
-        setDockTab('controls');
-      }
-      setTimeout(resize3D, 180);
-    };
-    btnOpenEnhance.onclick = () => {
-      if (customizerPanel.classList.contains('collapsed')) {
-        customizerPanel.classList.remove('collapsed');
-        setDockTab('enhancer');
-      } else if (document.getElementById('dockEnhancer').classList.contains('active')) {
-        customizerPanel.classList.add('collapsed');
-        btnToggleCustom.classList.remove('active');
-        btnOpenEnhance.classList.remove('active');
-      } else {
-        setDockTab('enhancer');
-      }
-      setTimeout(resize3D, 180);
-    };
-
-    // Camera & Viewport Controls
-    controls.addEventListener('start', () => { camTargetPos = null; });
-    document.getElementById('btnPhotoAngle').onclick = () => setCameraPreset('photo');
-    document.getElementById('btnMacro').onclick = () => setCameraPreset('macro');
-    document.getElementById('btnTop').onclick = () => setCameraPreset('top');
-    document.getElementById('btnSide').onclick = () => setCameraPreset('side');
-    document.getElementById('btnBore').onclick = () => setCameraPreset('bore');
-
-    const btnRotate = document.getElementById('btnRotate');
-    btnRotate.onclick = () => { controls.autoRotate = !controls.autoRotate; btnRotate.classList.toggle('active', controls.autoRotate); };
-    const btnWire = document.getElementById('btnWire');
-    btnWire.onclick = () => { isWireframe = !isWireframe; btnWire.classList.toggle('active', isWireframe); applyCurrentMaterials(); };
-
-    function renderFrame() {
-      if (opticalState.bloomPct > 0 && !isWireframe) {
-        composer.render();
-      } else {
-        renderer.render(scene, camera);
-      }
-    }
-
+    // Render Loop
     function animate() {
       requestAnimationFrame(animate);
-      if (camTargetPos) {
-        camera.position.lerp(camTargetPos, 0.10);
-        controls.target.lerp(camTargetLook, 0.10);
-        if (camera.position.distanceTo(camTargetPos) < 0.12) camTargetPos = null;
-      }
+      if (autoRotate && currentGroup) currentGroup.rotation.y += 0.0065;
       controls.update();
-      if (rightOpen) renderFrame();
+      composer.render();
     }
     animate();
+
+    // Bootstrap Collection
+    (async () => {
+      try {
+        const res = await fetch('/api/showcase/collection', { cache: 'no-store' });
+        const data = await res.json();
+        collection = Array.isArray(data.rings) ? data.rings : (Array.isArray(data.items) ? data.items : []);
+        const strip = document.getElementById('ringTabs');
+        strip.innerHTML = '';
+        collection.forEach((item) => {
+          const btn = document.createElement('button');
+          btn.className = 'ring-tab';
+          btn.dataset.id = item.id;
+          btn.innerHTML = `<img src="${item.ref_url}" alt="" /><span>${item.short}</span>`;
+          btn.onclick = () => selectRing(item);
+          strip.appendChild(btn);
+        });
+        if (collection.length) await selectRing(collection[0]);
+      } catch (err) {
+        console.error('Failed to load collection:', err);
+        stageLoader.classList.add('hidden');
+      }
+    })();
   </script>
 </body>
 </html>

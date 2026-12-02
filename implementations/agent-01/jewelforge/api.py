@@ -393,16 +393,21 @@ def _execute_and_persist_version(
 
 @app.get("/", response_class=HTMLResponse)
 def serve_index():
+    no_cache = {
+        "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+        "Pragma": "no-cache",
+        "Expires": "0",
+    }
     showcase = WEB_DIR / "showcase.html"
     if showcase.exists() and (
         (SHOWCASE_DIR / "collection.json").exists()
         or (SHOWCASE_DIR / "marquise_filigree_ring.glb").exists()
     ):
-        return HTMLResponse(showcase.read_text(encoding="utf-8"))
+        return HTMLResponse(showcase.read_text(encoding="utf-8"), headers=no_cache)
     idx = WEB_DIR / "index.html"
     if not idx.exists():
-        return HTMLResponse("<h1>JEWELFORGE INDUSTRIAL API Running</h1>")
-    return HTMLResponse(idx.read_text(encoding="utf-8"))
+        return HTMLResponse("<h1>JEWELFORGE INDUSTRIAL API Running</h1>", headers=no_cache)
+    return HTMLResponse(idx.read_text(encoding="utf-8"), headers=no_cache)
 
 
 @app.get("/studio", response_class=HTMLResponse)

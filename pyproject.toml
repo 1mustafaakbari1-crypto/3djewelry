@@ -13,6 +13,16 @@ dependencies = [
   "trimesh",
   "manifold3d",
   "shapely",
+  # rtree is not optional: trimesh/shapely spatial indexing calls it while building the
+  # ring head, and without it /api/design fails with ModuleNotFoundError. It was missing
+  # from this list, which made a fresh venv look healthy right up to the first build.
+  "rtree",
+  # networkx is used by trimesh's connected-component and graph paths, which the export
+  # verification exercises; without it tests/test_validate_export.py fails to reopen files.
+  "networkx",
+  # lxml is required to verify the 3MF container's XML, which export_all() does by
+  # reopening every file it writes; without it 3MF export verification reports False.
+  "lxml",
   "mapbox-earcut",
   "pillow",
   "opencv-python-headless",

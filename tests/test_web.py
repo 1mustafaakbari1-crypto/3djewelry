@@ -162,3 +162,23 @@ def test_every_element_the_viewer_binds_exists_in_the_html():
     assert refs, "viewer JS binds no elements"
     missing = sorted(refs - ids)
     assert not missing, f"viewer binds elements that do not exist: {missing}"
+
+
+def test_every_advertised_band_profile_actually_builds():
+    """The schema must not advertise a profile the builder rejects.
+
+    This is the regression that made a live request fail: /api/schema listed ``domed``
+    (which jf.cad.profiles has never provided) and omitted ``rounded``, ``cathedral`` and
+    ``tapered`` (which it does). A client following the schema got
+    ``KeyError: unknown profile 'domed'``. Both lists now derive from the same registry,
+    and this test builds EVERY advertised profile so the drift cannot come back silently.
+    """
+    advertised = A.DESIGN_SCHEMA["ring"]["fields"]["profile"]["values"]
+    assert advertised, "the schema advertises no band profiles"
+    for pid in advertised:
+        payload = _post_design({"size_system": "us", "size": "7", "metal": "gold_18k_yellow",
+                                "profile": pid, "head": "none", "band_width_mm": 3.0,
+                                "band_thickness_mm": 1.9})
+        assert payload.get("status") == "ok", f"profile {pid!r} advertised but failed: " \
+                                              f"{payload.get('detail')}"
+        assert payload["measure"]["volume_mm3"] > 0

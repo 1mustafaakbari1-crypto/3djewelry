@@ -199,6 +199,17 @@ def wide_band(width: float, thickness: float) -> FlatProfile:
                        inner_flat=True, note=p.note)
 
 
+def profile_ids() -> list[str]:
+    """Every band profile id the builder actually accepts.
+
+    The web API's schema used to hardcode this list and it drifted: it advertised
+    ``domed``, which the builder has never had, and omitted ``rounded``, ``cathedral`` and
+    ``tapered``, which it has. A client that trusted the schema got a KeyError. The
+    registry below is the single source of truth, so the schema now derives from it.
+    """
+    return sorted(_BY_ID)
+
+
 _BY_ID = {
     "flat": lambda w, t: flat(w, t),
     "wide_band": lambda w, t: wide_band(w, t),

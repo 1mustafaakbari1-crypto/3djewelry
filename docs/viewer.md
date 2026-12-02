@@ -4,8 +4,15 @@ The viewer is a FastAPI service plus a three.js page. Every mesh it shows is bui
 CAD engine in the same request; nothing is pre-baked and no button is decorative.
 
 ```
-.venv/bin/python -m uvicorn jf.web.app:app --host 0.0.0.0 --port 8000
+tools/dev_server.sh            # rebuilds .venv if missing, then serves on :8000
 ```
+
+`.venv` is not kept in Git or in workspace snapshots, so after a sandbox restart the
+service is down even though the source is fine. `tools/dev_server.sh` is the one command
+that restores it; it installs only what the web service imports.
+
+If the server is up but `/api/design` returns 422 with `ModuleNotFoundError`, a
+dependency is missing from `pyproject.toml` - that is how `rtree` was found.
 
 Then open the preview URL for port 8000.
 
@@ -51,3 +58,34 @@ Then open the preview URL for port 8000.
   birefringence or caustics, so this is a preview, not an optical simulation.
 - The GLB is generated per request into a temp directory and served from a hash cache; it
   is not persisted, so a restart invalidates old `glb_url` links.
+
+## Live transcript (verified 2026-12-02)
+
+Restored the service after a sandbox restart. `tools/dev_server.sh` is what brought it
+back; the venv itself does not survive.
+
+```
+GET  /api/health     200  411 B    engine manifold3d + trimesh, 5 profiles
+GET  /               200  30 885 B the three.js page
+GET  /api/materials  200  6 715 B
+GET  /api/sizes      200  802 B
+POST /api/design     200  16 533 B  rounded + bezel + 7.0 mm oval sapphire: 5.5936 g,
+                                    castable_resin pass, direct_metal warn (overhang),
+                                    traditional_casting / cnc / wax_milling pass
+GET  /api/glb?key=…  200  361 040 B  the mesh for the solitaire build
+```
+
+Two defects were found by exercising it and are now fixed:
+
+1. **Three dependencies were undeclared** in `pyproject.toml` - `rtree`, `networkx`,
+   `lxml`. Each failed only at the point of use, so `/api/health` looked healthy while
+   `/api/design` returned 422. All three are declared now.
+2. **The schema advertised a profile the builder rejected.** `/api/schema` listed
+   `domed` (which `jf.cad.profiles` has never provided) and omitted `rounded`,
+   `cathedral` and `tapered` (which it does). Both lists now derive from
+   `jf.cad.profiles.profile_ids()`, and `test_every_advertised_band_profile_actually_builds`
+   builds every advertised id so it cannot drift again.
+
+A 422 with a physical explanation is correct behaviour, not a fault: asking for a 1.8 mm
+section on a 2.0 mm band returns "the seat pocket would remove the shank", because it
+would.

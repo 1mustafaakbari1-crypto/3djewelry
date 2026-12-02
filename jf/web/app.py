@@ -30,6 +30,7 @@ from fastapi.staticfiles import StaticFiles
 
 from ..cad.other import (BraceletDesign, BroochDesign, ChainDesign, EarringDesign,
                          build_bracelet, build_brooch, build_chain, build_earring_pair)
+from ..cad.profiles import profile_ids
 from ..cad.rings import HEAD_TYPES, RingDesign, StoneSpec, build_ring, measure_ring
 from ..cad.resize import size_family
 from ..data_access import gemstone, metal
@@ -227,8 +228,7 @@ DESIGN_SCHEMA = {
     "ring": {"fields": {
         "size_system": {"type": "enum", "values": list(SIZE_SYSTEMS)},
         "size": {"type": "string"}, "profile": {"type": "enum",
-                                                "values": ["flat", "comfort_fit", "knife_edge",
-                                                           "domed", "wide_band"]},
+                                                "values": profile_ids()},
         "head": {"type": "enum", "values": list(HEAD_TYPES)},
         "metal": {"type": "enum", "values": ["gold_18k_yellow", "gold_18k_rose",
                                              "gold_18k_white_rhodium", "platinum_pt950",

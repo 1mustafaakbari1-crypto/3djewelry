@@ -150,6 +150,8 @@ class ShowcaseCustomizeRequest(BaseModel):
     band_width_mm: Optional[float] = None
     band_thickness_mm: Optional[float] = None
     dome_height_mm: Optional[float] = None
+    edge_softness: Optional[float] = None
+    surface_roughness: Optional[float] = None
     stone_mode: Optional[str] = None
     stone_material: Optional[str] = None
     stone_size_mm: Optional[float] = None
@@ -186,6 +188,213 @@ def get_showcase_collection():
     return {"rings": json.loads(cpath.read_text(encoding="utf-8"))}
 
 
+@app.get("/api/showcase/download/{ring_id}/{fmt}")
+def download_showcase_direct(ring_id: str, fmt: str):
+    """Universal cross-browser direct download endpoint: forces Content-Disposition: attachment
+    + application/octet-stream so Chrome, Firefox, Safari, Edge, and mobile browsers ALWAYS
+    save the exported CAD file directly into the user's Downloads folder!
+    """
+    from jewelforge.showcase_engine import (
+        export_editable_grouped_obj,
+        export_editable_step,
+        export_editable_cad_bundle_zip,
+    )
+
+    safe_id = Path(ring_id).name
+    rdir = SHOWCASE_DIR / safe_id
+    if not rdir.exists():
+        raise HTTPException(status_code=404, detail=f"Ring '{safe_id}' not found")
+
+    fmt_l = fmt.lower().strip()
+    if fmt_l == "zip":
+        data = export_editable_cad_bundle_zip(rdir, safe_id)
+        fname = f"{safe_id}_editable_cad.zip"
+    elif fmt_l == "obj":
+        data = export_editable_grouped_obj(rdir)
+        fname = f"{safe_id}_editable.obj"
+    elif fmt_l == "step":
+        data = export_editable_step(rdir, safe_id)
+        fname = f"{safe_id}_solid.step"
+    elif fmt_l == "stl":
+        p = rdir / "castable.stl"
+        if not p.exists():
+            raise HTTPException(status_code=404, detail="STL not found")
+        data = p.read_bytes()
+        fname = f"{safe_id}_castable.stl"
+    elif fmt_l == "3mf":
+        p = rdir / "model.3mf"
+        if not p.exists():
+            raise HTTPException(status_code=404, detail="3MF not found")
+        data = p.read_bytes()
+        fname = f"{safe_id}_multipart.3mf"
+    elif fmt_l == "glb":
+        p = rdir / "model.glb"
+        if not p.exists():
+            raise HTTPException(status_code=404, detail="GLB not found")
+        data = p.read_bytes()
+        fname = f"{safe_id}_3d.glb"
+    elif fmt_l == "json":
+        p = rdir / "recipe.json"
+        if not p.exists():
+            raise HTTPException(status_code=404, detail="Recipe JSON not found")
+        data = p.read_bytes()
+        fname = f"{safe_id}_parameters.json"
+    else:
+        raise HTTPException(status_code=400, detail=f"Unsupported export format '{fmt}'")
+
+    return Response(
+        content=data,
+        media_type="application/octet-stream",
+        headers={
+            "Content-Disposition": f'attachment; filename="{fname}"; filename*=UTF-8\'\'{fname}',
+            "Cache-Control": "no-store, no-cache, must-revalidate",
+            "X-Content-Type-Options": "nosniff",
+        },
+    )
+
+
+@app.get("/api/showcase/export-stats/{ring_id}")
+def get_showcase_export_stats(ring_id: str):
+    """Return exact CAD export file sizes & Google Drive 100 MB safety check for a showcase ring."""
+    safe_id = Path(ring_id).name
+    rdir = SHOWCASE_DIR / safe_id
+    if not rdir.exists():
+        raise HTTPException(status_code=404, detail=f"Ring '{safe_id}' not found")
+    files = {
+        "glb": rdir / "model.glb",
+        "stl": rdir / "castable.stl",
+        "3mf": rdir / "model.3mf",
+        "json": rdir / "recipe.json",
+        "zip": rdir / f"{safe_id}_editable_cad.zip",
+    }
+    sizes = {}
+    total_bytes = 0
+    for k, p in files.items():
+        if p.exists():
+            sz = p.stat().st_size
+            sizes[k] = {"bytes": sz, "mb": round(sz / (1024 * 1024), 2)}
+            total_bytes += sz
+    return {
+        "ring_id": safe_id,
+        "formats": sizes,
+        "total_mb": round(total_bytes / (1024 * 1024), 2),
+        "under_drive_100mb_limit": all(v["mb"] < 100.0 for v in sizes.values()),
+        "drive_limit_mb": 100.0,
+    }
+
+
+HISTORY_PATH = SHOWCASE_DIR / "history_backup.json"
+CUSTOM_DIR = SHOWCASE_DIR / "custom_uploads"
+
+
+def _load_history_entries() -> list:
+    if not HISTORY_PATH.exists():
+        return []
+    try:
+        data = json.loads(HISTORY_PATH.read_text(encoding="utf-8"))
+        return data if isinstance(data, list) else []
+    except Exception:
+        return []
+
+
+def _save_history_entries(entries: list) -> None:
+    HISTORY_PATH.parent.mkdir(parents=True, exist_ok=True)
+    HISTORY_PATH.write_text(json.dumps(entries[:100], indent=2), encoding="utf-8")
+
+
+class HistoryEntryRequest(BaseModel):
+    action: str = "Snapshot"
+    ring_id: str
+    ring_name: str
+    payload: Dict[str, Any] = Field(default_factory=dict)
+
+
+@app.get("/api/showcase/history")
+def list_showcase_history():
+    return {"entries": _load_history_entries()}
+
+
+@app.post("/api/showcase/history")
+def save_showcase_history(req: HistoryEntryRequest):
+    import time, uuid
+    entries = _load_history_entries()
+    entry = {
+        "id": f"snap_{uuid.uuid4().hex[:10]}",
+        "timestamp": int(time.time() * 1000),
+        "action": req.action,
+        "ring_id": req.ring_id,
+        "ring_name": req.ring_name,
+        "payload": req.payload,
+    }
+    entries.insert(0, entry)
+    _save_history_entries(entries)
+    return {"entry": entry, "count": len(entries)}
+
+
+@app.delete("/api/showcase/history/{snap_id}")
+def delete_showcase_history(snap_id: str):
+    entries = [e for e in _load_history_entries() if e.get("id") != snap_id]
+    _save_history_entries(entries)
+    return {"ok": True, "count": len(entries)}
+
+
+@app.get("/api/showcase/backup/download")
+def download_full_history_backup():
+    entries = _load_history_entries()
+    raw = json.dumps({"studio": "Atelier 3D", "history": entries}, indent=2).encode("utf-8")
+    return Response(
+        content=raw,
+        media_type="application/octet-stream",
+        headers={
+            "Content-Disposition": 'attachment; filename="atelier3d_history_backup.json"',
+            "Cache-Control": "no-store",
+        },
+    )
+
+
+@app.post("/api/showcase/upload-asset")
+async def upload_custom_asset(file: UploadFile = File(...)):
+    """Upload a custom 3D model (.obj, .glb, .stl) OR reference image (.png, .jpg, .webp) into the Top Asset Shelf."""
+    import uuid, trimesh
+    CUSTOM_DIR.mkdir(parents=True, exist_ok=True)
+    orig_name = Path(file.filename or "upload").name
+    ext = Path(orig_name).suffix.lower()
+    raw = await file.read()
+    uid = f"custom_{uuid.uuid4().hex[:8]}"
+
+    if ext in (".png", ".jpg", ".jpeg", ".webp", ".gif"):
+        dest = CUSTOM_DIR / f"{uid}{ext}"
+        dest.write_bytes(raw)
+        return {
+            "kind": "image",
+            "id": uid,
+            "name": Path(orig_name).stem[:26],
+            "reference_url": f"/showcase-assets/custom_uploads/{dest.name}",
+            "size_kb": round(len(raw) / 1024, 1),
+        }
+
+    if ext in (".obj", ".stl", ".glb", ".gltf", ".ply"):
+        src = CUSTOM_DIR / f"{uid}{ext}"
+        src.write_bytes(raw)
+        if ext == ".glb":
+            glb_name = src.name
+        else:
+            loaded = trimesh.load(str(src), force="scene")
+            glb_path = CUSTOM_DIR / f"{uid}.glb"
+            glb_path.write_bytes(loaded.export(file_type="glb"))
+            glb_name = glb_path.name
+        return {
+            "kind": "model",
+            "id": uid,
+            "name": Path(orig_name).stem[:26],
+            "glb_url": f"/showcase-assets/custom_uploads/{glb_name}",
+            "source_url": f"/showcase-assets/custom_uploads/{src.name}",
+            "size_kb": round(len(raw) / 1024, 1),
+        }
+
+    raise HTTPException(status_code=400, detail=f"Unsupported file format '{ext}'. Use OBJ, GLB, STL, PNG, or JPG.")
+
+
 @app.post("/api/showcase/customize")
 def customize_showcase_ring(req: ShowcaseCustomizeRequest):
     """Rebuild any showcase ring live with custom finger size, delicacy/weight, alloy, or small diamonds + regenerate all editable CAD exports."""
@@ -202,7 +411,8 @@ def customize_showcase_ring(req: ShowcaseCustomizeRequest):
     }
     for k in (
         "scale_xy", "sheet_thickness_mm", "band_width_mm", "band_thickness_mm",
-        "dome_height_mm", "stone_mode", "stone_material", "stone_size_mm", "metal_material",
+        "dome_height_mm", "edge_softness", "surface_roughness",
+        "stone_mode", "stone_material", "stone_size_mm", "metal_material",
         "part_transforms",
     ):
         val = getattr(req, k)

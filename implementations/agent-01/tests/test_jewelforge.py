@@ -392,3 +392,60 @@ def test_showcase_v5_api_customize_and_reset():
     assert r_rst.json()["stone_material"] == "diamond"
     assert abs(r_rst.json()["ring_size_us"] - 7.0) < 0.05
 
+
+def test_direct_downloads_surface_controls_and_history_backup():
+    """Verify edge softness controls, universal attachment downloads, Drive 100 MB stats, and History/Backup API."""
+    from fastapi.testclient import TestClient
+    from jewelforge.api import app
+    client = TestClient(app)
+
+    # 1. Edge softness & surface roughness live customization
+    r_soft = client.post("/api/showcase/customize", json={
+        "ring_id": "ring_2_scalloped",
+        "size_system": "US",
+        "size_value": "7",
+        "edge_softness": 0.90,
+        "surface_roughness": 0.22,
+        "fast_qc": True,
+    })
+    assert r_soft.status_code == 200
+    assert r_soft.json()["qc_passed"] is True
+    assert client.post("/api/showcase/reset/ring_2_scalloped").status_code == 200
+
+    # 2. Direct cross-browser attachment downloads
+    for fmt in ("zip", "obj", "stl", "3mf", "glb", "json"):
+        r_dl = client.get(f"/api/showcase/download/ring_6_artdeco_1920/{fmt}")
+        assert r_dl.status_code == 200
+        assert "attachment" in r_dl.headers.get("content-disposition", "")
+        assert "application/octet-stream" in r_dl.headers.get("content-type", "")
+        assert len(r_dl.content) > 100
+
+    # 3. Export stats & Google Drive 100 MB limit check
+    r_stats = client.get("/api/showcase/export-stats/ring_6_artdeco_1920")
+    assert r_stats.status_code == 200
+    sdata = r_stats.json()
+    assert sdata["under_drive_100mb_limit"] is True
+    assert sdata["drive_limit_mb"] == 100.0
+
+    # 4. History & Backup CRUD + download
+    r_save = client.post("/api/showcase/history", json={
+        "action": "Test Snapshot",
+        "ring_id": "ring_6_artdeco_1920",
+        "ring_name": "1920s Art Deco Filigree",
+        "payload": {"edge_softness": 0.62},
+    })
+    assert r_save.status_code == 200
+    snap_id = r_save.json()["entry"]["id"]
+    assert client.get("/api/showcase/history").status_code == 200
+    r_bk = client.get("/api/showcase/backup/download")
+    assert r_bk.status_code == 200
+    assert "attachment" in r_bk.headers.get("content-disposition", "")
+    assert client.delete(f"/api/showcase/history/{snap_id}").status_code == 200
+
+    # 5. UI cleanliness check (removed items stay gone; Craft Plan + Top Shelf stay live)
+    html = client.get("/").text
+    for banned in ("part-dot", "imgEnhancerBar", "btnEnhancePhoto", "sync-dot", "· Original"):
+        assert banned not in html
+    assert "shelfTrack" in html and "planDrawer" in html
+
+

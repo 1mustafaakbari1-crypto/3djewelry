@@ -296,6 +296,9 @@ def _triangulate_pure_2d(sp: Polygon, max_edge: float = 0.40) -> Tuple[np.ndarra
     return v_sub, f_sub
 
 
+_ACTIVE_EDGE_SOFTNESS: float = 0.62
+
+
 def build_beveled_flow_sheet(
     poly_geom,
     surface_fn: Callable[[float, float, float], np.ndarray],
@@ -304,16 +307,43 @@ def build_beveled_flow_sheet(
     bevel_z: float = 0.048,
     max_edge: float = 0.42,
     fillet_r: float = 0.012,
+    edge_softness: Optional[float] = None,
 ) -> trimesh.Trimesh:
-    """100% watertight, scratch-free, micro-beveled 3D solid flowed conformally onto surface_fn(u, v, h)."""
+    """100% watertight, scratch-free, smoothly rounded-edge 3D solid flowed conformally onto surface_fn(u, v, h).
+    Supports parametric edge_softness (0.0 crisp bevel -> 0.62 hand-finished rounded -> 1.0 silky pillowed cushion)
+    with miter-safe quarter-circle fillet rings so macro side profiles NEVER look harsh or boxy!
+    """
     if poly_geom.is_empty:
         raise ValueError("Empty polygon in build_beveled_flow_sheet")
+    soft = float(_ACTIVE_EDGE_SOFTNESS if edge_softness is None else edge_softness)
+    soft = max(0.0, min(1.0, soft))
+
     p_clean = poly_geom
-    if fillet_r > 0:
-        p_clean = p_clean.buffer(-fillet_r, join_style=1, quad_segs=20).buffer(+fillet_r, join_style=1, quad_segs=20)
-    p_clean = p_clean.simplify(0.0025, preserve_topology=True)
+    eff_fillet = fillet_r + 0.028 * soft
+    if eff_fillet > 0:
+        cand = p_clean.buffer(-eff_fillet, join_style=1, quad_segs=24).buffer(+eff_fillet, join_style=1, quad_segs=24)
+        if not cand.is_empty and cand.area > p_clean.area * 0.72:
+            p_clean = cand
+    p_clean = p_clean.simplify(0.0022, preserve_topology=True)
     polys = list(p_clean.geoms) if isinstance(p_clean, MultiPolygon) else [p_clean]
     meshes = []
+
+    # Quarter-circle fillet arc profile:
+    # (xy_frac, z_frac) from cap edge (0, 0) outward/downward to full wall shoulder (1, 1)
+    if soft <= 0.08:
+        arc_steps = [(1.0, 1.0)]
+    else:
+        # 3-step smooth quarter-circle arc top & bottom (angles 28°, 58°, 86°) — zero harsh 90° creases!
+        arc_steps = [
+            (math.sin(math.radians(28.0)), 1.0 - math.cos(math.radians(28.0))),
+            (math.sin(math.radians(58.0)), 1.0 - math.cos(math.radians(58.0))),
+            (1.0, 1.0),
+        ]
+
+    # Carefully scale bevel width & height with edge_softness (miter-safe!)
+    eff_bxy = bevel_xy * (0.65 + 1.35 * soft)
+    eff_bz_scale = 0.55 + 1.35 * soft
+    max_z_frac = 0.22 + 0.22 * soft  # Up to 44% of half-wall for silky cushion-rounded edge
 
     for sp in polys:
         if sp.area < 0.05:
@@ -351,17 +381,15 @@ def build_beveled_flow_sheet(
             min_len[ia] = min(min_len[ia], dl)
             min_len[ib] = min(min_len[ib], dl)
 
-        outer_v2d = np.empty((B, 2), dtype=np.float64)
+        # Compute miter-safe outward displacement vector per boundary vertex
+        out_disp = np.zeros((B, 2), dtype=np.float64)
         for bi, vi in enumerate(bnd_v_set):
             nv = out_n[bi]
             nl = float(np.linalg.norm(nv))
             if nl > 1e-6:
-                # Miter-safe shrink at sharp corners so bevel NEVER folds into a spike!
                 sharp_factor = min(1.0, (nl * 0.5) ** 2)
-                step = min(bevel_xy * sharp_factor, min_len[bi] * 0.22)
-                outer_v2d[bi] = cap_v2d[vi] + (nv / nl) * step
-            else:
-                outer_v2d[bi] = cap_v2d[vi]
+                step = min(eff_bxy * sharp_factor, min_len[bi] * 0.24)
+                out_disp[bi] = (nv / nl) * step
 
         M = len(cap_v2d)
         pts_top = np.empty((M, 3), dtype=np.float64)
@@ -371,28 +399,49 @@ def build_beveled_flow_sheet(
             pts_top[i] = surface_fn(float(u), float(v), ht)
             pts_bot[i] = surface_fn(float(u), float(v), hb)
 
-        pts_sh_top = np.empty((B, 3), dtype=np.float64)
-        pts_sh_bot = np.empty((B, 3), dtype=np.float64)
-        for bi, (u, v) in enumerate(outer_v2d):
-            hb, ht = thickness_fn(float(u), float(v))
-            bz = min(bevel_z, (ht - hb) * 0.28)
-            pts_sh_top[bi] = surface_fn(float(u), float(v), ht - bz)
-            pts_sh_bot[bi] = surface_fn(float(u), float(v), hb + bz)
+        # Build ordered side rings from top cap -> top arc -> bottom arc -> bottom cap!
+        top_rings = []
+        for fx, fz in arc_steps:
+            ring = np.empty((B, 3), dtype=np.float64)
+            for bi, vi in enumerate(bnd_v_set):
+                u, v = cap_v2d[vi] + out_disp[bi] * fx
+                hb, ht = thickness_fn(float(u), float(v))
+                bz = min(bevel_z * eff_bz_scale, (ht - hb) * max_z_frac)
+                ring[bi] = surface_fn(float(u), float(v), ht - bz * fz)
+            top_rings.append(ring)
 
-        all_verts = np.vstack([pts_top, pts_bot, pts_sh_top, pts_sh_bot])
-        off_top, off_bot, off_sht, off_shb = 0, M, 2 * M, 2 * M + B
+        bot_rings = []
+        for fx, fz in reversed(arc_steps):
+            ring = np.empty((B, 3), dtype=np.float64)
+            for bi, vi in enumerate(bnd_v_set):
+                u, v = cap_v2d[vi] + out_disp[bi] * fx
+                hb, ht = thickness_fn(float(u), float(v))
+                bz = min(bevel_z * eff_bz_scale, (ht - hb) * max_z_frac)
+                ring[bi] = surface_fn(float(u), float(v), hb + bz * fz)
+            bot_rings.append(ring)
+
+        side_rings = top_rings + bot_rings
+        K = len(side_rings)
+        all_verts = np.vstack([pts_top, pts_bot] + side_rings)
+        off_top, off_bot = 0, M
+        ring_offs = [2 * M + r * B for r in range(K)]
+
         side_tris = []
         for a, b in bnd_edges:
             ia, ib = bnd_map[a], bnd_map[b]
+            # Top cap -> first top fillet ring
             t0, t1 = off_top + a, off_top + b
+            r0, r1 = ring_offs[0] + ia, ring_offs[0] + ib
+            side_tris.extend([[t0, r0, r1], [t0, r1, t1]])
+            # Intermediate smooth rounded fillet & wall strips
+            for ri in range(K - 1):
+                u0, u1 = ring_offs[ri] + ia, ring_offs[ri] + ib
+                d0, d1 = ring_offs[ri + 1] + ia, ring_offs[ri + 1] + ib
+                side_tris.extend([[u0, d0, d1], [u0, d1, u1]])
+            # Last bottom fillet ring -> bottom cap
+            l0, l1 = ring_offs[K - 1] + ia, ring_offs[K - 1] + ib
             b0, b1 = off_bot + a, off_bot + b
-            st0, st1 = off_sht + ia, off_sht + ib
-            sb0, sb1 = off_shb + ia, off_shb + ib
-            side_tris.extend([
-                [t0, st0, st1], [t0, st1, t1],
-                [st0, sb0, sb1], [st0, sb1, st1],
-                [sb0, b0, b1], [sb0, b1, sb1],
-            ])
+            side_tris.extend([[l0, b0, b1], [l0, b1, l1]])
 
         all_faces = np.vstack([
             cap_faces + off_top,
@@ -2062,6 +2111,8 @@ def build_and_export_showcase_ring(
     cfg = dict(spec["defaults"])
     cfg.setdefault("size_system", "us")
     cfg.setdefault("size_value", 7.0)
+    cfg.setdefault("edge_softness", 0.62)
+    cfg.setdefault("surface_roughness", 0.17)
     if overrides:
         for k, v in overrides.items():
             if v is not None:
@@ -2072,12 +2123,22 @@ def build_and_export_showcase_ring(
     if alloy_key not in METALS:
         alloy_key = "gold_22k_yellow_polished"
     cfg["metal_material"] = alloy_key
+    edge_softness = max(0.0, min(1.0, float(cfg.get("edge_softness", 0.62))))
+    surface_roughness = max(0.05, min(0.48, float(cfg.get("surface_roughness", 0.17))))
+    cfg["edge_softness"] = round(edge_softness, 3)
+    cfg["surface_roughness"] = round(surface_roughness, 3)
 
     t0 = time.perf_counter()
     rs = parse_universal_size(cfg["size_system"], cfg["size_value"])
     r_in = rs.inner_radius_mm
 
-    metal_nodes, gem_meshes = spec["builder"](r_in, cfg)
+    global _ACTIVE_EDGE_SOFTNESS
+    prev_soft = _ACTIVE_EDGE_SOFTNESS
+    _ACTIVE_EDGE_SOFTNESS = edge_softness
+    try:
+        metal_nodes, gem_meshes = spec["builder"](r_in, cfg)
+    finally:
+        _ACTIVE_EDGE_SOFTNESS = prev_soft
 
     # Apply individual per-part transforms (bigger/smaller, X/Y/Z scale, Y offset, show/hide, per-part finish!)
     part_transforms: Dict[str, Any] = cfg.get("part_transforms") or {}
@@ -2198,14 +2259,15 @@ def build_and_export_showcase_ring(
         metallicFactor=1.0,
         roughnessFactor=0.13,
     )
+    eff_crease = 24.0 + 34.0 * edge_softness
     for node in metal_nodes:
-        part_smooth = compute_crease_normals_mesh(node.mesh, crease_deg=34.0)
+        part_smooth = compute_crease_normals_mesh(node.mesh, crease_deg=eff_crease)
         p_alloy = part_mat_overrides.get(node.component_id, alloy_key)
         p_mat = trimesh.visual.material.PBRMaterial(
             name=p_alloy,
             baseColorFactor=ALLOY_RGB.get(p_alloy, ALLOY_RGB.get(alloy_key, [250, 192, 46, 255])),
             metallicFactor=1.0,
-            roughnessFactor=0.13,
+            roughnessFactor=surface_roughness,
         )
         part_smooth.visual = trimesh.visual.TextureVisuals(material=p_mat)
         scene_glb.add_geometry(part_smooth, node_name=node.component_id, geom_name=node.component_id)

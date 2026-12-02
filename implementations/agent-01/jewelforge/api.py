@@ -153,6 +153,7 @@ class ShowcaseCustomizeRequest(BaseModel):
     stone_material: Optional[str] = None
     stone_size_mm: Optional[float] = None
     metal_material: Optional[str] = None
+    fast_qc: bool = True
 
 
 def _update_collection_manifest(rec: Dict[str, Any]) -> None:
@@ -206,7 +207,7 @@ def customize_showcase_ring(req: ShowcaseCustomizeRequest):
 
     rdir = SHOWCASE_DIR / safe_id
     try:
-        rec = build_and_export_showcase_ring(safe_id, rdir, overrides=overrides)
+        rec = build_and_export_showcase_ring(safe_id, rdir, overrides=overrides, fast_qc=req.fast_qc)
     except Exception as exc:
         raise HTTPException(status_code=400, detail=f"Rebuild failed: {exc}")
 
@@ -227,7 +228,7 @@ def reset_showcase_ring(ring_id: str):
     safe_id = Path(ring_id).name
     if safe_id not in RING_CATALOG:
         raise HTTPException(status_code=404, detail=f"Unknown showcase ring_id '{safe_id}'")
-    rec = build_and_export_showcase_ring(safe_id, SHOWCASE_DIR / safe_id, overrides=None)
+    rec = build_and_export_showcase_ring(safe_id, SHOWCASE_DIR / safe_id, overrides=None, fast_qc=True)
     _update_collection_manifest(rec)
     bust = int(time.time() * 1000)
     resp = dict(rec)

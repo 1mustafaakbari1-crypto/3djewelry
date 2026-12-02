@@ -65,27 +65,175 @@ SHOWCASE_DIR.mkdir(parents=True, exist_ok=True)
 
 @app.get("/showcase-assets/{ring_id}/model.obj")
 def stream_showcase_obj(ring_id: str):
-    """Stream Wavefront OBJ on demand from the high-res GLB/STL to keep disk footprint lean."""
+    """Stream editable multi-part grouped Wavefront OBJ (separate editable objects: shank, crown, prongs, gemstones)."""
+    from jewelforge.showcase_engine import export_editable_grouped_obj
+
     safe_id = Path(ring_id).name
     rdir = SHOWCASE_DIR / safe_id
-    static_obj = rdir / "model.obj"
-    if static_obj.exists():
-        return FileResponse(str(static_obj), media_type="text/plain", filename=f"{safe_id}.obj")
-    src = rdir / "model.glb" if (rdir / "model.glb").exists() else rdir / "castable.stl"
-    if not src.exists():
+    if not (rdir / "model.3mf").exists() and not (rdir / "model.glb").exists():
         raise HTTPException(status_code=404, detail=f"Ring {safe_id} not found")
-    import trimesh
-    mesh = trimesh.load(str(src), force="mesh")
-    obj_text = mesh.export(file_type="obj")
-    if isinstance(obj_text, bytes):
-        obj_bytes = obj_text
-    else:
-        obj_bytes = obj_text.encode("utf-8")
+    obj_bytes = export_editable_grouped_obj(rdir)
     return Response(
         content=obj_bytes,
         media_type="text/plain; charset=utf-8",
-        headers={"Content-Disposition": f'attachment; filename="{safe_id}.obj"'},
+        headers={"Content-Disposition": f'attachment; filename="{safe_id}_editable.obj"'},
     )
+
+
+@app.get("/showcase-assets/{ring_id}/editable_cad_bundle.zip")
+def download_showcase_bundle(ring_id: str):
+    """Stream complete editable CAD bundle ZIP (grouped OBJ, multi-part 3MF, castable STL, GLB, STEP, JSON recipe)."""
+    from jewelforge.showcase_engine import export_editable_cad_bundle_zip
+
+    safe_id = Path(ring_id).name
+    rdir = SHOWCASE_DIR / safe_id
+    if not (rdir / "model.glb").exists():
+        raise HTTPException(status_code=404, detail=f"Editable CAD bundle for {safe_id} not found")
+    zip_bytes = export_editable_cad_bundle_zip(rdir, safe_id)
+    return Response(
+        content=zip_bytes,
+        media_type="application/zip",
+        headers={"Content-Disposition": f'attachment; filename="{safe_id}_editable_cad_bundle.zip"'},
+    )
+
+
+@app.get("/showcase-assets/{ring_id}/model.3mf")
+def download_showcase_3mf(ring_id: str):
+    safe_id = Path(ring_id).name
+    p = SHOWCASE_DIR / safe_id / "model.3mf"
+    if not p.exists():
+        raise HTTPException(status_code=404, detail=f"3MF for {safe_id} not found")
+    return FileResponse(str(p), media_type="model/3mf", filename=f"{safe_id}_multipart.3mf")
+
+
+@app.get("/showcase-assets/{ring_id}/model.step")
+def download_showcase_step(ring_id: str):
+    from jewelforge.showcase_engine import export_editable_step
+
+    safe_id = Path(ring_id).name
+    rdir = SHOWCASE_DIR / safe_id
+    if not (rdir / "castable.stl").exists():
+        raise HTTPException(status_code=404, detail=f"STEP for {safe_id} not found")
+    step_bytes = export_editable_step(rdir, safe_id)
+    return Response(
+        content=step_bytes,
+        media_type="application/step",
+        headers={"Content-Disposition": f'attachment; filename="{safe_id}_cad.step"'},
+    )
+
+
+@app.get("/showcase-assets/{ring_id}/castable.stl")
+def download_showcase_stl(ring_id: str):
+    safe_id = Path(ring_id).name
+    p = SHOWCASE_DIR / safe_id / "castable.stl"
+    if not p.exists():
+        raise HTTPException(status_code=404, detail=f"STL for {safe_id} not found")
+    return FileResponse(str(p), media_type="model/stl", filename=f"{safe_id}_castable_metal.stl")
+
+
+@app.get("/showcase-assets/{ring_id}/recipe.json")
+def download_showcase_recipe(ring_id: str):
+    safe_id = Path(ring_id).name
+    p = SHOWCASE_DIR / safe_id / "recipe.json"
+    if not p.exists():
+        raise HTTPException(status_code=404, detail=f"Recipe for {safe_id} not found")
+    return FileResponse(str(p), media_type="application/json", filename=f"{safe_id}_parametric_recipe.json")
+
+
+class ShowcaseCustomizeRequest(BaseModel):
+    ring_id: str
+    size_system: str = "us"
+    size_value: Any = 7.0
+    scale_xy: Optional[float] = None
+    sheet_thickness_mm: Optional[float] = None
+    band_width_mm: Optional[float] = None
+    band_thickness_mm: Optional[float] = None
+    dome_height_mm: Optional[float] = None
+    stone_mode: Optional[str] = None
+    stone_material: Optional[str] = None
+    stone_size_mm: Optional[float] = None
+    metal_material: Optional[str] = None
+
+
+def _update_collection_manifest(rec: Dict[str, Any]) -> None:
+    cpath = SHOWCASE_DIR / "collection.json"
+    items: List[Dict[str, Any]] = []
+    if cpath.exists():
+        try:
+            items = json.loads(cpath.read_text(encoding="utf-8"))
+        except Exception:
+            items = []
+    updated = False
+    for idx, it in enumerate(items):
+        if it.get("id") == rec["id"]:
+            items[idx] = rec
+            updated = True
+            break
+    if not updated:
+        items.append(rec)
+    cpath.write_text(json.dumps(items, indent=2), encoding="utf-8")
+
+
+@app.get("/api/showcase/collection")
+def get_showcase_collection():
+    cpath = SHOWCASE_DIR / "collection.json"
+    if not cpath.exists():
+        return {"rings": []}
+    return {"rings": json.loads(cpath.read_text(encoding="utf-8"))}
+
+
+@app.post("/api/showcase/customize")
+def customize_showcase_ring(req: ShowcaseCustomizeRequest):
+    """Rebuild any showcase ring live with custom finger size, delicacy/weight, alloy, or small diamonds + regenerate all editable CAD exports."""
+    import time
+    from jewelforge.showcase_engine import RING_CATALOG, build_and_export_showcase_ring
+
+    safe_id = Path(req.ring_id).name
+    if safe_id not in RING_CATALOG:
+        raise HTTPException(status_code=404, detail=f"Unknown showcase ring_id '{safe_id}'")
+
+    overrides: Dict[str, Any] = {
+        "size_system": req.size_system,
+        "size_value": req.size_value,
+    }
+    for k in (
+        "scale_xy", "sheet_thickness_mm", "band_width_mm", "band_thickness_mm",
+        "dome_height_mm", "stone_mode", "stone_material", "stone_size_mm", "metal_material",
+    ):
+        val = getattr(req, k)
+        if val is not None:
+            overrides[k] = val
+
+    rdir = SHOWCASE_DIR / safe_id
+    try:
+        rec = build_and_export_showcase_ring(safe_id, rdir, overrides=overrides)
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"Rebuild failed: {exc}")
+
+    _update_collection_manifest(rec)
+    bust = int(time.time() * 1000)
+    resp = dict(rec)
+    resp["cache_bust"] = bust
+    resp["glb_url_live"] = f"{rec['glb_url']}?v={bust}"
+    return resp
+
+
+@app.post("/api/showcase/reset/{ring_id}")
+def reset_showcase_ring(ring_id: str):
+    """Reset a showcase ring cleanly back to its delicate shop-standard defaults."""
+    import time
+    from jewelforge.showcase_engine import RING_CATALOG, build_and_export_showcase_ring
+
+    safe_id = Path(ring_id).name
+    if safe_id not in RING_CATALOG:
+        raise HTTPException(status_code=404, detail=f"Unknown showcase ring_id '{safe_id}'")
+    rec = build_and_export_showcase_ring(safe_id, SHOWCASE_DIR / safe_id, overrides=None)
+    _update_collection_manifest(rec)
+    bust = int(time.time() * 1000)
+    resp = dict(rec)
+    resp["cache_bust"] = bust
+    resp["glb_url_live"] = f"{rec['glb_url']}?v={bust}"
+    return resp
 
 
 app.mount("/showcase-assets", StaticFiles(directory=str(SHOWCASE_DIR)), name="showcase-assets")

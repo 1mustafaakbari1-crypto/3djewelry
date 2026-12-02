@@ -285,3 +285,90 @@ def test_fastapi_end_to_end_workflow(tmp_path: Path, monkeypatch):
     })
     assert app_res.status_code == 200
     assert app_res.json()["release_gate"]["gate_level"] == 5
+
+
+def test_showcase_v5_universal_sizing_delicate_weight_and_diamonds(tmp_path):
+    """Verify v5 delicate weight (2-10g), universal sizing, small diamonds + editable multi-part CAD exports."""
+    import io, zipfile
+    from jewelforge.showcase_engine import (
+        build_and_export_showcase_ring,
+        export_editable_grouped_obj,
+        export_editable_cad_bundle_zip,
+    )
+
+    out_dir = tmp_path / "ring_2_custom"
+    rec = build_and_export_showcase_ring(
+        "ring_2_scalloped",
+        out_dir,
+        overrides={
+            "size_system": "us",
+            "size_value": 10.0,
+            "scale_xy": 0.90,
+            "sheet_thickness_mm": 0.50,
+            "band_width_mm": 1.70,
+            "stone_mode": "center_and_pave",
+            "stone_material": "diamond",
+            "stone_size_mm": 2.2,
+        },
+    )
+    assert rec["qc_passed"] is True
+    assert rec["castable_bodies"] == 1
+    assert abs(rec["inner_diameter_mm"] - 19.76) < 0.15
+    assert 1.5 <= rec["mass_22k_g"] <= 8.0
+    assert rec["stone_count"] >= 9
+    assert rec["stone_carats"] > 0.05
+
+    # Editable multi-part grouped OBJ must contain distinct editable groups
+    obj_txt = export_editable_grouped_obj(out_dir).decode("utf-8")
+    assert "o shank" in obj_txt
+    assert "o filigree_crown" in obj_txt
+    assert "o prongs_and_seats" in obj_txt
+    assert "o gemstones" in obj_txt
+
+    # Editable CAD ZIP bundle must contain all 6 editable CAD formats
+    zbytes = export_editable_cad_bundle_zip(out_dir, "ring_2_scalloped")
+    with zipfile.ZipFile(io.BytesIO(zbytes), "r") as zf:
+        names = set(zf.namelist())
+    assert {
+        "ring_2_scalloped_editable.obj",
+        "ring_2_scalloped_multipart.3mf",
+        "ring_2_scalloped_castable_metal.stl",
+        "ring_2_scalloped_multinode.glb",
+        "ring_2_scalloped_cad.step",
+        "ring_2_scalloped_parametric_recipe.json",
+    }.issubset(names)
+
+
+def test_showcase_v5_api_customize_and_reset():
+    """Verify live FastAPI /api/showcase/collection, /api/showcase/customize & /api/showcase/reset."""
+    from fastapi.testclient import TestClient
+    from jewelforge.api import app
+
+    client = TestClient(app)
+    r_col = client.get("/api/showcase/collection")
+    assert r_col.status_code == 200
+    rings = r_col.json()["rings"]
+    assert len(rings) == 6
+    assert all(r["qc_passed"] for r in rings)
+
+    # Customize ring_5_floral_diamond to US 8.5, 18K Rose Gold, Ruby gemstones
+    r_cust = client.post("/api/showcase/customize", json={
+        "ring_id": "ring_5_floral_diamond",
+        "size_system": "us",
+        "size_value": 8.5,
+        "metal_material": "gold_18k_rose_polished",
+        "stone_material": "ruby",
+    })
+    assert r_cust.status_code == 200
+    cdata = r_cust.json()
+    assert cdata["qc_passed"] is True
+    assert abs(cdata["ring_size_us"] - 8.5) < 0.05
+    assert cdata["stone_count"] == 9
+    assert cdata["stone_material"] == "ruby"
+
+    # Reset cleanly back to 22K Diamond default!
+    r_rst = client.post("/api/showcase/reset/ring_5_floral_diamond")
+    assert r_rst.status_code == 200
+    assert r_rst.json()["stone_material"] == "diamond"
+    assert abs(r_rst.json()["ring_size_us"] - 7.0) < 0.05
+

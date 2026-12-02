@@ -83,14 +83,25 @@
    }
   },
   "exports": {
+   "stl": {
+    "bytes": 1040484,
+    "verified": true,
+    "details": {
+     "kind": "stl",
+     "path": "/home/user/3djewelry/implementations/agent-01/jewelforge/gallery/export/trinity.stl",
+     "bytes": 1040484,
+     "sha256": "4a60aef17299017ddff6072f41d06b06e181a89642fa8988e2b27625306ad8ce",
+     "verified": true
+    }
+   },
    "glb": {
-    "bytes": 381264,
+    "bytes": 381276,
     "verified": true,
     "details": {
      "kind": "glb",
      "path": "/home/user/3djewelry/implementations/agent-01/jewelforge/gallery/export/trinity.glb",
-     "bytes": 381264,
-     "sha256": "b97da56cd5f5cc46f6fe14e6e250f4e3d5d02c9362018939e7437faeb4dc9377",
+     "bytes": 381276,
+     "sha256": "9bf01c82f17cf4146059d104f2738bc673cd59aadfa22cd750c05209d7d9b26f",
      "verified": true
     }
    },
@@ -101,7 +112,7 @@
      "kind": "step",
      "path": "/home/user/3djewelry/implementations/agent-01/jewelforge/gallery/export/trinity.step",
      "bytes": 14148,
-     "sha256": "5bb672300109d3e1a371e751414c668234d816062799b9490b3967cd4add9b43",
+     "sha256": "19601a124d2366e8ceff3255b759d4bdf4a9c5a0252eee5ef7a42e887824d6c0",
      "verified": true
     }
    },
@@ -112,7 +123,7 @@
      "kind": "3mf",
      "path": "/home/user/3djewelry/implementations/agent-01/jewelforge/gallery/export/trinity.3mf",
      "bytes": 200545,
-     "sha256": "1383a4199203da3bea0ee09d7b96727c4247ddf43160585fd6637f7fe2b021d5",
+     "sha256": "26f6ac9c81064c9db528f4756688d938044d522021099371d42bc451fe3bcf08",
      "verified": true
     }
    },
@@ -175,6 +186,17 @@
    }
   },
   "exports": {
+   "stl": {
+    "bytes": 944684,
+    "verified": true,
+    "details": {
+     "kind": "stl",
+     "path": "/home/user/3djewelry/implementations/agent-01/jewelforge/gallery/export/forever.stl",
+     "bytes": 944684,
+     "sha256": "c56db1df000cb3e585fe3894ab3c0fed917b55739dceec52a8b84c18519f7e8b",
+     "verified": true
+    }
+   },
    "glb": {
     "bytes": 455188,
     "verified": true,
@@ -182,7 +204,7 @@
      "kind": "glb",
      "path": "/home/user/3djewelry/implementations/agent-01/jewelforge/gallery/export/forever.glb",
      "bytes": 455188,
-     "sha256": "a0c11df3bc71e90336f3e81a08d9d20c6ecae015a89759189b31fc40ff4fa532",
+     "sha256": "9c6632a0b6cf3b6f809c71e18c2c9d99c6c6e438553508eb00ab5e55ff97bc71",
      "verified": true
     }
    },
@@ -193,7 +215,7 @@
      "kind": "step",
      "path": "/home/user/3djewelry/implementations/agent-01/jewelforge/gallery/export/forever.step",
      "bytes": 254987,
-     "sha256": "9a0a2e9a8384ff30cd4a7e4a0f848d2ddaa1e0e75f6cbaa4e266ccd854b5cf32",
+     "sha256": "bd718529c2f804b32ca03f4f01f22d738a328bf826c5019a54d2f717d2bb8371",
      "verified": true
     }
    },
@@ -204,7 +226,7 @@
      "kind": "3mf",
      "path": "/home/user/3djewelry/implementations/agent-01/jewelforge/gallery/export/forever.3mf",
      "bytes": 182590,
-     "sha256": "f036d7d012863d98f6b91211248d80a95b26e7788e653c1a36a1435fd81ec8a0",
+     "sha256": "1c067bb4b607c9773318ff1179ca78def589f53b746224547a234d0a32b6b51c",
      "verified": true
     }
    },
@@ -296,14 +318,25 @@
    "inscription_status": "built: 24 raised blocks"
   },
   "exports": {
+   "stl": {
+    "bytes": 833484,
+    "verified": true,
+    "details": {
+     "kind": "stl",
+     "path": "/home/user/3djewelry/implementations/agent-01/jewelforge/gallery/export/bzero1.stl",
+     "bytes": 833484,
+     "sha256": "15853fa860421fcb1d1a433bbd38dfb3c0d0b6c613e326c08676ea984b31bfca",
+     "verified": true
+    }
+   },
    "glb": {
-    "bytes": 495272,
+    "bytes": 495284,
     "verified": true,
     "details": {
      "kind": "glb",
      "path": "/home/user/3djewelry/implementations/agent-01/jewelforge/gallery/export/bzero1.glb",
-     "bytes": 495272,
-     "sha256": "8cf626a31eeeacbf2c32a329a7115b3936e13ded5e6e898a58b389460f0b753a",
+     "bytes": 495284,
+     "sha256": "33c3523fccb401bea79b11022aae6b022649b4ae137a26b3f776fc17dd4be9b1",
      "verified": true
     }
    },
@@ -314,7 +347,7 @@
      "kind": "step",
      "path": "/home/user/3djewelry/implementations/agent-01/jewelforge/gallery/export/bzero1.step",
      "bytes": 18015683,
-     "sha256": "9a1e0c993b2acf55b3b0b9926ecc9c5fd53bdf561ee29b83f3eee7b291a28d52",
+     "sha256": "99a47ae92b906aa3ef39f0678b92dfed827ceca962de137d3d7c287c2f1ba2bf",
      "verified": true
     }
    },
@@ -325,7 +358,7 @@
      "kind": "3mf",
      "path": "/home/user/3djewelry/implementations/agent-01/jewelforge/gallery/export/bzero1.3mf",
      "bytes": 250269,
-     "sha256": "9b46abb45a7d1b23d26142764a3262f59b2ad2cdc603e7ce72f48ae13dc1562c",
+     "sha256": "57ce8b354438a2783e804b22c5b958264df3f223d1870b50249693dd8bec693f",
      "verified": true
     }
    },

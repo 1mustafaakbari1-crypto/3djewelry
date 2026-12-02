@@ -260,3 +260,40 @@ is not a fusion. Overlap by ~10 % of the smaller feature's thickness.
 `K.box(dx, dy, dz)` spans `(0,0,0)` to `(dx,dy,dz)`. Translating by what looks like
 a centre puts a part half a box off. This cost a debugging cycle on the
 inscription; `core/cad/occt.py` now says so in the docstring.
+
+---
+
+## DEF-015 — The gallery GLBs shipped without their materials (FIXED)
+
+`export_glb(assembly, path, materials=None)` takes the PBR factors as an argument.
+`benchmarks/build_gallery.py` called it without them, so all three rings exported
+with:
+
+```
+metallicFactor 0.0
+baseColorFactor [0.8, 0.8, 0.8]
+```
+
+i.e. a *correct* model that renders as grey plastic. The bug was invisible in the
+Python output (the exporter reported `verified: true` — it was verified as
+geometry) and only appeared when the glTF JSON was parsed. Fixed by building the
+material dict from `MaterialLibrary` and passing it; the GLBs now carry
+`metallicFactor 1.0`, `roughnessFactor 0.07` and the alloy's own base colour.
+
+**Lesson that generalises:** an export can be geometrically verified and still be
+wrong for its purpose. Verification must include the properties the consumer
+actually needs.
+
+## DEF-016 — `/api/gallery` overwrote the export verification with URLs (FIXED)
+
+The endpoint wrote `item["exports"] = {fmt: url}`, replacing the per-format
+verification records written by the build script. The page would therefore have
+shown **0 verified** for five verified files. URLs now live in `export_urls` and
+`exports` keeps the measurements.
+
+## DEF-017 — STL was listed but never produced (FIXED)
+
+`export_urls` advertised an STL for each ring that the build script never wrote,
+so the link would 404. The STL is now generated from the merged metal mesh and
+verified by its triangle count. Gallery totals: **5/5 formats verified per ring,
+15/15 overall.**

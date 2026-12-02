@@ -74,9 +74,41 @@ JOBS = [
 ]
 
 
+def _merged_metal_mesh(asm):
+    """Concatenate every metal part's mesh into one MeshData for STL export.
+
+    Inserts (ceramic) are included as geometry - an STL is a shape, not a material
+    list - but the split is reported in the measurement JSON.
+    """
+    import numpy as _np
+    from core.geometry.mesh import MeshData
+    vs, fs, off = [], [], 0
+    for p in asm.parts:
+        if p.mesh is None or p.mesh.tri_count == 0:
+            continue
+        v = _np.asarray(p.mesh.vertices, float)
+        f = _np.asarray(p.mesh.faces, _np.int64) + off
+        vs.append(v); fs.append(f); off += len(v)
+    if not vs:
+        return None
+    return MeshData(_np.vstack(vs), _np.vstack(fs))
+
+
 def main() -> dict:
     lib = MaterialLibrary().catalogue()
     densities = {m["id"]: m["density_g_cm3"] for m in lib["metals"]}
+    # The PBR factors are the reason a gold ring looks like gold in the viewer.
+    # They were NOT passed on the first gallery build, so every exported GLB came
+    # out metallicFactor 0.0 with a grey base colour - a correct model that looked
+    # like plastic. Materials are keyed by material_id, exactly as export_glb wants.
+    pbr = {m["id"]: m for m in lib["metals"]}
+    pbr.update({g["id"]: g for g in lib.get("gemstones", [])})
+    pbr["ceramic_zirconia_black"] = {
+        "kind": "ceramic", "name": "Black zirconia ceramic",
+        "color_linear_rgb": [0.035, 0.035, 0.042],
+        "metalness": 0.0, "roughness_polished": 0.28,
+        "note": "out-of-library material; appearance values are estimates",
+    }
     in_library = set(densities) | {g["id"] for g in lib.get("gemstones", [])}
     for k, v in OUT_OF_LIBRARY.items():
         densities[k] = v["density_g_cm3"]
@@ -122,11 +154,25 @@ def main() -> dict:
 
         # exports (each one is written, then read back and verified)
         exports = {}
+        # STL is exported from the tessellated metal, which is what a workshop
+        # actually prints; the GLB carries materials for the viewer.
+        stl_path = os.path.join(GAL, "export", f"{key}.stl")
+        try:
+            merged = _merged_metal_mesh(asm)
+            res = ex.export_mesh_stl(merged, stl_path) if merged is not None else None
+            d = res.to_dict() if hasattr(res, "to_dict") else {}
+            exports["stl"] = {"bytes": os.path.getsize(stl_path),
+                              "verified": d.get("verified"),
+                              "details": {k: v for k, v in (d.get("details") or d).items()
+                                          if isinstance(v, (int, float, bool, str, type(None)))}}
+        except Exception as exc:  # noqa: BLE001
+            exports["stl"] = {"error": f"{type(exc).__name__}: {exc}"}
         for fmt, fn in (("glb", ex.export_glb), ("step", ex.export_step),
                         ("3mf", ex.export_3mf), ("obj", ex.export_obj)):
             path = os.path.join(GAL, "export", f"{key}.{fmt}")
             try:
-                res = fn(asm, path)
+                res = (fn(asm, path, materials=pbr) if fmt == "glb"
+                       else fn(asm, path))
                 d = res.to_dict() if hasattr(res, "to_dict") else {}
                 exports[fmt] = {
                     "bytes": os.path.getsize(path),

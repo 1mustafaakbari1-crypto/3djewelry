@@ -546,7 +546,12 @@ def gallery():
     for key, item in data.items():
         item["render_url"] = f"/gallery/render/{key}.png"
         item["model_url"] = f"/gallery/model/{key}.glb"
-        item["exports"] = {
+        # DO NOT overwrite `exports`: it holds the per-format VERIFICATION result
+        # (bytes, verified flag, read-back detail) that the page displays. The
+        # first version of this endpoint replaced it with URL strings, so the UI
+        # would have shown "0/4 verified" for four verified files. URLs live in
+        # their own key.
+        item["export_urls"] = {
             fmt: f"/gallery/export/{key}.{fmt}"
             for fmt in ("step", "stl", "3mf", "obj", "glb")
         }

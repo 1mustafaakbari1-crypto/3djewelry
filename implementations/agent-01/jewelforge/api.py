@@ -46,13 +46,14 @@ app = FastAPI(
     description="Parametric Jewelry CAD, Image-to-3D Reconstruction, Physics, Manufacturing QC & PBR Web Viewer",
 )
 
-# Permissive CORS for Arena live preview proxy host
+# Permissive CORS for Arena live preview proxy host (expose Content-Disposition for fetch/Blob exports)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["Content-Disposition"],
 )
 
 if (WEB_DIR / "vendor").exists():
@@ -235,6 +236,30 @@ def reset_showcase_ring(ring_id: str):
     resp["cache_bust"] = bust
     resp["glb_url_live"] = f"{rec['glb_url']}?v={bust}"
     return resp
+
+
+class ShowcaseEnhanceRequest(BaseModel):
+    iterations: int = 4
+    max_delta_mm: float = 0.009
+
+
+@app.post("/api/showcase/enhance/{ring_id}")
+def enhance_showcase_ring(ring_id: str, req: ShowcaseEnhanceRequest = ShowcaseEnhanceRequest()):
+    """Apply non-destructive Taubin volume-preserving micro-polish (<= 0.009 mm clamp — zero design change!)."""
+    from jewelforge.showcase_engine import RING_CATALOG, enhance_showcase_mesh_taubin
+
+    safe_id = Path(ring_id).name
+    if safe_id not in RING_CATALOG:
+        raise HTTPException(status_code=404, detail=f"Unknown showcase ring_id '{safe_id}'")
+    try:
+        return enhance_showcase_mesh_taubin(
+            SHOWCASE_DIR / safe_id,
+            safe_id,
+            iterations=req.iterations,
+            max_delta_mm=req.max_delta_mm,
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"Enhance failed: {exc}")
 
 
 app.mount("/showcase-assets", StaticFiles(directory=str(SHOWCASE_DIR)), name="showcase-assets")

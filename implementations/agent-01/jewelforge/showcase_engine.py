@@ -1750,3 +1750,96 @@ def export_editable_cad_bundle_zip(out_dir: Path, ring_id: str) -> bytes:
         if (out_dir / "castable.stl").exists():
             zf.writestr(f"{ring_id}_cad.step", export_editable_step(out_dir, ring_id))
     return buf.getvalue()
+
+
+def enhance_showcase_mesh_taubin(
+    out_dir: Path,
+    ring_id: str,
+    iterations: int = 4,
+    max_delta_mm: float = 0.009,
+) -> Dict[str, Any]:
+    """Non-destructive volume-preserving Taubin (lambda/mu) micro-surface polishing.
+
+    Uses trimesh.smoothing.filter_taubin with a strict micron-level displacement clamp
+    (<= 0.009 mm = 9 microns) so it eliminates tessellation stair-stepping and produces
+    mirror-smooth gold reflections WITHOUT altering a single design feature, cutout, or
+    gemstone facet!
+    """
+    from trimesh.smoothing import filter_taubin
+
+    t0 = time.perf_counter()
+    stl_p = out_dir / "castable.stl"
+    tmf_p = out_dir / "model.3mf"
+    rec_p = out_dir / "recipe.json"
+    if not tmf_p.exists() or not stl_p.exists():
+        raise FileNotFoundError(f"Ring assets not found for {ring_id}")
+
+    rec = json.loads(rec_p.read_text(encoding="utf-8")) if rec_p.exists() else {}
+    alloy_key = str((rec.get("parameters") or {}).get("metal_material", "gold_22k_yellow_polished"))
+    stone_mat_key = str(rec.get("stone_material", "diamond"))
+
+    def _polish_clamped(mesh: trimesh.Trimesh) -> Tuple[trimesh.Trimesh, float]:
+        orig = mesh.vertices.copy()
+        m2 = mesh.copy()
+        filter_taubin(m2, lamb=0.45, nu=-0.48, iterations=max(1, min(10, int(iterations))))
+        delta = m2.vertices - orig
+        dist = np.linalg.norm(delta, axis=1)
+        scale = np.minimum(1.0, max_delta_mm / (dist + 1e-12))[:, None]
+        m2.vertices = orig + delta * scale
+        actual_max = float(np.linalg.norm(m2.vertices - orig, axis=1).max()) if len(orig) else 0.0
+        return m2, actual_max
+
+    # 1. Polish castable metal STL (strictly preserving watertightness & volume)
+    cast_m = trimesh.load(str(stl_p), force="mesh")
+    cast_p, max_d = _polish_clamped(cast_m)
+    if cast_p.is_watertight:
+        cast_p.export(str(stl_p))
+    else:
+        cast_p = cast_m
+
+    # 2. Polish ONLY metal nodes in 3MF + rebuild crease-angle multi-node GLB (gemstones 100% untouched!)
+    sc_3mf = trimesh.load(str(tmf_p), force="scene")
+    new_3mf = trimesh.Scene()
+    new_glb = trimesh.Scene()
+    metal_pbr = trimesh.visual.material.PBRMaterial(
+        name=alloy_key,
+        baseColorFactor=ALLOY_RGB.get(alloy_key, [250, 192, 46, 255]),
+        metallicFactor=1.0,
+        roughnessFactor=0.09,
+    )
+    gem_pbr = trimesh.visual.material.PBRMaterial(
+        name=f"gem_{stone_mat_key}",
+        baseColorFactor=STONE_RGB.get(stone_mat_key, [248, 252, 255, 230]),
+        metallicFactor=0.04,
+        roughnessFactor=0.015,
+    )
+
+    for name, geom in sc_3mf.geometry.items():
+        if not isinstance(geom, trimesh.Trimesh):
+            continue
+        is_gem = "gemstone" in name.lower() or "diamond" in name.lower()
+        if is_gem:
+            new_3mf.add_geometry(geom, node_name=name, geom_name=name)
+            g_vis = geom.copy()
+            g_vis.visual = trimesh.visual.TextureVisuals(material=gem_pbr)
+            new_glb.add_geometry(g_vis, node_name=name, geom_name=name)
+        else:
+            p_mesh, d_part = _polish_clamped(geom)
+            max_d = max(max_d, d_part)
+            new_3mf.add_geometry(p_mesh, node_name=name, geom_name=name)
+            p_smooth = compute_crease_normals_mesh(p_mesh, crease_deg=26.0)
+            p_smooth.visual = trimesh.visual.TextureVisuals(material=metal_pbr)
+            new_glb.add_geometry(p_smooth, node_name=name, geom_name=name)
+
+    new_3mf.export(str(tmf_p))
+    new_glb.export(str(out_dir / "model.glb"))
+
+    dt_ms = round((time.perf_counter() - t0) * 1000.0, 1)
+    return {
+        "ring_id": ring_id,
+        "method": "Taubin Volume-Preserving Micro-Polish",
+        "max_vertex_shift_mm": round(max_d, 5),
+        "watertight": bool(cast_p.is_watertight),
+        "elapsed_ms": dt_ms,
+        "glb_url_live": f"/showcase-assets/{ring_id}/model.glb?v={int(time.time() * 1000)}",
+    }

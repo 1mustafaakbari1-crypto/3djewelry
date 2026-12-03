@@ -2062,32 +2062,40 @@ RING_CATALOG: Dict[str, Dict[str, Any]] = {
 }
 
 
-def _register_heritage_rings() -> None:
-    """Register all 10 complex traditional Indian (22K) & Arabic/Gulf (21K) gold ring builders."""
-    from jewelforge.heritage_rings import HERITAGE_RING_SPECS
+def _register_photo_relief_prototype() -> None:
+    """Register Prototype #1: Photo-Driven High-Res 3D Micro-Relief Sculpted Ring (Indian 22K Sunburst Dome).
+    Earlier geometric-draft rings in heritage_rings.py are archived out of active production pending approval.
+    """
+    from jewelforge.photo_relief import build_indian_jaali_photo_relief
 
-    helpers = {
-        "build_beveled_flow_sheet": build_beveled_flow_sheet,
-        "keep_largest": _keep_largest,
-        "build_shank": _build_slim_comfort_shank,
-        "make_finger_surface": _make_finger_surface,
-        "place_stone": _place_stone_and_prongs,
-        "add_optional_diamonds": _add_optional_diamonds,
+    def _build_proto(r_in: float, cfg: Dict[str, Any]) -> Tuple[List[ComponentNode], List[trimesh.Trimesh]]:
+        return build_indian_jaali_photo_relief(r_in, cfg, _build_slim_comfort_shank)
+
+    RING_CATALOG["ring_10_indian_jaali_dome"] = {
+        "title": "Indian 22K Sunburst Granulation & Rope Filigree Dome (Photo-Relief Prototype)",
+        "short": "Indian 22K Dome (3D Relief)",
+        "verified_date": "2026-11-30",
+        "source_note": "Photo-driven 256x256 3D micro-relief sculpture — 34 scalloped sunburst rays, twisted gold rope wires, honeycomb granulation pods & hollow castable underside",
+        "cam_preset": [6.0, 44.0, 14.0],
+        "defaults": {
+            "ring_size": "7",
+            "scale_xy": 1.0,
+            "sheet_thickness_mm": 0.66,
+            "band_width_mm": 2.2,
+            "band_thickness_mm": 1.25,
+            "dome_height_mm": 2.15,
+            "metal_material": "gold_22k_yellow_polished",
+            "stone_mode": "none",
+            "stone_material": "diamond",
+            "stone_cut": "round_brilliant",
+            "stone_diameter_mm": 2.0,
+            "edge_style": "beveled",
+        },
+        "builder": _build_proto,
     }
-    for rid, hspec in HERITAGE_RING_SPECS.items():
-        fn = hspec["builder"]
-
-        def _make_wrapper(builder_fn: Any) -> Any:
-            def _wrapped(r_in: float, cfg: Dict[str, Any]) -> Tuple[List[ComponentNode], List[trimesh.Trimesh]]:
-                return builder_fn(r_in, cfg, helpers)
-            return _wrapped
-
-        entry = dict(hspec)
-        entry["builder"] = _make_wrapper(fn)
-        RING_CATALOG[rid] = entry
 
 
-_register_heritage_rings()
+_register_photo_relief_prototype()
 
 ALLOY_RGB: Dict[str, List[int]] = {
     "gold_22k_yellow_polished": [250, 192, 46, 255],

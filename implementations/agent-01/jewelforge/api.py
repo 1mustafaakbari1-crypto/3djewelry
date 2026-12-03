@@ -251,7 +251,7 @@ GOOGLE_DRIVE_CAD_IDS: Dict[str, str] = {
     "ring_7_indian_rajkamal_kundan": "1fdkPJJkr7r3FT3nMspcBGui_nc2JZv0z",
     "ring_8_indian_rajmohini_paisley": "102Gl2MrKSWnKks8Ys3lzfRXxVbn-sl1c",
     "ring_9_indian_rajwadi_butterfly": "1mjExmMJQ2CXBeYsZbz2PsNfWnkFGI2OI",
-    "ring_10_indian_jaali_dome": "1HKwTOPXsrlJnZgzW61YMZp1cNK4vwW38",
+    "ring_10_indian_jaali_dome": "1emzCBSaM2jEsiRvEloDeiXmnd0mJ8ueY",
     "ring_11_indian_bridal_band": "1TNfDHt_l84tyAlMn2ZwBiRvaLI_wRt5u",
     "ring_12_arabic_alfanan_diamond": "1zU_iz7hctAq1DWLUYx5u4Mkc03JOXm10",
     "ring_13_arabic_mashrabiya_panel": "11mOHqcwH1CaEjTrDTFZVzZ5bHSIz-4Ym",

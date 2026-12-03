@@ -2063,27 +2063,35 @@ RING_CATALOG: Dict[str, Dict[str, Any]] = {
 
 
 def _register_photo_relief_prototype() -> None:
-    """Register Prototype #1: Photo-Driven High-Res 3D Micro-Relief Sculpted Ring (Indian 22K Sunburst Dome).
-    Earlier geometric-draft rings in heritage_rings.py are archived out of active production pending approval.
+    """Register Prototype #1: True Goldsmith 3D Micro-Primitive Sculpted Ring (Indian 22K Sunburst Dome).
+    Assembles every microscopic goldsmith element (34 corrugated sunburst rays with real open air gaps,
+    34 round tip spheres, real 3D double-helix twisted gold ropes, hexagonal honeycomb granulation pods,
+    diagonal fluted bars, curved chased arches & rolled keeper-sleeve shank) as crisp watertight 3D solids!
     """
-    from jewelforge.photo_relief import build_indian_jaali_photo_relief
+    from jewelforge.true_goldsmith_dome import build_true_goldsmith_indian_dome
 
     def _build_proto(r_in: float, cfg: Dict[str, Any]) -> Tuple[List[ComponentNode], List[trimesh.Trimesh]]:
-        return build_indian_jaali_photo_relief(r_in, cfg, _build_slim_comfort_shank)
+        return build_true_goldsmith_indian_dome(
+            r_in,
+            cfg,
+            build_beveled_flow_sheet_fn=build_beveled_flow_sheet,
+            build_shank_fn=_build_slim_comfort_shank,
+            keep_largest_fn=_keep_largest,
+        )
 
     RING_CATALOG["ring_10_indian_jaali_dome"] = {
-        "title": "Indian 22K Sunburst Granulation & Rope Filigree Dome (Photo-Relief Prototype)",
-        "short": "Indian 22K Dome (3D Relief)",
+        "title": "Indian 22K Sunburst Granulation & Twisted-Rope Dome (Goldsmith 3D CAD)",
+        "short": "Indian 22K Dome (Goldsmith)",
         "verified_date": "2026-11-30",
-        "source_note": "Photo-driven 256x256 3D micro-relief sculpture — 34 scalloped sunburst rays, twisted gold rope wires, honeycomb granulation pods & hollow castable underside",
-        "cam_preset": [6.0, 44.0, 14.0],
+        "source_note": "True 3D goldsmith micro-primitives: 34 open-spaced corrugated sunburst rays + 34 tip balls, 3D double-helix twisted ropes, honeycomb granulation pods, fluted bars & keeper-sleeve shank",
+        "cam_preset": [8.0, 44.0, 16.0],
         "defaults": {
             "ring_size": "7",
             "scale_xy": 1.0,
-            "sheet_thickness_mm": 0.66,
-            "band_width_mm": 2.2,
-            "band_thickness_mm": 1.25,
-            "dome_height_mm": 2.15,
+            "sheet_thickness_mm": 0.62,
+            "band_width_mm": 2.15,
+            "band_thickness_mm": 1.22,
+            "dome_height_mm": 2.25,
             "metal_material": "gold_22k_yellow_polished",
             "stone_mode": "none",
             "stone_material": "diamond",

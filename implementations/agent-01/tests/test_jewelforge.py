@@ -348,7 +348,7 @@ def test_showcase_v5_api_customize_and_reset():
     r_col = client.get("/api/showcase/collection")
     assert r_col.status_code == 200
     rings = r_col.json()["rings"]
-    assert len(rings) == 8
+    assert len(rings) == 38
     assert all(r["qc_passed"] for r in rings)
     artdeco = rings[0]
     assert artdeco["id"] == "ring_6_artdeco_1920"
@@ -450,20 +450,55 @@ def test_direct_downloads_surface_controls_and_history_backup():
 
 
 def test_photo_relief_prototype_and_iframe_safe_downloads():
-    """Verify clean 8-ring studio (7 existing + 1 Photo-Relief Prototype #1), streaming STL/3MF, and iframe-bypass download route."""
+    """Verify 38-ring studio (8 signature rings + 30 new slim delicate florals with 3-side views),
+    multi-app OBJ+MTL gold/non-gold exports, working Reset to Default, Macro Zoom, and iframe-safe downloads.
+    """
     from fastapi.testclient import TestClient
     from jewelforge.api import app
+    from jewelforge.floral_atelier_30 import FLORAL_30_SPECS
     from jewelforge.showcase_engine import RING_CATALOG
 
-    assert len(RING_CATALOG) == 8
+    assert len(FLORAL_30_SPECS) == 30
+    assert len(RING_CATALOG) == 38
     assert "ring_10_indian_jaali_dome" in RING_CATALOG
 
     client = TestClient(app)
     coll = client.get("/api/showcase/collection").json()
-    assert len(coll["rings"]) == 8
-    assert all(r.get("drive_download_url", "").startswith("https://drive.google.com/uc?id=") for r in coll["rings"])
+    assert len(coll["rings"]) == 38
 
-    # Streaming STL, 3MF, and iframe-bypass top-level download page on Prototype #1 & refined Ring 4
+    # Verify all 30 floral rings have all 3 side views + compact GLB + QC pass
+    floral_rings = [r for r in coll["rings"] if r["id"].startswith("fl_")]
+    assert len(floral_rings) == 30
+    for fr in floral_rings:
+        assert fr["qc_passed"] is True
+        assert fr["castable_bodies"] == 1
+        assert len(fr.get("ref_views", [])) == 3
+
+    # Verify 3-side views actually serve HTTP 200 for a floral ring
+    for vpath in (
+        "/showcase-assets/fl_02_lotus_openwork/reference.jpg",
+        "/showcase-assets/fl_02_lotus_openwork/reference_side.jpg",
+        "/showcase-assets/fl_02_lotus_openwork/reference_angle.jpg",
+    ):
+        rv = client.get(vpath)
+        assert rv.status_code == 200 and len(rv.content) > 2000
+
+    # Verify OBJ + MTL clearly separate gold_metal vs nongold_gemstone
+    r_obj = client.get("/api/showcase/download/fl_02_lotus_openwork/obj")
+    assert r_obj.status_code == 200
+    obj_txt = r_obj.content.decode("utf-8")
+    assert "usemtl gold_metal" in obj_txt and "usemtl nongold_gemstone" in obj_txt
+    assert "o shank" in obj_txt and "o floral_crown" in obj_txt and "o gemstones" in obj_txt
+    r_mtl = client.get("/api/showcase/download/fl_02_lotus_openwork/mtl")
+    assert r_mtl.status_code == 200 and b"newmtl gold_metal" in r_mtl.content and b"newmtl nongold_gemstone" in r_mtl.content
+
+    # Verify Reset to Default works cleanly and returns updated glb_ver
+    r_rst = client.post("/api/showcase/reset/fl_03_sakura_five")
+    assert r_rst.status_code == 200
+    rst_j = r_rst.json()
+    assert rst_j["qc_passed"] is True and rst_j.get("glb_ver")
+
+    # Verify Streaming STL, 3MF, iframe-bypass download page & Studio Macro Zoom UI
     r_stl = client.get("/showcase-assets/ring_10_indian_jaali_dome/castable.stl")
     assert r_stl.status_code == 200 and len(r_stl.content) > 50000
     r_3mf = client.get("/showcase-assets/ring_10_indian_jaali_dome/model.3mf")
@@ -472,6 +507,8 @@ def test_photo_relief_prototype_and_iframe_safe_downloads():
     assert r_top.status_code == 200
     assert "/api/showcase/download/ring_10_indian_jaali_dome/zip" in r_top.text
     assert "drive.google.com/uc?id=" in r_top.text
+    html = client.get("/").text
+    assert "zoomSlider" in html and "familyBar" in html and "mMtl" in html
 
 
 

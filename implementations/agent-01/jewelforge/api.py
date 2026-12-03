@@ -278,6 +278,15 @@ def _update_collection_manifest(rec: Dict[str, Any]) -> None:
 
 
 GOOGLE_DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1uIMAOqxDTdSKN38axyfzq55TgH8Q4MMk"
+FLORAL_30_MASTER_DRIVE_ID = "1kyTnSfhcGeO8ftlzbyS269UsflSA1c7Y"
+
+
+def _drive_id_for_ring(ring_id: str) -> Optional[str]:
+    if ring_id in GOOGLE_DRIVE_CAD_IDS:
+        return GOOGLE_DRIVE_CAD_IDS[ring_id]
+    if ring_id.startswith("fl_"):
+        return FLORAL_30_MASTER_DRIVE_ID
+    return None
 
 GOOGLE_DRIVE_CAD_IDS: Dict[str, str] = {
     "ring_6_artdeco_1920": "15DVXGNmCyC25FI4_Uxn8Ch0KzNbZ7yj9",
@@ -313,7 +322,7 @@ def get_showcase_collection():
             st = glb_p.stat()
             r["glb_ver"] = int(st.st_mtime_ns // 1_000_000)
             r["glb_size_kb"] = round(st.st_size / 1024.0, 1)
-        fid = GOOGLE_DRIVE_CAD_IDS.get(rid)
+        fid = _drive_id_for_ring(rid)
         if fid:
             r["drive_download_url"] = f"https://drive.google.com/uc?id={fid}&export=download"
             r["drive_view_url"] = f"https://drive.google.com/file/d/{fid}/view"
@@ -328,6 +337,7 @@ def _build_cached_export_bytes(safe_id: str, fmt_l: str) -> Tuple[bytes, str]:
         export_editable_cad_bundle_zip,
         export_editable_grouped_obj,
         export_editable_step,
+        export_materials_mtl,
     )
 
     rdir = SHOWCASE_DIR / safe_id
@@ -345,8 +355,11 @@ def _build_cached_export_bytes(safe_id: str, fmt_l: str) -> Tuple[bytes, str]:
         data = export_editable_cad_bundle_zip(rdir, safe_id)
         fname = f"{safe_id}_production_cad.zip"
     elif fmt_l == "obj":
-        data = export_editable_grouped_obj(rdir)
+        data = export_editable_grouped_obj(rdir, safe_id)
         fname = f"{safe_id}_editable.obj"
+    elif fmt_l == "mtl":
+        data = export_materials_mtl(rdir, safe_id)
+        fname = f"{safe_id}_materials.mtl"
     elif fmt_l == "step":
         data = export_editable_step(rdir, safe_id)
         fname = f"{safe_id}_solid.step"
@@ -414,7 +427,7 @@ def save_showcase_export_to_workspace(ring_id: str, fmt: str):
     for stale in existing[3:]:
         if stale.is_file():
             stale.unlink(missing_ok=True)
-    fid = GOOGLE_DRIVE_CAD_IDS.get(safe_id)
+    fid = _drive_id_for_ring(safe_id)
     return {
         "ok": True,
         "filename": fname,
@@ -432,13 +445,13 @@ def download_top_level_page(ring_id: str, fmt: str):
     """
     safe_id = Path(ring_id).name
     fmt_l = fmt.lower().strip()
-    if fmt_l not in ("zip", "obj", "stl", "3mf", "step", "glb", "json"):
+    if fmt_l not in ("zip", "obj", "mtl", "stl", "3mf", "step", "glb", "json"):
         raise HTTPException(status_code=400, detail=f"Unsupported format '{fmt}'")
     rdir = SHOWCASE_DIR / safe_id
     if not rdir.exists():
         raise HTTPException(status_code=404, detail=f"Ring '{safe_id}' not found")
     api_url = f"/api/showcase/download/{safe_id}/{fmt_l}"
-    fid = GOOGLE_DRIVE_CAD_IDS.get(safe_id)
+    fid = _drive_id_for_ring(safe_id)
     drive_html = (
         f'<a class="btn sec" href="https://drive.google.com/uc?id={fid}&export=download" target="_blank" rel="noopener">Download Full ZIP from Google Drive</a>'
         if fid else ""
@@ -579,12 +592,15 @@ async def upload_custom_asset(file: UploadFile = File(...)):
     uid = f"custom_{uuid.uuid4().hex[:8]}"
 
     if ext in (".png", ".jpg", ".jpeg", ".webp", ".gif"):
+        from jewelforge.studio_renders_3side import analyze_gold_vs_nongold_air
         dest = CUSTOM_DIR / f"{uid}{ext}"
         dest.write_bytes(raw)
+        mat_info = analyze_gold_vs_nongold_air(dest)
         return {
             "kind": "image",
             "id": uid,
             "name": Path(orig_name).stem[:26],
+            "material_analysis": mat_info,
             "reference_url": f"/showcase-assets/custom_uploads/{dest.name}",
             "size_kb": round(len(raw) / 1024, 1),
         }
@@ -611,10 +627,35 @@ async def upload_custom_asset(file: UploadFile = File(...)):
     raise HTTPException(status_code=400, detail=f"Unsupported file format '{ext}'. Use OBJ, GLB, STL, PNG, or JPG.")
 
 
+def _invalidate_export_cache(ring_id: str) -> None:
+    stale_keys = [k for k in _EXPORT_BYTE_CACHE.keys() if k[0] == ring_id]
+    for k in stale_keys:
+        _EXPORT_BYTE_CACHE.pop(k, None)
+
+
+def _attach_live_ring_meta(rec: Dict[str, Any], safe_id: str) -> Dict[str, Any]:
+    import time
+    bust = int(time.time() * 1000)
+    resp = dict(rec)
+    glb_p = SHOWCASE_DIR / safe_id / "model.glb"
+    if glb_p.exists():
+        st = glb_p.stat()
+        resp["glb_ver"] = int(st.st_mtime_ns // 1_000_000)
+        resp["glb_size_kb"] = round(st.st_size / 1024.0, 1)
+    else:
+        resp["glb_ver"] = bust
+    fid = _drive_id_for_ring(safe_id)
+    if fid:
+        resp["drive_download_url"] = f"https://drive.google.com/uc?id={fid}&export=download"
+        resp["drive_view_url"] = f"https://drive.google.com/file/d/{fid}/view"
+    resp["cache_bust"] = bust
+    resp["glb_url_live"] = f"{rec['glb_url']}?v={resp['glb_ver']}"
+    return resp
+
+
 @app.post("/api/showcase/customize")
 def customize_showcase_ring(req: ShowcaseCustomizeRequest):
     """Rebuild any showcase ring live with custom finger size, delicacy/weight, alloy, or small diamonds + regenerate all editable CAD exports."""
-    import time
     from jewelforge.showcase_engine import RING_CATALOG, build_and_export_showcase_ring
 
     safe_id = Path(req.ring_id).name
@@ -643,30 +684,23 @@ def customize_showcase_ring(req: ShowcaseCustomizeRequest):
     except Exception as exc:
         raise HTTPException(status_code=400, detail=f"Rebuild failed: {exc}")
 
+    _invalidate_export_cache(safe_id)
     _update_collection_manifest(rec)
-    bust = int(time.time() * 1000)
-    resp = dict(rec)
-    resp["cache_bust"] = bust
-    resp["glb_url_live"] = f"{rec['glb_url']}?v={bust}"
-    return resp
+    return _attach_live_ring_meta(rec, safe_id)
 
 
 @app.post("/api/showcase/reset/{ring_id}")
 def reset_showcase_ring(ring_id: str):
     """Reset a showcase ring cleanly back to its delicate shop-standard defaults."""
-    import time
     from jewelforge.showcase_engine import RING_CATALOG, build_and_export_showcase_ring
 
     safe_id = Path(ring_id).name
     if safe_id not in RING_CATALOG:
         raise HTTPException(status_code=404, detail=f"Unknown showcase ring_id '{safe_id}'")
     rec = build_and_export_showcase_ring(safe_id, SHOWCASE_DIR / safe_id, overrides=None, fast_qc=True)
+    _invalidate_export_cache(safe_id)
     _update_collection_manifest(rec)
-    bust = int(time.time() * 1000)
-    resp = dict(rec)
-    resp["cache_bust"] = bust
-    resp["glb_url_live"] = f"{rec['glb_url']}?v={bust}"
-    return resp
+    return _attach_live_ring_meta(rec, safe_id)
 
 
 class ShowcaseEnhanceRequest(BaseModel):

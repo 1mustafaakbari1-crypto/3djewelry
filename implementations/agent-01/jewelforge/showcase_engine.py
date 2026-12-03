@@ -2105,6 +2105,58 @@ def _register_photo_relief_prototype() -> None:
 
 _register_photo_relief_prototype()
 
+
+def _register_floral_atelier_30() -> None:
+    """Register all 30 slim, delicate, pierced-openwork floral & shape rings with 3-side studio views."""
+    from jewelforge.floral_atelier_30 import FLORAL_30_SPECS, build_floral_atelier_ring
+
+    def _make_builder(spec_item: Dict[str, Any]):
+        def _builder(r_in: float, cfg: Dict[str, Any]) -> Tuple[List[ComponentNode], List[trimesh.Trimesh]]:
+            return build_floral_atelier_ring(
+                spec_item,
+                r_in,
+                cfg,
+                build_beveled_flow_sheet_fn=build_beveled_flow_sheet,
+                build_shank_fn=_build_slim_comfort_shank,
+                round_brilliant_fn=lambda d: create_gemstone_mesh(cut="round_brilliant", diameter_mm=float(d)),
+            )
+        return _builder
+
+    for sp in FLORAL_30_SPECS:
+        RING_CATALOG[sp["id"]] = {
+            "title": sp["title"],
+            "short": sp["short"],
+            "family": sp["family"],
+            "verified_date": "2026-11-30",
+            "source_note": f"{sp['family']} · {sp['note']}",
+            "cam_preset": [14.0, 22.0, 22.0],
+            "auto_render_3side": True,
+            "ref_views": [
+                {"label": "Top Plan", "file": "reference.jpg"},
+                {"label": "Side Profile", "file": "reference_side.jpg"},
+                {"label": "3/4 Angle", "file": "reference_angle.jpg"},
+            ],
+            "defaults": {
+                "size_system": "us",
+                "size_value": "7",
+                "scale_xy": 1.0,
+                "sheet_thickness_mm": sp["sheet_th"],
+                "band_width_mm": sp["band_w"],
+                "band_thickness_mm": sp["band_th"],
+                "dome_height_mm": sp["dome_h"],
+                "edge_softness": 0.76,
+                "surface_roughness": 0.16,
+                "stone_mode": "default",
+                "stone_material": sp["stone"],
+                "stone_size_mm": 1.85,
+                "metal_material": sp["metal"],
+            },
+            "builder": _make_builder(sp),
+        }
+
+
+_register_floral_atelier_30()
+
 ALLOY_RGB: Dict[str, List[int]] = {
     "gold_22k_yellow_polished": [250, 192, 46, 255],
     "gold_21k_yellow_polished": [248, 196, 62, 255],
@@ -2337,6 +2389,20 @@ def build_and_export_showcase_ring(
             _g.vertices = np.round(_g.vertices.astype(np.float32), 3)
     scene_glb.export(str(out_dir / "model.glb"), include_normals=False)
 
+    # Auto-render crisp 3-side views (Top Plan, Side Profile, 3/4 Angle) for floral 30-ring library
+    if spec.get("auto_render_3side") and (
+        not (out_dir / "reference.jpg").exists()
+        or not (out_dir / "reference_side.jpg").exists()
+        or not (out_dir / "reference_angle.jpg").exists()
+    ):
+        from jewelforge.studio_renders_3side import render_three_side_studio_views
+        render_three_side_studio_views(
+            out_dir / "model.glb",
+            out_dir,
+            metal_key=alloy_key,
+            stone_key=stone_mat_key,
+        )
+
     # Compact storage: model.glb preserves every named multi-part node cleanly and serves as
     # the single lossless source for on-the-fly 3MF / Castable STL / Grouped OBJ / STEP / ZIP
     # exports — keeping /home/user/3djewelry strictly under 100 MB even with 17+ rings live!
@@ -2378,6 +2444,7 @@ def build_and_export_showcase_ring(
         "id": ring_id,
         "title": spec["title"],
         "short": spec["short"],
+        "family": spec.get("family", "Signature"),
         "verified_date": spec["verified_date"],
         "source_note": spec["source_note"],
         "cam_preset": spec["cam_preset"],
@@ -2445,10 +2512,48 @@ def export_3mf_bytes(out_dir: Path) -> bytes:
     return raw if isinstance(raw, bytes) else raw.encode("utf-8")
 
 
-def export_editable_grouped_obj(out_dir: Path) -> bytes:
-    """Stream grouped multi-part Wavefront OBJ (separate `o shank`, `o filigree_crown`, `o gemstones`)
-    from model.3mf or model.glb so Rhino / MatrixGold / Blender / ZBrush users edit every part independently!
+def export_materials_mtl(out_dir: Path, ring_id: str = "ring") -> bytes:
+    """Generate Wavefront .mtl material library clearly separating Gold metal vs Non-Gold gemstones."""
+    rec_p = out_dir / "recipe.json"
+    metal_k = "gold_22k_yellow_polished"
+    stone_k = "diamond"
+    if rec_p.exists():
+        try:
+            rj = json.loads(rec_p.read_text(encoding="utf-8"))
+            metal_k = rj.get("parameters", {}).get("metal_material", metal_k)
+            stone_k = rj.get("stone_material", stone_k)
+        except Exception:
+            pass
+    mr = ALLOY_RGB.get(metal_k, [245, 195, 60, 255])
+    sr = STONE_RGB.get(stone_k, [245, 250, 255, 230])
+    mtl = (
+        f"# Atelier 3D Multi-Material Library for {ring_id}\n"
+        "# Separates Gold Metal vs Non-Gold Gemstones cleanly in Rhino, MatrixGold, Blender, ZBrush & KeyShot\n\n"
+        f"newmtl gold_metal\n"
+        f"Ka {mr[0]/255*0.25:.4f} {mr[1]/255*0.25:.4f} {mr[2]/255*0.25:.4f}\n"
+        f"Kd {mr[0]/255:.4f} {mr[1]/255:.4f} {mr[2]/255:.4f}\n"
+        "Ks 0.9200 0.8800 0.7200\n"
+        "Ns 420.0\n"
+        "d 1.0\n"
+        "illum 3\n\n"
+        f"newmtl nongold_gemstone\n"
+        f"Ka {sr[0]/255*0.2:.4f} {sr[1]/255*0.2:.4f} {sr[2]/255*0.2:.4f}\n"
+        f"Kd {sr[0]/255:.4f} {sr[1]/255:.4f} {sr[2]/255:.4f}\n"
+        "Ks 1.0000 1.0000 1.0000\n"
+        "Ns 850.0\n"
+        "Ni 2.417\n"
+        "d 0.85\n"
+        "illum 4\n"
+    )
+    return mtl.encode("utf-8")
+
+
+def export_editable_grouped_obj(out_dir: Path, ring_id: str = "") -> bytes:
+    """Stream grouped multi-part Wavefront OBJ (separate `o shank`, `o floral_crown`, `o petal_details`,
+    `o micro_beads`, `o gemstones`) with explicit `usemtl gold_metal` vs `usemtl nongold_gemstone`
+    material assignments so Rhino / MatrixGold / Blender / ZBrush / KeyShot separate gold vs non-gold!
     """
+    rid = ring_id or out_dir.name
     parts = _load_scene_parts(out_dir, merge_verts=True)
     ordered_parts: List[Tuple[str, trimesh.Trimesh, bool]] = []
     gem_meshes: List[trimesh.Trimesh] = []
@@ -2461,7 +2566,11 @@ def export_editable_grouped_obj(out_dir: Path) -> bytes:
         gem_merged = trimesh.util.concatenate(gem_meshes) if len(gem_meshes) > 1 else gem_meshes[0]
         ordered_parts.append(("gemstones", gem_merged, True))
 
-    lines = ["# JEWELFORGE Editable Multi-Part Ring CAD (Units: millimeters, Smooth Crease Normals)\n"]
+    lines = [
+        f"# JEWELFORGE Editable Multi-Part Ring CAD ({rid}) — Units: millimeters\n",
+        f"# Open-air cutouts are real pierced negative space; gold & non-gold stones have distinct groups & materials\n",
+        f"mtllib {rid}_materials.mtl\n",
+    ]
     v_offset = 1
     for name, geom, is_gem in ordered_parts:
         if is_gem:
@@ -2472,7 +2581,8 @@ def export_editable_grouped_obj(out_dir: Path) -> bytes:
         v_arr = export_m.vertices
         n_arr = export_m.vertex_normals
         f_arr = export_m.faces
-        lines.append(f"o {name}\ng {name}\ns {'off' if is_gem else '1'}\n")
+        mat_name = "nongold_gemstone" if is_gem else "gold_metal"
+        lines.append(f"o {name}\ng {name}\nusemtl {mat_name}\ns {'off' if is_gem else '1'}\n")
         for v in v_arr:
             lines.append(f"v {v[0]:.5f} {v[1]:.5f} {v[2]:.5f}\n")
         for vn in n_arr:
@@ -2525,7 +2635,31 @@ def export_editable_step(out_dir: Path, ring_id: str) -> bytes:
 
 
 def export_editable_cad_bundle_zip(out_dir: Path, ring_id: str) -> bytes:
-    """Build an all-in-one editable CAD ZIP (Grouped OBJ + Multi-Part 3MF + Castable STL + GLB + STEP + Recipe JSON)."""
+    """Build an all-in-one multi-app editable CAD ZIP:
+      - Grouped Multi-Part OBJ + .MTL (MatrixGold, Rhino, Blender, ZBrush, Maya)
+      - Multi-Part 3MF (PrusaSlicer, Chitubox, Bambu, Rhino 8)
+      - Watertight Metal-Only Castable STL (Formlabs Castable Wax / Lost-Wax Casting)
+      - Solid STEP AP214 (Fusion 360, SolidWorks, Rhino)
+      - PBR Multi-Node GLB (KeyShot, Blender, Web, AR)
+      - Parametric Recipe JSON + App Import Guide
+    """
+    guide = (
+        f"ATELIER 3D — MULTI-APP EDITABLE JEWELRY CAD PACKAGE ({ring_id})\n"
+        "=====================================================================\n"
+        "Units: Millimeters (mm) | Scale: 1.0 = 1.0 mm (real finger size)\n\n"
+        "1. MATRIXGOLD / RHINO 3D:\n"
+        f"   - Open `{ring_id}_editable.obj` (with `{ring_id}_materials.mtl` in same folder)\n"
+        "     with 'Import OBJ Groups as Layers/Objects' enabled to edit shank, crown,\n"
+        "     petals, beads, and gemstones independently.\n"
+        f"   - Or import `{ring_id}_cad.step` for B-Rep CAD operations.\n\n"
+        "2. BLENDER / ZBRUSH / MAYA / CINEMA 4D / KEYSHOT:\n"
+        f"   - Import `{ring_id}_editable.obj` (split by Object) or `{ring_id}_multinode.glb`.\n"
+        "   - Gold parts carry material `gold_metal`; non-gold stones carry `nongold_gemstone`.\n"
+        "   - Pierced openwork cutouts are true open-air geometry (never filled slabs).\n\n"
+        "3. 3D RESIN WAX PRINTING & LOST-WAX CASTING (Formlabs / Chitubox / Lychee):\n"
+        f"   - Print `{ring_id}_castable_metal.stl` directly (metal-only watertight manifold,\n"
+        "     gemstones automatically excluded so stone seats & prongs cast cleanly).\n"
+    )
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         for fname, arc in (("model.glb", f"{ring_id}_multinode.glb"), ("recipe.json", f"{ring_id}_parametric_recipe.json")):
@@ -2534,8 +2668,10 @@ def export_editable_cad_bundle_zip(out_dir: Path, ring_id: str) -> bytes:
                 zf.write(p, arcname=arc)
         zf.writestr(f"{ring_id}_multipart.3mf", export_3mf_bytes(out_dir))
         zf.writestr(f"{ring_id}_castable_metal.stl", export_castable_stl_bytes(out_dir))
-        zf.writestr(f"{ring_id}_editable.obj", export_editable_grouped_obj(out_dir))
+        zf.writestr(f"{ring_id}_editable.obj", export_editable_grouped_obj(out_dir, ring_id))
+        zf.writestr(f"{ring_id}_materials.mtl", export_materials_mtl(out_dir, ring_id))
         zf.writestr(f"{ring_id}_cad.step", export_editable_step(out_dir, ring_id))
+        zf.writestr("APP_IMPORT_GUIDE.txt", guide)
     return buf.getvalue()
 
 

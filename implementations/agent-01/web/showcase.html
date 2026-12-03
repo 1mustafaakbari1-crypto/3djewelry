@@ -657,6 +657,36 @@
       align-items: center; justify-content: center; gap: 10px;
       background: rgba(11, 12, 16, 0.56); z-index: 30; transition: opacity .2s;
     }
+    .zoom-dock {
+      position: absolute; left: 50%; transform: translateX(-50%); bottom: 54px; z-index: 28;
+      display: flex; align-items: center; gap: 5px; padding: 5px 9px;
+      border-radius: 12px; background: rgba(17, 19, 26, 0.90); backdrop-filter: blur(14px);
+      border: 1px solid var(--border-strong); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      max-width: calc(100% - 20px); flex-wrap: nowrap; overflow-x: auto;
+    }
+    .zoom-dock button {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2);
+      height: 23px; padding: 0 7px; border-radius: 7px; font-size: 11px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; transition: all .12s;
+    }
+    .zoom-dock button:hover, .zoom-dock button.active {
+      background: var(--accent); color: #14110a; border-color: var(--accent);
+    }
+    .zoom-dock input[type="range"] { width: 78px; accent-color: var(--accent); cursor: pointer; }
+    .zoom-readout { font-size: 11px; font-weight: 700; color: var(--accent); min-width: 34px; text-align: center; }
+    .family-bar {
+      display: flex; align-items: center; gap: 6px; padding: 6px 14px 2px;
+      overflow-x: auto; scrollbar-width: none; background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .family-bar::-webkit-scrollbar { display: none; }
+    .fam-pill {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2);
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      white-space: nowrap; cursor: pointer; transition: all .12s;
+    }
+    .fam-pill:hover { border-color: var(--accent-border); color: var(--text); }
+    .fam-pill.active { background: var(--accent); color: #14110a; border-color: var(--accent); }
     .stage-loader.hidden { opacity: 0; pointer-events: none; }
     .spinner {
       width: 26px; height: 26px; border-radius: 50%;
@@ -728,8 +758,9 @@
       <button id="btnExportMenu" class="btn">Formats ▾</button>
 
       <div id="exportMenu" class="export-popover">
-        <button id="mZip">All CAD Formats <span>ZIP</span></button>
+        <button id="mZip">All App CAD Bundle <span>ZIP</span></button>
         <button id="mObj">Editable Multi-Part <span>OBJ</span></button>
+        <button id="mMtl">Gold/Gem Materials <span>MTL</span></button>
         <button id="mStl">Castable Metal <span>STL</span></button>
         <button id="m3mf">Multi-Part <span>3MF</span></button>
         <button id="mStep">Solid CAD <span>STEP</span></button>
@@ -742,6 +773,9 @@
       </div>
     </div>
   </header>
+
+  <!-- COLLECTION FAMILY FILTER PILLS (38 RINGS: 30 NEW SLIM FLORALS + 8 SIGNATURES) -->
+  <div id="familyBar" class="family-bar" aria-label="Ring Families"></div>
 
   <!-- CANVA-STYLE SMOOTH SCROLLING TOP ASSET SHELF (SWITCH OBJ / IMAGE, ADD, DELETE) -->
   <nav class="shelf-bar" aria-label="Models and Images Shelf">
@@ -798,6 +832,18 @@
       <div class="right-content">
         <div class="stage-3d" id="stage3d">
           <canvas id="canvas3d"></canvas>
+
+          <!-- Pro Jeweler 1x–10x Macro Loupe Zoom Dock (Double-Click Ring to Focus!) -->
+          <div class="zoom-dock" aria-label="Macro Loupe Zoom">
+            <button id="zoomOutBtn" title="Zoom Out">−</button>
+            <input id="zoomSlider" type="range" min="1" max="10" step="0.1" value="1.5" title="Macro Loupe Zoom (1x–10x)" />
+            <button id="zoomInBtn" title="Zoom In">+</button>
+            <span id="zoomReadout" class="zoom-readout">1.5×</span>
+            <button class="zoom-preset" data-zoom="1.2">1× Full</button>
+            <button class="zoom-preset" data-zoom="3.2">3× Crown</button>
+            <button class="zoom-preset" data-zoom="6.0">6× Flower</button>
+            <button class="zoom-preset" data-zoom="10.0">10× Loupe</button>
+          </div>
 
           <!-- Canva-Style Quick Camera Angles Dock -->
           <div class="cam-dock" aria-label="Camera Presets">
@@ -1172,8 +1218,8 @@
     controls.enableDamping = true;
     controls.dampingFactor = 0.075;
     controls.rotateSpeed = 0.82;
-    controls.zoomSpeed = 0.92;
-    controls.minDistance = 7.5;
+    controls.zoomSpeed = 0.95;
+    controls.minDistance = 2.0;   // True 10x Jeweler's Loupe Macro Zoom!
     controls.maxDistance = 85;
     controls.target.set(0, 1.8, 0);
 
@@ -1261,16 +1307,83 @@
       b.onclick = () => setCameraView(b.dataset.cam);
     });
 
+    // ── PRO JEWELER 1x–10x MACRO LOUPE ZOOM CONTROLS + DOUBLE-CLICK FOCUS ──
+    const zoomSlider = document.getElementById('zoomSlider');
+    const zoomReadout = document.getElementById('zoomReadout');
+    function zoomFactorToDist(z) {
+      const baseD = Math.max(18, baseRadius * 2.55);
+      return Math.max(2.1, Math.min(82, baseD / Math.max(0.4, z)));
+    }
+    function distToZoomFactor(dist) {
+      const baseD = Math.max(18, baseRadius * 2.55);
+      return Math.max(0.5, Math.min(10.0, baseD / Math.max(2.0, dist)));
+    }
+    function applyZoomLevel(zVal, focusTarget = null) {
+      const z = Math.max(1.0, Math.min(10.0, zVal));
+      const tgt = focusTarget ? focusTarget.clone() : controls.target.clone();
+      const dir = camera.position.clone().sub(controls.target);
+      if (dir.lengthSq() < 1e-6) dir.set(0.4, 0.7, 0.6);
+      dir.normalize();
+      const targetDist = zoomFactorToDist(z);
+      camAnim = {
+        startPos: camera.position.clone(),
+        endPos: tgt.clone().add(dir.multiplyScalar(targetDist)),
+        startTgt: controls.target.clone(),
+        endTgt: tgt,
+        t: 0,
+      };
+      zoomSlider.value = z.toFixed(1);
+      zoomReadout.textContent = `${z.toFixed(1)}×`;
+      document.querySelectorAll('.zoom-preset').forEach(b => {
+        b.classList.toggle('active', Math.abs(parseFloat(b.dataset.zoom) - z) < 0.45);
+      });
+    }
+    zoomSlider.oninput = (e) => applyZoomLevel(parseFloat(e.target.value));
+    document.getElementById('zoomInBtn').onclick = () => applyZoomLevel(Math.min(10, distToZoomFactor(camera.position.distanceTo(controls.target)) * 1.38));
+    document.getElementById('zoomOutBtn').onclick = () => applyZoomLevel(Math.max(1, distToZoomFactor(camera.position.distanceTo(controls.target)) / 1.38));
+    document.querySelectorAll('.zoom-preset').forEach(b => {
+      b.onclick = () => {
+        const z = parseFloat(b.dataset.zoom);
+        // When zooming into Flower/Loupe (5x–10x), gently aim at top floral crown!
+        const tgt = z >= 5.0 ? new THREE.Vector3(0, Math.max(2.8, baseRadius * 0.68), 0) : new THREE.Vector3(0, 2.0, 0);
+        applyZoomLevel(z, tgt);
+      };
+    });
+    // Double-click ANY tiny petal, prong, or micro-bead on the 3D ring to macro-focus directly onto it!
+    canvas.addEventListener('dblclick', (e) => {
+      if (!currentGroup) return;
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(currentGroup.children, true);
+      if (hits.length > 0) {
+        const curZ = distToZoomFactor(camera.position.distanceTo(controls.target));
+        const nextZ = curZ < 4.5 ? 6.0 : Math.min(10.0, curZ + 2.5);
+        applyZoomLevel(nextZ, hits[0].point);
+      }
+    });
+
     (function animate() {
       requestAnimationFrame(animate);
       if (camAnim) {
-        camAnim.t = Math.min(1, camAnim.t + 0.075);
+        camAnim.t = Math.min(1, camAnim.t + 0.085);
         const ease = 1 - Math.pow(1 - camAnim.t, 3);
         camera.position.lerpVectors(camAnim.startPos, camAnim.endPos, ease);
         controls.target.lerpVectors(camAnim.startTgt, camAnim.endTgt, ease);
         if (camAnim.t >= 1) camAnim = null;
       }
       if (autoSpin && currentGroup) currentGroup.rotation.y += 0.0055;
+      // Adaptive smooth zoom speed: ultra-fine precision when inspecting tiny petals at 6x-10x!
+      const curDist = camera.position.distanceTo(controls.target);
+      controls.zoomSpeed = curDist < 8 ? 0.45 : 0.95;
+      if (!camAnim && zoomSlider) {
+        const zLive = distToZoomFactor(curDist);
+        if (Math.abs(parseFloat(zoomSlider.value) - zLive) > 0.15) {
+          zoomSlider.value = zLive.toFixed(1);
+          zoomReadout.textContent = `${zLive.toFixed(1)}×`;
+        }
+      }
       controls.update();
       renderer.render(scene, camera);
     })();
@@ -1443,9 +1556,40 @@
       }
     }, { passive: false });
 
+    let activeFamilyFilter = 'All';
+    const familyBar = document.getElementById('familyBar');
+
+    function renderFamilyBar() {
+      if (!familyBar) return;
+      const counts = { All: visibleAssets.length };
+      visibleAssets.forEach((it) => {
+        const f = it.family || (it.is_custom ? 'Uploaded' : 'Signature');
+        counts[f] = (counts[f] || 0) + 1;
+      });
+      const order = ['All', 'Blossoms', 'Vines', 'Clovers', 'Romantic', 'Heritage', 'Modern', 'Signature', 'Uploaded'];
+      familyBar.innerHTML = '';
+      order.forEach((fam) => {
+        if (!counts[fam] && fam !== 'All') return;
+        const btn = document.createElement('button');
+        btn.className = 'fam-pill' + (activeFamilyFilter === fam ? ' active' : '');
+        btn.textContent = `${fam} (${counts[fam] || 0})`;
+        btn.onclick = () => {
+          activeFamilyFilter = fam;
+          renderFamilyBar();
+          renderAssetShelf();
+          shelfTrack.scrollTo({ left: 0, behavior: 'smooth' });
+        };
+        familyBar.appendChild(btn);
+      });
+    }
+
     function renderAssetShelf() {
+      renderFamilyBar();
       shelfTrack.innerHTML = '';
-      visibleAssets.forEach((item) => {
+      const filtered = activeFamilyFilter === 'All'
+        ? visibleAssets
+        : visibleAssets.filter((it) => (it.family || (it.is_custom ? 'Uploaded' : 'Signature')) === activeFamilyFilter);
+      filtered.forEach((item) => {
         const card = document.createElement('div');
         card.className = 'asset-card' + (activeItem && activeItem.id === item.id ? ' active' : '');
         const refSrc = itemRefUrl(item);
@@ -1531,6 +1675,14 @@
         await recordHistory(`Uploaded ${up.kind.toUpperCase()}: ${up.name}`, { asset: newAsset });
         renderAssetShelf();
         selectAsset(newAsset.id);
+        if (up.material_analysis) {
+          const ma = up.material_analysis;
+          showDownloadToast(
+            'Gold vs Non-Gold & Air Detected',
+            `${up.name}: Gold ${ma.gold_metal_pct}% · Non-Gold Gems ${ma.nongold_gem_pct}% · Open Air ${ma.open_air_pct}%`,
+            '', '',
+          );
+        }
         finishPlanCountdown(900);
       } catch (err) {
         finishPlanCountdown(400);
@@ -2434,16 +2586,46 @@
 
     document.getElementById('btnResetDefault').onclick = async () => {
       if (!activeItem || activeItem.is_custom) return;
-      startPlanCountdown(1600, 'Resetting to factory CAD defaults…');
+      // 1. Cancel ANY pending background slider rebuild so it CANNOT overwrite the reset!
+      if (pendingSyncTimer) { clearTimeout(pendingSyncTimer); pendingSyncTimer = null; }
+      const btn = document.getElementById('btnResetDefault');
+      const oldLabel = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Resetting…';
+      startPlanCountdown(1400, 'Resetting to factory CAD defaults…');
       try {
-        const r = await fetch(`/api/showcase/reset/${encodeURIComponent(activeItem.id)}`, { method: 'POST' });
-        if (r.ok) {
-          const updated = await r.json();
-          Object.assign(activeItem, updated);
-          syncControlsFromItem(activeItem);
-          if (updated.glb_url_live) await loadGlb(updated.glb_url_live, true);
+        // 2. Reset local studio states immediately (wireframe, spin, presets, camera)
+        wireMode = false;
+        autoSpin = false;
+        document.getElementById('btnWire').classList.remove('active');
+        document.getElementById('btnRotate').classList.remove('active');
+        ['presetSilk', 'presetBalanced', 'presetCrisp'].forEach(id => document.getElementById(id).classList.remove('active'));
+        document.getElementById('presetBalanced').classList.add('active');
+
+        // 3. Evict stale GLB RAM cache entries for this ring
+        for (const k of Array.from(glbBufferCache.keys())) {
+          if (k.includes(`/${activeItem.id}/model.glb`)) glbBufferCache.delete(k);
         }
-      } finally { finishPlanCountdown(950); }
+
+        // 4. Rebuild exact factory CAD on backend and sync all controls + reload fresh mesh
+        const r = await fetch(`/api/showcase/reset/${encodeURIComponent(activeItem.id)}`, { method: 'POST' });
+        if (!r.ok) throw new Error(`Reset failed (${r.status})`);
+        const updated = await r.json();
+        Object.assign(activeItem, updated);
+        syncControlsFromItem(activeItem, false);
+        refreshExportStats(activeItem.id);
+        const freshUrl = updated.glb_url_live || `${activeItem.glb_url}?v=${updated.glb_ver || Date.now()}`;
+        await loadGlb(freshUrl, false);
+        setCameraView('hero');
+        showDownloadToast('Reset Complete', `${itemName(activeItem)} restored to factory CAD defaults.`, '', '');
+      } catch (err) {
+        console.error('Reset failed:', err);
+        showDownloadToast('Reset Error', err.message || 'Could not reset ring', '', '');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = oldLabel;
+        finishPlanCountdown(650);
+      }
     };
 
     document.getElementById('btnRotate').onclick = (e) => { autoSpin = !autoSpin; e.currentTarget.classList.toggle('active', autoSpin); };
@@ -2457,11 +2639,12 @@
     });
 
     const idSafe = () => (activeItem ? activeItem.id : 'ring');
-    document.getElementById('dlBundle').onclick = () => triggerNativeDirectDownload('zip', `${idSafe()}_editable_cad.zip`);
+    document.getElementById('dlBundle').onclick = () => triggerNativeDirectDownload('zip', `${idSafe()}_production_cad.zip`);
     document.getElementById('dlObj').onclick = () => triggerNativeDirectDownload('obj', `${idSafe()}_editable.obj`);
     document.getElementById('dlStl').onclick = () => triggerNativeDirectDownload('stl', `${idSafe()}_castable.stl`);
-    document.getElementById('mZip').onclick = () => triggerNativeDirectDownload('zip', `${idSafe()}_editable_cad.zip`);
+    document.getElementById('mZip').onclick = () => triggerNativeDirectDownload('zip', `${idSafe()}_production_cad.zip`);
     document.getElementById('mObj').onclick = () => triggerNativeDirectDownload('obj', `${idSafe()}_editable.obj`);
+    document.getElementById('mMtl').onclick = () => triggerNativeDirectDownload('mtl', `${idSafe()}_materials.mtl`);
     document.getElementById('mStl').onclick = () => triggerNativeDirectDownload('stl', `${idSafe()}_castable.stl`);
     document.getElementById('m3mf').onclick = () => triggerNativeDirectDownload('3mf', `${idSafe()}_multipart.3mf`);
     document.getElementById('mStep').onclick = () => triggerNativeDirectDownload('step', `${idSafe()}_solid.step`);

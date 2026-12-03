@@ -954,9 +954,9 @@ def _build_ring_0_original(r_in: float, cfg: Dict[str, Any]) -> Tuple[List[Compo
                 (sgn * 7.0 * sc, 0.0),
             ]).buffer(0.12 * sc, resolution=28))
             el = LineString([(sgn * 7.8 * sc, vsgn * 4.25 * sc), (sgn * 10.15 * sc, vsgn * 3.32 * sc), (sgn * 10.95 * sc, vsgn * 1.30 * sc)])
-            for m in range(10):
-                pt = el.interpolate(m * el.length / 9.0)
-                wbeads.append(Point(pt.x, pt.y).buffer(0.19 * sc, resolution=10))
+            for m in range(14):
+                pt = el.interpolate(m * el.length / 13.0)
+                wbeads.append(Point(pt.x, pt.y).buffer(0.135 * sc, resolution=10))
         wings.append(Polygon([(sgn * 9.8 * sc, -bw * 0.52), (sgn * 12.2 * sc, -bw * 0.48), (sgn * 12.2 * sc, bw * 0.48), (sgn * 9.8 * sc, bw * 0.52)]))
 
     base_2d = unary_union([outer_rim, diag_layer, lace, *tip_p, rosette, *wings, *wbeads])
@@ -1320,22 +1320,22 @@ def _build_ring_3_mandala(r_in: float, cfg: Dict[str, Any]) -> Tuple[List[Compon
         base_2d = max(base_2d.geoms, key=lambda g: g.area)
     proud_2d = unary_union([collars[0], collars[3], cross_u, center_disc]).intersection(base_2d)
 
-    base_m = build_beveled_flow_sheet(base_2d, mandala_surface, lambda u, v: (-st * 0.46, +st * 0.50), bevel_xy=0.040, bevel_z=0.048, max_edge=0.46)
-    proud_m = build_beveled_flow_sheet(proud_2d, mandala_surface, lambda u, v: (0.04, +st * 0.50 + 0.14), bevel_xy=0.036, bevel_z=0.044, max_edge=0.48)
+    base_m = build_beveled_flow_sheet(base_2d, mandala_surface, lambda u, v: (-st * 0.42, +st * 0.46), bevel_xy=0.036, bevel_z=0.044, max_edge=0.46)
+    proud_m = build_beveled_flow_sheet(proud_2d, mandala_surface, lambda u, v: (0.04, +st * 0.46 + 0.11), bevel_xy=0.032, bevel_z=0.040, max_edge=0.48)
 
-    # 3 LUSH CONCENTRIC RINGS OF TRUE 3D SPHERICAL GOLDEN GRANULATION BEADS (48 + 44 + 40 = 132 beads!) + 7-bead center flower!
+    # 3 FINE DELICATE CONCENTRIC RINGS OF MICRO-GRANULATION BEADS (tighter, finer, low-relief, lightweight!)
     bead_meshes = []
-    bead_proto_sm = trimesh.creation.icosphere(subdivisions=2, radius=0.40 * sc)
-    bead_proto_md = trimesh.creation.icosphere(subdivisions=2, radius=0.43 * sc)
-    for ring_r, n_b, proto in [(8.25 * sc, 40, bead_proto_sm), (9.25 * sc, 44, bead_proto_md), (10.20 * sc, 48, bead_proto_md)]:
+    bead_proto_sm = trimesh.creation.icosphere(subdivisions=2, radius=0.26 * sc)
+    bead_proto_md = trimesh.creation.icosphere(subdivisions=2, radius=0.28 * sc)
+    for ring_r, n_b, proto in [(8.25 * sc, 56, bead_proto_sm), (9.25 * sc, 62, bead_proto_md), (10.20 * sc, 68, bead_proto_md)]:
         for k in range(n_b):
             ang = k * TWO_PI / n_b
             b = proto.copy()
-            b.apply_translation(mandala_surface(ring_r * math.cos(ang), ring_r * math.sin(ang), st * 0.36))
+            b.apply_translation(mandala_surface(ring_r * math.cos(ang), ring_r * math.sin(ang), st * 0.24))
             bead_meshes.append(b)
-    # Central 7-bead flower rosette + rich inner granulation dot ring (matching lush center of image-2!)
-    c_ball = trimesh.creation.icosphere(subdivisions=2, radius=0.52 * sc)
-    c_ball.apply_translation(mandala_surface(0.0, 0.0, st * 0.50 + 0.18))
+    # Refined fine 7-bead center flower rosette
+    c_ball = trimesh.creation.icosphere(subdivisions=2, radius=0.36 * sc)
+    c_ball.apply_translation(mandala_surface(0.0, 0.0, st * 0.44 + 0.12))
     bead_meshes.append(c_ball)
     for k in range(6):
         ang = k * TWO_PI / 6.0
@@ -1418,29 +1418,28 @@ def _build_ring_4_marquise_diamond(r_in: float, cfg: Dict[str, Any]) -> Tuple[Li
             pts.append((half_u * c, half_v * s * ((max(0.0, 1.0 - 0.90 * c * c)) ** 0.30)))
         return Polygon(pts).buffer(0)
 
-    center_aperture = _ew_marquise_poly(stone_l * 0.42, stone_w * 0.40)
-    marquise_seat_ring = _ew_marquise_poly(stone_l * 0.57, stone_w * 0.57).difference(center_aperture)
-    outer_border = sleeve_full.difference(sleeve_full.buffer(-0.48 * sc, quad_segs=28))
-    inner_window = sleeve_full.buffer(-0.44 * sc, quad_segs=28)
+    center_aperture = _ew_marquise_poly(stone_l * 0.44, stone_w * 0.42)
+    marquise_seat_ring = _ew_marquise_poly(stone_l * 0.56, stone_w * 0.56).difference(center_aperture)
+    # Slim refined border (0.34*sc instead of chunky 0.48*sc — lightweight luxury casting!)
+    outer_border = sleeve_full.difference(sleeve_full.buffer(-0.34 * sc, quad_segs=28))
+    inner_window = sleeve_full.buffer(-0.32 * sc, quad_segs=28)
 
-    # Build delicate sculpted baroque C-scroll & crescent vine filigree inside both shoulders
-    # (clean curving crescent & paisley openings matching the reference photo's antique lace!)
+    # Airy openwork baroque C-scroll & crescent vine filigree inside both shoulders (reduces gold bulk cleanly!)
     scroll_cutouts = [center_aperture]
     for sgn_u in (-1.0, 1.0):
-        # Tiered curved crescent/teardrop apertures nestled cleanly along the cathedral shoulder
         crescent_specs = [
-            (6.5, 0.0, 0.72, 0.44, 0.0),
-            (7.9, 0.0, 0.64, 0.38, 0.0),
-            (9.2, 0.0, 0.54, 0.32, 0.0),
-            (10.3, 0.0, 0.40, 0.24, 0.0),
-            (6.0, +1.75, 0.62, 0.36, +0.35),
-            (6.0, -1.75, 0.62, 0.36, -0.35),
-            (7.4, +1.45, 0.56, 0.32, +0.28),
-            (7.4, -1.45, 0.56, 0.32, -0.28),
-            (8.8, +1.12, 0.46, 0.26, +0.22),
-            (8.8, -1.12, 0.46, 0.26, -0.22),
-            (10.0, +0.78, 0.34, 0.20, +0.18),
-            (10.0, -0.78, 0.34, 0.20, -0.18),
+            (6.5, 0.0, 0.80, 0.50, 0.0),
+            (7.9, 0.0, 0.72, 0.44, 0.0),
+            (9.2, 0.0, 0.62, 0.37, 0.0),
+            (10.3, 0.0, 0.48, 0.28, 0.0),
+            (6.0, +1.72, 0.70, 0.42, +0.35),
+            (6.0, -1.72, 0.70, 0.42, -0.35),
+            (7.4, +1.42, 0.62, 0.36, +0.28),
+            (7.4, -1.42, 0.62, 0.36, -0.28),
+            (8.8, +1.10, 0.52, 0.30, +0.22),
+            (8.8, -1.10, 0.52, 0.30, -0.22),
+            (10.0, +0.76, 0.38, 0.22, +0.18),
+            (10.0, -0.76, 0.38, 0.22, -0.18),
         ]
         for cu, cv, rx, ry, rot in crescent_specs:
             pts_e = []
@@ -1460,40 +1459,42 @@ def _build_ring_4_marquise_diamond(r_in: float, cfg: Dict[str, Any]) -> Tuple[Li
     if isinstance(base_2d, MultiPolygon):
         base_2d = max(base_2d.geoms, key=lambda g: g.area)
 
-    gallery_m = build_beveled_flow_sheet(base_2d, surface_fn, lambda u, v: (-st * 0.50, +st * 0.65), bevel_xy=0.032, bevel_z=0.044, max_edge=0.38)
+    # Lightweight castable profile (~0.60mm wall — slim, strong, zero unnecessary bulk!)
+    gallery_m = build_beveled_flow_sheet(base_2d, surface_fn, lambda u, v: (-st * 0.44, +st * 0.54), bevel_xy=0.036, bevel_z=0.044, max_edge=0.38)
 
-    # 2. Raised solid gold basket rim + 48-bead PROUD MILGRAIN HALO hugging the marquise diamond girdle!
+    # 2. Refined sleek gold basket rim + DELICATE MICRO-MILGRAIN HALO (fine half-embedded micro-grains!)
     p_center, tu0, tv0, n0 = frame_fn(0.0, 0.0)
-    girdle_y_offset = st * 0.65 + 0.80 * sc  # Low & flush right above the curved filigree gallery!
+    girdle_y_offset = st * 0.54 + 0.72 * sc
     rim_pts_bot, rim_pts_top = [], []
     halo_beads = []
-    bp = trimesh.creation.icosphere(subdivisions=2, radius=0.34 * sc)
-    bp_rail = trimesh.creation.icosphere(subdivisions=2, radius=0.22 * sc)
-    n_halo = 48
+    # Subtle micro-milgrain: 0.165*sc halo grains & 0.125*sc shoulder rail grains (half-embedded, low-relief!)
+    bp = trimesh.creation.icosphere(subdivisions=2, radius=0.165 * sc)
+    bp_rail = trimesh.creation.icosphere(subdivisions=2, radius=0.125 * sc)
+    n_halo = 68
     for k in range(n_halo):
         ang = k * TWO_PI / n_halo
         c, s = math.cos(ang), math.sin(ang)
-        u_b = (stone_l * 0.555) * c
-        v_b = (stone_w * 0.575) * s * ((max(0.0, 1.0 - 0.90 * c * c)) ** 0.30)
-        p_surf = surface_fn(u_b, v_b, st * 0.45)
+        u_b = (stone_l * 0.548) * c
+        v_b = (stone_w * 0.562) * s * ((max(0.0, 1.0 - 0.90 * c * c)) ** 0.30)
+        p_surf = surface_fn(u_b, v_b, st * 0.38)
         p_top = p_center + tu0 * u_b + tv0 * v_b + n0 * (girdle_y_offset - 0.14 * sc)
         rim_pts_bot.append(p_surf)
         rim_pts_top.append(p_top)
         b = bp.copy()
-        b.apply_translation(p_top + n0 * (0.20 * sc))
+        b.apply_translation(p_top + n0 * (0.08 * sc))
         halo_beads.append(b)
-    # Continuous raised milgrain collar tube + vertical gallery support posts tying basket into curved shoulders
-    collar_top = build_curved_tube(np.asarray(rim_pts_top + [rim_pts_top[0]]), radii=0.24 * sc, n_radial=16)
+    # Slim continuous basket collar + open gallery support posts
+    collar_top = build_curved_tube(np.asarray(rim_pts_top + [rim_pts_top[0]]), radii=0.19 * sc, n_radial=14)
     collar_posts = []
-    for k in range(0, n_halo, 3):
-        collar_posts.append(build_curved_tube(np.asarray([rim_pts_bot[k] - n0 * 0.15, rim_pts_top[k]]), radii=0.26 * sc, n_radial=12))
-    # Continuous double milgrain side-beading running ALL along both outer shoulder edges (matches photo!)
+    for k in range(0, n_halo, 4):
+        collar_posts.append(build_curved_tube(np.asarray([rim_pts_bot[k] - n0 * 0.12, rim_pts_top[k]]), radii=0.20 * sc, n_radial=10))
+    # Subtle fine micro-milgrain rail along both outer shoulder edges (tightly pitched, low-relief!)
     for sgn_v in (-1.0, 1.0):
-        for u_val in np.linspace(-12.2 * sc, 12.2 * sc, 52):
+        for u_val in np.linspace(-12.2 * sc, 12.2 * sc, 88):
             frac = min(1.0, abs(u_val) / u_lim)
-            hw_v = (bw * 0.50) + (3.85 * sc - bw * 0.50) * (math.cos(PI * 0.5 * frac) ** 0.92) - 0.18 * sc
+            hw_v = (bw * 0.50) + (3.85 * sc - bw * 0.50) * (math.cos(PI * 0.5 * frac) ** 0.92) - 0.14 * sc
             b = bp_rail.copy()
-            b.apply_translation(surface_fn(u_val, sgn_v * hw_v, st * 0.65 + 0.07))
+            b.apply_translation(surface_fn(u_val, sgn_v * hw_v, st * 0.54 - 0.01))
             halo_beads.append(b)
 
     crown_m = _keep_largest(csg_union([gallery_m, collar_top, *collar_posts] + halo_beads))
@@ -1919,7 +1920,7 @@ def _build_ring_6_artdeco_1920(r_in: float, cfg: Dict[str, Any]) -> Tuple[List[C
     ]
     r_p_base = stone_diam * 0.52
     r_p_tip = stone_diam * 0.44
-    bead_tip = trimesh.creation.icosphere(subdivisions=2, radius=0.32 * sc)
+    bead_tip = trimesh.creation.icosphere(subdivisions=2, radius=0.24 * sc)
     for ang in corner_angles:
         ca, sa = math.cos(ang), math.sin(ang)
         p0 = np.array([r_p_base * 1.08 * ca, girdle_y - 1.05 * sc, r_p_base * 1.08 * sa])
@@ -2059,6 +2060,34 @@ RING_CATALOG: Dict[str, Dict[str, Any]] = {
         },
     },
 }
+
+
+def _register_heritage_rings() -> None:
+    """Register all 10 complex traditional Indian (22K) & Arabic/Gulf (21K) gold ring builders."""
+    from jewelforge.heritage_rings import HERITAGE_RING_SPECS
+
+    helpers = {
+        "build_beveled_flow_sheet": build_beveled_flow_sheet,
+        "keep_largest": _keep_largest,
+        "build_shank": _build_slim_comfort_shank,
+        "make_finger_surface": _make_finger_surface,
+        "place_stone": _place_stone_and_prongs,
+        "add_optional_diamonds": _add_optional_diamonds,
+    }
+    for rid, hspec in HERITAGE_RING_SPECS.items():
+        fn = hspec["builder"]
+
+        def _make_wrapper(builder_fn: Any) -> Any:
+            def _wrapped(r_in: float, cfg: Dict[str, Any]) -> Tuple[List[ComponentNode], List[trimesh.Trimesh]]:
+                return builder_fn(r_in, cfg, helpers)
+            return _wrapped
+
+        entry = dict(hspec)
+        entry["builder"] = _make_wrapper(fn)
+        RING_CATALOG[rid] = entry
+
+
+_register_heritage_rings()
 
 ALLOY_RGB: Dict[str, List[int]] = {
     "gold_22k_yellow_polished": [250, 192, 46, 255],
@@ -2289,14 +2318,13 @@ def build_and_export_showcase_ring(
 
     scene_glb.export(str(out_dir / "model.glb"))
 
-    # Castable Wax STL (strictly watertight metal solid ONLY — stones excluded for wax casting!)
-    castable_solid.export(str(out_dir / "castable.stl"))
-
-    # Multi-part editable 3MF preserving separate shank / filigree_crown / prongs / gemstones!
-    scene_3mf = trimesh.Scene()
-    for node in all_nodes:
-        scene_3mf.add_geometry(node.mesh, node_name=node.component_id, geom_name=node.component_id)
-    scene_3mf.export(str(out_dir / "model.3mf"))
+    # Compact storage: model.glb preserves every named multi-part node cleanly and serves as
+    # the single lossless source for on-the-fly 3MF / Castable STL / Grouped OBJ / STEP / ZIP
+    # exports — keeping /home/user/3djewelry strictly under 100 MB even with 17+ rings live!
+    for stale_name in ("castable.stl", "model.3mf"):
+        stale_f = out_dir / stale_name
+        if stale_f.exists():
+            stale_f.unlink()
 
     # Auto-ensure HD reference views exist inside out_dir (copied from web/static/refs/)
     refs_src_dir = Path(__file__).resolve().parent.parent / "web" / "static" / "refs"
@@ -2368,24 +2396,55 @@ def build_and_export_showcase_ring(
     return rec
 
 
-def export_editable_grouped_obj(out_dir: Path) -> bytes:
-    """Stream grouped multi-part Wavefront OBJ (separate `o shank`, `o filigree_crown`, `o gemstones`)
-    from model.3mf so Rhino / MatrixGold / Blender / ZBrush users can edit every part independently!
-    """
-    src_3mf = out_dir / "model.3mf"
-    if not src_3mf.exists():
-        src_glb = out_dir / "model.glb"
-        m = trimesh.load(str(src_glb), force="mesh")
-        txt = m.export(file_type="obj")
-        return txt if isinstance(txt, bytes) else txt.encode("utf-8")
-
-    sc = trimesh.load(str(src_3mf), force="scene")
-    lines = ["# JEWELFORGE Editable Multi-Part Ring CAD (Units: millimeters, Smooth Crease Normals)\n"]
-    v_offset = 1
+def _load_scene_parts(out_dir: Path, merge_verts: bool = False) -> Dict[str, trimesh.Trimesh]:
+    """Load named multi-part meshes from model.3mf (if present) or multi-node model.glb."""
+    src = (out_dir / "model.3mf") if (out_dir / "model.3mf").exists() else (out_dir / "model.glb")
+    if not src.exists():
+        raise FileNotFoundError(f"No model.glb or model.3mf found in {out_dir}")
+    sc = trimesh.load(str(src), force="scene")
+    out: Dict[str, trimesh.Trimesh] = {}
     for name, geom in sc.geometry.items():
         if not isinstance(geom, trimesh.Trimesh):
             continue
-        is_gem = "gem" in name.lower()
+        g = geom.copy()
+        if merge_verts:
+            g.merge_vertices()
+        out[name] = g
+    return out
+
+
+def export_3mf_bytes(out_dir: Path) -> bytes:
+    """Stream lossless multi-part editable 3MF from disk or multi-node model.glb."""
+    tmf_p = out_dir / "model.3mf"
+    if tmf_p.exists():
+        return tmf_p.read_bytes()
+    parts = _load_scene_parts(out_dir, merge_verts=True)
+    sc_3mf = trimesh.Scene()
+    for name, g in parts.items():
+        sc_3mf.add_geometry(g, node_name=name, geom_name=name)
+    raw = sc_3mf.export(file_type="3mf")
+    return raw if isinstance(raw, bytes) else raw.encode("utf-8")
+
+
+def export_editable_grouped_obj(out_dir: Path) -> bytes:
+    """Stream grouped multi-part Wavefront OBJ (separate `o shank`, `o filigree_crown`, `o gemstones`)
+    from model.3mf or model.glb so Rhino / MatrixGold / Blender / ZBrush users edit every part independently!
+    """
+    parts = _load_scene_parts(out_dir, merge_verts=True)
+    ordered_parts: List[Tuple[str, trimesh.Trimesh, bool]] = []
+    gem_meshes: List[trimesh.Trimesh] = []
+    for name, geom in parts.items():
+        if "gem" in name.lower():
+            gem_meshes.append(geom)
+        else:
+            ordered_parts.append((name, geom, False))
+    if gem_meshes:
+        gem_merged = trimesh.util.concatenate(gem_meshes) if len(gem_meshes) > 1 else gem_meshes[0]
+        ordered_parts.append(("gemstones", gem_merged, True))
+
+    lines = ["# JEWELFORGE Editable Multi-Part Ring CAD (Units: millimeters, Smooth Crease Normals)\n"]
+    v_offset = 1
+    for name, geom, is_gem in ordered_parts:
         if is_gem:
             export_m = geom.copy()
             export_m.unmerge_vertices()
@@ -2406,15 +2465,34 @@ def export_editable_grouped_obj(out_dir: Path) -> bytes:
     return "".join(lines).encode("utf-8")
 
 
+def _load_castable_metal_mesh(out_dir: Path) -> trimesh.Trimesh:
+    """Return watertight castable metal mesh (excluding gemstones) from castable.stl, model.3mf, or model.glb."""
+    stl_p = out_dir / "castable.stl"
+    if stl_p.exists():
+        return trimesh.load(str(stl_p), force="mesh")
+    parts = _load_scene_parts(out_dir, merge_verts=True)
+    metal_parts = [g for name, g in parts.items() if "gem" not in name.lower()]
+    if metal_parts:
+        return trimesh.util.concatenate(metal_parts) if len(metal_parts) > 1 else metal_parts[0]
+    raise FileNotFoundError(f"No castable mesh found in {out_dir}")
+
+
+def export_castable_stl_bytes(out_dir: Path) -> bytes:
+    """Stream binary castable STL (metal bodies only, stones excluded) directly from disk or multi-node model.glb."""
+    stl_p = out_dir / "castable.stl"
+    if stl_p.exists():
+        return stl_p.read_bytes()
+    mesh = _load_castable_metal_mesh(out_dir)
+    raw = mesh.export(file_type="stl")
+    return raw if isinstance(raw, bytes) else raw.encode("utf-8")
+
+
 def export_editable_step(out_dir: Path, ring_id: str) -> bytes:
-    """Stream ISO-10303-21 STEP AP214 Faceted B-Rep from castable.stl for external CAD import."""
+    """Stream ISO-10303-21 STEP AP214 Faceted B-Rep from castable metal mesh for external CAD import."""
     import tempfile
     from jewelforge.exporters import export_step_faceted
 
-    stl_p = out_dir / "castable.stl"
-    if not stl_p.exists():
-        raise FileNotFoundError(f"Missing castable.stl in {out_dir}")
-    mesh = trimesh.load(str(stl_p), force="mesh")
+    mesh = _load_castable_metal_mesh(out_dir)
     asm = JewelryAssembly(
         jewelry_type=ring_id,
         category="ring",
@@ -2431,19 +2509,14 @@ def export_editable_cad_bundle_zip(out_dir: Path, ring_id: str) -> bytes:
     """Build an all-in-one editable CAD ZIP (Grouped OBJ + Multi-Part 3MF + Castable STL + GLB + STEP + Recipe JSON)."""
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        mappings = [
-            ("castable.stl", f"{ring_id}_castable_metal.stl"),
-            ("model.3mf", f"{ring_id}_multipart.3mf"),
-            ("model.glb", f"{ring_id}_multinode.glb"),
-            ("recipe.json", f"{ring_id}_parametric_recipe.json"),
-        ]
-        for fname, arc in mappings:
+        for fname, arc in (("model.glb", f"{ring_id}_multinode.glb"), ("recipe.json", f"{ring_id}_parametric_recipe.json")):
             p = out_dir / fname
             if p.exists():
                 zf.write(p, arcname=arc)
+        zf.writestr(f"{ring_id}_multipart.3mf", export_3mf_bytes(out_dir))
+        zf.writestr(f"{ring_id}_castable_metal.stl", export_castable_stl_bytes(out_dir))
         zf.writestr(f"{ring_id}_editable.obj", export_editable_grouped_obj(out_dir))
-        if (out_dir / "castable.stl").exists():
-            zf.writestr(f"{ring_id}_cad.step", export_editable_step(out_dir, ring_id))
+        zf.writestr(f"{ring_id}_cad.step", export_editable_step(out_dir, ring_id))
     return buf.getvalue()
 
 
@@ -2465,8 +2538,9 @@ def enhance_showcase_mesh_taubin(
     t0 = time.perf_counter()
     stl_p = out_dir / "castable.stl"
     tmf_p = out_dir / "model.3mf"
+    glb_p = out_dir / "model.glb"
     rec_p = out_dir / "recipe.json"
-    if not tmf_p.exists() or not stl_p.exists():
+    if not tmf_p.exists() and not glb_p.exists():
         raise FileNotFoundError(f"Ring assets not found for {ring_id}")
 
     rec = json.loads(rec_p.read_text(encoding="utf-8")) if rec_p.exists() else {}
@@ -2484,17 +2558,16 @@ def enhance_showcase_mesh_taubin(
         actual_max = float(np.linalg.norm(m2.vertices - orig, axis=1).max()) if len(orig) else 0.0
         return m2, actual_max
 
-    # 1. Polish castable metal STL (strictly preserving watertightness & volume)
-    cast_m = trimesh.load(str(stl_p), force="mesh")
-    cast_p, max_d = _polish_clamped(cast_m)
-    if cast_p.is_watertight:
-        cast_p.export(str(stl_p))
-    else:
-        cast_p = cast_m
+    # 1. Polish optional on-disk castable STL if present
+    max_d = 0.0
+    if stl_p.exists():
+        cast_m = trimesh.load(str(stl_p), force="mesh")
+        cast_p, max_d = _polish_clamped(cast_m)
+        if cast_p.is_watertight:
+            cast_p.export(str(stl_p))
 
-    # 2. Polish ONLY metal nodes in 3MF + rebuild crease-angle multi-node GLB (gemstones 100% untouched!)
-    sc_3mf = trimesh.load(str(tmf_p), force="scene")
-    new_3mf = trimesh.Scene()
+    # 2. Polish ONLY metal nodes & rebuild crease-angle multi-node GLB (gemstones 100% untouched!)
+    parts = _load_scene_parts(out_dir, merge_verts=True)
     new_glb = trimesh.Scene()
     metal_pbr = trimesh.visual.material.PBRMaterial(
         name=alloy_key,
@@ -2509,24 +2582,20 @@ def enhance_showcase_mesh_taubin(
         roughnessFactor=0.015,
     )
 
-    for name, geom in sc_3mf.geometry.items():
-        if not isinstance(geom, trimesh.Trimesh):
-            continue
+    for name, geom in parts.items():
         is_gem = "gemstone" in name.lower() or "diamond" in name.lower()
         if is_gem:
-            new_3mf.add_geometry(geom, node_name=name, geom_name=name)
             g_vis = geom.copy()
+            g_vis.unmerge_vertices()
             g_vis.visual = trimesh.visual.TextureVisuals(material=gem_pbr)
             new_glb.add_geometry(g_vis, node_name=name, geom_name=name)
         else:
             p_mesh, d_part = _polish_clamped(geom)
             max_d = max(max_d, d_part)
-            new_3mf.add_geometry(p_mesh, node_name=name, geom_name=name)
             p_smooth = compute_crease_normals_mesh(p_mesh, crease_deg=26.0)
             p_smooth.visual = trimesh.visual.TextureVisuals(material=metal_pbr)
             new_glb.add_geometry(p_smooth, node_name=name, geom_name=name)
 
-    new_3mf.export(str(tmf_p))
     new_glb.export(str(out_dir / "model.glb"))
 
     dt_ms = round((time.perf_counter() - t0) * 1000.0, 1)

@@ -100,11 +100,22 @@ def download_showcase_bundle(ring_id: str):
 
 @app.get("/showcase-assets/{ring_id}/model.3mf")
 def download_showcase_3mf(ring_id: str):
+    """Stream lossless multi-part 3MF from disk or multi-node GLB."""
+    from jewelforge.showcase_engine import export_3mf_bytes
+
     safe_id = Path(ring_id).name
-    p = SHOWCASE_DIR / safe_id / "model.3mf"
-    if not p.exists():
+    rdir = SHOWCASE_DIR / safe_id
+    if not rdir.exists():
         raise HTTPException(status_code=404, detail=f"3MF for {safe_id} not found")
-    return FileResponse(str(p), media_type="model/3mf", filename=f"{safe_id}_multipart.3mf")
+    data = export_3mf_bytes(rdir)
+    return Response(
+        content=data,
+        media_type="model/3mf",
+        headers={
+            "Content-Disposition": f'attachment; filename="{safe_id}_multipart.3mf"',
+            "Cache-Control": "no-store",
+        },
+    )
 
 
 @app.get("/showcase-assets/{ring_id}/model.step")
@@ -113,7 +124,7 @@ def download_showcase_step(ring_id: str):
 
     safe_id = Path(ring_id).name
     rdir = SHOWCASE_DIR / safe_id
-    if not (rdir / "castable.stl").exists():
+    if not (rdir / "model.glb").exists() and not (rdir / "castable.stl").exists():
         raise HTTPException(status_code=404, detail=f"STEP for {safe_id} not found")
     step_bytes = export_editable_step(rdir, safe_id)
     return Response(
@@ -125,11 +136,22 @@ def download_showcase_step(ring_id: str):
 
 @app.get("/showcase-assets/{ring_id}/castable.stl")
 def download_showcase_stl(ring_id: str):
+    """Stream watertight castable metal STL directly from disk or multi-node GLB."""
+    from jewelforge.showcase_engine import export_castable_stl_bytes
+
     safe_id = Path(ring_id).name
-    p = SHOWCASE_DIR / safe_id / "castable.stl"
-    if not p.exists():
+    rdir = SHOWCASE_DIR / safe_id
+    if not rdir.exists():
         raise HTTPException(status_code=404, detail=f"STL for {safe_id} not found")
-    return FileResponse(str(p), media_type="model/stl", filename=f"{safe_id}_castable_metal.stl")
+    data = export_castable_stl_bytes(rdir)
+    return Response(
+        content=data,
+        media_type="model/stl",
+        headers={
+            "Content-Disposition": f'attachment; filename="{safe_id}_castable_metal.stl"',
+            "Cache-Control": "no-store",
+        },
+    )
 
 
 @app.get("/showcase-assets/{ring_id}/recipe.json")
@@ -216,24 +238,54 @@ def _update_collection_manifest(rec: Dict[str, Any]) -> None:
     cpath.write_text(json.dumps(items, indent=2), encoding="utf-8")
 
 
+GOOGLE_DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1uIMAOqxDTdSKN38axyfzq55TgH8Q4MMk"
+
+GOOGLE_DRIVE_CAD_IDS: Dict[str, str] = {
+    "ring_6_artdeco_1920": "15DVXGNmCyC25FI4_Uxn8Ch0KzNbZ7yj9",
+    "ring_0_original": "1p6aHLfJYnoWt-9i8PflGPFMGzYGDSfhB",
+    "ring_1_sunburst": "10MY8kWG6DfPBQB9_9MoAmueEdmndialz",
+    "ring_2_scalloped": "1aQxZjU49U8PBTr1FgOdBeEBDg8ssEJL2",
+    "ring_3_mandala": "1tDt8m98eIRukWw3A7ypYqiajb1okdnXZ",
+    "ring_4_marquise_diamond": "1vMdGoMV6UdbW7_GNY5NdNuyAv5HLSXMr",
+    "ring_5_floral_diamond": "13qM18RgnbpTLAY_MMc8qhMqHQrLkT9fa",
+    "ring_7_indian_rajkamal_kundan": "1fdkPJJkr7r3FT3nMspcBGui_nc2JZv0z",
+    "ring_8_indian_rajmohini_paisley": "102Gl2MrKSWnKks8Ys3lzfRXxVbn-sl1c",
+    "ring_9_indian_rajwadi_butterfly": "1mjExmMJQ2CXBeYsZbz2PsNfWnkFGI2OI",
+    "ring_10_indian_jaali_dome": "1HKwTOPXsrlJnZgzW61YMZp1cNK4vwW38",
+    "ring_11_indian_bridal_band": "1TNfDHt_l84tyAlMn2ZwBiRvaLI_wRt5u",
+    "ring_12_arabic_alfanan_diamond": "1zU_iz7hctAq1DWLUYx5u4Mkc03JOXm10",
+    "ring_13_arabic_mashrabiya_panel": "11mOHqcwH1CaEjTrDTFZVzZ5bHSIz-4Ym",
+    "ring_14_arabic_bahraini_oval": "1qIo8BJxpJdFKbhtkX5kacrKFDhKdzl43",
+    "ring_15_arabic_bahraini_navette": "1W8jX2IKzj-naIb6ywelxjkSxhQkLxPBb",
+    "ring_16_arabic_calligraphy_lace": "1oQx08pfBaCbOvcgvT_kOxMM8cthTh-fH",
+}
+
+
 @app.get("/api/showcase/collection")
 def get_showcase_collection():
     cpath = SHOWCASE_DIR / "collection.json"
     if not cpath.exists():
-        return {"rings": []}
-    return {"rings": json.loads(cpath.read_text(encoding="utf-8"))}
+        return {"rings": [], "drive_folder_url": GOOGLE_DRIVE_FOLDER_URL}
+    rings = json.loads(cpath.read_text(encoding="utf-8"))
+    for r in rings:
+        fid = GOOGLE_DRIVE_CAD_IDS.get(r.get("id", ""))
+        if fid:
+            r["drive_download_url"] = f"https://drive.google.com/uc?id={fid}&export=download"
+            r["drive_view_url"] = f"https://drive.google.com/file/d/{fid}/view"
+    return {"rings": rings, "drive_folder_url": GOOGLE_DRIVE_FOLDER_URL}
 
 
 @app.get("/api/showcase/download/{ring_id}/{fmt}")
 def download_showcase_direct(ring_id: str, fmt: str):
-    """Universal cross-browser direct download endpoint: forces Content-Disposition: attachment
-    + application/octet-stream so Chrome, Firefox, Safari, Edge, and mobile browsers ALWAYS
-    save the exported CAD file directly into the user's Downloads folder!
+    """Universal cross-browser direct download endpoint: streams all CAD formats cleanly
+    with Content-Disposition: attachment + Access-Control-Expose-Headers.
     """
     from jewelforge.showcase_engine import (
+        export_3mf_bytes,
+        export_castable_stl_bytes,
+        export_editable_cad_bundle_zip,
         export_editable_grouped_obj,
         export_editable_step,
-        export_editable_cad_bundle_zip,
     )
 
     safe_id = Path(ring_id).name
@@ -244,7 +296,7 @@ def download_showcase_direct(ring_id: str, fmt: str):
     fmt_l = fmt.lower().strip()
     if fmt_l == "zip":
         data = export_editable_cad_bundle_zip(rdir, safe_id)
-        fname = f"{safe_id}_editable_cad.zip"
+        fname = f"{safe_id}_production_cad.zip"
     elif fmt_l == "obj":
         data = export_editable_grouped_obj(rdir)
         fname = f"{safe_id}_editable.obj"
@@ -252,16 +304,10 @@ def download_showcase_direct(ring_id: str, fmt: str):
         data = export_editable_step(rdir, safe_id)
         fname = f"{safe_id}_solid.step"
     elif fmt_l == "stl":
-        p = rdir / "castable.stl"
-        if not p.exists():
-            raise HTTPException(status_code=404, detail="STL not found")
-        data = p.read_bytes()
+        data = export_castable_stl_bytes(rdir)
         fname = f"{safe_id}_castable.stl"
     elif fmt_l == "3mf":
-        p = rdir / "model.3mf"
-        if not p.exists():
-            raise HTTPException(status_code=404, detail="3MF not found")
-        data = p.read_bytes()
+        data = export_3mf_bytes(rdir)
         fname = f"{safe_id}_multipart.3mf"
     elif fmt_l == "glb":
         p = rdir / "model.glb"
@@ -283,10 +329,56 @@ def download_showcase_direct(ring_id: str, fmt: str):
         media_type="application/octet-stream",
         headers={
             "Content-Disposition": f'attachment; filename="{fname}"; filename*=UTF-8\'\'{fname}',
+            "Content-Length": str(len(data)),
+            "Access-Control-Expose-Headers": "Content-Disposition, Content-Length",
             "Cache-Control": "no-store, no-cache, must-revalidate",
             "X-Content-Type-Options": "nosniff",
         },
     )
+
+
+@app.get("/download/{ring_id}/{fmt}", response_class=HTMLResponse)
+def download_top_level_page(ring_id: str, fmt: str):
+    """Top-level browser tab download landing page: bypasses sandboxed preview iframe
+    download restrictions by running in a top-level tab and auto-triggering native OS save!
+    """
+    safe_id = Path(ring_id).name
+    fmt_l = fmt.lower().strip()
+    if fmt_l not in ("zip", "obj", "stl", "3mf", "step", "glb", "json"):
+        raise HTTPException(status_code=400, detail=f"Unsupported format '{fmt}'")
+    rdir = SHOWCASE_DIR / safe_id
+    if not rdir.exists():
+        raise HTTPException(status_code=404, detail=f"Ring '{safe_id}' not found")
+    api_url = f"/api/showcase/download/{safe_id}/{fmt_l}"
+    fid = GOOGLE_DRIVE_CAD_IDS.get(safe_id)
+    drive_html = (
+        f'<a class="btn sec" href="https://drive.google.com/uc?id={fid}&export=download" target="_blank" rel="noopener">Download Full ZIP from Google Drive</a>'
+        if fid else ""
+    )
+    html = f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Downloading {safe_id} ({fmt_l.upper()}) — Atelier 3D</title>
+<style>
+  body{{margin:0;min-height:100vh;display:grid;place-items:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#faf8f4;color:#1b1917}}
+  .card{{max-width:460px;padding:32px;border-radius:18px;background:#fff;border:1px solid #e7e1d6;box-shadow:0 18px 50px rgba(0,0,0,.07);text-align:center}}
+  h1{{margin:0 0 8px;font-size:20px;font-weight:600}}
+  p{{margin:0 0 22px;font-size:14px;color:#57534e;line-height:1.5}}
+  .btn{{display:inline-block;padding:12px 22px;border-radius:10px;background:#1c1917;color:#fff;text-decoration:none;font-size:14px;font-weight:600;margin:6px}}
+  .btn.sec{{background:#f5efe4;color:#1c1917;border:1px solid #d6c8ad}}
+</style></head>
+<body><div class="card">
+  <h1>Preparing Your CAD Download</h1>
+  <p><strong>{safe_id}</strong> &middot; <strong>{fmt_l.upper()}</strong><br>Your download is starting automatically into your Downloads folder.</p>
+  <a id="dl" class="btn" href="{api_url}" download>Save {fmt_l.upper()} File Now</a>
+  {drive_html}
+</div>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {{
+    setTimeout(() => {{ window.location.href = {json.dumps(api_url)}; }}, 180);
+  }});
+</script>
+</body></html>"""
+    return HTMLResponse(content=html, headers={"Cache-Control": "no-store"})
 
 
 @app.get("/api/showcase/export-stats/{ring_id}")

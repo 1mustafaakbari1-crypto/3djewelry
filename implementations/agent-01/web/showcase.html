@@ -736,8 +736,9 @@
         <button id="mGlb">3D Scene <span>GLB</span></button>
         <button id="mJson">Parameters <span>JSON</span></button>
         <hr />
+        <button id="mDrive">Google Drive CAD Backup <span>DRIVE</span></button>
         <button id="mPng">3D Snapshot <span>PNG</span></button>
-        <div id="exportDriveNote" class="export-drive-note">Checking export size &amp; 100 MB Drive limit…</div>
+        <div id="exportDriveNote" class="export-drive-note">All 17 production CAD bundles backed up on Google Drive</div>
       </div>
     </div>
   </header>
@@ -2031,35 +2032,36 @@
     const toastOpenLink = document.getElementById('toastOpenLink');
     document.getElementById('toastClose').onclick = () => exportToast.classList.remove('show');
 
-    function showDownloadToast(title, filename, blobHref, directHref) {
+    function showDownloadToast(title, filename, saveHref, backupHref, backupLabel = 'Open Direct Link') {
       toastTitle.textContent = title;
       toastMeta.textContent = filename;
-      toastSaveLink.href = blobHref || directHref || '#';
-      toastSaveLink.download = filename;
-      toastSaveLink.style.display = (blobHref || directHref) ? 'inline-block' : 'none';
-      toastOpenLink.href = directHref || blobHref || '#';
-      toastOpenLink.style.display = (directHref || blobHref) ? 'inline-block' : 'none';
+      toastSaveLink.href = saveHref || backupHref || '#';
+      toastSaveLink.target = '_blank';
+      toastSaveLink.rel = 'noopener';
+      toastSaveLink.textContent = 'Save File Now';
+      toastSaveLink.style.display = (saveHref || backupHref) ? 'inline-block' : 'none';
+      toastOpenLink.href = backupHref || saveHref || '#';
+      toastOpenLink.target = '_blank';
+      toastOpenLink.rel = 'noopener';
+      toastOpenLink.textContent = backupLabel;
+      toastOpenLink.style.display = (backupHref || saveHref) ? 'inline-block' : 'none';
       exportToast.classList.add('show');
       if (toastAutoHide) clearTimeout(toastAutoHide);
-      toastAutoHide = setTimeout(() => exportToast.classList.remove('show'), 14000);
+      toastAutoHide = setTimeout(() => exportToast.classList.remove('show'), 18000);
     }
 
     async function refreshExportStats(ringId) {
       const note = document.getElementById('exportDriveNote');
+      const mDrive = document.getElementById('mDrive');
       if (!ringId || (activeItem && activeItem.is_custom)) {
         note.textContent = 'Custom uploaded asset · Direct download ready';
+        if (mDrive) mDrive.style.display = 'none';
         return;
       }
-      try {
-        const r = await fetch(`/api/showcase/export-stats/${encodeURIComponent(ringId)}`);
-        if (!r.ok) return;
-        const st = await r.json();
-        const zipMb = st.formats?.zip?.mb ?? st.total_mb;
-        const ok = st.under_drive_100mb_limit;
-        note.textContent = ok
-          ? `Verified · ZIP ${zipMb} MB (Safe under 100 MB Drive limit)`
-          : `Large export (${zipMb} MB) — exceeds 100 MB Drive single-file cap`;
-      } catch (_) {}
+      if (mDrive) mDrive.style.display = (activeItem && activeItem.drive_download_url) ? 'flex' : 'none';
+      note.textContent = (activeItem && activeItem.drive_download_url)
+        ? 'Production CAD Ready · Live Server + Google Drive Backup'
+        : 'Production CAD Ready · Direct Download Active';
     }
 
     function triggerNativeDirectDownload(fmt, filename) {
@@ -2069,54 +2071,91 @@
       if (activeItem.is_custom) {
         const href = activeItem.source_url || activeItem.glb_url || activeItem.reference_url;
         if (!href) return;
-        const a = document.createElement('a');
-        a.href = href; a.download = filename; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 300);
-        showDownloadToast('Saved to Downloads', filename, href, href);
+        const win = window.open(href, '_blank', 'noopener');
+        if (!win) {
+          const a = document.createElement('a');
+          a.href = href; a.download = filename; a.target = '_blank'; a.rel = 'noopener';
+          document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 300);
+        }
+        showDownloadToast('Export Ready', filename, href, href, 'Open File');
         return;
       }
 
-      const dlUrl = `/api/showcase/download/${encodeURIComponent(activeItem.id)}/${fmt}?dl=${Date.now()}`;
+      const ringEnc = encodeURIComponent(activeItem.id);
+      const topDlUrl = `/download/${ringEnc}/${fmt}`;
+      const apiDlUrl = `/api/showcase/download/${ringEnc}/${fmt}?dl=${Date.now()}`;
+      const driveUrl = activeItem.drive_download_url || apiDlUrl;
+      const driveLabel = activeItem.drive_download_url ? 'Google Drive ZIP' : 'Direct File Link';
+      const inIframe = (() => { try { return window.self !== window.top; } catch (_) { return true; } })();
 
-      // FAST SYNCHRONOUS PATH: preserves browser user-activation gesture so Chrome, Safari, Firefox, Edge
-      // and sandboxed preview iframes save directly into the native Downloads folder on the very first click!
-      if (!pendingSyncTimer && !syncPromise) {
-        const a = document.createElement('a');
-        a.href = dlUrl;
-        a.download = filename;
-        a.rel = 'noopener';
-        a.style.display = 'none';
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(() => a.remove(), 350);
-        showDownloadToast('Downloading to Browser Downloads', filename, dlUrl, dlUrl);
+      // 1. SANDBOXED IFRAME BYPASS: Inside Arena's cross-origin preview iframe, <a download> is blocked by
+      // Chromium unless launched in a top-level browser tab! Opening /download/{id}/{fmt} in _blank runs
+      // OUTSIDE the sandbox and triggers native OS saving into the user's Downloads folder reliably!
+      if (inIframe && !pendingSyncTimer && !syncPromise) {
+        const opened = window.open(topDlUrl, '_blank', 'noopener');
+        if (!opened) {
+          // Popup blocked fallback: clickable top-level link + Google Drive 1-click download in toast!
+          showDownloadToast('Click "Save File Now" to Download', filename, topDlUrl, driveUrl, driveLabel);
+        } else {
+          showDownloadToast('Download Started in New Tab', filename, topDlUrl, driveUrl, driveLabel);
+        }
         return;
       }
 
-      // If a slider rebuild is in progress, finish it first then trigger Blob + Direct Attachment download
-      showDownloadToast('Finalizing CAD Export…', filename, '', dlUrl);
+      // 2. DIRECT TAB OR POST-SYNC PATH: Finish any pending slider rebuild, then stream real binary & save!
+      showDownloadToast('Preparing CAD File…', filename, topDlUrl, driveUrl, driveLabel);
       startPlanCountdown(900, `Packaging ${fmt.toUpperCase()} for Downloads…`);
       (async () => {
         try {
           if (pendingSyncTimer) { clearTimeout(pendingSyncTimer); pendingSyncTimer = null; syncPromise = runBackgroundSync(false); }
           if (syncPromise) { try { await syncPromise; } catch (_) {} }
-          const freshUrl = `/api/showcase/download/${encodeURIComponent(activeItem.id)}/${fmt}?dl=${Date.now()}`;
+          if (inIframe) {
+            const opened = window.open(topDlUrl, '_blank', 'noopener');
+            finishPlanCountdown(400);
+            showDownloadToast(opened ? 'Download Started in New Tab' : 'Click "Save File Now"', filename, topDlUrl, driveUrl, driveLabel);
+            return;
+          }
+          const freshUrl = `/api/showcase/download/${ringEnc}/${fmt}?dl=${Date.now()}`;
           const resp = await fetch(freshUrl, { cache: 'no-store' });
           if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
           const blob = await resp.blob();
+          if (!blob.size) throw new Error('Empty export payload');
+          const sizeStr = blob.size >= 1048576 ? `${(blob.size / 1048576).toFixed(2)} MB` : `${(blob.size / 1024).toFixed(1)} KB`;
+          // Try native File System Access save dialog first when available in top-level browser tab
+          if (typeof window.showSaveFilePicker === 'function') {
+            try {
+              const handle = await window.showSaveFilePicker({ suggestedName: filename });
+              const writable = await handle.createWritable();
+              await writable.write(blob);
+              await writable.close();
+              finishPlanCountdown(350);
+              showDownloadToast(`Saved (${sizeStr})`, filename, topDlUrl, driveUrl, driveLabel);
+              return;
+            } catch (pickerErr) {
+              if (pickerErr && pickerErr.name === 'AbortError') { finishPlanCountdown(200); return; }
+            }
+          }
           if (activeBlobUrl) URL.revokeObjectURL(activeBlobUrl);
           activeBlobUrl = URL.createObjectURL(blob);
-          const sizeStr = blob.size >= 1048576 ? `${(blob.size / 1048576).toFixed(2)} MB` : `${(blob.size / 1024).toFixed(1)} KB`;
           const a = document.createElement('a');
           a.href = activeBlobUrl; a.download = filename; a.rel = 'noopener'; a.style.display = 'none';
           document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 350);
-          showDownloadToast(`Download Ready (${sizeStr})`, filename, activeBlobUrl, freshUrl);
+          showDownloadToast(`Saved to Downloads (${sizeStr})`, filename, topDlUrl, driveUrl, driveLabel);
           finishPlanCountdown(450);
         } catch (err) {
           finishPlanCountdown(300);
-          showDownloadToast('Export Ready (Direct Link)', filename, dlUrl, dlUrl);
+          showDownloadToast('Direct Download Ready', filename, topDlUrl, driveUrl, driveLabel);
         }
       })();
     }
+
+    document.getElementById('mDrive').onclick = () => {
+      document.getElementById('exportMenu').classList.remove('open');
+      if (activeItem && activeItem.drive_download_url) {
+        window.open(activeItem.drive_download_url, '_blank', 'noopener');
+        showDownloadToast('Opening Google Drive Backup', `${activeItem.id}_production_cad.zip`, activeItem.drive_download_url, activeItem.drive_view_url || activeItem.drive_download_url, 'View in Drive');
+      }
+    };
 
     // ── SURFACE PRESETS & CONTROL BINDINGS ──
     function applyEdgePreset(mode) {

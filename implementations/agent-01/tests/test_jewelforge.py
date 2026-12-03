@@ -348,7 +348,7 @@ def test_showcase_v5_api_customize_and_reset():
     r_col = client.get("/api/showcase/collection")
     assert r_col.status_code == 200
     rings = r_col.json()["rings"]
-    assert len(rings) == 7
+    assert len(rings) == 17
     assert all(r["qc_passed"] for r in rings)
     artdeco = rings[0]
     assert artdeco["id"] == "ring_6_artdeco_1920"
@@ -447,5 +447,43 @@ def test_direct_downloads_surface_controls_and_history_backup():
     for banned in ("part-dot", "imgEnhancerBar", "btnEnhancePhoto", "sync-dot", "· Original"):
         assert banned not in html
     assert "shelfTrack" in html and "planDrawer" in html
+
+
+def test_heritage_10_rings_and_iframe_safe_downloads():
+    """Verify all 17 rings (7 refined + 5 Indian + 5 Arabic), streaming STL/3MF, and iframe-bypass download route."""
+    from fastapi.testclient import TestClient
+    from jewelforge.api import app
+    from jewelforge.showcase_engine import RING_CATALOG
+
+    assert len(RING_CATALOG) == 17
+    for expected in (
+        "ring_7_indian_rajkamal_kundan",
+        "ring_8_indian_rajmohini_paisley",
+        "ring_9_indian_rajwadi_butterfly",
+        "ring_10_indian_jaali_dome",
+        "ring_11_indian_bridal_band",
+        "ring_12_arabic_alfanan_diamond",
+        "ring_13_arabic_mashrabiya_panel",
+        "ring_14_arabic_bahraini_oval",
+        "ring_15_arabic_bahraini_navette",
+        "ring_16_arabic_calligraphy_lace",
+    ):
+        assert expected in RING_CATALOG
+
+    client = TestClient(app)
+    coll = client.get("/api/showcase/collection").json()
+    assert len(coll["rings"]) == 17
+    assert all(r.get("drive_download_url", "").startswith("https://drive.google.com/uc?id=") for r in coll["rings"])
+
+    # Streaming STL, 3MF, and iframe-bypass top-level download page
+    r_stl = client.get("/showcase-assets/ring_14_arabic_bahraini_oval/castable.stl")
+    assert r_stl.status_code == 200 and len(r_stl.content) > 5000
+    r_3mf = client.get("/showcase-assets/ring_7_indian_rajkamal_kundan/model.3mf")
+    assert r_3mf.status_code == 200 and len(r_3mf.content) > 5000
+    r_top = client.get("/download/ring_4_marquise_diamond/zip")
+    assert r_top.status_code == 200
+    assert "/api/showcase/download/ring_4_marquise_diamond/zip" in r_top.text
+    assert "drive.google.com/uc?id=" in r_top.text
+
 
 

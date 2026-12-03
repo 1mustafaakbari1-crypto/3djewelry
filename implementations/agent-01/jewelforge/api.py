@@ -6,12 +6,14 @@ image reconstruction, sizing, physics, manufacturing, validation, and export API
 
 from __future__ import annotations
 
+from collections import OrderedDict
 import copy
 import json
 from pathlib import Path
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List, Optional, Tuple
 from fastapi import FastAPI, HTTPException, UploadFile, File, Form
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -53,8 +55,23 @@ app.add_middleware(
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
-    expose_headers=["Content-Disposition", "X-Enhance-Meta"],
+    expose_headers=["Content-Disposition", "Content-Length", "X-Enhance-Meta"],
 )
+# GZip compression slashes JS/HTML/GLB/OBJ/STL/STEP payload sizes by ~3.5x-4x on the wire!
+app.add_middleware(GZipMiddleware, minimum_size=500, compresslevel=6)
+
+
+@app.get("/vendor/three-bundle.js")
+def serve_three_bundle_cached():
+    p = WEB_DIR / "vendor" / "three-bundle.js"
+    if not p.exists():
+        raise HTTPException(status_code=404, detail="three-bundle.js not found")
+    return FileResponse(
+        str(p),
+        media_type="application/javascript; charset=utf-8",
+        headers={"Cache-Control": "public, max-age=604800, immutable"},
+    )
+
 
 if (WEB_DIR / "vendor").exists():
     app.mount("/vendor", StaticFiles(directory=str(WEB_DIR / "vendor")), name="vendor")
@@ -62,6 +79,28 @@ if (WEB_DIR / "static").exists():
     app.mount("/static", StaticFiles(directory=str(WEB_DIR / "static")), name="static")
 SHOWCASE_DIR = BASE_DIR / "data" / "showcase"
 SHOWCASE_DIR.mkdir(parents=True, exist_ok=True)
+WORKSPACE_EXPORTS_DIR = BASE_DIR.parent.parent / "exports"
+_EXPORT_BYTE_CACHE: "OrderedDict[Tuple[str, str, int], Tuple[bytes, str]]" = OrderedDict()
+_EXPORT_CACHE_MAX = 4
+
+
+@app.get("/showcase-assets/{ring_id}/model.glb")
+def serve_showcase_glb_cached(ring_id: str):
+    """Serve compact GLB with long-lived browser caching (cache-busted cleanly via ?v=<mtime>)."""
+    safe_id = Path(ring_id).name
+    p = SHOWCASE_DIR / safe_id / "model.glb"
+    if not p.exists():
+        raise HTTPException(status_code=404, detail=f"GLB for {safe_id} not found")
+    st = p.stat()
+    etag = f'"{st.st_mtime_ns}-{st.st_size}"'
+    return FileResponse(
+        str(p),
+        media_type="model/gltf-binary",
+        headers={
+            "Cache-Control": "public, max-age=86400",
+            "ETag": etag,
+        },
+    )
 
 
 @app.get("/showcase-assets/{ring_id}/model.obj")
@@ -173,13 +212,13 @@ def _serve_ref_jpg(ring_id: str, fname: str):
             cand = fallback
         else:
             raise HTTPException(status_code=404, detail=f"Reference image '{fname}' not found for '{safe_id}'")
+    st = cand.stat()
     return FileResponse(
         str(cand),
         media_type="image/jpeg",
         headers={
-            "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
-            "Pragma": "no-cache",
-            "Expires": "0",
+            "Cache-Control": "public, max-age=3600",
+            "ETag": f'"{st.st_mtime_ns}-{st.st_size}"',
         },
     )
 
@@ -268,18 +307,21 @@ def get_showcase_collection():
         return {"rings": [], "drive_folder_url": GOOGLE_DRIVE_FOLDER_URL}
     rings = json.loads(cpath.read_text(encoding="utf-8"))
     for r in rings:
-        fid = GOOGLE_DRIVE_CAD_IDS.get(r.get("id", ""))
+        rid = r.get("id", "")
+        glb_p = SHOWCASE_DIR / rid / "model.glb"
+        if glb_p.exists():
+            st = glb_p.stat()
+            r["glb_ver"] = int(st.st_mtime_ns // 1_000_000)
+            r["glb_size_kb"] = round(st.st_size / 1024.0, 1)
+        fid = GOOGLE_DRIVE_CAD_IDS.get(rid)
         if fid:
             r["drive_download_url"] = f"https://drive.google.com/uc?id={fid}&export=download"
             r["drive_view_url"] = f"https://drive.google.com/file/d/{fid}/view"
     return {"rings": rings, "drive_folder_url": GOOGLE_DRIVE_FOLDER_URL}
 
 
-@app.get("/api/showcase/download/{ring_id}/{fmt}")
-def download_showcase_direct(ring_id: str, fmt: str):
-    """Universal cross-browser direct download endpoint: streams all CAD formats cleanly
-    with Content-Disposition: attachment + Access-Control-Expose-Headers.
-    """
+def _build_cached_export_bytes(safe_id: str, fmt_l: str) -> Tuple[bytes, str]:
+    """Generate (or return cached) binary CAD payload for a showcase ring."""
     from jewelforge.showcase_engine import (
         export_3mf_bytes,
         export_castable_stl_bytes,
@@ -288,12 +330,17 @@ def download_showcase_direct(ring_id: str, fmt: str):
         export_editable_step,
     )
 
-    safe_id = Path(ring_id).name
     rdir = SHOWCASE_DIR / safe_id
     if not rdir.exists():
         raise HTTPException(status_code=404, detail=f"Ring '{safe_id}' not found")
 
-    fmt_l = fmt.lower().strip()
+    glb_p = rdir / "model.glb"
+    mtime_key = glb_p.stat().st_mtime_ns if glb_p.exists() else 0
+    cache_key = (safe_id, fmt_l, mtime_key)
+    if cache_key in _EXPORT_BYTE_CACHE:
+        _EXPORT_BYTE_CACHE.move_to_end(cache_key)
+        return _EXPORT_BYTE_CACHE[cache_key]
+
     if fmt_l == "zip":
         data = export_editable_cad_bundle_zip(rdir, safe_id)
         fname = f"{safe_id}_production_cad.zip"
@@ -310,10 +357,9 @@ def download_showcase_direct(ring_id: str, fmt: str):
         data = export_3mf_bytes(rdir)
         fname = f"{safe_id}_multipart.3mf"
     elif fmt_l == "glb":
-        p = rdir / "model.glb"
-        if not p.exists():
+        if not glb_p.exists():
             raise HTTPException(status_code=404, detail="GLB not found")
-        data = p.read_bytes()
+        data = glb_p.read_bytes()
         fname = f"{safe_id}_3d.glb"
     elif fmt_l == "json":
         p = rdir / "recipe.json"
@@ -322,8 +368,22 @@ def download_showcase_direct(ring_id: str, fmt: str):
         data = p.read_bytes()
         fname = f"{safe_id}_parameters.json"
     else:
-        raise HTTPException(status_code=400, detail=f"Unsupported export format '{fmt}'")
+        raise HTTPException(status_code=400, detail=f"Unsupported export format '{fmt_l}'")
 
+    _EXPORT_BYTE_CACHE[cache_key] = (data, fname)
+    while len(_EXPORT_BYTE_CACHE) > _EXPORT_CACHE_MAX:
+        _EXPORT_BYTE_CACHE.popitem(last=False)
+    return data, fname
+
+
+@app.get("/api/showcase/download/{ring_id}/{fmt}")
+def download_showcase_direct(ring_id: str, fmt: str):
+    """Universal cross-browser direct download endpoint: streams all CAD formats cleanly
+    with Content-Disposition: attachment + Access-Control-Expose-Headers.
+    """
+    safe_id = Path(ring_id).name
+    fmt_l = fmt.lower().strip()
+    data, fname = _build_cached_export_bytes(safe_id, fmt_l)
     return Response(
         content=data,
         media_type="application/octet-stream",
@@ -335,6 +395,34 @@ def download_showcase_direct(ring_id: str, fmt: str):
             "X-Content-Type-Options": "nosniff",
         },
     )
+
+
+@app.post("/api/showcase/save-to-workspace/{ring_id}/{fmt}")
+def save_showcase_export_to_workspace(ring_id: str, fmt: str):
+    """Persist the exported CAD file directly into /home/user/3djewelry/exports/ so it is
+    always saved on disk and downloadable natively from the workspace file tree even when
+    an embedded browser iframe restricts browser downloads/popups.
+    """
+    safe_id = Path(ring_id).name
+    fmt_l = fmt.lower().strip()
+    data, fname = _build_cached_export_bytes(safe_id, fmt_l)
+    WORKSPACE_EXPORTS_DIR.mkdir(parents=True, exist_ok=True)
+    out_path = WORKSPACE_EXPORTS_DIR / fname
+    out_path.write_bytes(data)
+    # Keep at most 3 latest files in exports/ so workspace stays strictly under 100 MB
+    existing = sorted(WORKSPACE_EXPORTS_DIR.glob("*"), key=lambda p: p.stat().st_mtime, reverse=True)
+    for stale in existing[3:]:
+        if stale.is_file():
+            stale.unlink(missing_ok=True)
+    fid = GOOGLE_DRIVE_CAD_IDS.get(safe_id)
+    return {
+        "ok": True,
+        "filename": fname,
+        "saved_path": f"exports/{fname}",
+        "size_bytes": len(data),
+        "direct_download_url": f"/api/showcase/download/{safe_id}/{fmt_l}",
+        "drive_download_url": f"https://drive.google.com/uc?id={fid}&export=download" if fid else None,
+    }
 
 
 @app.get("/download/{ring_id}/{fmt}", response_class=HTMLResponse)

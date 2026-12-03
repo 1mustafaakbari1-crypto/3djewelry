@@ -18,6 +18,7 @@ build/
 implementations/agent-01/data/projects/
 implementations/agent-01/data/showcase/
 implementations/agent-01/data/tmp/
+exports/
 *.tmp
 *.log
 .DS_Store

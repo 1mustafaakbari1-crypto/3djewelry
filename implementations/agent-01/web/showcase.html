@@ -738,7 +738,7 @@
         <hr />
         <button id="mDrive">Google Drive CAD Backup <span>DRIVE</span></button>
         <button id="mPng">3D Snapshot <span>PNG</span></button>
-        <div id="exportDriveNote" class="export-drive-note">All 17 production CAD bundles backed up on Google Drive</div>
+        <div id="exportDriveNote" class="export-drive-note">Saves directly + Workspace exports/ + Google Drive</div>
       </div>
     </div>
   </header>
@@ -1044,18 +1044,20 @@
     </div>
   </aside>
 
-  <!-- EXPORT CONFIRMATION TOAST (DIRECT BLOB + ATTACHMENT FALLBACK) -->
-  <div id="exportToast" class="export-toast">
+  <!-- EXPORT CONFIRMATION TOAST (DIRECT BLOB + WORKSPACE SAVE + COPY LINK) -->
+  <div id="exportToast" class="export-toast" style="width:360px;">
     <div class="toast-head">
       <span id="toastTitle">Preparing Download…</span>
       <button id="toastClose" class="tool-btn" style="height:22px;padding:0 7px;">×</button>
     </div>
     <div id="toastMeta" class="toast-meta"></div>
-    <div class="toast-btns">
+    <div class="toast-btns" style="flex-wrap:wrap;">
       <a id="toastSaveLink" class="toast-save" href="#" download>Save File</a>
-      <a id="toastOpenLink" class="toast-open" href="#" target="_blank" rel="noopener">Direct Download ↗</a>
+      <button id="toastCopyBtn" type="button" class="toast-open" style="flex:1;padding:7px 10px;border-radius:8px;font-size:11.5px;font-weight:700;cursor:pointer;">Copy Direct Link</button>
+      <a id="toastOpenLink" class="toast-open" href="#" target="_blank" rel="noopener">Drive ZIP ↗</a>
     </div>
   </div>
+  <iframe id="hiddenDownloadFrame" title="CAD Download Frame" style="display:none;width:0;height:0;border:0;"></iframe>
 
   <script type="module">
     import * as THREE from '/vendor/three-bundle.js?v=8';
@@ -1450,7 +1452,7 @@
         const fallbackSrc = staticFallbackUrl(item.ref_url || item.reference_url, item.id);
         const displayName = itemName(item);
         const thumbHtml = refSrc
-          ? `<img src="${refSrc}" alt="${displayName}" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src='${fallbackSrc}';}" />`
+          ? `<img src="${refSrc}" alt="${displayName}" loading="lazy" decoding="async" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src='${fallbackSrc}';}" />`
           : `<span>${item.kind === 'model' ? '3D' : 'IMG'}</span>`;
         const subtitle = item.is_custom
           ? (item.kind === 'model' ? 'Uploaded 3D' : 'Uploaded Image')
@@ -1900,76 +1902,144 @@
       document.getElementById('massReadout').textContent = `${estMass.toFixed(2)} g · ${alloy.label}`;
     }
 
-    // ── LOAD 3D GLB MODEL ──
+    // ── FAST CACHED 3D GLB LOADER (IN-MEMORY CACHE + ABORT + LIVE PROGRESS + AUTO-NORMALS) ──
     const gltfLoader = new GLTFLoader();
-    function loadGlb(url, preserveCamera = false) {
-      return new Promise((resolve, reject) => {
-        if (!preserveCamera) {
-          document.getElementById('loaderMsg').textContent = 'Loading 3D model…';
-          document.getElementById('stageLoader').classList.remove('hidden');
-        }
-        gltfLoader.load(url, (gltf) => {
-          if (currentGroup) scene.remove(currentGroup);
-          const root = gltf.scene;
-          const box = new THREE.Box3().setFromObject(root);
-          const center = box.getCenter(new THREE.Vector3());
-          const size = box.getSize(new THREE.Vector3());
-          baseModelCenter.copy(center);
-          baseRadius = Math.max(size.x, size.y, size.z) * 0.55 || 11.5;
+    const glbBufferCache = new Map();
+    let activeLoadAbort = null;
+    let activeLoadSeq = 0;
 
-          const wrapper = new THREE.Group();
-          root.position.sub(center);
-          wrapper.add(root);
-          partNodes = {};
-          const metaKeys = ((activeItem && activeItem.parts_meta) || []).map(p => partKey(p)).filter(Boolean);
-
-          root.traverse((ch) => {
-            if (!ch.isMesh) return;
-            const n = `${ch.name || ''} ${ch.parent?.name || ''}`.toLowerCase();
-            let pKey = null;
-            for (const mk of metaKeys) { if (n.includes(mk.toLowerCase())) { pKey = mk; break; } }
-            if (!pKey) {
-              if (n.includes('gem') || n.includes('diamond')) pKey = 'gemstone_1';
-              else if (n.includes('band') || n.includes('shank')) pKey = 'shank';
-              else pKey = metaKeys[0] || 'filigree_crown';
-            }
-            ch.userData.partKey = pKey;
-            const isGem = pKey.includes('gem') || pKey.includes('diamond') || n.includes('gem');
-            const isBand = pKey.includes('band') || pKey.includes('shank');
-            const mats = Array.isArray(ch.material) ? ch.material : [ch.material];
-            mats.forEach((m) => {
-              if (isGem) {
-                ch.material = new THREE.MeshPhysicalMaterial({
-                  color: STONE_COLORS[liveParams.stone_material] || 0xf4f8ff,
-                  metalness: 0.04, roughness: 0.02, transmission: 0.72, ior: 2.417,
-                  thickness: 2.6, reflectivity: 1.0, clearcoat: 1.0, clearcoatRoughness: 0.01,
-                  envMapIntensity: 2.6, flatShading: true,
-                });
-              } else {
-                const a = ALLOY_PBR[liveParams.metal_material] || ALLOY_PBR.gold_18k_white_polished;
-                m.color.setHex(a.color); m.metalness = a.metalness;
-                m.roughness = liveParams.surface_roughness;
-                m.envMapIntensity = 0.98 + liveParams.studio_softness * 0.24;
-                m.flatShading = false;
-              }
-            });
-            ch.geometry.computeBoundingBox();
-            const c = ch.geometry.boundingBox.getCenter(new THREE.Vector3());
-            if (!partNodes[pKey]) partNodes[pKey] = [];
-            partNodes[pKey].push({ node: ch, pivot: c, basePos: ch.position.clone(), isGem, isBand });
-          });
-
-          currentGroup = wrapper;
-          scene.add(wrapper);
-          if (!preserveCamera) setCameraView('hero');
-          applyRealtimeTransforms();
-          document.getElementById('stageLoader').classList.add('hidden');
-          resolve();
-        }, undefined, (err) => {
-          document.getElementById('stageLoader').classList.add('hidden');
-          reject(err);
-        });
+    function disposeGroup(group) {
+      if (!group) return;
+      group.traverse((ch) => {
+        if (!ch.isMesh) return;
+        if (ch.geometry) ch.geometry.dispose();
+        const mats = Array.isArray(ch.material) ? ch.material : [ch.material];
+        mats.forEach((m) => { if (m && typeof m.dispose === 'function') m.dispose(); });
       });
+    }
+
+    async function fetchGlbArrayBuffer(url, signal, onProgress) {
+      if (glbBufferCache.has(url)) return glbBufferCache.get(url);
+      const resp = await fetch(url, { signal, cache: 'force-cache' });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const total = parseInt(resp.headers.get('content-length') || '0', 10) || 0;
+      let buf;
+      if (resp.body && typeof resp.body.getReader === 'function') {
+        const reader = resp.body.getReader();
+        const chunks = [];
+        let loaded = 0;
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          loaded += value.byteLength;
+          if (onProgress) onProgress(loaded, total);
+        }
+        const merged = new Uint8Array(loaded);
+        let offset = 0;
+        for (const c of chunks) { merged.set(c, offset); offset += c.byteLength; }
+        buf = merged.buffer;
+      } else {
+        buf = await resp.arrayBuffer();
+      }
+      glbBufferCache.set(url, buf);
+      while (glbBufferCache.size > 6) {
+        const firstKey = glbBufferCache.keys().next().value;
+        glbBufferCache.delete(firstKey);
+      }
+      return buf;
+    }
+
+    async function loadGlb(url, preserveCamera = false) {
+      const seq = ++activeLoadSeq;
+      if (activeLoadAbort) { try { activeLoadAbort.abort(); } catch (_) {} }
+      const ctrl = new AbortController();
+      activeLoadAbort = ctrl;
+
+      const isCached = glbBufferCache.has(url);
+      if (!preserveCamera && !isCached) {
+        document.getElementById('loaderMsg').textContent = 'Loading 3D model…';
+        document.getElementById('stageLoader').classList.remove('hidden');
+      }
+      try {
+        const arrBuf = await fetchGlbArrayBuffer(url, ctrl.signal, (loaded, total) => {
+          if (seq !== activeLoadSeq) return;
+          const mb = (loaded / 1048576).toFixed(2);
+          const msg = total > 0
+            ? `Loading 3D model… ${Math.min(99, Math.round((loaded / total) * 100))}% (${mb} MB)`
+            : `Loading 3D model… ${mb} MB`;
+          document.getElementById('loaderMsg').textContent = msg;
+        });
+        if (seq !== activeLoadSeq) return;
+        const gltf = await new Promise((res, rej) => gltfLoader.parse(arrBuf.slice(0), '', res, rej));
+        if (seq !== activeLoadSeq) return;
+
+        if (currentGroup) {
+          scene.remove(currentGroup);
+          disposeGroup(currentGroup);
+        }
+        const root = gltf.scene;
+        const box = new THREE.Box3().setFromObject(root);
+        const center = box.getCenter(new THREE.Vector3());
+        const size = box.getSize(new THREE.Vector3());
+        baseModelCenter.copy(center);
+        baseRadius = Math.max(size.x, size.y, size.z) * 0.55 || 11.5;
+
+        const wrapper = new THREE.Group();
+        root.position.sub(center);
+        wrapper.add(root);
+        partNodes = {};
+        const metaKeys = ((activeItem && activeItem.parts_meta) || []).map(p => partKey(p)).filter(Boolean);
+
+        root.traverse((ch) => {
+          if (!ch.isMesh) return;
+          if (ch.geometry && !ch.geometry.attributes.normal) {
+            ch.geometry.computeVertexNormals();
+          }
+          const n = `${ch.name || ''} ${ch.parent?.name || ''}`.toLowerCase();
+          let pKey = null;
+          for (const mk of metaKeys) { if (n.includes(mk.toLowerCase())) { pKey = mk; break; } }
+          if (!pKey) {
+            if (n.includes('gem') || n.includes('diamond')) pKey = 'gemstone_1';
+            else if (n.includes('band') || n.includes('shank')) pKey = 'shank';
+            else pKey = metaKeys[0] || 'filigree_crown';
+          }
+          ch.userData.partKey = pKey;
+          const isGem = pKey.includes('gem') || pKey.includes('diamond') || n.includes('gem');
+          const isBand = pKey.includes('band') || pKey.includes('shank');
+          const mats = Array.isArray(ch.material) ? ch.material : [ch.material];
+          mats.forEach((m) => {
+            if (isGem) {
+              ch.material = new THREE.MeshPhysicalMaterial({
+                color: STONE_COLORS[liveParams.stone_material] || 0xf4f8ff,
+                metalness: 0.04, roughness: 0.02, transmission: 0.72, ior: 2.417,
+                thickness: 2.6, reflectivity: 1.0, clearcoat: 1.0, clearcoatRoughness: 0.01,
+                envMapIntensity: 2.6, flatShading: true,
+              });
+            } else {
+              const a = ALLOY_PBR[liveParams.metal_material] || ALLOY_PBR.gold_18k_white_polished;
+              m.color.setHex(a.color); m.metalness = a.metalness;
+              m.roughness = liveParams.surface_roughness;
+              m.envMapIntensity = 0.98 + liveParams.studio_softness * 0.24;
+              m.flatShading = false;
+            }
+          });
+          ch.geometry.computeBoundingBox();
+          const c = ch.geometry.boundingBox.getCenter(new THREE.Vector3());
+          if (!partNodes[pKey]) partNodes[pKey] = [];
+          partNodes[pKey].push({ node: ch, pivot: c, basePos: ch.position.clone(), isGem, isBand });
+        });
+
+        currentGroup = wrapper;
+        scene.add(wrapper);
+        if (!preserveCamera) setCameraView('hero');
+        applyRealtimeTransforms();
+        document.getElementById('stageLoader').classList.add('hidden');
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        document.getElementById('stageLoader').classList.add('hidden');
+        throw err;
+      }
     }
 
     // ── EXACT CAD REBUILD SYNC (WITH LIVE COUNTDOWN PLAN!) ──
@@ -2024,30 +2094,63 @@
       }, 650);
     }
 
-    // ── UNIVERSAL CROSS-BROWSER DIRECT-TO-DOWNLOADS EXPORT ENGINE ──
+    // ── UNIVERSAL CROSS-BROWSER + IFRAME-PROOF DIRECT-TO-DOWNLOADS EXPORT ENGINE ──
     const exportToast = document.getElementById('exportToast');
     const toastTitle = document.getElementById('toastTitle');
     const toastMeta = document.getElementById('toastMeta');
     const toastSaveLink = document.getElementById('toastSaveLink');
+    const toastCopyBtn = document.getElementById('toastCopyBtn');
     const toastOpenLink = document.getElementById('toastOpenLink');
+    const hiddenDownloadFrame = document.getElementById('hiddenDownloadFrame');
+    let lastCopyableUrl = '';
     document.getElementById('toastClose').onclick = () => exportToast.classList.remove('show');
 
-    function showDownloadToast(title, filename, saveHref, backupHref, backupLabel = 'Open Direct Link') {
+    toastCopyBtn.onclick = async () => {
+      if (!lastCopyableUrl) return;
+      const fullUrl = lastCopyableUrl.startsWith('http')
+        ? lastCopyableUrl
+        : `${window.location.origin}${lastCopyableUrl}`;
+      try {
+        await navigator.clipboard.writeText(fullUrl);
+        toastCopyBtn.textContent = 'Copied Link!';
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = fullUrl;
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); toastCopyBtn.textContent = 'Copied Link!'; } catch (__) {}
+        ta.remove();
+      }
+      setTimeout(() => { toastCopyBtn.textContent = 'Copy Direct Link'; }, 2400);
+    };
+
+    function showDownloadToast(title, metaText, saveHref, backupHref, backupLabel = 'Drive ZIP ↗', downloadFilename = '', copyUrl = '') {
       toastTitle.textContent = title;
-      toastMeta.textContent = filename;
-      toastSaveLink.href = saveHref || backupHref || '#';
-      toastSaveLink.target = '_blank';
-      toastSaveLink.rel = 'noopener';
-      toastSaveLink.textContent = 'Save File Now';
-      toastSaveLink.style.display = (saveHref || backupHref) ? 'inline-block' : 'none';
-      toastOpenLink.href = backupHref || saveHref || '#';
-      toastOpenLink.target = '_blank';
-      toastOpenLink.rel = 'noopener';
-      toastOpenLink.textContent = backupLabel;
-      toastOpenLink.style.display = (backupHref || saveHref) ? 'inline-block' : 'none';
+      toastMeta.textContent = metaText;
+      if (saveHref) {
+        toastSaveLink.href = saveHref;
+        if (downloadFilename) toastSaveLink.setAttribute('download', downloadFilename);
+        toastSaveLink.removeAttribute('target');
+        toastSaveLink.textContent = 'Save File';
+        toastSaveLink.style.display = 'inline-block';
+      } else {
+        toastSaveLink.style.display = 'none';
+      }
+      lastCopyableUrl = copyUrl || backupHref || saveHref || '';
+      toastCopyBtn.style.display = lastCopyableUrl && !lastCopyableUrl.startsWith('blob:') && !lastCopyableUrl.startsWith('data:') ? 'inline-block' : 'none';
+      toastCopyBtn.textContent = 'Copy Direct Link';
+      if (backupHref) {
+        toastOpenLink.href = backupHref;
+        toastOpenLink.target = '_blank';
+        toastOpenLink.rel = 'noopener';
+        toastOpenLink.textContent = backupLabel;
+        toastOpenLink.style.display = 'inline-block';
+      } else {
+        toastOpenLink.style.display = 'none';
+      }
       exportToast.classList.add('show');
       if (toastAutoHide) clearTimeout(toastAutoHide);
-      toastAutoHide = setTimeout(() => exportToast.classList.remove('show'), 18000);
+      toastAutoHide = setTimeout(() => exportToast.classList.remove('show'), 25000);
     }
 
     async function refreshExportStats(ringId) {
@@ -2060,8 +2163,8 @@
       }
       if (mDrive) mDrive.style.display = (activeItem && activeItem.drive_download_url) ? 'flex' : 'none';
       note.textContent = (activeItem && activeItem.drive_download_url)
-        ? 'Production CAD Ready · Live Server + Google Drive Backup'
-        : 'Production CAD Ready · Direct Download Active';
+        ? 'Saves directly + Workspace exports/ + Google Drive'
+        : 'Saves directly + Workspace exports/';
     }
 
     function triggerNativeDirectDownload(fmt, filename) {
@@ -2071,80 +2174,87 @@
       if (activeItem.is_custom) {
         const href = activeItem.source_url || activeItem.glb_url || activeItem.reference_url;
         if (!href) return;
-        const win = window.open(href, '_blank', 'noopener');
-        if (!win) {
-          const a = document.createElement('a');
-          a.href = href; a.download = filename; a.target = '_blank'; a.rel = 'noopener';
-          document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 300);
-        }
-        showDownloadToast('Export Ready', filename, href, href, 'Open File');
+        const a = document.createElement('a');
+        a.href = href; a.download = filename; a.rel = 'noopener';
+        document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 300);
+        showDownloadToast('Export Ready', filename, href, href, 'Open File', filename, href);
         return;
       }
 
       const ringEnc = encodeURIComponent(activeItem.id);
+      const apiDlUrl = `/api/showcase/download/${ringEnc}/${fmt}`;
       const topDlUrl = `/download/${ringEnc}/${fmt}`;
-      const apiDlUrl = `/api/showcase/download/${ringEnc}/${fmt}?dl=${Date.now()}`;
-      const driveUrl = activeItem.drive_download_url || apiDlUrl;
-      const driveLabel = activeItem.drive_download_url ? 'Google Drive ZIP' : 'Direct File Link';
+      const driveUrl = activeItem.drive_download_url || topDlUrl;
+      const driveLabel = activeItem.drive_download_url ? 'Google Drive ZIP ↗' : 'Open Download Tab ↗';
       const inIframe = (() => { try { return window.self !== window.top; } catch (_) { return true; } })();
 
-      // 1. SANDBOXED IFRAME BYPASS: Inside Arena's cross-origin preview iframe, <a download> is blocked by
-      // Chromium unless launched in a top-level browser tab! Opening /download/{id}/{fmt} in _blank runs
-      // OUTSIDE the sandbox and triggers native OS saving into the user's Downloads folder reliably!
-      if (inIframe && !pendingSyncTimer && !syncPromise) {
-        const opened = window.open(topDlUrl, '_blank', 'noopener');
-        if (!opened) {
-          // Popup blocked fallback: clickable top-level link + Google Drive 1-click download in toast!
-          showDownloadToast('Click "Save File Now" to Download', filename, topDlUrl, driveUrl, driveLabel);
-        } else {
-          showDownloadToast('Download Started in New Tab', filename, topDlUrl, driveUrl, driveLabel);
-        }
-        return;
-      }
+      showDownloadToast(`Saving ${fmt.toUpperCase()}…`, `Generating ${filename}…`, apiDlUrl, driveUrl, driveLabel, filename, apiDlUrl);
+      startPlanCountdown(1200, `Exporting & saving ${fmt.toUpperCase()}…`);
 
-      // 2. DIRECT TAB OR POST-SYNC PATH: Finish any pending slider rebuild, then stream real binary & save!
-      showDownloadToast('Preparing CAD File…', filename, topDlUrl, driveUrl, driveLabel);
-      startPlanCountdown(900, `Packaging ${fmt.toUpperCase()} for Downloads…`);
       (async () => {
         try {
           if (pendingSyncTimer) { clearTimeout(pendingSyncTimer); pendingSyncTimer = null; syncPromise = runBackgroundSync(false); }
           if (syncPromise) { try { await syncPromise; } catch (_) {} }
-          if (inIframe) {
-            const opened = window.open(topDlUrl, '_blank', 'noopener');
-            finishPlanCountdown(400);
-            showDownloadToast(opened ? 'Download Started in New Tab' : 'Click "Save File Now"', filename, topDlUrl, driveUrl, driveLabel);
-            return;
-          }
-          const freshUrl = `/api/showcase/download/${ringEnc}/${fmt}?dl=${Date.now()}`;
-          const resp = await fetch(freshUrl, { cache: 'no-store' });
+
+          // 1. Fetch actual binary file (verifies 200 OK + primes fast server cache + works inside ANY iframe)
+          const [resp, wsResp] = await Promise.all([
+            fetch(`${apiDlUrl}?dl=${Date.now()}`, { cache: 'no-store' }),
+            fetch(`/api/showcase/save-to-workspace/${ringEnc}/${fmt}`, { method: 'POST' }).catch(() => null),
+          ]);
           if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
           const blob = await resp.blob();
           if (!blob.size) throw new Error('Empty export payload');
+
+          let wsPath = '';
+          if (wsResp && wsResp.ok) {
+            try { const wsJson = await wsResp.json(); wsPath = wsJson.saved_path || ''; } catch (_) {}
+          }
+
           const sizeStr = blob.size >= 1048576 ? `${(blob.size / 1048576).toFixed(2)} MB` : `${(blob.size / 1024).toFixed(1)} KB`;
-          // Try native File System Access save dialog first when available in top-level browser tab
-          if (typeof window.showSaveFilePicker === 'function') {
+          const metaLine = wsPath
+            ? `${filename} (${sizeStr}) · Saved to workspace: ${wsPath}`
+            : `${filename} (${sizeStr})`;
+
+          // 2. Native OS Save dialog when running in a top-level browser tab
+          if (!inIframe && typeof window.showSaveFilePicker === 'function') {
             try {
               const handle = await window.showSaveFilePicker({ suggestedName: filename });
               const writable = await handle.createWritable();
               await writable.write(blob);
               await writable.close();
               finishPlanCountdown(350);
-              showDownloadToast(`Saved (${sizeStr})`, filename, topDlUrl, driveUrl, driveLabel);
+              showDownloadToast(`Saved (${sizeStr})`, metaLine, apiDlUrl, driveUrl, driveLabel, filename, apiDlUrl);
               return;
             } catch (pickerErr) {
               if (pickerErr && pickerErr.name === 'AbortError') { finishPlanCountdown(200); return; }
             }
           }
+
+          // 3. Direct Blob anchor download
           if (activeBlobUrl) URL.revokeObjectURL(activeBlobUrl);
           activeBlobUrl = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = activeBlobUrl; a.download = filename; a.rel = 'noopener'; a.style.display = 'none';
-          document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 350);
-          showDownloadToast(`Saved to Downloads (${sizeStr})`, filename, topDlUrl, driveUrl, driveLabel);
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => a.remove(), 400);
+
+          // 4. Hidden iframe attachment trigger (works without popups when Content-Disposition: attachment is allowed)
+          if (inIframe && hiddenDownloadFrame) {
+            hiddenDownloadFrame.src = `${apiDlUrl}?dl=${Date.now()}`;
+          }
+
+          const statusTitle = inIframe
+            ? `Saved to Workspace (${sizeStr})`
+            : `Saved to Downloads (${sizeStr})`;
+          const hintLine = inIframe
+            ? `${metaLine} — If browser preview blocks downloads, click "Copy Direct Link" or download from Workspace "${wsPath || 'exports/'}" or Google Drive.`
+            : metaLine;
+          showDownloadToast(statusTitle, hintLine, activeBlobUrl, driveUrl, driveLabel, filename, apiDlUrl);
           finishPlanCountdown(450);
         } catch (err) {
           finishPlanCountdown(300);
-          showDownloadToast('Direct Download Ready', filename, topDlUrl, driveUrl, driveLabel);
+          showDownloadToast('Export Ready — Use Direct Link', `${filename} (${err.message || 'Use Copy Link or Drive'})`, apiDlUrl, driveUrl, driveLabel, filename, apiDlUrl);
         }
       })();
     }
@@ -2255,7 +2365,11 @@
       renderPhotoViews(item);
       syncControlsFromItem(item, keepParams);
       refreshExportStats(item.id);
-      if (item.glb_url) await loadGlb(`${item.glb_url}?v=${Date.now()}`, false);
+      if (item.glb_url) {
+        const ver = item.glb_ver || ASSET_VER;
+        const sep = item.glb_url.includes('?') ? '&' : '?';
+        await loadGlb(`${item.glb_url}${sep}v=${ver}`, false);
+      }
     }
 
     // Bind sliders

@@ -2332,7 +2332,10 @@ def build_and_export_showcase_ring(
             gm_c.visual = trimesh.visual.TextureVisuals(material=gem_pbr)
             scene_glb.add_geometry(gm_c, node_name=gid, geom_name=gid)
 
-    scene_glb.export(str(out_dir / "model.glb"))
+    for _g in scene_glb.geometry.values():
+        if isinstance(_g, trimesh.Trimesh):
+            _g.vertices = np.round(_g.vertices.astype(np.float32), 3)
+    scene_glb.export(str(out_dir / "model.glb"), include_normals=False)
 
     # Compact storage: model.glb preserves every named multi-part node cleanly and serves as
     # the single lossless source for on-the-fly 3MF / Castable STL / Grouped OBJ / STEP / ZIP
@@ -2612,7 +2615,10 @@ def enhance_showcase_mesh_taubin(
             p_smooth.visual = trimesh.visual.TextureVisuals(material=metal_pbr)
             new_glb.add_geometry(p_smooth, node_name=name, geom_name=name)
 
-    new_glb.export(str(out_dir / "model.glb"))
+    for _g in new_glb.geometry.values():
+        if isinstance(_g, trimesh.Trimesh):
+            _g.vertices = np.round(_g.vertices.astype(np.float32), 3)
+    new_glb.export(str(out_dir / "model.glb"), include_normals=False)
 
     dt_ms = round((time.perf_counter() - t0) * 1000.0, 1)
     return {

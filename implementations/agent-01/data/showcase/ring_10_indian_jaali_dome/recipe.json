@@ -1,0 +1,82 @@
+{
+  "id": "ring_10_indian_jaali_dome",
+  "title": "Indian 22K Sunburst Granulation & Twisted-Rope Dome (Goldsmith 3D CAD)",
+  "short": "Indian 22K Dome (Goldsmith)",
+  "verified_date": "2026-11-30",
+  "source_note": "True 3D goldsmith micro-primitives: 34 open-spaced corrugated sunburst rays + 34 tip balls, 3D double-helix twisted ropes, honeycomb granulation pods, fluted bars & keeper-sleeve shank",
+  "cam_preset": [
+    8.0,
+    44.0,
+    16.0
+  ],
+  "ref_views": [
+    {
+      "label": "Reference",
+      "url": "/showcase-assets/ring_10_indian_jaali_dome/reference.jpg"
+    }
+  ],
+  "parts_meta": [
+    {
+      "id": "shank",
+      "label": "22K Gold Adjustable Keeper-Sleeve Shank",
+      "kind": "metal"
+    },
+    {
+      "id": "filigree_crown",
+      "label": "22K Goldsmith Twisted-Rope, Granulation & Sunburst Crown",
+      "kind": "metal"
+    }
+  ],
+  "build_ms": 20505.8,
+  "triangles": 218996,
+  "qc_passed": true,
+  "castable_bodies": 1,
+  "wall_p5_mm": 0.3525,
+  "volume_mm3": 323.49,
+  "mass_22k_g": 5.742,
+  "metal_density_g_cm3": 17.75,
+  "alloy_label": "22K Yellow Gold (Polished)",
+  "stone_count": 0,
+  "stone_carats": 0.0,
+  "stone_material": "diamond",
+  "ring_size_us": 7.0,
+  "ring_size_eu": 54.4,
+  "inner_diameter_mm": 17.32,
+  "extents_mm": [
+    19.72,
+    22.35,
+    19.15
+  ],
+  "mfg_status": "FAIL",
+  "parameters": {
+    "ring_size": "7",
+    "scale_xy": 1.0,
+    "sheet_thickness_mm": 0.62,
+    "band_width_mm": 2.15,
+    "band_thickness_mm": 1.22,
+    "dome_height_mm": 2.25,
+    "metal_material": "gold_22k_yellow_polished",
+    "stone_mode": "none",
+    "stone_material": "diamond",
+    "stone_cut": "round_brilliant",
+    "stone_diameter_mm": 2.0,
+    "edge_style": "beveled",
+    "size_system": "us",
+    "size_value": 7.0,
+    "edge_softness": 0.62,
+    "surface_roughness": 0.17
+  },
+  "editable_parts": [
+    "shank",
+    "filigree_crown"
+  ],
+  "glb_url": "/showcase-assets/ring_10_indian_jaali_dome/model.glb",
+  "stl_url": "/showcase-assets/ring_10_indian_jaali_dome/castable.stl",
+  "obj_url": "/showcase-assets/ring_10_indian_jaali_dome/model.obj",
+  "tmf_url": "/showcase-assets/ring_10_indian_jaali_dome/model.3mf",
+  "step_url": "/showcase-assets/ring_10_indian_jaali_dome/model.step",
+  "recipe_url": "/showcase-assets/ring_10_indian_jaali_dome/recipe.json",
+  "bundle_url": "/showcase-assets/ring_10_indian_jaali_dome/editable_cad_bundle.zip",
+  "ref_url": "/showcase-assets/ring_10_indian_jaali_dome/reference.jpg",
+  "family": "Signature"
+}

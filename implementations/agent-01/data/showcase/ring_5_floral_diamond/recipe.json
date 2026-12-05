@@ -1,0 +1,131 @@
+{
+  "id": "ring_5_floral_diamond",
+  "title": "Diamond #2 (2024) \u2014 Floral 9-Diamond Cluster Spray (~2.8g)",
+  "short": "Diamond #2 \u00b7 2024 Floral",
+  "family": "Signature",
+  "verified_date": "2024-09-14",
+  "source_note": "EG Floral Cluster \u00b7 Verified 2024-09-14",
+  "cam_preset": [
+    18.0,
+    24.0,
+    24.0
+  ],
+  "ref_views": [
+    {
+      "label": "Reference",
+      "url": "/showcase-assets/ring_5_floral_diamond/reference.jpg"
+    }
+  ],
+  "parts_meta": [
+    {
+      "id": "shank",
+      "label": "Delicate 1.8mm Comfort-Fit Gold Band",
+      "kind": "metal"
+    },
+    {
+      "id": "filigree_crown",
+      "label": "Botanical Floral Under-Gallery Vine",
+      "kind": "metal"
+    },
+    {
+      "id": "prongs_and_seats",
+      "label": "Precision Multi-Stone Diamond Prong Settings",
+      "kind": "metal"
+    },
+    {
+      "id": "gemstone_1",
+      "label": "Stone #1",
+      "kind": "gem"
+    },
+    {
+      "id": "gemstone_2",
+      "label": "Stone #2",
+      "kind": "gem"
+    },
+    {
+      "id": "gemstone_3",
+      "label": "Stone #3",
+      "kind": "gem"
+    },
+    {
+      "id": "gemstone_4",
+      "label": "Stone #4",
+      "kind": "gem"
+    },
+    {
+      "id": "gemstone_5",
+      "label": "Stone #5",
+      "kind": "gem"
+    },
+    {
+      "id": "gemstone_6",
+      "label": "Stone #6",
+      "kind": "gem"
+    },
+    {
+      "id": "gemstone_7",
+      "label": "Stone #7",
+      "kind": "gem"
+    },
+    {
+      "id": "gemstone_8",
+      "label": "Stone #8",
+      "kind": "gem"
+    },
+    {
+      "id": "gemstone_9",
+      "label": "Stone #9",
+      "kind": "gem"
+    }
+  ],
+  "build_ms": 2006.1,
+  "triangles": 40500,
+  "qc_passed": true,
+  "castable_bodies": 1,
+  "wall_p5_mm": 0.4576,
+  "volume_mm3": 102.39,
+  "mass_22k_g": 1.817,
+  "metal_density_g_cm3": 17.75,
+  "alloy_label": "22K Yellow Gold (Polished)",
+  "stone_count": 9,
+  "stone_carats": 0.483,
+  "stone_material": "diamond",
+  "ring_size_us": 7.0,
+  "ring_size_eu": 54.4,
+  "inner_diameter_mm": 17.32,
+  "extents_mm": [
+    19.22,
+    21.55,
+    7.68
+  ],
+  "mfg_status": "PASS",
+  "parameters": {
+    "scale_xy": 0.92,
+    "sheet_thickness_mm": 0.52,
+    "band_width_mm": 1.75,
+    "band_thickness_mm": 0.95,
+    "dome_height_mm": 2.2,
+    "stone_mode": "default",
+    "stone_material": "diamond",
+    "stone_size_mm": 2.2,
+    "metal_material": "gold_22k_yellow_polished",
+    "size_system": "us",
+    "size_value": 7.0,
+    "edge_softness": 0.62,
+    "surface_roughness": 0.17
+  },
+  "editable_parts": [
+    "shank",
+    "filigree_crown",
+    "prongs_and_seats",
+    "gemstones"
+  ],
+  "glb_url": "/showcase-assets/ring_5_floral_diamond/model.glb",
+  "stl_url": "/showcase-assets/ring_5_floral_diamond/castable.stl",
+  "obj_url": "/showcase-assets/ring_5_floral_diamond/model.obj",
+  "tmf_url": "/showcase-assets/ring_5_floral_diamond/model.3mf",
+  "step_url": "/showcase-assets/ring_5_floral_diamond/model.step",
+  "recipe_url": "/showcase-assets/ring_5_floral_diamond/recipe.json",
+  "bundle_url": "/showcase-assets/ring_5_floral_diamond/editable_cad_bundle.zip",
+  "ref_url": "/showcase-assets/ring_5_floral_diamond/reference.jpg"
+}

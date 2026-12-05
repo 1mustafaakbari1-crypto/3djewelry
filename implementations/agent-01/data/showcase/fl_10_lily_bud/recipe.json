@@ -1,0 +1,115 @@
+{
+  "id": "fl_10_lily_bud",
+  "title": "Lily-of-the-Valley Twin Buds (18K White)",
+  "short": "Lily Buds",
+  "family": "Vines",
+  "verified_date": "2026-11-30",
+  "source_note": "Vines \u00b7 Graceful S-curve micro-stem holding 3 tiny cupped bell blossoms with brilliant droplets",
+  "cam_preset": [
+    14.0,
+    22.0,
+    22.0
+  ],
+  "ref_views": [
+    {
+      "label": "Top Plan",
+      "url": "/showcase-assets/fl_10_lily_bud/reference.jpg"
+    },
+    {
+      "label": "Side Profile",
+      "url": "/showcase-assets/fl_10_lily_bud/reference_side.jpg"
+    },
+    {
+      "label": "3/4 Angle",
+      "url": "/showcase-assets/fl_10_lily_bud/reference_angle.jpg"
+    }
+  ],
+  "parts_meta": [
+    {
+      "id": "shank",
+      "label": "Slim Comfort Band",
+      "kind": "metal"
+    },
+    {
+      "id": "floral_crown",
+      "label": "Lily Buds Crown",
+      "kind": "metal"
+    },
+    {
+      "id": "petal_details",
+      "label": "Sculpted 3D Petals",
+      "kind": "metal"
+    },
+    {
+      "id": "micro_beads",
+      "label": "Milgrain & Prongs",
+      "kind": "metal"
+    },
+    {
+      "id": "gemstone_1",
+      "label": "Stone #1",
+      "kind": "gem"
+    },
+    {
+      "id": "gemstone_2",
+      "label": "Stone #2",
+      "kind": "gem"
+    },
+    {
+      "id": "gemstone_3",
+      "label": "Stone #3",
+      "kind": "gem"
+    }
+  ],
+  "build_ms": 1369.8,
+  "triangles": 30812,
+  "qc_passed": true,
+  "castable_bodies": 1,
+  "wall_p5_mm": 0.3872,
+  "volume_mm3": 73.26,
+  "mass_22k_g": 1.165,
+  "metal_density_g_cm3": 15.9,
+  "alloy_label": "18K White Gold \u2014 Pd Alloy (Polished)",
+  "stone_count": 3,
+  "stone_carats": 0.021,
+  "stone_material": "diamond",
+  "ring_size_us": 7.0,
+  "ring_size_eu": 54.4,
+  "inner_diameter_mm": 17.32,
+  "extents_mm": [
+    19.08,
+    20.69,
+    6.97
+  ],
+  "mfg_status": "WARN_REQUIRES_REVIEW",
+  "parameters": {
+    "size_system": "us",
+    "size_value": "7",
+    "scale_xy": 1.0,
+    "sheet_thickness_mm": 0.44,
+    "band_width_mm": 1.5,
+    "band_thickness_mm": 0.9,
+    "dome_height_mm": 1.15,
+    "edge_softness": 0.76,
+    "surface_roughness": 0.16,
+    "stone_mode": "default",
+    "stone_material": "diamond",
+    "stone_size_mm": 1.85,
+    "metal_material": "gold_18k_white_polished"
+  },
+  "editable_parts": [
+    "shank",
+    "floral_crown",
+    "petal_details",
+    "micro_beads",
+    "gemstones"
+  ],
+  "glb_url": "/showcase-assets/fl_10_lily_bud/model.glb",
+  "stl_url": "/showcase-assets/fl_10_lily_bud/castable.stl",
+  "obj_url": "/showcase-assets/fl_10_lily_bud/model.obj",
+  "tmf_url": "/showcase-assets/fl_10_lily_bud/model.3mf",
+  "step_url": "/showcase-assets/fl_10_lily_bud/model.step",
+  "recipe_url": "/showcase-assets/fl_10_lily_bud/recipe.json",
+  "bundle_url": "/showcase-assets/fl_10_lily_bud/editable_cad_bundle.zip",
+  "ref_url": "/showcase-assets/fl_10_lily_bud/reference.jpg"
+}

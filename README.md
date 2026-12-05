@@ -1,8 +1,12 @@
 # 3D Jewelry CAD Experiment — Complete Session Archive & Post-Mortem
 
+> **Live Free Hosted 3D Viewer (GitHub Pages):** **[https://1mustafaakbari1-crypto.github.io/3djewelry/](https://1mustafaakbari1-crypto.github.io/3djewelry/)**
+>
+> **Published Source Code & All 38 3D Models (`.glb`, `.json`, 3-side renders):** **[https://github.com/1mustafaakbari1-crypto/3djewelry](https://github.com/1mustafaakbari1-crypto/3djewelry)**
+>
 > **Project Status: Archived / Did Not Meet Production Goldsmith Quality**
 >
-> This repository publishes **all source code, web UI files, reference assets, cleaned user prompts, and technical specifications** produced during this session. The user evaluated the generated 3D ring models as looking like synthetic/plastic procedural OBJ meshes rather than true master-goldsmith 3D fine jewelry with authentic microscopic detail, and requested that all previous boilerplate be removed and all session files, prompts (cleaned of strong language), tools, languages, and libraries be published openly.
+> This repository publishes **all source code, all 38 generated 3D ring models (`implementations/agent-01/data/showcase/`), web UI files, reference assets, cleaned user prompts, and technical specifications** produced during this session. The user evaluated the generated 3D ring models as looking like synthetic/plastic procedural OBJ meshes rather than true master-goldsmith 3D fine jewelry with authentic microscopic detail, and requested that all previous boilerplate be removed and all session files, models, prompts (cleaned of strong language), tools, languages, and libraries be published openly and hosted on a free public URL.
 
 ---
 

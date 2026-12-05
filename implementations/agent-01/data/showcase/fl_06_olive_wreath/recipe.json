@@ -1,0 +1,109 @@
+{
+  "id": "fl_06_olive_wreath",
+  "title": "Slim Olive-Leaf Crown Band (Pierced Leaves)",
+  "short": "Olive Wreath",
+  "family": "Vines",
+  "verified_date": "2026-11-30",
+  "source_note": "Vines \u00b7 Alternating pierced marquise olive leaves with open air eyes & micro-diamond dewdrops",
+  "cam_preset": [
+    14.0,
+    22.0,
+    22.0
+  ],
+  "ref_views": [
+    {
+      "label": "Top Plan",
+      "url": "/showcase-assets/fl_06_olive_wreath/reference.jpg"
+    },
+    {
+      "label": "Side Profile",
+      "url": "/showcase-assets/fl_06_olive_wreath/reference_side.jpg"
+    },
+    {
+      "label": "3/4 Angle",
+      "url": "/showcase-assets/fl_06_olive_wreath/reference_angle.jpg"
+    }
+  ],
+  "parts_meta": [
+    {
+      "id": "shank",
+      "label": "Slim Comfort Band",
+      "kind": "metal"
+    },
+    {
+      "id": "floral_crown",
+      "label": "Olive Wreath Crown",
+      "kind": "metal"
+    },
+    {
+      "id": "micro_beads",
+      "label": "Milgrain & Prongs",
+      "kind": "metal"
+    },
+    {
+      "id": "gemstone_1",
+      "label": "Stone #1",
+      "kind": "gem"
+    },
+    {
+      "id": "gemstone_2",
+      "label": "Stone #2",
+      "kind": "gem"
+    },
+    {
+      "id": "gemstone_3",
+      "label": "Stone #3",
+      "kind": "gem"
+    }
+  ],
+  "build_ms": 942.4,
+  "triangles": 26454,
+  "qc_passed": true,
+  "castable_bodies": 1,
+  "wall_p5_mm": 0.3696,
+  "volume_mm3": 67.81,
+  "mass_22k_g": 1.057,
+  "metal_density_g_cm3": 15.58,
+  "alloy_label": "18K Yellow Gold (Polished)",
+  "stone_count": 3,
+  "stone_carats": 0.021,
+  "stone_material": "diamond",
+  "ring_size_us": 7.0,
+  "ring_size_eu": 54.4,
+  "inner_diameter_mm": 17.32,
+  "extents_mm": [
+    19.08,
+    20.51,
+    3.8
+  ],
+  "mfg_status": "WARN_REQUIRES_REVIEW",
+  "parameters": {
+    "size_system": "us",
+    "size_value": "7",
+    "scale_xy": 1.0,
+    "sheet_thickness_mm": 0.42,
+    "band_width_mm": 1.48,
+    "band_thickness_mm": 0.9,
+    "dome_height_mm": 0.95,
+    "edge_softness": 0.76,
+    "surface_roughness": 0.16,
+    "stone_mode": "default",
+    "stone_material": "diamond",
+    "stone_size_mm": 1.85,
+    "metal_material": "gold_18k_yellow_polished"
+  },
+  "editable_parts": [
+    "shank",
+    "floral_crown",
+    "micro_beads",
+    "gemstones"
+  ],
+  "glb_url": "/showcase-assets/fl_06_olive_wreath/model.glb",
+  "stl_url": "/showcase-assets/fl_06_olive_wreath/castable.stl",
+  "obj_url": "/showcase-assets/fl_06_olive_wreath/model.obj",
+  "tmf_url": "/showcase-assets/fl_06_olive_wreath/model.3mf",
+  "step_url": "/showcase-assets/fl_06_olive_wreath/model.step",
+  "recipe_url": "/showcase-assets/fl_06_olive_wreath/recipe.json",
+  "bundle_url": "/showcase-assets/fl_06_olive_wreath/editable_cad_bundle.zip",
+  "ref_url": "/showcase-assets/fl_06_olive_wreath/reference.jpg"
+}

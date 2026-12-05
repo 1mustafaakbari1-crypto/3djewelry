@@ -1,0 +1,79 @@
+{
+  "id": "ring_0_original",
+  "title": "Your Ring \u2014 Delicate Marquise Lace & Butterfly Wings",
+  "short": "Your Ring \u00b7 Marquise Lace",
+  "verified_date": "User Upload",
+  "source_note": "Your Uploaded Photograph",
+  "cam_preset": [
+    -26.0,
+    32.0,
+    27.0
+  ],
+  "ref_views": [
+    {
+      "label": "Reference",
+      "url": "/showcase-assets/ring_0_original/reference.jpg"
+    }
+  ],
+  "parts_meta": [
+    {
+      "id": "shank",
+      "label": "Comfort-Fit Gold Shank",
+      "kind": "metal"
+    },
+    {
+      "id": "filigree_crown",
+      "label": "Pierced Marquise Lace Dome & Butterfly Wings",
+      "kind": "metal"
+    }
+  ],
+  "build_ms": 15298.8,
+  "triangles": 160500,
+  "qc_passed": true,
+  "castable_bodies": 1,
+  "wall_p5_mm": 0.4155,
+  "volume_mm3": 250.68,
+  "mass_22k_g": 4.45,
+  "metal_density_g_cm3": 17.75,
+  "alloy_label": "22K Yellow Gold (Polished)",
+  "stone_count": 0,
+  "stone_carats": 0.0,
+  "stone_material": "diamond",
+  "ring_size_us": 7.0,
+  "ring_size_eu": 54.4,
+  "inner_diameter_mm": 17.32,
+  "extents_mm": [
+    19.1,
+    23.14,
+    27.45
+  ],
+  "mfg_status": "WARN_REQUIRES_REVIEW",
+  "parameters": {
+    "scale_xy": 0.9,
+    "sheet_thickness_mm": 0.54,
+    "band_width_mm": 1.85,
+    "band_thickness_mm": 0.9,
+    "dome_height_mm": 3.85,
+    "stone_mode": "none",
+    "stone_material": "diamond",
+    "stone_size_mm": 2.4,
+    "metal_material": "gold_22k_yellow_polished",
+    "size_system": "us",
+    "size_value": 7.0,
+    "edge_softness": 0.62,
+    "surface_roughness": 0.17
+  },
+  "editable_parts": [
+    "shank",
+    "filigree_crown"
+  ],
+  "glb_url": "/showcase-assets/ring_0_original/model.glb",
+  "stl_url": "/showcase-assets/ring_0_original/castable.stl",
+  "obj_url": "/showcase-assets/ring_0_original/model.obj",
+  "tmf_url": "/showcase-assets/ring_0_original/model.3mf",
+  "step_url": "/showcase-assets/ring_0_original/model.step",
+  "recipe_url": "/showcase-assets/ring_0_original/recipe.json",
+  "bundle_url": "/showcase-assets/ring_0_original/editable_cad_bundle.zip",
+  "ref_url": "/showcase-assets/ring_0_original/reference.jpg",
+  "family": "Signature"
+}

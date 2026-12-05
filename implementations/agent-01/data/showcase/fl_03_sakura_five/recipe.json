@@ -1,0 +1,105 @@
+{
+  "id": "fl_03_sakura_five",
+  "title": "Delicate Sakura 5-Petal Blossom (Rose Gold)",
+  "short": "Sakura 5-Petal",
+  "family": "Blossoms",
+  "verified_date": "2026-11-30",
+  "source_note": "Blossoms \u00b7 Notched cherry-blossom petals, fine stamen filaments with gold tips & slender vine shoulders",
+  "cam_preset": [
+    14.0,
+    22.0,
+    22.0
+  ],
+  "ref_views": [
+    {
+      "label": "Top Plan",
+      "url": "/showcase-assets/fl_03_sakura_five/reference.jpg"
+    },
+    {
+      "label": "Side Profile",
+      "url": "/showcase-assets/fl_03_sakura_five/reference_side.jpg"
+    },
+    {
+      "label": "3/4 Angle",
+      "url": "/showcase-assets/fl_03_sakura_five/reference_angle.jpg"
+    }
+  ],
+  "parts_meta": [
+    {
+      "id": "shank",
+      "label": "Slim Comfort Band",
+      "kind": "metal"
+    },
+    {
+      "id": "floral_crown",
+      "label": "Sakura 5-Petal Crown",
+      "kind": "metal"
+    },
+    {
+      "id": "petal_details",
+      "label": "Sculpted 3D Petals",
+      "kind": "metal"
+    },
+    {
+      "id": "micro_beads",
+      "label": "Milgrain & Prongs",
+      "kind": "metal"
+    },
+    {
+      "id": "gemstone_1",
+      "label": "Center Diamond",
+      "kind": "gem"
+    }
+  ],
+  "build_ms": 913.0,
+  "triangles": 29238,
+  "qc_passed": true,
+  "castable_bodies": 1,
+  "wall_p5_mm": 0.3696,
+  "volume_mm3": 74.48,
+  "mass_22k_g": 1.125,
+  "metal_density_g_cm3": 15.1,
+  "alloy_label": "18K Rose Gold (Polished)",
+  "stone_count": 1,
+  "stone_carats": 0.014,
+  "stone_material": "diamond",
+  "ring_size_us": 7.0,
+  "ring_size_eu": 54.4,
+  "inner_diameter_mm": 17.32,
+  "extents_mm": [
+    19.08,
+    20.76,
+    7.06
+  ],
+  "mfg_status": "WARN_REQUIRES_REVIEW",
+  "parameters": {
+    "size_system": "us",
+    "size_value": "7",
+    "scale_xy": 1.0,
+    "sheet_thickness_mm": 0.42,
+    "band_width_mm": 1.5,
+    "band_thickness_mm": 0.9,
+    "dome_height_mm": 1.1,
+    "edge_softness": 0.76,
+    "surface_roughness": 0.16,
+    "stone_mode": "default",
+    "stone_material": "diamond",
+    "stone_size_mm": 1.85,
+    "metal_material": "gold_18k_rose_polished"
+  },
+  "editable_parts": [
+    "shank",
+    "floral_crown",
+    "petal_details",
+    "micro_beads",
+    "gemstones"
+  ],
+  "glb_url": "/showcase-assets/fl_03_sakura_five/model.glb",
+  "stl_url": "/showcase-assets/fl_03_sakura_five/castable.stl",
+  "obj_url": "/showcase-assets/fl_03_sakura_five/model.obj",
+  "tmf_url": "/showcase-assets/fl_03_sakura_five/model.3mf",
+  "step_url": "/showcase-assets/fl_03_sakura_five/model.step",
+  "recipe_url": "/showcase-assets/fl_03_sakura_five/recipe.json",
+  "bundle_url": "/showcase-assets/fl_03_sakura_five/editable_cad_bundle.zip",
+  "ref_url": "/showcase-assets/fl_03_sakura_five/reference.jpg"
+}

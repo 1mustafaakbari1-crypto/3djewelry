@@ -1,0 +1,91 @@
+{
+  "id": "ring_4_marquise_diamond",
+  "title": "Diamond #1 (2026) \u2014 Marquise Diamond Filigree Cathedral",
+  "short": "Diamond #1 \u00b7 2026 Marquise",
+  "verified_date": "2026-08-06",
+  "source_note": "Cleo Marquise Filigree \u00b7 Verified 2026-08-06",
+  "cam_preset": [
+    21.0,
+    24.0,
+    26.0
+  ],
+  "ref_views": [
+    {
+      "label": "Reference",
+      "url": "/showcase-assets/ring_4_marquise_diamond/reference.jpg"
+    }
+  ],
+  "parts_meta": [
+    {
+      "id": "shank",
+      "label": "Milgrain Comfort-Fit Gold Shank",
+      "kind": "metal"
+    },
+    {
+      "id": "filigree_crown",
+      "label": "Pierced Scroll Filigree Cathedral & Milgrain Halo",
+      "kind": "metal"
+    },
+    {
+      "id": "prongs_and_seats",
+      "label": "8-Claw Marquise Diamond Prong Basket",
+      "kind": "metal"
+    },
+    {
+      "id": "gemstone_1",
+      "label": "Center Diamond",
+      "kind": "gem"
+    }
+  ],
+  "build_ms": 7404.5,
+  "triangles": 105678,
+  "qc_passed": true,
+  "castable_bodies": 1,
+  "wall_p5_mm": 0.3576,
+  "volume_mm3": 144.85,
+  "mass_22k_g": 2.571,
+  "metal_density_g_cm3": 17.75,
+  "alloy_label": "22K Yellow Gold (Polished)",
+  "stone_count": 1,
+  "stone_carats": 1.002,
+  "stone_material": "diamond",
+  "ring_size_us": 7.0,
+  "ring_size_eu": 54.4,
+  "inner_diameter_mm": 17.32,
+  "extents_mm": [
+    19.41,
+    21.33,
+    7.39
+  ],
+  "mfg_status": "FAIL",
+  "parameters": {
+    "scale_xy": 0.94,
+    "sheet_thickness_mm": 0.54,
+    "band_width_mm": 2.15,
+    "band_thickness_mm": 0.96,
+    "dome_height_mm": 3.0,
+    "stone_mode": "default",
+    "stone_material": "diamond",
+    "stone_size_mm": 2.2,
+    "metal_material": "gold_22k_yellow_polished",
+    "size_system": "us",
+    "size_value": 7.0,
+    "edge_softness": 0.62,
+    "surface_roughness": 0.17
+  },
+  "editable_parts": [
+    "shank",
+    "filigree_crown",
+    "prongs_and_seats",
+    "gemstones"
+  ],
+  "glb_url": "/showcase-assets/ring_4_marquise_diamond/model.glb",
+  "stl_url": "/showcase-assets/ring_4_marquise_diamond/castable.stl",
+  "obj_url": "/showcase-assets/ring_4_marquise_diamond/model.obj",
+  "tmf_url": "/showcase-assets/ring_4_marquise_diamond/model.3mf",
+  "step_url": "/showcase-assets/ring_4_marquise_diamond/model.step",
+  "recipe_url": "/showcase-assets/ring_4_marquise_diamond/recipe.json",
+  "bundle_url": "/showcase-assets/ring_4_marquise_diamond/editable_cad_bundle.zip",
+  "ref_url": "/showcase-assets/ring_4_marquise_diamond/reference.jpg",
+  "family": "Signature"
+}

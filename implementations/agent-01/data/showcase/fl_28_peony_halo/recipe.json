@@ -1,0 +1,115 @@
+{
+  "id": "fl_28_peony_halo",
+  "title": "Scalloped Peony Micro-Cluster (3-Stone)",
+  "short": "Peony Cluster",
+  "family": "Modern",
+  "verified_date": "2026-11-30",
+  "source_note": "Modern \u00b7 7 ultra-thin overlapping scalloped peony petals framing a delicate 3-stone floral triad",
+  "cam_preset": [
+    14.0,
+    22.0,
+    22.0
+  ],
+  "ref_views": [
+    {
+      "label": "Top Plan",
+      "url": "/showcase-assets/fl_28_peony_halo/reference.jpg"
+    },
+    {
+      "label": "Side Profile",
+      "url": "/showcase-assets/fl_28_peony_halo/reference_side.jpg"
+    },
+    {
+      "label": "3/4 Angle",
+      "url": "/showcase-assets/fl_28_peony_halo/reference_angle.jpg"
+    }
+  ],
+  "parts_meta": [
+    {
+      "id": "shank",
+      "label": "Slim Comfort Band",
+      "kind": "metal"
+    },
+    {
+      "id": "floral_crown",
+      "label": "Peony Cluster Crown",
+      "kind": "metal"
+    },
+    {
+      "id": "petal_details",
+      "label": "Sculpted 3D Petals",
+      "kind": "metal"
+    },
+    {
+      "id": "micro_beads",
+      "label": "Milgrain & Prongs",
+      "kind": "metal"
+    },
+    {
+      "id": "gemstone_1",
+      "label": "Stone #1",
+      "kind": "gem"
+    },
+    {
+      "id": "gemstone_2",
+      "label": "Stone #2",
+      "kind": "gem"
+    },
+    {
+      "id": "gemstone_3",
+      "label": "Stone #3",
+      "kind": "gem"
+    }
+  ],
+  "build_ms": 1085.1,
+  "triangles": 28622,
+  "qc_passed": true,
+  "castable_bodies": 1,
+  "wall_p5_mm": 0.3872,
+  "volume_mm3": 78.65,
+  "mass_22k_g": 1.188,
+  "metal_density_g_cm3": 15.1,
+  "alloy_label": "18K Rose Gold (Polished)",
+  "stone_count": 3,
+  "stone_carats": 0.02,
+  "stone_material": "diamond",
+  "ring_size_us": 7.0,
+  "ring_size_eu": 54.4,
+  "inner_diameter_mm": 17.32,
+  "extents_mm": [
+    19.12,
+    20.79,
+    7.64
+  ],
+  "mfg_status": "WARN_REQUIRES_REVIEW",
+  "parameters": {
+    "size_system": "us",
+    "size_value": "7",
+    "scale_xy": 1.0,
+    "sheet_thickness_mm": 0.44,
+    "band_width_mm": 1.52,
+    "band_thickness_mm": 0.92,
+    "dome_height_mm": 1.2,
+    "edge_softness": 0.76,
+    "surface_roughness": 0.16,
+    "stone_mode": "default",
+    "stone_material": "diamond",
+    "stone_size_mm": 1.85,
+    "metal_material": "gold_18k_rose_polished"
+  },
+  "editable_parts": [
+    "shank",
+    "floral_crown",
+    "petal_details",
+    "micro_beads",
+    "gemstones"
+  ],
+  "glb_url": "/showcase-assets/fl_28_peony_halo/model.glb",
+  "stl_url": "/showcase-assets/fl_28_peony_halo/castable.stl",
+  "obj_url": "/showcase-assets/fl_28_peony_halo/model.obj",
+  "tmf_url": "/showcase-assets/fl_28_peony_halo/model.3mf",
+  "step_url": "/showcase-assets/fl_28_peony_halo/model.step",
+  "recipe_url": "/showcase-assets/fl_28_peony_halo/recipe.json",
+  "bundle_url": "/showcase-assets/fl_28_peony_halo/editable_cad_bundle.zip",
+  "ref_url": "/showcase-assets/fl_28_peony_halo/reference.jpg"
+}

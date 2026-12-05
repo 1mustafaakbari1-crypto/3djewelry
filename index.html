@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3D Jewelry Archive — Live Hosted Viewer (38 Models)</title>
+  <style>
+    :root {
+      --bg: #0f1014;
+      --panel: #171920;
+      --panel2: #1f222c;
+      --border: rgba(255,255,255,0.1);
+      --text: #f3f4f8;
+      --muted: #9aa0ae;
+      --gold: #d9b25f;
+      --gold-soft: rgba(217,178,95,0.16);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text);
+      height: 100vh; display: flex; flex-direction: column; overflow: hidden;
+    }
+    header {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand h1 { font-size: 14px; font-weight: 700; letter-spacing: 0.04em; color: var(--gold); }
+    .brand span { font-size: 11px; color: var(--muted); }
+    .top-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .top-links a {
+      font-size: 11.5px; color: var(--text); text-decoration: none;
+      padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--panel2);
+    }
+    .top-links a:hover { border-color: var(--gold); color: var(--gold); }
+    .family-bar {
+      display: flex; align-items: center; gap: 6px; padding: 8px 14px;
+      background: #13151b; border-bottom: 1px solid var(--border); overflow-x: auto;
+    }
+    .fam-pill {
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      border: 1px solid var(--border); background: transparent; color: var(--muted);
+      cursor: pointer; white-space: nowrap;
+    }
+    .fam-pill.active, .fam-pill:hover {
+      background: var(--gold-soft); border-color: var(--gold); color: var(--gold);
+    }
+    .shelf {
+      display: flex; gap: 8px; padding: 8px 14px; overflow-x: auto;
+      background: var(--panel); border-bottom: 1px solid var(--border); flex-shrink: 0;
+    }
+    .card {
+      flex: 0 0 112px; background: var(--panel2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px; cursor: pointer; text-align: left;
+      transition: border-color .15s, transform .15s;
+    }
+    .card:hover { border-color: rgba(217,178,95,0.5); }
+    .card.active { border-color: var(--gold); background: rgba(217,178,95,0.12); }
+    .card img {
+      width: 100%; height: 64px; object-fit: cover; border-radius: 5px;
+      background: #0b0c10; display: block; margin-bottom: 5px;
+    }
+    .card .cname {
+      font-size: 10.5px; font-weight: 600; color: var(--text);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .card .cmeta { font-size: 9.5px; color: var(--muted); }
+    main {
+      flex: 1; display: grid; grid-template-columns: 340px 1fr; min-height: 0;
+    }
+    @media (max-width: 860px) {
+      main { grid-template-columns: 1fr; grid-template-rows: 220px 1fr; }
+    }
+    .left-pane {
+      background: var(--panel); border-right: 1px solid var(--border);
+      padding: 12px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto;
+    }
+    .ref-box {
+      background: #0b0c10; border: 1px solid var(--border); border-radius: 10px;
+      overflow: hidden; position: relative; aspect-ratio: 1 / 1; max-height: 290px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ref-box img { width: 100%; height: 100%; object-fit: contain; }
+    .angle-tabs { display: flex; gap: 6px; }
+    .angle-tabs button {
+      flex: 1; padding: 5px; font-size: 11px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--panel2); color: var(--muted); cursor: pointer;
+    }
+    .angle-tabs button.active { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
+    .info-box {
+      background: var(--panel2); border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px; font-size: 11.5px; line-height: 1.5;
+    }
+    .info-box h2 { font-size: 13px; color: var(--gold); margin-bottom: 4px; }
+    .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+    .metric {
+      background: rgba(0,0,0,0.25); padding: 5px 7px; border-radius: 6px; font-size: 10.5px;
+    }
+    .metric b { display: block; color: var(--text); font-size: 12px; }
+    .dl-group { display: flex; flex-direction: column; gap: 6px; }
+    .dl-btn {
+      display: block; text-align: center; text-decoration: none;
+      padding: 8px 10px; border-radius: 7px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--panel2); color: var(--text);
+      cursor: pointer;
+    }
+    .dl-btn.primary { background: var(--gold); color: #111; border-color: var(--gold); }
+    .dl-btn:hover { opacity: 0.92; }
+    .stage-wrap {
+      position: relative; background: radial-gradient(circle at 50% 42%, #242834 0%, #0e1015 72%);
+      min-height: 0; overflow: hidden;
+    }
+    #viewport { width: 100%; height: 100%; display: block; }
+    .toolbar {
+      position: absolute; top: 12px; left: 12px; right: 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      pointer-events: none; flex-wrap: wrap;
+    }
+    .pill-row { display: flex; gap: 6px; pointer-events: auto; flex-wrap: wrap; }
+    .tbtn {
+      padding: 6px 10px; border-radius: 7px; font-size: 11px; font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.16); background: rgba(18,20,27,0.86);
+      color: var(--text); cursor: pointer; backdrop-filter: blur(8px);
+    }
+    .tbtn.active, .tbtn:hover { border-color: var(--gold); color: var(--gold); }
+    .zoom-dock {
+      position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 6px; padding: 6px 10px;
+      border-radius: 10px; background: rgba(16,18,24,0.9);
+      border: 1px solid rgba(217,178,95,0.35); backdrop-filter: blur(10px);
+    }
+    .zoom-dock button {
+      padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--panel2); color: var(--text); cursor: pointer;
+    }
+    .zoom-dock button:hover { border-color: var(--gold); color: var(--gold); }
+    .zoom-dock input[type="range"] { width: 110px; accent-color: var(--gold); }
+    .zoom-readout { font-size: 11px; font-weight: 700; color: var(--gold); min-width: 34px; text-align: center; }
+    .status-badge {
+      position: absolute; bottom: 14px; right: 14px; font-size: 11px;
+      padding: 5px 9px; border-radius: 6px; background: rgba(16,18,24,0.85);
+      border: 1px solid var(--border); color: var(--muted);
+    }
+    .notice {
+      font-size: 10.5px; color: var(--muted); background: rgba(217,178,95,0.08);
+      border: 1px solid rgba(217,178,95,0.25); border-radius: 7px; padding: 7px 9px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>3D JEWELRY ARCHIVE · LIVE HOSTED VIEWER</h1>
+      <span>38 Static GLB Models · Free GitHub Pages Hosting</span>
+    </div>
+    <div class="top-links">
+      <a href="https://github.com/1mustafaakbari1-crypto/3djewelry" target="_blank" rel="noopener">GitHub Repo &amp; Source Code</a>
+      <a href="https://github.com/1mustafaakbari1-crypto/3djewelry/blob/main/README.md" target="_blank" rel="noopener">README &amp; Stack</a>
+      <a href="https://github.com/1mustafaakbari1-crypto/3djewelry/blob/main/PROMPTS_AND_SESSION_LOG.md" target="_blank" rel="noopener">User Prompts Log</a>
+      <a href="./implementations/agent-01/data/showcase/floral_30_catalog_sheet.jpg" target="_blank" rel="noopener">30-Ring Catalog Sheet</a>
+      <a href="https://drive.google.com/drive/folders/1uIMAOqxDTdSKN38axyfzq55TgH8Q4MMk" target="_blank" rel="noopener">Google Drive CAD Backups</a>
+    </div>
+  </header>
+
+  <div class="family-bar" id="familyBar"></div>
+  <div class="shelf" id="shelf"></div>
+
+  <main>
+    <aside class="left-pane">
+      <div class="ref-box">
+        <img id="refImg" alt="Ring view" />
+      </div>
+      <div class="angle-tabs" id="angleTabs">
+        <button data-angle="top" class="active">Top Plan</button>
+        <button data-angle="side">Side Profile</button>
+        <button data-angle="angle">3/4 Angle</button>
+      </div>
+      <div class="info-box">
+        <h2 id="ringTitle">Loading collection…</h2>
+        <div id="ringDesc" style="color:var(--muted)"></div>
+        <div class="metrics" id="metrics"></div>
+      </div>
+      <div class="dl-group">
+        <a id="dlGlb" class="dl-btn primary" download>Download 3D Model (.GLB)</a>
+        <a id="dlRecipe" class="dl-btn" download>Download Parameters (.JSON)</a>
+        <a id="dlDrive" class="dl-btn" target="_blank" rel="noopener">Download Full CAD ZIP (OBJ+MTL+STL) on Drive</a>
+      </div>
+      <div class="notice">
+        <b>Tip:</b> Drag to orbit · Scroll or use the <b>1×–10× Macro Loupe</b> dock · Double-click any 3D surface to macro-focus directly on it.
+      </div>
+    </aside>
+
+    <section class="stage-wrap">
+      <canvas id="viewport"></canvas>
+      <div class="toolbar">
+        <div class="pill-row">
+          <button class="tbtn active" data-metal="22k">22K Gold</button>
+          <button class="tbtn" data-metal="18k">18K Gold</button>
+          <button class="tbtn" data-metal="white">White Gold</button>
+          <button class="tbtn" data-metal="rose">Rose Gold</button>
+        </div>
+        <div class="pill-row">
+          <button class="tbtn" id="btnWire">Wireframe</button>
+          <button class="tbtn" id="btnSpin">Auto-Spin</button>
+          <button class="tbtn" id="btnReset">Reset Camera</button>
+        </div>
+      </div>
+      <div class="zoom-dock">
+        <button id="zOut" title="Zoom Out">−</button>
+        <input id="zSlider" type="range" min="1" max="10" step="0.1" value="1" />
+        <button id="zIn" title="Zoom In">+</button>
+        <span class="zoom-readout" id="zRead">1.0×</span>
+        <button data-zx="1">1× Full</button>
+        <button data-zx="3">3× Crown</button>
+        <button data-zx="6">6× Detail</button>
+        <button data-zx="10">10× Loupe</button>
+      </div>
+      <div class="status-badge" id="statusBadge">Ready</div>
+    </section>
+  </main>
+
+  <script type="module">
+    import * as THREE from './implementations/agent-01/web/vendor/three-bundle.js';
+    import { OrbitControls, GLTFLoader, RoomEnvironment } from './implementations/agent-01/web/vendor/three-bundle.js';
+
+    const BASE = './implementations/agent-01/data/showcase';
+    const DRIVE_MAP = {
+      ring_0_original: '1aV5p_jI0_m2kR_hQ2vC6w_6V8zQ9k_kR',
+      ring_10_indian_jaali_dome: '1_Ee-3z7bbWXWJjDEiR5tdW_kOvCDQs3t',
+      floral_master: '1kyTnSfhcGeO8ftlzbyS269UsflSA1c7Y',
+    };
+    const DRIVE_FOLDER = 'https://drive.google.com/drive/folders/1uIMAOqxDTdSKN38axyfzq55TgH8Q4MMk';
+
+    const METALS = {
+      '22k':   { color: 0xe6be5c, metalness: 0.96, roughness: 0.16 },
+      '18k':   { color: 0xdec073, metalness: 0.95, roughness: 0.18 },
+      'white': { color: 0xe8ecf2, metalness: 0.98, roughness: 0.12 },
+      'rose':  { color: 0xe2a892, metalness: 0.95, roughness: 0.17 },
+    };
+
+    const canvas = document.getElementById('viewport');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+
+    const scene = new THREE.Scene();
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+    const keyLight = new THREE.DirectionalLight(0xfff7e8, 2.2);
+    keyLight.position.set(22, 34, 24);
+    scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(0xd9e8ff, 1.3);
+    rimLight.position.set(-24, 18, -20);
+    scene.add(rimLight);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+
+    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 400);
+    camera.position.set(0, 16, 28);
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.minDistance = 2.0;
+    controls.maxDistance = 90;
+
+    const loader = new GLTFLoader();
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+
+    let rings = [];
+    let activeFamily = 'All';
+    let currentRing = null;
+    let currentModel = null;
+    let baseDist = 30;
+    let activeMetal = '22k';
+    let wireMode = false;
+    let autoSpin = false;
+    let activeAngle = 'top';
+
+    const statusBadge = document.getElementById('statusBadge');
+    const zSlider = document.getElementById('zSlider');
+    const zRead = document.getElementById('zRead');
+
+    function resize() {
+      const box = canvas.parentElement.getBoundingClientRect();
+      renderer.setSize(box.width, box.height, false);
+      camera.aspect = Math.max(box.width, 1) / Math.max(box.height, 1);
+      camera.updateProjectionMatrix();
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function applyMaterialSettings(root) {
+      if (!root) return;
+      const m = METALS[activeMetal];
+      root.traverse((obj) => {
+        if (!obj.isMesh || !obj.material) return;
+        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+        mats.forEach((mat) => {
+          const n = (obj.name + ' ' + (mat.name || '')).toLowerCase();
+          const isGem = n.includes('gem') || n.includes('diamond') || n.includes('stone');
+          if (!isGem && mat.color) {
+            mat.color.setHex(m.color);
+            mat.metalness = m.metalness;
+            mat.roughness = m.roughness;
+          }
+          mat.wireframe = wireMode;
+          mat.needsUpdate = true;
+        });
+      });
+    }
+
+    function setZoomFactor(zx) {
+      const clamped = Math.max(1, Math.min(10, Number(zx) || 1));
+      const targetDist = Math.max(controls.minDistance, baseDist / clamped);
+      const dir = camera.position.clone().sub(controls.target).normalize();
+      if (dir.lengthSq() < 1e-6) dir.set(0, 0.5, 0.85).normalize();
+      camera.position.copy(controls.target).addScaledVector(dir, targetDist);
+      controls.update();
+      zSlider.value = clamped.toFixed(1);
+      zRead.textContent = clamped.toFixed(1) + '×';
+    }
+
+    function syncZoomReadout() {
+      const d = camera.position.distanceTo(controls.target);
+      const zx = Math.max(1, Math.min(10, baseDist / Math.max(d, 0.5)));
+      zSlider.value = zx.toFixed(1);
+      zRead.textContent = zx.toFixed(1) + '×';
+      controls.zoomSpeed = d < 8 ? 0.45 : 1.0;
+    }
+
+    function resetCamera() {
+      controls.target.set(0, 0, 0);
+      camera.position.set(0, baseDist * 0.52, baseDist * 0.85);
+      controls.update();
+      syncZoomReadout();
+    }
+
+    canvas.addEventListener('dblclick', (ev) => {
+      if (!currentModel) return;
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObject(currentModel, true);
+      if (hits.length) {
+        controls.target.copy(hits[0].point);
+        setZoomFactor(Math.max(4.5, Number(zSlider.value)));
+      }
+    });
+
+    function updateRefImage() {
+      if (!currentRing) return;
+      const rid = currentRing.id;
+      const img = document.getElementById('refImg');
+      const file = activeAngle === 'side' ? 'reference_side.jpg'
+                 : activeAngle === 'angle' ? 'reference_angle.jpg'
+                 : 'reference.jpg';
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = `${BASE}/${rid}/reference.jpg`;
+      };
+      img.src = `${BASE}/${rid}/${file}`;
+      document.querySelectorAll('#angleTabs button').forEach((b) => {
+        b.classList.toggle('active', b.dataset.angle === activeAngle);
+      });
+    }
+
+    function selectRing(ring) {
+      currentRing = ring;
+      activeAngle = 'top';
+      document.querySelectorAll('.card').forEach((el) => {
+        el.classList.toggle('active', el.dataset.id === ring.id);
+      });
+
+      const hasMultiAngle = Boolean(ring.ref_side_url || ring.id.startsWith('fl_') || ring.id === 'ring_6_artdeco_1920');
+      document.getElementById('angleTabs').style.display = hasMultiAngle ? 'flex' : 'none';
+      updateRefImage();
+
+      document.getElementById('ringTitle').textContent = ring.title || ring.short || ring.id;
+      document.getElementById('ringDesc').textContent = ring.subtitle || ring.family || '';
+
+      const m = ring.metrics || {};
+      const mass = m.mass_g != null ? `${Number(m.mass_g).toFixed(2)} g` : '—';
+      const tris = m.triangles != null ? Number(m.triangles).toLocaleString() : '—';
+      const qc = m.qc_passed ? 'PASS' : 'Check';
+      const fam = ring.family || 'Signature';
+      document.getElementById('metrics').innerHTML = `
+        <div class="metric">Mass<b>${mass}</b></div>
+        <div class="metric">Triangles<b>${tris}</b></div>
+        <div class="metric">Family<b>${fam}</b></div>
+        <div class="metric">CAD QC<b>${qc}</b></div>
+      `;
+
+      const glbPath = `${BASE}/${ring.id}/model.glb`;
+      const dlGlb = document.getElementById('dlGlb');
+      dlGlb.href = glbPath;
+      dlGlb.download = `${ring.id}.glb`;
+
+      const dlRecipe = document.getElementById('dlRecipe');
+      dlRecipe.href = `${BASE}/${ring.id}/recipe.json`;
+      dlRecipe.download = `${ring.id}_recipe.json`;
+
+      const dlDrive = document.getElementById('dlDrive');
+      if (ring.id === 'ring_10_indian_jaali_dome') {
+        dlDrive.href = `https://drive.google.com/file/d/${DRIVE_MAP.ring_10_indian_jaali_dome}/view?usp=drivesdk`;
+        dlDrive.textContent = 'Download Goldsmith Prototype ZIP (Drive)';
+      } else if (ring.id.startsWith('fl_')) {
+        dlDrive.href = `https://drive.google.com/file/d/${DRIVE_MAP.floral_master}/view?usp=drivesdk`;
+        dlDrive.textContent = 'Download 30-Floral Master CAD ZIP (Drive)';
+      } else {
+        dlDrive.href = DRIVE_FOLDER;
+        dlDrive.textContent = 'Open Full CAD Backup Folder (Drive)';
+      }
+
+      statusBadge.textContent = `Loading ${ring.id}.glb…`;
+      loader.load(
+        glbPath,
+        (gltf) => {
+          if (currentModel) scene.remove(currentModel);
+          currentModel = gltf.scene;
+          const box = new THREE.Box3().setFromObject(currentModel);
+          const center = box.getCenter(new THREE.Vector3());
+          const size = box.getSize(new THREE.Vector3());
+          currentModel.position.sub(center);
+          scene.add(currentModel);
+          const maxDim = Math.max(size.x, size.y, size.z, 10);
+          baseDist = maxDim * 1.9;
+          applyMaterialSettings(currentModel);
+          resetCamera();
+          statusBadge.textContent = `${ring.id} · ${tris} tris`;
+        },
+        undefined,
+        (err) => {
+          console.error(err);
+          statusBadge.textContent = `Failed to load ${ring.id}.glb`;
+        }
+      );
+    }
+
+    function renderShelf() {
+      const shelf = document.getElementById('shelf');
+      const filtered = activeFamily === 'All'
+        ? rings
+        : rings.filter((r) => (r.family || 'Signature') === activeFamily);
+      shelf.innerHTML = '';
+      filtered.forEach((ring) => {
+        const btn = document.createElement('button');
+        btn.className = 'card' + (currentRing && currentRing.id === ring.id ? ' active' : '');
+        btn.dataset.id = ring.id;
+        btn.innerHTML = `
+          <img src="${BASE}/${ring.id}/reference.jpg" alt="${ring.short || ring.id}" loading="lazy" />
+          <div class="cname">${ring.short || ring.id}</div>
+          <div class="cmeta">${ring.family || 'Signature'}</div>
+        `;
+        btn.addEventListener('click', () => selectRing(ring));
+        shelf.appendChild(btn);
+      });
+    }
+
+    function renderFamilies() {
+      const counts = { All: rings.length };
+      rings.forEach((r) => {
+        const f = r.family || 'Signature';
+        counts[f] = (counts[f] || 0) + 1;
+      });
+      const order = ['All', 'Signature', 'Blossoms', 'Vines', 'Clovers', 'Romantic', 'Heritage', 'Modern'];
+      const bar = document.getElementById('familyBar');
+      bar.innerHTML = '';
+      order.filter((f) => counts[f]).forEach((fam) => {
+        const b = document.createElement('button');
+        b.className = 'fam-pill' + (fam === activeFamily ? ' active' : '');
+        b.textContent = `${fam} (${counts[fam]})`;
+        b.addEventListener('click', () => {
+          activeFamily = fam;
+          renderFamilies();
+          renderShelf();
+        });
+        bar.appendChild(b);
+      });
+    }
+
+    document.querySelectorAll('#angleTabs button').forEach((b) => {
+      b.addEventListener('click', () => {
+        activeAngle = b.dataset.angle;
+        updateRefImage();
+      });
+    });
+
+    document.querySelectorAll('[data-metal]').forEach((b) => {
+      b.addEventListener('click', () => {
+        activeMetal = b.dataset.metal;
+        document.querySelectorAll('[data-metal]').forEach((x) => x.classList.toggle('active', x === b));
+        applyMaterialSettings(currentModel);
+      });
+    });
+
+    document.getElementById('btnWire').addEventListener('click', (e) => {
+      wireMode = !wireMode;
+      e.currentTarget.classList.toggle('active', wireMode);
+      applyMaterialSettings(currentModel);
+    });
+    document.getElementById('btnSpin').addEventListener('click', (e) => {
+      autoSpin = !autoSpin;
+      e.currentTarget.classList.toggle('active', autoSpin);
+    });
+    document.getElementById('btnReset').addEventListener('click', resetCamera);
+
+    zSlider.addEventListener('input', () => setZoomFactor(zSlider.value));
+    document.getElementById('zIn').addEventListener('click', () => setZoomFactor(Number(zSlider.value) + 1));
+    document.getElementById('zOut').addEventListener('click', () => setZoomFactor(Number(zSlider.value) - 1));
+    document.querySelectorAll('[data-zx]').forEach((b) => {
+      b.addEventListener('click', () => setZoomFactor(b.dataset.zx));
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (autoSpin && currentModel) currentModel.rotation.y += 0.008;
+      controls.update();
+      syncZoomReadout();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    fetch(`${BASE}/collection.json`)
+      .then((r) => r.json())
+      .then((data) => {
+        rings = data.rings || [];
+        renderFamilies();
+        renderShelf();
+        if (rings.length) selectRing(rings[0]);
+      })
+      .catch((err) => {
+        console.error(err);
+        statusBadge.textContent = 'Error loading collection.json';
+      });
+  </script>
+</body>
+</html>

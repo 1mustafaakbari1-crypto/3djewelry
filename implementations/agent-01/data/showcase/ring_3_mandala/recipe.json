@@ -1,0 +1,79 @@
+{
+  "id": "ring_3_mandala",
+  "title": "Found #3 (2023) \u2014 22K Royal 3-Halo Bead Mandala (< 9g)",
+  "short": "Found #3 \u00b7 2023 Mandala",
+  "verified_date": "2023-10-13",
+  "source_note": "GoldPalace 3201339 \u00b7 Verified 2023-10-13",
+  "cam_preset": [
+    0.01,
+    48.0,
+    4.0
+  ],
+  "ref_views": [
+    {
+      "label": "Reference",
+      "url": "/showcase-assets/ring_3_mandala/reference.jpg"
+    }
+  ],
+  "parts_meta": [
+    {
+      "id": "shank",
+      "label": "Comfort-Fit Gold Shank",
+      "kind": "metal"
+    },
+    {
+      "id": "filigree_crown",
+      "label": "3-Halo Beaded Royal Mandala Dome",
+      "kind": "metal"
+    }
+  ],
+  "build_ms": 11634.6,
+  "triangles": 167754,
+  "qc_passed": true,
+  "castable_bodies": 1,
+  "wall_p5_mm": 0.4326,
+  "volume_mm3": 212.58,
+  "mass_22k_g": 3.773,
+  "metal_density_g_cm3": 17.75,
+  "alloy_label": "22K Yellow Gold (Polished)",
+  "stone_count": 0,
+  "stone_carats": 0.0,
+  "stone_material": "diamond",
+  "ring_size_us": 7.0,
+  "ring_size_eu": 54.4,
+  "inner_diameter_mm": 17.32,
+  "extents_mm": [
+    19.08,
+    22.26,
+    18.94
+  ],
+  "mfg_status": "WARN_REQUIRES_REVIEW",
+  "parameters": {
+    "scale_xy": 0.9,
+    "sheet_thickness_mm": 0.5,
+    "band_width_mm": 1.85,
+    "band_thickness_mm": 0.9,
+    "dome_height_mm": 2.4,
+    "stone_mode": "none",
+    "stone_material": "diamond",
+    "stone_size_mm": 2.2,
+    "metal_material": "gold_22k_yellow_polished",
+    "size_system": "us",
+    "size_value": 7.0,
+    "edge_softness": 0.62,
+    "surface_roughness": 0.17
+  },
+  "editable_parts": [
+    "shank",
+    "filigree_crown"
+  ],
+  "glb_url": "/showcase-assets/ring_3_mandala/model.glb",
+  "stl_url": "/showcase-assets/ring_3_mandala/castable.stl",
+  "obj_url": "/showcase-assets/ring_3_mandala/model.obj",
+  "tmf_url": "/showcase-assets/ring_3_mandala/model.3mf",
+  "step_url": "/showcase-assets/ring_3_mandala/model.step",
+  "recipe_url": "/showcase-assets/ring_3_mandala/recipe.json",
+  "bundle_url": "/showcase-assets/ring_3_mandala/editable_cad_bundle.zip",
+  "ref_url": "/showcase-assets/ring_3_mandala/reference.jpg",
+  "family": "Signature"
+}

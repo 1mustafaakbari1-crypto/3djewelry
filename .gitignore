@@ -1,29 +1,31 @@
-# Virtual environments & package caches
-.venv/
-venv/
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
-*.egg-info/
+.venv/
+venv/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 
-# Node & build caches
+# Node / Web
 node_modules/
 dist/
 build/
-.cache/
-.npm/
+.vite/
 
-# Ephemeral runtime project uploads & external CAS blobs
-implementations/*/runtime_data/
-implementations/*/external_cas_blobs/
+# Runtime project outputs & temporary scratch (showcase models are published directly in Git)
+implementations/agent-01/data/projects/
+implementations/agent-01/data/tmp/
+exports/
 *.tmp
-*.bak
+*.log
 .DS_Store
 
-# Secrets
-.env
-.env.*
-!.env.example
+# External large model weights / datasets (keep repo lean < 80 MB)
+*.ckpt
+*.safetensors
+*.pt
+*.pth
+*.onnx
+*.blend1

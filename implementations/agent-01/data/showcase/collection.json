@@ -1,0 +1,3932 @@
+[
+  {
+    "id": "ring_6_artdeco_1920",
+    "title": "Pre-2020 Heritage (c. 1920s) \u2014 Art Deco Old-Mine Diamond Filigree",
+    "short": "c. 1920s Art Deco",
+    "family": "Signature",
+    "verified_date": "Circa 1920s (Pre-2020)",
+    "source_note": "The Verma Group Estate Archive \u00b7 Circa 1920s \u00b7 18K White Gold \u00b7 0.35ct Old Mine Diamond",
+    "cam_preset": [
+      15.5,
+      19.0,
+      22.0
+    ],
+    "ref_views": [
+      {
+        "label": "Top View",
+        "url": "/showcase-assets/ring_6_artdeco_1920/reference.jpg"
+      },
+      {
+        "label": "Side Gallery",
+        "url": "/showcase-assets/ring_6_artdeco_1920/reference_side.jpg"
+      },
+      {
+        "label": "3/4 Profile",
+        "url": "/showcase-assets/ring_6_artdeco_1920/reference_angle.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Band / Shank",
+        "kind": "metal"
+      },
+      {
+        "id": "outer_cushion_frame",
+        "label": "Outer Cushion Frame",
+        "kind": "metal"
+      },
+      {
+        "id": "inner_box_bezel",
+        "label": "Inner Square Bezel",
+        "kind": "metal"
+      },
+      {
+        "id": "scroll_gallery",
+        "label": "Art Deco Scroll Gallery",
+        "kind": "metal"
+      },
+      {
+        "id": "bead_prongs",
+        "label": "8 Corner Bead Prongs",
+        "kind": "metal"
+      },
+      {
+        "id": "gemstone_1",
+        "label": "Center Diamond",
+        "kind": "gem"
+      }
+    ],
+    "build_ms": 3535.5,
+    "triangles": 104690,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.4224,
+    "volume_mm3": 165.86,
+    "mass_22k_g": 2.637,
+    "metal_density_g_cm3": 15.9,
+    "alloy_label": "18K White Gold \u2014 Pd Alloy (Polished)",
+    "stone_count": 1,
+    "stone_carats": 0.338,
+    "stone_material": "diamond",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.51,
+      23.3,
+      8.72
+    ],
+    "mfg_status": "PASS",
+    "parameters": {
+      "scale_xy": 1.0,
+      "sheet_thickness_mm": 0.48,
+      "band_width_mm": 1.65,
+      "band_thickness_mm": 1.1,
+      "dome_height_mm": 4.35,
+      "stone_mode": "default",
+      "stone_material": "diamond",
+      "stone_size_mm": 4.55,
+      "metal_material": "gold_18k_white_polished",
+      "size_system": "us",
+      "size_value": 7.0,
+      "edge_softness": 0.62,
+      "surface_roughness": 0.17
+    },
+    "editable_parts": [
+      "shank",
+      "outer_cushion_frame",
+      "inner_box_bezel",
+      "scroll_gallery",
+      "bead_prongs",
+      "gemstones"
+    ],
+    "glb_url": "/showcase-assets/ring_6_artdeco_1920/model.glb",
+    "stl_url": "/showcase-assets/ring_6_artdeco_1920/castable.stl",
+    "obj_url": "/showcase-assets/ring_6_artdeco_1920/model.obj",
+    "tmf_url": "/showcase-assets/ring_6_artdeco_1920/model.3mf",
+    "step_url": "/showcase-assets/ring_6_artdeco_1920/model.step",
+    "recipe_url": "/showcase-assets/ring_6_artdeco_1920/recipe.json",
+    "bundle_url": "/showcase-assets/ring_6_artdeco_1920/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/ring_6_artdeco_1920/reference.jpg"
+  },
+  {
+    "id": "ring_0_original",
+    "title": "Your Ring \u2014 Delicate Marquise Lace & Butterfly Wings",
+    "short": "Your Ring \u00b7 Marquise Lace",
+    "verified_date": "User Upload",
+    "source_note": "Your Uploaded Photograph",
+    "cam_preset": [
+      -26.0,
+      32.0,
+      27.0
+    ],
+    "ref_views": [
+      {
+        "label": "Reference",
+        "url": "/showcase-assets/ring_0_original/reference.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Comfort-Fit Gold Shank",
+        "kind": "metal"
+      },
+      {
+        "id": "filigree_crown",
+        "label": "Pierced Marquise Lace Dome & Butterfly Wings",
+        "kind": "metal"
+      }
+    ],
+    "build_ms": 15298.8,
+    "triangles": 160500,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.4155,
+    "volume_mm3": 250.68,
+    "mass_22k_g": 4.45,
+    "metal_density_g_cm3": 17.75,
+    "alloy_label": "22K Yellow Gold (Polished)",
+    "stone_count": 0,
+    "stone_carats": 0.0,
+    "stone_material": "diamond",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.1,
+      23.14,
+      27.45
+    ],
+    "mfg_status": "WARN_REQUIRES_REVIEW",
+    "parameters": {
+      "scale_xy": 0.9,
+      "sheet_thickness_mm": 0.54,
+      "band_width_mm": 1.85,
+      "band_thickness_mm": 0.9,
+      "dome_height_mm": 3.85,
+      "stone_mode": "none",
+      "stone_material": "diamond",
+      "stone_size_mm": 2.4,
+      "metal_material": "gold_22k_yellow_polished",
+      "size_system": "us",
+      "size_value": 7.0,
+      "edge_softness": 0.62,
+      "surface_roughness": 0.17
+    },
+    "editable_parts": [
+      "shank",
+      "filigree_crown"
+    ],
+    "glb_url": "/showcase-assets/ring_0_original/model.glb",
+    "stl_url": "/showcase-assets/ring_0_original/castable.stl",
+    "obj_url": "/showcase-assets/ring_0_original/model.obj",
+    "tmf_url": "/showcase-assets/ring_0_original/model.3mf",
+    "step_url": "/showcase-assets/ring_0_original/model.step",
+    "recipe_url": "/showcase-assets/ring_0_original/recipe.json",
+    "bundle_url": "/showcase-assets/ring_0_original/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/ring_0_original/reference.jpg",
+    "family": "Signature"
+  },
+  {
+    "id": "ring_1_sunburst",
+    "title": "Found #1 (2026) \u2014 22K Sunburst Leaf Halo (Delicate ~3g)",
+    "short": "Found #1 \u00b7 2026 Sunburst",
+    "verified_date": "2026-07-31",
+    "source_note": "Al Fanan AFR10052 \u00b7 Verified 2026-07-31",
+    "cam_preset": [
+      0.01,
+      48.0,
+      11.0
+    ],
+    "ref_views": [
+      {
+        "label": "Reference",
+        "url": "/showcase-assets/ring_1_sunburst/reference.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Delicate Triple-Split Gold Shank",
+        "kind": "metal"
+      },
+      {
+        "id": "filigree_crown",
+        "label": "18-Leaf Marquise Sunburst Halo & Ladder",
+        "kind": "metal"
+      }
+    ],
+    "build_ms": 36133.1,
+    "triangles": 51646,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.4576,
+    "volume_mm3": 129.21,
+    "mass_22k_g": 2.294,
+    "metal_density_g_cm3": 17.75,
+    "alloy_label": "22K Yellow Gold (Polished)",
+    "stone_count": 0,
+    "stone_carats": 0,
+    "stone_material": "diamond",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.02,
+      21.65,
+      22.35
+    ],
+    "mfg_status": "PASS",
+    "parameters": {
+      "scale_xy": 0.88,
+      "sheet_thickness_mm": 0.52,
+      "band_width_mm": 1.65,
+      "band_thickness_mm": 0.85,
+      "dome_height_mm": 2.8,
+      "stone_mode": "none",
+      "stone_material": "diamond",
+      "stone_size_mm": 2.2,
+      "metal_material": "gold_22k_yellow_polished",
+      "size_system": "us",
+      "size_value": 7.0,
+      "edge_softness": 0.62,
+      "surface_roughness": 0.17
+    },
+    "editable_parts": [
+      "shank",
+      "filigree_crown"
+    ],
+    "glb_url": "/showcase-assets/ring_1_sunburst/model.glb",
+    "stl_url": "/showcase-assets/ring_1_sunburst/castable.stl",
+    "obj_url": "/showcase-assets/ring_1_sunburst/model.obj",
+    "tmf_url": "/showcase-assets/ring_1_sunburst/model.3mf",
+    "step_url": "/showcase-assets/ring_1_sunburst/model.step",
+    "recipe_url": "/showcase-assets/ring_1_sunburst/recipe.json",
+    "bundle_url": "/showcase-assets/ring_1_sunburst/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/ring_1_sunburst/reference.jpg",
+    "family": "Signature"
+  },
+  {
+    "id": "ring_2_scalloped",
+    "title": "Found #2 (2026) \u2014 22K Scalloped Lattice & 4-Leaf Star (~3g)",
+    "short": "Found #2 \u00b7 2026 Scalloped",
+    "family": "Signature",
+    "verified_date": "2026-09-30",
+    "source_note": "Al Fanan AFR08422 \u00b7 Verified 2026-09-30",
+    "cam_preset": [
+      0.01,
+      44.0,
+      9.0
+    ],
+    "ref_views": [
+      {
+        "label": "Reference",
+        "url": "/showcase-assets/ring_2_scalloped/reference.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Delicate Triple-Split Gold Shank",
+        "kind": "metal"
+      },
+      {
+        "id": "filigree_crown",
+        "label": "Scalloped Marquise Lattice & 4-Leaf Diamond-Cut Star",
+        "kind": "metal"
+      }
+    ],
+    "build_ms": 2125.7,
+    "triangles": 36776,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.4576,
+    "volume_mm3": 123.97,
+    "mass_22k_g": 2.201,
+    "metal_density_g_cm3": 17.75,
+    "alloy_label": "22K Yellow Gold (Polished)",
+    "stone_count": 0,
+    "stone_carats": 0,
+    "stone_material": "diamond",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.0,
+      20.99,
+      17.73
+    ],
+    "mfg_status": "PASS",
+    "parameters": {
+      "scale_xy": 0.9,
+      "sheet_thickness_mm": 0.52,
+      "band_width_mm": 1.6,
+      "band_thickness_mm": 0.84,
+      "dome_height_mm": 2.5,
+      "stone_mode": "none",
+      "stone_material": "diamond",
+      "stone_size_mm": 2.2,
+      "metal_material": "gold_22k_yellow_polished",
+      "size_system": "us",
+      "size_value": 7.0,
+      "edge_softness": 0.62,
+      "surface_roughness": 0.17
+    },
+    "editable_parts": [
+      "shank",
+      "filigree_crown"
+    ],
+    "glb_url": "/showcase-assets/ring_2_scalloped/model.glb",
+    "stl_url": "/showcase-assets/ring_2_scalloped/castable.stl",
+    "obj_url": "/showcase-assets/ring_2_scalloped/model.obj",
+    "tmf_url": "/showcase-assets/ring_2_scalloped/model.3mf",
+    "step_url": "/showcase-assets/ring_2_scalloped/model.step",
+    "recipe_url": "/showcase-assets/ring_2_scalloped/recipe.json",
+    "bundle_url": "/showcase-assets/ring_2_scalloped/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/ring_2_scalloped/reference.jpg"
+  },
+  {
+    "id": "ring_3_mandala",
+    "title": "Found #3 (2023) \u2014 22K Royal 3-Halo Bead Mandala (< 9g)",
+    "short": "Found #3 \u00b7 2023 Mandala",
+    "verified_date": "2023-10-13",
+    "source_note": "GoldPalace 3201339 \u00b7 Verified 2023-10-13",
+    "cam_preset": [
+      0.01,
+      48.0,
+      4.0
+    ],
+    "ref_views": [
+      {
+        "label": "Reference",
+        "url": "/showcase-assets/ring_3_mandala/reference.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Comfort-Fit Gold Shank",
+        "kind": "metal"
+      },
+      {
+        "id": "filigree_crown",
+        "label": "3-Halo Beaded Royal Mandala Dome",
+        "kind": "metal"
+      }
+    ],
+    "build_ms": 11634.6,
+    "triangles": 167754,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.4326,
+    "volume_mm3": 212.58,
+    "mass_22k_g": 3.773,
+    "metal_density_g_cm3": 17.75,
+    "alloy_label": "22K Yellow Gold (Polished)",
+    "stone_count": 0,
+    "stone_carats": 0.0,
+    "stone_material": "diamond",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.08,
+      22.26,
+      18.94
+    ],
+    "mfg_status": "WARN_REQUIRES_REVIEW",
+    "parameters": {
+      "scale_xy": 0.9,
+      "sheet_thickness_mm": 0.5,
+      "band_width_mm": 1.85,
+      "band_thickness_mm": 0.9,
+      "dome_height_mm": 2.4,
+      "stone_mode": "none",
+      "stone_material": "diamond",
+      "stone_size_mm": 2.2,
+      "metal_material": "gold_22k_yellow_polished",
+      "size_system": "us",
+      "size_value": 7.0,
+      "edge_softness": 0.62,
+      "surface_roughness": 0.17
+    },
+    "editable_parts": [
+      "shank",
+      "filigree_crown"
+    ],
+    "glb_url": "/showcase-assets/ring_3_mandala/model.glb",
+    "stl_url": "/showcase-assets/ring_3_mandala/castable.stl",
+    "obj_url": "/showcase-assets/ring_3_mandala/model.obj",
+    "tmf_url": "/showcase-assets/ring_3_mandala/model.3mf",
+    "step_url": "/showcase-assets/ring_3_mandala/model.step",
+    "recipe_url": "/showcase-assets/ring_3_mandala/recipe.json",
+    "bundle_url": "/showcase-assets/ring_3_mandala/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/ring_3_mandala/reference.jpg",
+    "family": "Signature"
+  },
+  {
+    "id": "ring_4_marquise_diamond",
+    "title": "Diamond #1 (2026) \u2014 Marquise Diamond Filigree Cathedral",
+    "short": "Diamond #1 \u00b7 2026 Marquise",
+    "verified_date": "2026-08-06",
+    "source_note": "Cleo Marquise Filigree \u00b7 Verified 2026-08-06",
+    "cam_preset": [
+      21.0,
+      24.0,
+      26.0
+    ],
+    "ref_views": [
+      {
+        "label": "Reference",
+        "url": "/showcase-assets/ring_4_marquise_diamond/reference.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Milgrain Comfort-Fit Gold Shank",
+        "kind": "metal"
+      },
+      {
+        "id": "filigree_crown",
+        "label": "Pierced Scroll Filigree Cathedral & Milgrain Halo",
+        "kind": "metal"
+      },
+      {
+        "id": "prongs_and_seats",
+        "label": "8-Claw Marquise Diamond Prong Basket",
+        "kind": "metal"
+      },
+      {
+        "id": "gemstone_1",
+        "label": "Center Diamond",
+        "kind": "gem"
+      }
+    ],
+    "build_ms": 7404.5,
+    "triangles": 105678,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.3576,
+    "volume_mm3": 144.85,
+    "mass_22k_g": 2.571,
+    "metal_density_g_cm3": 17.75,
+    "alloy_label": "22K Yellow Gold (Polished)",
+    "stone_count": 1,
+    "stone_carats": 1.002,
+    "stone_material": "diamond",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.41,
+      21.33,
+      7.39
+    ],
+    "mfg_status": "FAIL",
+    "parameters": {
+      "scale_xy": 0.94,
+      "sheet_thickness_mm": 0.54,
+      "band_width_mm": 2.15,
+      "band_thickness_mm": 0.96,
+      "dome_height_mm": 3.0,
+      "stone_mode": "default",
+      "stone_material": "diamond",
+      "stone_size_mm": 2.2,
+      "metal_material": "gold_22k_yellow_polished",
+      "size_system": "us",
+      "size_value": 7.0,
+      "edge_softness": 0.62,
+      "surface_roughness": 0.17
+    },
+    "editable_parts": [
+      "shank",
+      "filigree_crown",
+      "prongs_and_seats",
+      "gemstones"
+    ],
+    "glb_url": "/showcase-assets/ring_4_marquise_diamond/model.glb",
+    "stl_url": "/showcase-assets/ring_4_marquise_diamond/castable.stl",
+    "obj_url": "/showcase-assets/ring_4_marquise_diamond/model.obj",
+    "tmf_url": "/showcase-assets/ring_4_marquise_diamond/model.3mf",
+    "step_url": "/showcase-assets/ring_4_marquise_diamond/model.step",
+    "recipe_url": "/showcase-assets/ring_4_marquise_diamond/recipe.json",
+    "bundle_url": "/showcase-assets/ring_4_marquise_diamond/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/ring_4_marquise_diamond/reference.jpg",
+    "family": "Signature"
+  },
+  {
+    "id": "ring_5_floral_diamond",
+    "title": "Diamond #2 (2024) \u2014 Floral 9-Diamond Cluster Spray (~2.8g)",
+    "short": "Diamond #2 \u00b7 2024 Floral",
+    "family": "Signature",
+    "verified_date": "2024-09-14",
+    "source_note": "EG Floral Cluster \u00b7 Verified 2024-09-14",
+    "cam_preset": [
+      18.0,
+      24.0,
+      24.0
+    ],
+    "ref_views": [
+      {
+        "label": "Reference",
+        "url": "/showcase-assets/ring_5_floral_diamond/reference.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Delicate 1.8mm Comfort-Fit Gold Band",
+        "kind": "metal"
+      },
+      {
+        "id": "filigree_crown",
+        "label": "Botanical Floral Under-Gallery Vine",
+        "kind": "metal"
+      },
+      {
+        "id": "prongs_and_seats",
+        "label": "Precision Multi-Stone Diamond Prong Settings",
+        "kind": "metal"
+      },
+      {
+        "id": "gemstone_1",
+        "label": "Stone #1",
+        "kind": "gem"
+      },
+      {
+        "id": "gemstone_2",
+        "label": "Stone #2",
+        "kind": "gem"
+      },
+      {
+        "id": "gemstone_3",
+        "label": "Stone #3",
+        "kind": "gem"
+      },
+      {
+        "id": "gemstone_4",
+        "label": "Stone #4",
+        "kind": "gem"
+      },
+      {
+        "id": "gemstone_5",
+        "label": "Stone #5",
+        "kind": "gem"
+      },
+      {
+        "id": "gemstone_6",
+        "label": "Stone #6",
+        "kind": "gem"
+      },
+      {
+        "id": "gemstone_7",
+        "label": "Stone #7",
+        "kind": "gem"
+      },
+      {
+        "id": "gemstone_8",
+        "label": "Stone #8",
+        "kind": "gem"
+      },
+      {
+        "id": "gemstone_9",
+        "label": "Stone #9",
+        "kind": "gem"
+      }
+    ],
+    "build_ms": 2006.1,
+    "triangles": 40500,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.4576,
+    "volume_mm3": 102.39,
+    "mass_22k_g": 1.817,
+    "metal_density_g_cm3": 17.75,
+    "alloy_label": "22K Yellow Gold (Polished)",
+    "stone_count": 9,
+    "stone_carats": 0.483,
+    "stone_material": "diamond",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.22,
+      21.55,
+      7.68
+    ],
+    "mfg_status": "PASS",
+    "parameters": {
+      "scale_xy": 0.92,
+      "sheet_thickness_mm": 0.52,
+      "band_width_mm": 1.75,
+      "band_thickness_mm": 0.95,
+      "dome_height_mm": 2.2,
+      "stone_mode": "default",
+      "stone_material": "diamond",
+      "stone_size_mm": 2.2,
+      "metal_material": "gold_22k_yellow_polished",
+      "size_system": "us",
+      "size_value": 7.0,
+      "edge_softness": 0.62,
+      "surface_roughness": 0.17
+    },
+    "editable_parts": [
+      "shank",
+      "filigree_crown",
+      "prongs_and_seats",
+      "gemstones"
+    ],
+    "glb_url": "/showcase-assets/ring_5_floral_diamond/model.glb",
+    "stl_url": "/showcase-assets/ring_5_floral_diamond/castable.stl",
+    "obj_url": "/showcase-assets/ring_5_floral_diamond/model.obj",
+    "tmf_url": "/showcase-assets/ring_5_floral_diamond/model.3mf",
+    "step_url": "/showcase-assets/ring_5_floral_diamond/model.step",
+    "recipe_url": "/showcase-assets/ring_5_floral_diamond/recipe.json",
+    "bundle_url": "/showcase-assets/ring_5_floral_diamond/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/ring_5_floral_diamond/reference.jpg"
+  },
+  {
+    "id": "ring_10_indian_jaali_dome",
+    "title": "Indian 22K Sunburst Granulation & Twisted-Rope Dome (Goldsmith 3D CAD)",
+    "short": "Indian 22K Dome (Goldsmith)",
+    "verified_date": "2026-11-30",
+    "source_note": "True 3D goldsmith micro-primitives: 34 open-spaced corrugated sunburst rays + 34 tip balls, 3D double-helix twisted ropes, honeycomb granulation pods, fluted bars & keeper-sleeve shank",
+    "cam_preset": [
+      8.0,
+      44.0,
+      16.0
+    ],
+    "ref_views": [
+      {
+        "label": "Reference",
+        "url": "/showcase-assets/ring_10_indian_jaali_dome/reference.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "22K Gold Adjustable Keeper-Sleeve Shank",
+        "kind": "metal"
+      },
+      {
+        "id": "filigree_crown",
+        "label": "22K Goldsmith Twisted-Rope, Granulation & Sunburst Crown",
+        "kind": "metal"
+      }
+    ],
+    "build_ms": 20505.8,
+    "triangles": 218996,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.3525,
+    "volume_mm3": 323.49,
+    "mass_22k_g": 5.742,
+    "metal_density_g_cm3": 17.75,
+    "alloy_label": "22K Yellow Gold (Polished)",
+    "stone_count": 0,
+    "stone_carats": 0.0,
+    "stone_material": "diamond",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.72,
+      22.35,
+      19.15
+    ],
+    "mfg_status": "FAIL",
+    "parameters": {
+      "ring_size": "7",
+      "scale_xy": 1.0,
+      "sheet_thickness_mm": 0.62,
+      "band_width_mm": 2.15,
+      "band_thickness_mm": 1.22,
+      "dome_height_mm": 2.25,
+      "metal_material": "gold_22k_yellow_polished",
+      "stone_mode": "none",
+      "stone_material": "diamond",
+      "stone_cut": "round_brilliant",
+      "stone_diameter_mm": 2.0,
+      "edge_style": "beveled",
+      "size_system": "us",
+      "size_value": 7.0,
+      "edge_softness": 0.62,
+      "surface_roughness": 0.17
+    },
+    "editable_parts": [
+      "shank",
+      "filigree_crown"
+    ],
+    "glb_url": "/showcase-assets/ring_10_indian_jaali_dome/model.glb",
+    "stl_url": "/showcase-assets/ring_10_indian_jaali_dome/castable.stl",
+    "obj_url": "/showcase-assets/ring_10_indian_jaali_dome/model.obj",
+    "tmf_url": "/showcase-assets/ring_10_indian_jaali_dome/model.3mf",
+    "step_url": "/showcase-assets/ring_10_indian_jaali_dome/model.step",
+    "recipe_url": "/showcase-assets/ring_10_indian_jaali_dome/recipe.json",
+    "bundle_url": "/showcase-assets/ring_10_indian_jaali_dome/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/ring_10_indian_jaali_dome/reference.jpg",
+    "family": "Signature"
+  },
+  {
+    "id": "fl_01_frivole_trio",
+    "title": "Petite Frivole 3-Blossom Cluster (Slim Gold)",
+    "short": "Frivole 3-Blossom",
+    "family": "Blossoms",
+    "verified_date": "2026-11-30",
+    "source_note": "Blossoms \u00b7 3 tilted heart-cupped micro-flowers with real open air gaps & 3 tiny brilliant diamonds",
+    "cam_preset": [
+      14.0,
+      22.0,
+      22.0
+    ],
+    "ref_views": [
+      {
+        "label": "Top Plan",
+        "url": "/showcase-assets/fl_01_frivole_trio/reference.jpg"
+      },
+      {
+        "label": "Side Profile",
+        "url": "/showcase-assets/fl_01_frivole_trio/reference_side.jpg"
+      },
+      {
+        "label": "3/4 Angle",
+        "url": "/showcase-assets/fl_01_frivole_trio/reference_angle.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Slim Comfort Band",
+        "kind": "metal"
+      },
+      {
+        "id": "floral_crown",
+        "label": "Frivole 3-Blossom Crown",
+        "kind": "metal"
+      },
+      {
+        "id": "petal_details",
+        "label": "Sculpted 3D Petals",
+        "kind": "metal"
+      },
+      {
+        "id": "micro_beads",
+        "label": "Milgrain & Prongs",
+        "kind": "metal"
+      },
+      {
+        "id": "gemstone_1",
+        "label": "Stone #1",
+        "kind": "gem"
+      },
+      {
+        "id": "gemstone_2",
+        "label": "Stone #2",
+        "kind": "gem"
+      },
+      {
+        "id": "gemstone_3",
+        "label": "Stone #3",
+        "kind": "gem"
+      }
+    ],
+    "build_ms": 1184.1,
+    "triangles": 29374,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.3872,
+    "volume_mm3": 78.81,
+    "mass_22k_g": 1.228,
+    "metal_density_g_cm3": 15.58,
+    "alloy_label": "18K Yellow Gold (Polished)",
+    "stone_count": 3,
+    "stone_carats": 0.022,
+    "stone_material": "diamond",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.12,
+      20.82,
+      4.78
+    ],
+    "mfg_status": "WARN_REQUIRES_REVIEW",
+    "parameters": {
+      "size_system": "us",
+      "size_value": "7",
+      "scale_xy": 1.0,
+      "sheet_thickness_mm": 0.44,
+      "band_width_mm": 1.55,
+      "band_thickness_mm": 0.92,
+      "dome_height_mm": 1.15,
+      "edge_softness": 0.76,
+      "surface_roughness": 0.16,
+      "stone_mode": "default",
+      "stone_material": "diamond",
+      "stone_size_mm": 1.85,
+      "metal_material": "gold_18k_yellow_polished"
+    },
+    "editable_parts": [
+      "shank",
+      "floral_crown",
+      "petal_details",
+      "micro_beads",
+      "gemstones"
+    ],
+    "glb_url": "/showcase-assets/fl_01_frivole_trio/model.glb",
+    "stl_url": "/showcase-assets/fl_01_frivole_trio/castable.stl",
+    "obj_url": "/showcase-assets/fl_01_frivole_trio/model.obj",
+    "tmf_url": "/showcase-assets/fl_01_frivole_trio/model.3mf",
+    "step_url": "/showcase-assets/fl_01_frivole_trio/model.step",
+    "recipe_url": "/showcase-assets/fl_01_frivole_trio/recipe.json",
+    "bundle_url": "/showcase-assets/fl_01_frivole_trio/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/fl_01_frivole_trio/reference.jpg"
+  },
+  {
+    "id": "fl_02_lotus_openwork",
+    "title": "Slim Pierced Lotus Bloom (Openwork Filigree)",
+    "short": "Pierced Lotus",
+    "family": "Blossoms",
+    "verified_date": "2026-11-30",
+    "source_note": "Blossoms \u00b7 8-petal double-tier pierced lotus with real open-air petal windows & micro-beaded heart",
+    "cam_preset": [
+      14.0,
+      22.0,
+      22.0
+    ],
+    "ref_views": [
+      {
+        "label": "Top Plan",
+        "url": "/showcase-assets/fl_02_lotus_openwork/reference.jpg"
+      },
+      {
+        "label": "Side Profile",
+        "url": "/showcase-assets/fl_02_lotus_openwork/reference_side.jpg"
+      },
+      {
+        "label": "3/4 Angle",
+        "url": "/showcase-assets/fl_02_lotus_openwork/reference_angle.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Slim Comfort Band",
+        "kind": "metal"
+      },
+      {
+        "id": "floral_crown",
+        "label": "Pierced Lotus Crown",
+        "kind": "metal"
+      },
+      {
+        "id": "petal_details",
+        "label": "Sculpted 3D Petals",
+        "kind": "metal"
+      },
+      {
+        "id": "micro_beads",
+        "label": "Milgrain & Prongs",
+        "kind": "metal"
+      },
+      {
+        "id": "gemstone_1",
+        "label": "Center Diamond",
+        "kind": "gem"
+      }
+    ],
+    "build_ms": 1122.3,
+    "triangles": 29832,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.396,
+    "volume_mm3": 88.49,
+    "mass_22k_g": 1.571,
+    "metal_density_g_cm3": 17.75,
+    "alloy_label": "22K Yellow Gold (Polished)",
+    "stone_count": 1,
+    "stone_carats": 0.019,
+    "stone_material": "diamond",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.16,
+      21.02,
+      8.97
+    ],
+    "mfg_status": "WARN_REQUIRES_REVIEW",
+    "parameters": {
+      "size_system": "us",
+      "size_value": "7",
+      "scale_xy": 1.0,
+      "sheet_thickness_mm": 0.45,
+      "band_width_mm": 1.6,
+      "band_thickness_mm": 0.94,
+      "dome_height_mm": 1.25,
+      "edge_softness": 0.76,
+      "surface_roughness": 0.16,
+      "stone_mode": "default",
+      "stone_material": "diamond",
+      "stone_size_mm": 1.85,
+      "metal_material": "gold_22k_yellow_polished"
+    },
+    "editable_parts": [
+      "shank",
+      "floral_crown",
+      "petal_details",
+      "micro_beads",
+      "gemstones"
+    ],
+    "glb_url": "/showcase-assets/fl_02_lotus_openwork/model.glb",
+    "stl_url": "/showcase-assets/fl_02_lotus_openwork/castable.stl",
+    "obj_url": "/showcase-assets/fl_02_lotus_openwork/model.obj",
+    "tmf_url": "/showcase-assets/fl_02_lotus_openwork/model.3mf",
+    "step_url": "/showcase-assets/fl_02_lotus_openwork/model.step",
+    "recipe_url": "/showcase-assets/fl_02_lotus_openwork/recipe.json",
+    "bundle_url": "/showcase-assets/fl_02_lotus_openwork/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/fl_02_lotus_openwork/reference.jpg"
+  },
+  {
+    "id": "fl_03_sakura_five",
+    "title": "Delicate Sakura 5-Petal Blossom (Rose Gold)",
+    "short": "Sakura 5-Petal",
+    "family": "Blossoms",
+    "verified_date": "2026-11-30",
+    "source_note": "Blossoms \u00b7 Notched cherry-blossom petals, fine stamen filaments with gold tips & slender vine shoulders",
+    "cam_preset": [
+      14.0,
+      22.0,
+      22.0
+    ],
+    "ref_views": [
+      {
+        "label": "Top Plan",
+        "url": "/showcase-assets/fl_03_sakura_five/reference.jpg"
+      },
+      {
+        "label": "Side Profile",
+        "url": "/showcase-assets/fl_03_sakura_five/reference_side.jpg"
+      },
+      {
+        "label": "3/4 Angle",
+        "url": "/showcase-assets/fl_03_sakura_five/reference_angle.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Slim Comfort Band",
+        "kind": "metal"
+      },
+      {
+        "id": "floral_crown",
+        "label": "Sakura 5-Petal Crown",
+        "kind": "metal"
+      },
+      {
+        "id": "petal_details",
+        "label": "Sculpted 3D Petals",
+        "kind": "metal"
+      },
+      {
+        "id": "micro_beads",
+        "label": "Milgrain & Prongs",
+        "kind": "metal"
+      },
+      {
+        "id": "gemstone_1",
+        "label": "Center Diamond",
+        "kind": "gem"
+      }
+    ],
+    "build_ms": 913.0,
+    "triangles": 29238,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.3696,
+    "volume_mm3": 74.48,
+    "mass_22k_g": 1.125,
+    "metal_density_g_cm3": 15.1,
+    "alloy_label": "18K Rose Gold (Polished)",
+    "stone_count": 1,
+    "stone_carats": 0.014,
+    "stone_material": "diamond",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.08,
+      20.76,
+      7.06
+    ],
+    "mfg_status": "WARN_REQUIRES_REVIEW",
+    "parameters": {
+      "size_system": "us",
+      "size_value": "7",
+      "scale_xy": 1.0,
+      "sheet_thickness_mm": 0.42,
+      "band_width_mm": 1.5,
+      "band_thickness_mm": 0.9,
+      "dome_height_mm": 1.1,
+      "edge_softness": 0.76,
+      "surface_roughness": 0.16,
+      "stone_mode": "default",
+      "stone_material": "diamond",
+      "stone_size_mm": 1.85,
+      "metal_material": "gold_18k_rose_polished"
+    },
+    "editable_parts": [
+      "shank",
+      "floral_crown",
+      "petal_details",
+      "micro_beads",
+      "gemstones"
+    ],
+    "glb_url": "/showcase-assets/fl_03_sakura_five/model.glb",
+    "stl_url": "/showcase-assets/fl_03_sakura_five/castable.stl",
+    "obj_url": "/showcase-assets/fl_03_sakura_five/model.obj",
+    "tmf_url": "/showcase-assets/fl_03_sakura_five/model.3mf",
+    "step_url": "/showcase-assets/fl_03_sakura_five/model.step",
+    "recipe_url": "/showcase-assets/fl_03_sakura_five/recipe.json",
+    "bundle_url": "/showcase-assets/fl_03_sakura_five/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/fl_03_sakura_five/reference.jpg"
+  },
+  {
+    "id": "fl_04_jasmine_star",
+    "title": "Tiny Jasmine Starlet Spray (22K Whisper Gold)",
+    "short": "Jasmine Starlet",
+    "family": "Blossoms",
+    "verified_date": "2026-11-30",
+    "source_note": "Blossoms \u00b7 6 slender pointed star-jasmine petals with wide open air gaps & twin side leaf buds",
+    "cam_preset": [
+      14.0,
+      22.0,
+      22.0
+    ],
+    "ref_views": [
+      {
+        "label": "Top Plan",
+        "url": "/showcase-assets/fl_04_jasmine_star/reference.jpg"
+      },
+      {
+        "label": "Side Profile",
+        "url": "/showcase-assets/fl_04_jasmine_star/reference_side.jpg"
+      },
+      {
+        "label": "3/4 Angle",
+        "url": "/showcase-assets/fl_04_jasmine_star/reference_angle.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Slim Comfort Band",
+        "kind": "metal"
+      },
+      {
+        "id": "floral_crown",
+        "label": "Jasmine Starlet Crown",
+        "kind": "metal"
+      },
+      {
+        "id": "petal_details",
+        "label": "Sculpted 3D Petals",
+        "kind": "metal"
+      },
+      {
+        "id": "micro_beads",
+        "label": "Milgrain & Prongs",
+        "kind": "metal"
+      },
+      {
+        "id": "gemstone_1",
+        "label": "Center Diamond",
+        "kind": "gem"
+      }
+    ],
+    "build_ms": 943.6,
+    "triangles": 26252,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.3696,
+    "volume_mm3": 74.0,
+    "mass_22k_g": 1.313,
+    "metal_density_g_cm3": 17.75,
+    "alloy_label": "22K Yellow Gold (Polished)",
+    "stone_count": 1,
+    "stone_carats": 0.015,
+    "stone_material": "diamond",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.08,
+      20.72,
+      7.72
+    ],
+    "mfg_status": "WARN_REQUIRES_REVIEW",
+    "parameters": {
+      "size_system": "us",
+      "size_value": "7",
+      "scale_xy": 1.0,
+      "sheet_thickness_mm": 0.42,
+      "band_width_mm": 1.5,
+      "band_thickness_mm": 0.9,
+      "dome_height_mm": 1.05,
+      "edge_softness": 0.76,
+      "surface_roughness": 0.16,
+      "stone_mode": "default",
+      "stone_material": "diamond",
+      "stone_size_mm": 1.85,
+      "metal_material": "gold_22k_yellow_polished"
+    },
+    "editable_parts": [
+      "shank",
+      "floral_crown",
+      "petal_details",
+      "micro_beads",
+      "gemstones"
+    ],
+    "glb_url": "/showcase-assets/fl_04_jasmine_star/model.glb",
+    "stl_url": "/showcase-assets/fl_04_jasmine_star/castable.stl",
+    "obj_url": "/showcase-assets/fl_04_jasmine_star/model.obj",
+    "tmf_url": "/showcase-assets/fl_04_jasmine_star/model.3mf",
+    "step_url": "/showcase-assets/fl_04_jasmine_star/model.step",
+    "recipe_url": "/showcase-assets/fl_04_jasmine_star/recipe.json",
+    "bundle_url": "/showcase-assets/fl_04_jasmine_star/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/fl_04_jasmine_star/reference.jpg"
+  },
+  {
+    "id": "fl_05_camellia_lace",
+    "title": "Camellia Tulle Lace Flower (18K White Gold)",
+    "short": "Camellia Lace",
+    "family": "Blossoms",
+    "verified_date": "2026-11-30",
+    "source_note": "Blossoms \u00b7 Buccellati-style pierced lacy camellia with open-cell cutouts & micro-milgrain border",
+    "cam_preset": [
+      14.0,
+      22.0,
+      22.0
+    ],
+    "ref_views": [
+      {
+        "label": "Top Plan",
+        "url": "/showcase-assets/fl_05_camellia_lace/reference.jpg"
+      },
+      {
+        "label": "Side Profile",
+        "url": "/showcase-assets/fl_05_camellia_lace/reference_side.jpg"
+      },
+      {
+        "label": "3/4 Angle",
+        "url": "/showcase-assets/fl_05_camellia_lace/reference_angle.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Slim Comfort Band",
+        "kind": "metal"
+      },
+      {
+        "id": "floral_crown",
+        "label": "Camellia Lace Crown",
+        "kind": "metal"
+      },
+      {
+        "id": "micro_beads",
+        "label": "Milgrain & Prongs",
+        "kind": "metal"
+      },
+      {
+        "id": "gemstone_1",
+        "label": "Center Diamond",
+        "kind": "gem"
+      }
+    ],
+    "build_ms": 1201.7,
+    "triangles": 29722,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.3872,
+    "volume_mm3": 89.26,
+    "mass_22k_g": 1.419,
+    "metal_density_g_cm3": 15.9,
+    "alloy_label": "18K White Gold \u2014 Pd Alloy (Polished)",
+    "stone_count": 1,
+    "stone_carats": 0.018,
+    "stone_material": "diamond",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.12,
+      20.92,
+      8.6
+    ],
+    "mfg_status": "WARN_REQUIRES_REVIEW",
+    "parameters": {
+      "size_system": "us",
+      "size_value": "7",
+      "scale_xy": 1.0,
+      "sheet_thickness_mm": 0.44,
+      "band_width_mm": 1.58,
+      "band_thickness_mm": 0.92,
+      "dome_height_mm": 1.2,
+      "edge_softness": 0.76,
+      "surface_roughness": 0.16,
+      "stone_mode": "default",
+      "stone_material": "diamond",
+      "stone_size_mm": 1.85,
+      "metal_material": "gold_18k_white_polished"
+    },
+    "editable_parts": [
+      "shank",
+      "floral_crown",
+      "micro_beads",
+      "gemstones"
+    ],
+    "glb_url": "/showcase-assets/fl_05_camellia_lace/model.glb",
+    "stl_url": "/showcase-assets/fl_05_camellia_lace/castable.stl",
+    "obj_url": "/showcase-assets/fl_05_camellia_lace/model.obj",
+    "tmf_url": "/showcase-assets/fl_05_camellia_lace/model.3mf",
+    "step_url": "/showcase-assets/fl_05_camellia_lace/model.step",
+    "recipe_url": "/showcase-assets/fl_05_camellia_lace/recipe.json",
+    "bundle_url": "/showcase-assets/fl_05_camellia_lace/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/fl_05_camellia_lace/reference.jpg"
+  },
+  {
+    "id": "fl_06_olive_wreath",
+    "title": "Slim Olive-Leaf Crown Band (Pierced Leaves)",
+    "short": "Olive Wreath",
+    "family": "Vines",
+    "verified_date": "2026-11-30",
+    "source_note": "Vines \u00b7 Alternating pierced marquise olive leaves with open air eyes & micro-diamond dewdrops",
+    "cam_preset": [
+      14.0,
+      22.0,
+      22.0
+    ],
+    "ref_views": [
+      {
+        "label": "Top Plan",
+        "url": "/showcase-assets/fl_06_olive_wreath/reference.jpg"
+      },
+      {
+        "label": "Side Profile",
+        "url": "/showcase-assets/fl_06_olive_wreath/reference_side.jpg"
+      },
+      {
+        "label": "3/4 Angle",
+        "url": "/showcase-assets/fl_06_olive_wreath/reference_angle.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Slim Comfort Band",
+        "kind": "metal"
+      },
+      {
+        "id": "floral_crown",
+        "label": "Olive Wreath Crown",
+        "kind": "metal"
+      },
+      {
+        "id": "micro_beads",
+        "label": "Milgrain & Prongs",
+        "kind": "metal"
+      },
+      {
+        "id": "gemstone_1",
+        "label": "Stone #1",
+        "kind": "gem"
+      },
+      {
+        "id": "gemstone_2",
+        "label": "Stone #2",
+        "kind": "gem"
+      },
+      {
+        "id": "gemstone_3",
+        "label": "Stone #3",
+        "kind": "gem"
+      }
+    ],
+    "build_ms": 942.4,
+    "triangles": 26454,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.3696,
+    "volume_mm3": 67.81,
+    "mass_22k_g": 1.057,
+    "metal_density_g_cm3": 15.58,
+    "alloy_label": "18K Yellow Gold (Polished)",
+    "stone_count": 3,
+    "stone_carats": 0.021,
+    "stone_material": "diamond",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.08,
+      20.51,
+      3.8
+    ],
+    "mfg_status": "WARN_REQUIRES_REVIEW",
+    "parameters": {
+      "size_system": "us",
+      "size_value": "7",
+      "scale_xy": 1.0,
+      "sheet_thickness_mm": 0.42,
+      "band_width_mm": 1.48,
+      "band_thickness_mm": 0.9,
+      "dome_height_mm": 0.95,
+      "edge_softness": 0.76,
+      "surface_roughness": 0.16,
+      "stone_mode": "default",
+      "stone_material": "diamond",
+      "stone_size_mm": 1.85,
+      "metal_material": "gold_18k_yellow_polished"
+    },
+    "editable_parts": [
+      "shank",
+      "floral_crown",
+      "micro_beads",
+      "gemstones"
+    ],
+    "glb_url": "/showcase-assets/fl_06_olive_wreath/model.glb",
+    "stl_url": "/showcase-assets/fl_06_olive_wreath/castable.stl",
+    "obj_url": "/showcase-assets/fl_06_olive_wreath/model.obj",
+    "tmf_url": "/showcase-assets/fl_06_olive_wreath/model.3mf",
+    "step_url": "/showcase-assets/fl_06_olive_wreath/model.step",
+    "recipe_url": "/showcase-assets/fl_06_olive_wreath/recipe.json",
+    "bundle_url": "/showcase-assets/fl_06_olive_wreath/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/fl_06_olive_wreath/reference.jpg"
+  },
+  {
+    "id": "fl_07_laurel_bypass",
+    "title": "Petite Laurel Twig Bypass (Tiny Solitaire)",
+    "short": "Laurel Bypass",
+    "family": "Vines",
+    "verified_date": "2026-11-30",
+    "source_note": "Vines \u00b7 Two opposing slender laurel twigs with tiny carved leaves embracing a petite center diamond",
+    "cam_preset": [
+      14.0,
+      22.0,
+      22.0
+    ],
+    "ref_views": [
+      {
+        "label": "Top Plan",
+        "url": "/showcase-assets/fl_07_laurel_bypass/reference.jpg"
+      },
+      {
+        "label": "Side Profile",
+        "url": "/showcase-assets/fl_07_laurel_bypass/reference_side.jpg"
+      },
+      {
+        "label": "3/4 Angle",
+        "url": "/showcase-assets/fl_07_laurel_bypass/reference_angle.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Slim Comfort Band",
+        "kind": "metal"
+      },
+      {
+        "id": "floral_crown",
+        "label": "Laurel Bypass Crown",
+        "kind": "metal"
+      },
+      {
+        "id": "micro_beads",
+        "label": "Milgrain & Prongs",
+        "kind": "metal"
+      },
+      {
+        "id": "gemstone_1",
+        "label": "Center Diamond",
+        "kind": "gem"
+      }
+    ],
+    "build_ms": 770.1,
+    "triangles": 22684,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.3872,
+    "volume_mm3": 70.47,
+    "mass_22k_g": 1.064,
+    "metal_density_g_cm3": 15.1,
+    "alloy_label": "18K Rose Gold (Polished)",
+    "stone_count": 1,
+    "stone_carats": 0.024,
+    "stone_material": "diamond",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.12,
+      20.85,
+      4.46
+    ],
+    "mfg_status": "WARN_REQUIRES_REVIEW",
+    "parameters": {
+      "size_system": "us",
+      "size_value": "7",
+      "scale_xy": 1.0,
+      "sheet_thickness_mm": 0.44,
+      "band_width_mm": 1.52,
+      "band_thickness_mm": 0.92,
+      "dome_height_mm": 1.05,
+      "edge_softness": 0.76,
+      "surface_roughness": 0.16,
+      "stone_mode": "default",
+      "stone_material": "diamond",
+      "stone_size_mm": 1.85,
+      "metal_material": "gold_18k_rose_polished"
+    },
+    "editable_parts": [
+      "shank",
+      "floral_crown",
+      "micro_beads",
+      "gemstones"
+    ],
+    "glb_url": "/showcase-assets/fl_07_laurel_bypass/model.glb",
+    "stl_url": "/showcase-assets/fl_07_laurel_bypass/castable.stl",
+    "obj_url": "/showcase-assets/fl_07_laurel_bypass/model.obj",
+    "tmf_url": "/showcase-assets/fl_07_laurel_bypass/model.3mf",
+    "step_url": "/showcase-assets/fl_07_laurel_bypass/model.step",
+    "recipe_url": "/showcase-assets/fl_07_laurel_bypass/recipe.json",
+    "bundle_url": "/showcase-assets/fl_07_laurel_bypass/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/fl_07_laurel_bypass/reference.jpg"
+  },
+  {
+    "id": "fl_08_ivy_trellis",
+    "title": "Openwork Ivy Vine Trellis (Lace Gallery)",
+    "short": "Ivy Trellis",
+    "family": "Vines",
+    "verified_date": "2026-11-30",
+    "source_note": "Vines \u00b7 Wavy ultra-slim twin gold ribbons laced with tiny ivy leaves & emerald micro-accent",
+    "cam_preset": [
+      14.0,
+      22.0,
+      22.0
+    ],
+    "ref_views": [
+      {
+        "label": "Top Plan",
+        "url": "/showcase-assets/fl_08_ivy_trellis/reference.jpg"
+      },
+      {
+        "label": "Side Profile",
+        "url": "/showcase-assets/fl_08_ivy_trellis/reference_side.jpg"
+      },
+      {
+        "label": "3/4 Angle",
+        "url": "/showcase-assets/fl_08_ivy_trellis/reference_angle.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Slim Comfort Band",
+        "kind": "metal"
+      },
+      {
+        "id": "floral_crown",
+        "label": "Ivy Trellis Crown",
+        "kind": "metal"
+      },
+      {
+        "id": "micro_beads",
+        "label": "Milgrain & Prongs",
+        "kind": "metal"
+      },
+      {
+        "id": "gemstone_1",
+        "label": "Stone #1",
+        "kind": "gem"
+      },
+      {
+        "id": "gemstone_2",
+        "label": "Stone #2",
+        "kind": "gem"
+      },
+      {
+        "id": "gemstone_3",
+        "label": "Stone #3",
+        "kind": "gem"
+      }
+    ],
+    "build_ms": 945.9,
+    "triangles": 25646,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.3872,
+    "volume_mm3": 73.3,
+    "mass_22k_g": 1.301,
+    "metal_density_g_cm3": 17.75,
+    "alloy_label": "22K Yellow Gold (Polished)",
+    "stone_count": 3,
+    "stone_carats": 0.019,
+    "stone_material": "emerald",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.12,
+      20.67,
+      4.52
+    ],
+    "mfg_status": "WARN_REQUIRES_REVIEW",
+    "parameters": {
+      "size_system": "us",
+      "size_value": "7",
+      "scale_xy": 1.0,
+      "sheet_thickness_mm": 0.44,
+      "band_width_mm": 1.55,
+      "band_thickness_mm": 0.92,
+      "dome_height_mm": 1.0,
+      "edge_softness": 0.76,
+      "surface_roughness": 0.16,
+      "stone_mode": "default",
+      "stone_material": "emerald",
+      "stone_size_mm": 1.85,
+      "metal_material": "gold_22k_yellow_polished"
+    },
+    "editable_parts": [
+      "shank",
+      "floral_crown",
+      "micro_beads",
+      "gemstones"
+    ],
+    "glb_url": "/showcase-assets/fl_08_ivy_trellis/model.glb",
+    "stl_url": "/showcase-assets/fl_08_ivy_trellis/castable.stl",
+    "obj_url": "/showcase-assets/fl_08_ivy_trellis/model.obj",
+    "tmf_url": "/showcase-assets/fl_08_ivy_trellis/model.3mf",
+    "step_url": "/showcase-assets/fl_08_ivy_trellis/model.step",
+    "recipe_url": "/showcase-assets/fl_08_ivy_trellis/recipe.json",
+    "bundle_url": "/showcase-assets/fl_08_ivy_trellis/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/fl_08_ivy_trellis/reference.jpg"
+  },
+  {
+    "id": "fl_09_fern_feather",
+    "title": "Whisper Fern Plume Ring (Asymmetrical)",
+    "short": "Fern Plume",
+    "family": "Vines",
+    "verified_date": "2026-11-30",
+    "source_note": "Vines \u00b7 Delicate curved botanical fern frond with fine separated pinnules & real open-air slots",
+    "cam_preset": [
+      14.0,
+      22.0,
+      22.0
+    ],
+    "ref_views": [
+      {
+        "label": "Top Plan",
+        "url": "/showcase-assets/fl_09_fern_feather/reference.jpg"
+      },
+      {
+        "label": "Side Profile",
+        "url": "/showcase-assets/fl_09_fern_feather/reference_side.jpg"
+      },
+      {
+        "label": "3/4 Angle",
+        "url": "/showcase-assets/fl_09_fern_feather/reference_angle.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Slim Comfort Band",
+        "kind": "metal"
+      },
+      {
+        "id": "floral_crown",
+        "label": "Fern Plume Crown",
+        "kind": "metal"
+      },
+      {
+        "id": "micro_beads",
+        "label": "Milgrain & Prongs",
+        "kind": "metal"
+      },
+      {
+        "id": "gemstone_1",
+        "label": "Center Diamond",
+        "kind": "gem"
+      }
+    ],
+    "build_ms": 913.0,
+    "triangles": 24036,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.3696,
+    "volume_mm3": 69.57,
+    "mass_22k_g": 1.084,
+    "metal_density_g_cm3": 15.58,
+    "alloy_label": "18K Yellow Gold (Polished)",
+    "stone_count": 1,
+    "stone_carats": 0.013,
+    "stone_material": "diamond",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.08,
+      20.69,
+      4.57
+    ],
+    "mfg_status": "WARN_REQUIRES_REVIEW",
+    "parameters": {
+      "size_system": "us",
+      "size_value": "7",
+      "scale_xy": 1.0,
+      "sheet_thickness_mm": 0.42,
+      "band_width_mm": 1.5,
+      "band_thickness_mm": 0.9,
+      "dome_height_mm": 1.05,
+      "edge_softness": 0.76,
+      "surface_roughness": 0.16,
+      "stone_mode": "default",
+      "stone_material": "diamond",
+      "stone_size_mm": 1.85,
+      "metal_material": "gold_18k_yellow_polished"
+    },
+    "editable_parts": [
+      "shank",
+      "floral_crown",
+      "micro_beads",
+      "gemstones"
+    ],
+    "glb_url": "/showcase-assets/fl_09_fern_feather/model.glb",
+    "stl_url": "/showcase-assets/fl_09_fern_feather/castable.stl",
+    "obj_url": "/showcase-assets/fl_09_fern_feather/model.obj",
+    "tmf_url": "/showcase-assets/fl_09_fern_feather/model.3mf",
+    "step_url": "/showcase-assets/fl_09_fern_feather/model.step",
+    "recipe_url": "/showcase-assets/fl_09_fern_feather/recipe.json",
+    "bundle_url": "/showcase-assets/fl_09_fern_feather/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/fl_09_fern_feather/reference.jpg"
+  },
+  {
+    "id": "fl_10_lily_bud",
+    "title": "Lily-of-the-Valley Twin Buds (18K White)",
+    "short": "Lily Buds",
+    "family": "Vines",
+    "verified_date": "2026-11-30",
+    "source_note": "Vines \u00b7 Graceful S-curve micro-stem holding 3 tiny cupped bell blossoms with brilliant droplets",
+    "cam_preset": [
+      14.0,
+      22.0,
+      22.0
+    ],
+    "ref_views": [
+      {
+        "label": "Top Plan",
+        "url": "/showcase-assets/fl_10_lily_bud/reference.jpg"
+      },
+      {
+        "label": "Side Profile",
+        "url": "/showcase-assets/fl_10_lily_bud/reference_side.jpg"
+      },
+      {
+        "label": "3/4 Angle",
+        "url": "/showcase-assets/fl_10_lily_bud/reference_angle.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Slim Comfort Band",
+        "kind": "metal"
+      },
+      {
+        "id": "floral_crown",
+        "label": "Lily Buds Crown",
+        "kind": "metal"
+      },
+      {
+        "id": "petal_details",
+        "label": "Sculpted 3D Petals",
+        "kind": "metal"
+      },
+      {
+        "id": "micro_beads",
+        "label": "Milgrain & Prongs",
+        "kind": "metal"
+      },
+      {
+        "id": "gemstone_1",
+        "label": "Stone #1",
+        "kind": "gem"
+      },
+      {
+        "id": "gemstone_2",
+        "label": "Stone #2",
+        "kind": "gem"
+      },
+      {
+        "id": "gemstone_3",
+        "label": "Stone #3",
+        "kind": "gem"
+      }
+    ],
+    "build_ms": 1369.8,
+    "triangles": 30812,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.3872,
+    "volume_mm3": 73.26,
+    "mass_22k_g": 1.165,
+    "metal_density_g_cm3": 15.9,
+    "alloy_label": "18K White Gold \u2014 Pd Alloy (Polished)",
+    "stone_count": 3,
+    "stone_carats": 0.021,
+    "stone_material": "diamond",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.08,
+      20.69,
+      6.97
+    ],
+    "mfg_status": "WARN_REQUIRES_REVIEW",
+    "parameters": {
+      "size_system": "us",
+      "size_value": "7",
+      "scale_xy": 1.0,
+      "sheet_thickness_mm": 0.44,
+      "band_width_mm": 1.5,
+      "band_thickness_mm": 0.9,
+      "dome_height_mm": 1.15,
+      "edge_softness": 0.76,
+      "surface_roughness": 0.16,
+      "stone_mode": "default",
+      "stone_material": "diamond",
+      "stone_size_mm": 1.85,
+      "metal_material": "gold_18k_white_polished"
+    },
+    "editable_parts": [
+      "shank",
+      "floral_crown",
+      "petal_details",
+      "micro_beads",
+      "gemstones"
+    ],
+    "glb_url": "/showcase-assets/fl_10_lily_bud/model.glb",
+    "stl_url": "/showcase-assets/fl_10_lily_bud/castable.stl",
+    "obj_url": "/showcase-assets/fl_10_lily_bud/model.obj",
+    "tmf_url": "/showcase-assets/fl_10_lily_bud/model.3mf",
+    "step_url": "/showcase-assets/fl_10_lily_bud/model.step",
+    "recipe_url": "/showcase-assets/fl_10_lily_bud/recipe.json",
+    "bundle_url": "/showcase-assets/fl_10_lily_bud/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/fl_10_lily_bud/reference.jpg"
+  },
+  {
+    "id": "fl_11_alhambra_clover",
+    "title": "Slim Quatrefoil Clover Frame (Beaded Rim)",
+    "short": "Alhambra Clover",
+    "family": "Clovers",
+    "verified_date": "2026-11-30",
+    "source_note": "Clovers \u00b7 Scalloped 4-lobe beaded-edge clover with pierced open-air window & tiny center diamond",
+    "cam_preset": [
+      14.0,
+      22.0,
+      22.0
+    ],
+    "ref_views": [
+      {
+        "label": "Top Plan",
+        "url": "/showcase-assets/fl_11_alhambra_clover/reference.jpg"
+      },
+      {
+        "label": "Side Profile",
+        "url": "/showcase-assets/fl_11_alhambra_clover/reference_side.jpg"
+      },
+      {
+        "label": "3/4 Angle",
+        "url": "/showcase-assets/fl_11_alhambra_clover/reference_angle.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Slim Comfort Band",
+        "kind": "metal"
+      },
+      {
+        "id": "floral_crown",
+        "label": "Alhambra Clover Crown",
+        "kind": "metal"
+      },
+      {
+        "id": "micro_beads",
+        "label": "Milgrain & Prongs",
+        "kind": "metal"
+      },
+      {
+        "id": "gemstone_1",
+        "label": "Center Diamond",
+        "kind": "gem"
+      }
+    ],
+    "build_ms": 1244.9,
+    "triangles": 30310,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.396,
+    "volume_mm3": 77.92,
+    "mass_22k_g": 1.214,
+    "metal_density_g_cm3": 15.58,
+    "alloy_label": "18K Yellow Gold (Polished)",
+    "stone_count": 1,
+    "stone_carats": 0.018,
+    "stone_material": "diamond",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.12,
+      20.72,
+      8.06
+    ],
+    "mfg_status": "WARN_REQUIRES_REVIEW",
+    "parameters": {
+      "size_system": "us",
+      "size_value": "7",
+      "scale_xy": 1.0,
+      "sheet_thickness_mm": 0.45,
+      "band_width_mm": 1.55,
+      "band_thickness_mm": 0.92,
+      "dome_height_mm": 1.0,
+      "edge_softness": 0.76,
+      "surface_roughness": 0.16,
+      "stone_mode": "default",
+      "stone_material": "diamond",
+      "stone_size_mm": 1.85,
+      "metal_material": "gold_18k_yellow_polished"
+    },
+    "editable_parts": [
+      "shank",
+      "floral_crown",
+      "micro_beads",
+      "gemstones"
+    ],
+    "glb_url": "/showcase-assets/fl_11_alhambra_clover/model.glb",
+    "stl_url": "/showcase-assets/fl_11_alhambra_clover/castable.stl",
+    "obj_url": "/showcase-assets/fl_11_alhambra_clover/model.obj",
+    "tmf_url": "/showcase-assets/fl_11_alhambra_clover/model.3mf",
+    "step_url": "/showcase-assets/fl_11_alhambra_clover/model.step",
+    "recipe_url": "/showcase-assets/fl_11_alhambra_clover/recipe.json",
+    "bundle_url": "/showcase-assets/fl_11_alhambra_clover/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/fl_11_alhambra_clover/reference.jpg"
+  },
+  {
+    "id": "fl_12_milanese_rosette",
+    "title": "Tiny Milanese 8-Petal Rosette (Open Lace)",
+    "short": "Milanese Rosette",
+    "family": "Clovers",
+    "verified_date": "2026-11-30",
+    "source_note": "Clovers \u00b7 Ultra-slim octagonal lace rosette with 8 pierced teardrop windows & sapphire bezel center",
+    "cam_preset": [
+      14.0,
+      22.0,
+      22.0
+    ],
+    "ref_views": [
+      {
+        "label": "Top Plan",
+        "url": "/showcase-assets/fl_12_milanese_rosette/reference.jpg"
+      },
+      {
+        "label": "Side Profile",
+        "url": "/showcase-assets/fl_12_milanese_rosette/reference_side.jpg"
+      },
+      {
+        "label": "3/4 Angle",
+        "url": "/showcase-assets/fl_12_milanese_rosette/reference_angle.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Slim Comfort Band",
+        "kind": "metal"
+      },
+      {
+        "id": "floral_crown",
+        "label": "Milanese Rosette Crown",
+        "kind": "metal"
+      },
+      {
+        "id": "micro_beads",
+        "label": "Milgrain & Prongs",
+        "kind": "metal"
+      },
+      {
+        "id": "gemstone_1",
+        "label": "Center Diamond",
+        "kind": "gem"
+      }
+    ],
+    "build_ms": 1203.1,
+    "triangles": 31206,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.3872,
+    "volume_mm3": 85.33,
+    "mass_22k_g": 1.357,
+    "metal_density_g_cm3": 15.9,
+    "alloy_label": "18K White Gold \u2014 Pd Alloy (Polished)",
+    "stone_count": 1,
+    "stone_carats": 0.022,
+    "stone_material": "sapphire",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.12,
+      20.87,
+      8.4
+    ],
+    "mfg_status": "WARN_REQUIRES_REVIEW",
+    "parameters": {
+      "size_system": "us",
+      "size_value": "7",
+      "scale_xy": 1.0,
+      "sheet_thickness_mm": 0.44,
+      "band_width_mm": 1.55,
+      "band_thickness_mm": 0.92,
+      "dome_height_mm": 1.12,
+      "edge_softness": 0.76,
+      "surface_roughness": 0.16,
+      "stone_mode": "default",
+      "stone_material": "sapphire",
+      "stone_size_mm": 1.85,
+      "metal_material": "gold_18k_white_polished"
+    },
+    "editable_parts": [
+      "shank",
+      "floral_crown",
+      "micro_beads",
+      "gemstones"
+    ],
+    "glb_url": "/showcase-assets/fl_12_milanese_rosette/model.glb",
+    "stl_url": "/showcase-assets/fl_12_milanese_rosette/castable.stl",
+    "obj_url": "/showcase-assets/fl_12_milanese_rosette/model.obj",
+    "tmf_url": "/showcase-assets/fl_12_milanese_rosette/model.3mf",
+    "step_url": "/showcase-assets/fl_12_milanese_rosette/model.step",
+    "recipe_url": "/showcase-assets/fl_12_milanese_rosette/recipe.json",
+    "bundle_url": "/showcase-assets/fl_12_milanese_rosette/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/fl_12_milanese_rosette/reference.jpg"
+  },
+  {
+    "id": "fl_13_marquise_daisy",
+    "title": "Petite Marquise Daisy Halo (6-Petal Air)",
+    "short": "Marquise Daisy",
+    "family": "Clovers",
+    "verified_date": "2026-11-30",
+    "source_note": "Clovers \u00b7 6 whisper-thin pierced marquise petal frames radiating around a petite round brilliant",
+    "cam_preset": [
+      14.0,
+      22.0,
+      22.0
+    ],
+    "ref_views": [
+      {
+        "label": "Top Plan",
+        "url": "/showcase-assets/fl_13_marquise_daisy/reference.jpg"
+      },
+      {
+        "label": "Side Profile",
+        "url": "/showcase-assets/fl_13_marquise_daisy/reference_side.jpg"
+      },
+      {
+        "label": "3/4 Angle",
+        "url": "/showcase-assets/fl_13_marquise_daisy/reference_angle.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Slim Comfort Band",
+        "kind": "metal"
+      },
+      {
+        "id": "floral_crown",
+        "label": "Marquise Daisy Crown",
+        "kind": "metal"
+      },
+      {
+        "id": "micro_beads",
+        "label": "Milgrain & Prongs",
+        "kind": "metal"
+      },
+      {
+        "id": "gemstone_1",
+        "label": "Center Diamond",
+        "kind": "gem"
+      }
+    ],
+    "build_ms": 883.2,
+    "triangles": 26842,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.3696,
+    "volume_mm3": 72.51,
+    "mass_22k_g": 1.095,
+    "metal_density_g_cm3": 15.1,
+    "alloy_label": "18K Rose Gold (Polished)",
+    "stone_count": 1,
+    "stone_carats": 0.021,
+    "stone_material": "diamond",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.08,
+      20.88,
+      7.63
+    ],
+    "mfg_status": "WARN_REQUIRES_REVIEW",
+    "parameters": {
+      "size_system": "us",
+      "size_value": "7",
+      "scale_xy": 1.0,
+      "sheet_thickness_mm": 0.42,
+      "band_width_mm": 1.5,
+      "band_thickness_mm": 0.9,
+      "dome_height_mm": 1.15,
+      "edge_softness": 0.76,
+      "surface_roughness": 0.16,
+      "stone_mode": "default",
+      "stone_material": "diamond",
+      "stone_size_mm": 1.85,
+      "metal_material": "gold_18k_rose_polished"
+    },
+    "editable_parts": [
+      "shank",
+      "floral_crown",
+      "micro_beads",
+      "gemstones"
+    ],
+    "glb_url": "/showcase-assets/fl_13_marquise_daisy/model.glb",
+    "stl_url": "/showcase-assets/fl_13_marquise_daisy/castable.stl",
+    "obj_url": "/showcase-assets/fl_13_marquise_daisy/model.obj",
+    "tmf_url": "/showcase-assets/fl_13_marquise_daisy/model.3mf",
+    "step_url": "/showcase-assets/fl_13_marquise_daisy/model.step",
+    "recipe_url": "/showcase-assets/fl_13_marquise_daisy/recipe.json",
+    "bundle_url": "/showcase-assets/fl_13_marquise_daisy/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/fl_13_marquise_daisy/reference.jpg"
+  },
+  {
+    "id": "fl_14_hex_honeycomb",
+    "title": "Delicate Honeycomb Blossom (Buccellati Tulle)",
+    "short": "Honeycomb Tulle",
+    "family": "Clovers",
+    "verified_date": "2026-11-30",
+    "source_note": "Clovers \u00b7 Open-cell 7-hexagon tulle flower cluster with real hexagonal air voids & center diamond",
+    "cam_preset": [
+      14.0,
+      22.0,
+      22.0
+    ],
+    "ref_views": [
+      {
+        "label": "Top Plan",
+        "url": "/showcase-assets/fl_14_hex_honeycomb/reference.jpg"
+      },
+      {
+        "label": "Side Profile",
+        "url": "/showcase-assets/fl_14_hex_honeycomb/reference_side.jpg"
+      },
+      {
+        "label": "3/4 Angle",
+        "url": "/showcase-assets/fl_14_hex_honeycomb/reference_angle.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Slim Comfort Band",
+        "kind": "metal"
+      },
+      {
+        "id": "floral_crown",
+        "label": "Honeycomb Tulle Crown",
+        "kind": "metal"
+      },
+      {
+        "id": "micro_beads",
+        "label": "Milgrain & Prongs",
+        "kind": "metal"
+      },
+      {
+        "id": "gemstone_1",
+        "label": "Center Diamond",
+        "kind": "gem"
+      }
+    ],
+    "build_ms": 1131.4,
+    "triangles": 29672,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.3872,
+    "volume_mm3": 75.98,
+    "mass_22k_g": 1.349,
+    "metal_density_g_cm3": 17.75,
+    "alloy_label": "22K Yellow Gold (Polished)",
+    "stone_count": 1,
+    "stone_carats": 0.015,
+    "stone_material": "diamond",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.12,
+      20.74,
+      7.4
+    ],
+    "mfg_status": "WARN_REQUIRES_REVIEW",
+    "parameters": {
+      "size_system": "us",
+      "size_value": "7",
+      "scale_xy": 1.0,
+      "sheet_thickness_mm": 0.44,
+      "band_width_mm": 1.56,
+      "band_thickness_mm": 0.92,
+      "dome_height_mm": 1.05,
+      "edge_softness": 0.76,
+      "surface_roughness": 0.16,
+      "stone_mode": "default",
+      "stone_material": "diamond",
+      "stone_size_mm": 1.85,
+      "metal_material": "gold_22k_yellow_polished"
+    },
+    "editable_parts": [
+      "shank",
+      "floral_crown",
+      "micro_beads",
+      "gemstones"
+    ],
+    "glb_url": "/showcase-assets/fl_14_hex_honeycomb/model.glb",
+    "stl_url": "/showcase-assets/fl_14_hex_honeycomb/castable.stl",
+    "obj_url": "/showcase-assets/fl_14_hex_honeycomb/model.obj",
+    "tmf_url": "/showcase-assets/fl_14_hex_honeycomb/model.3mf",
+    "step_url": "/showcase-assets/fl_14_hex_honeycomb/model.step",
+    "recipe_url": "/showcase-assets/fl_14_hex_honeycomb/recipe.json",
+    "bundle_url": "/showcase-assets/fl_14_hex_honeycomb/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/fl_14_hex_honeycomb/reference.jpg"
+  },
+  {
+    "id": "fl_15_arabesque_star",
+    "title": "Slim 8-Point Floral Star (Granulated Tips)",
+    "short": "Arabesque Star",
+    "family": "Clovers",
+    "verified_date": "2026-11-30",
+    "source_note": "Clovers \u00b7 Interlaced 8-point floral star with pierced petal lobes, micro-bead tips & ruby heart",
+    "cam_preset": [
+      14.0,
+      22.0,
+      22.0
+    ],
+    "ref_views": [
+      {
+        "label": "Top Plan",
+        "url": "/showcase-assets/fl_15_arabesque_star/reference.jpg"
+      },
+      {
+        "label": "Side Profile",
+        "url": "/showcase-assets/fl_15_arabesque_star/reference_side.jpg"
+      },
+      {
+        "label": "3/4 Angle",
+        "url": "/showcase-assets/fl_15_arabesque_star/reference_angle.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Slim Comfort Band",
+        "kind": "metal"
+      },
+      {
+        "id": "floral_crown",
+        "label": "Arabesque Star Crown",
+        "kind": "metal"
+      },
+      {
+        "id": "micro_beads",
+        "label": "Milgrain & Prongs",
+        "kind": "metal"
+      },
+      {
+        "id": "gemstone_1",
+        "label": "Center Diamond",
+        "kind": "gem"
+      }
+    ],
+    "build_ms": 1110.2,
+    "triangles": 28120,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.3872,
+    "volume_mm3": 86.73,
+    "mass_22k_g": 1.54,
+    "metal_density_g_cm3": 17.75,
+    "alloy_label": "22K Yellow Gold (Polished)",
+    "stone_count": 1,
+    "stone_carats": 0.02,
+    "stone_material": "ruby",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.12,
+      20.87,
+      8.85
+    ],
+    "mfg_status": "WARN_REQUIRES_REVIEW",
+    "parameters": {
+      "size_system": "us",
+      "size_value": "7",
+      "scale_xy": 1.0,
+      "sheet_thickness_mm": 0.44,
+      "band_width_mm": 1.55,
+      "band_thickness_mm": 0.92,
+      "dome_height_mm": 1.15,
+      "edge_softness": 0.76,
+      "surface_roughness": 0.16,
+      "stone_mode": "default",
+      "stone_material": "ruby",
+      "stone_size_mm": 1.85,
+      "metal_material": "gold_22k_yellow_polished"
+    },
+    "editable_parts": [
+      "shank",
+      "floral_crown",
+      "micro_beads",
+      "gemstones"
+    ],
+    "glb_url": "/showcase-assets/fl_15_arabesque_star/model.glb",
+    "stl_url": "/showcase-assets/fl_15_arabesque_star/castable.stl",
+    "obj_url": "/showcase-assets/fl_15_arabesque_star/model.obj",
+    "tmf_url": "/showcase-assets/fl_15_arabesque_star/model.3mf",
+    "step_url": "/showcase-assets/fl_15_arabesque_star/model.step",
+    "recipe_url": "/showcase-assets/fl_15_arabesque_star/recipe.json",
+    "bundle_url": "/showcase-assets/fl_15_arabesque_star/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/fl_15_arabesque_star/reference.jpg"
+  },
+  {
+    "id": "fl_16_papillon_lace",
+    "title": "Slim Pierced Papillon Butterfly (Filigree)",
+    "short": "Papillon Lace",
+    "family": "Romantic",
+    "verified_date": "2026-11-30",
+    "source_note": "Romantic \u00b7 Ultra-delicate 4-wing filigree butterfly with pierced wing air cells & tiny diamond spine",
+    "cam_preset": [
+      14.0,
+      22.0,
+      22.0
+    ],
+    "ref_views": [
+      {
+        "label": "Top Plan",
+        "url": "/showcase-assets/fl_16_papillon_lace/reference.jpg"
+      },
+      {
+        "label": "Side Profile",
+        "url": "/showcase-assets/fl_16_papillon_lace/reference_side.jpg"
+      },
+      {
+        "label": "3/4 Angle",
+        "url": "/showcase-assets/fl_16_papillon_lace/reference_angle.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Slim Comfort Band",
+        "kind": "metal"
+      },
+      {
+        "id": "floral_crown",
+        "label": "Papillon Lace Crown",
+        "kind": "metal"
+      },
+      {
+        "id": "petal_details",
+        "label": "Sculpted 3D Petals",
+        "kind": "metal"
+      },
+      {
+        "id": "micro_beads",
+        "label": "Milgrain & Prongs",
+        "kind": "metal"
+      },
+      {
+        "id": "gemstone_1",
+        "label": "Stone #1",
+        "kind": "gem"
+      },
+      {
+        "id": "gemstone_2",
+        "label": "Stone #2",
+        "kind": "gem"
+      }
+    ],
+    "build_ms": 872.8,
+    "triangles": 24500,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.3696,
+    "volume_mm3": 73.32,
+    "mass_22k_g": 1.107,
+    "metal_density_g_cm3": 15.1,
+    "alloy_label": "18K Rose Gold (Polished)",
+    "stone_count": 2,
+    "stone_carats": 0.013,
+    "stone_material": "diamond",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.08,
+      20.79,
+      5.9
+    ],
+    "mfg_status": "WARN_REQUIRES_REVIEW",
+    "parameters": {
+      "size_system": "us",
+      "size_value": "7",
+      "scale_xy": 1.0,
+      "sheet_thickness_mm": 0.42,
+      "band_width_mm": 1.48,
+      "band_thickness_mm": 0.9,
+      "dome_height_mm": 1.15,
+      "edge_softness": 0.76,
+      "surface_roughness": 0.16,
+      "stone_mode": "default",
+      "stone_material": "diamond",
+      "stone_size_mm": 1.85,
+      "metal_material": "gold_18k_rose_polished"
+    },
+    "editable_parts": [
+      "shank",
+      "floral_crown",
+      "petal_details",
+      "micro_beads",
+      "gemstones"
+    ],
+    "glb_url": "/showcase-assets/fl_16_papillon_lace/model.glb",
+    "stl_url": "/showcase-assets/fl_16_papillon_lace/castable.stl",
+    "obj_url": "/showcase-assets/fl_16_papillon_lace/model.obj",
+    "tmf_url": "/showcase-assets/fl_16_papillon_lace/model.3mf",
+    "step_url": "/showcase-assets/fl_16_papillon_lace/model.step",
+    "recipe_url": "/showcase-assets/fl_16_papillon_lace/recipe.json",
+    "bundle_url": "/showcase-assets/fl_16_papillon_lace/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/fl_16_papillon_lace/reference.jpg"
+  },
+  {
+    "id": "fl_17_heart_blossom",
+    "title": "Twin Heart-Petal Blossom (4-Heart Clover)",
+    "short": "Heart Blossom",
+    "family": "Romantic",
+    "verified_date": "2026-11-30",
+    "source_note": "Romantic \u00b7 4 delicate pierced open-heart petals meeting gracefully around a petite ruby heart",
+    "cam_preset": [
+      14.0,
+      22.0,
+      22.0
+    ],
+    "ref_views": [
+      {
+        "label": "Top Plan",
+        "url": "/showcase-assets/fl_17_heart_blossom/reference.jpg"
+      },
+      {
+        "label": "Side Profile",
+        "url": "/showcase-assets/fl_17_heart_blossom/reference_side.jpg"
+      },
+      {
+        "label": "3/4 Angle",
+        "url": "/showcase-assets/fl_17_heart_blossom/reference_angle.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Slim Comfort Band",
+        "kind": "metal"
+      },
+      {
+        "id": "floral_crown",
+        "label": "Heart Blossom Crown",
+        "kind": "metal"
+      },
+      {
+        "id": "petal_details",
+        "label": "Sculpted 3D Petals",
+        "kind": "metal"
+      },
+      {
+        "id": "micro_beads",
+        "label": "Milgrain & Prongs",
+        "kind": "metal"
+      },
+      {
+        "id": "gemstone_1",
+        "label": "Center Diamond",
+        "kind": "gem"
+      }
+    ],
+    "build_ms": 945.6,
+    "triangles": 26240,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.3696,
+    "volume_mm3": 73.24,
+    "mass_22k_g": 1.106,
+    "metal_density_g_cm3": 15.1,
+    "alloy_label": "18K Rose Gold (Polished)",
+    "stone_count": 1,
+    "stone_carats": 0.02,
+    "stone_material": "ruby",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.08,
+      20.76,
+      5.86
+    ],
+    "mfg_status": "WARN_REQUIRES_REVIEW",
+    "parameters": {
+      "size_system": "us",
+      "size_value": "7",
+      "scale_xy": 1.0,
+      "sheet_thickness_mm": 0.42,
+      "band_width_mm": 1.5,
+      "band_thickness_mm": 0.9,
+      "dome_height_mm": 1.08,
+      "edge_softness": 0.76,
+      "surface_roughness": 0.16,
+      "stone_mode": "default",
+      "stone_material": "ruby",
+      "stone_size_mm": 1.85,
+      "metal_material": "gold_18k_rose_polished"
+    },
+    "editable_parts": [
+      "shank",
+      "floral_crown",
+      "petal_details",
+      "micro_beads",
+      "gemstones"
+    ],
+    "glb_url": "/showcase-assets/fl_17_heart_blossom/model.glb",
+    "stl_url": "/showcase-assets/fl_17_heart_blossom/castable.stl",
+    "obj_url": "/showcase-assets/fl_17_heart_blossom/model.obj",
+    "tmf_url": "/showcase-assets/fl_17_heart_blossom/model.3mf",
+    "step_url": "/showcase-assets/fl_17_heart_blossom/model.step",
+    "recipe_url": "/showcase-assets/fl_17_heart_blossom/recipe.json",
+    "bundle_url": "/showcase-assets/fl_17_heart_blossom/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/fl_17_heart_blossom/reference.jpg"
+  },
+  {
+    "id": "fl_18_silk_bow",
+    "title": "Petite Ribbon Bow Filigree (Whisper Gold)",
+    "short": "Silk Ribbon Bow",
+    "family": "Romantic",
+    "verified_date": "2026-11-30",
+    "source_note": "Romantic \u00b7 Softly draped ultra-slim gold ribbon loops with open air voids & tiny diamond knot",
+    "cam_preset": [
+      14.0,
+      22.0,
+      22.0
+    ],
+    "ref_views": [
+      {
+        "label": "Top Plan",
+        "url": "/showcase-assets/fl_18_silk_bow/reference.jpg"
+      },
+      {
+        "label": "Side Profile",
+        "url": "/showcase-assets/fl_18_silk_bow/reference_side.jpg"
+      },
+      {
+        "label": "3/4 Angle",
+        "url": "/showcase-assets/fl_18_silk_bow/reference_angle.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Slim Comfort Band",
+        "kind": "metal"
+      },
+      {
+        "id": "floral_crown",
+        "label": "Silk Ribbon Bow Crown",
+        "kind": "metal"
+      },
+      {
+        "id": "micro_beads",
+        "label": "Milgrain & Prongs",
+        "kind": "metal"
+      },
+      {
+        "id": "gemstone_1",
+        "label": "Center Diamond",
+        "kind": "gem"
+      }
+    ],
+    "build_ms": 812.7,
+    "triangles": 22792,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.3696,
+    "volume_mm3": 68.63,
+    "mass_22k_g": 1.091,
+    "metal_density_g_cm3": 15.9,
+    "alloy_label": "18K White Gold \u2014 Pd Alloy (Polished)",
+    "stone_count": 1,
+    "stone_carats": 0.015,
+    "stone_material": "diamond",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.08,
+      20.73,
+      4.83
+    ],
+    "mfg_status": "WARN_REQUIRES_REVIEW",
+    "parameters": {
+      "size_system": "us",
+      "size_value": "7",
+      "scale_xy": 1.0,
+      "sheet_thickness_mm": 0.42,
+      "band_width_mm": 1.48,
+      "band_thickness_mm": 0.9,
+      "dome_height_mm": 1.05,
+      "edge_softness": 0.76,
+      "surface_roughness": 0.16,
+      "stone_mode": "default",
+      "stone_material": "diamond",
+      "stone_size_mm": 1.85,
+      "metal_material": "gold_18k_white_polished"
+    },
+    "editable_parts": [
+      "shank",
+      "floral_crown",
+      "micro_beads",
+      "gemstones"
+    ],
+    "glb_url": "/showcase-assets/fl_18_silk_bow/model.glb",
+    "stl_url": "/showcase-assets/fl_18_silk_bow/castable.stl",
+    "obj_url": "/showcase-assets/fl_18_silk_bow/model.obj",
+    "tmf_url": "/showcase-assets/fl_18_silk_bow/model.3mf",
+    "step_url": "/showcase-assets/fl_18_silk_bow/model.step",
+    "recipe_url": "/showcase-assets/fl_18_silk_bow/recipe.json",
+    "bundle_url": "/showcase-assets/fl_18_silk_bow/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/fl_18_silk_bow/reference.jpg"
+  },
+  {
+    "id": "fl_19_dragonfly_twig",
+    "title": "Tiny Dragonfly Wing Ring (Gossamer Openwork)",
+    "short": "Dragonfly Wing",
+    "family": "Romantic",
+    "verified_date": "2026-11-30",
+    "source_note": "Romantic \u00b7 4 gossamer pierced lace wings poised diagonally on a whisper-slim comfort band",
+    "cam_preset": [
+      14.0,
+      22.0,
+      22.0
+    ],
+    "ref_views": [
+      {
+        "label": "Top Plan",
+        "url": "/showcase-assets/fl_19_dragonfly_twig/reference.jpg"
+      },
+      {
+        "label": "Side Profile",
+        "url": "/showcase-assets/fl_19_dragonfly_twig/reference_side.jpg"
+      },
+      {
+        "label": "3/4 Angle",
+        "url": "/showcase-assets/fl_19_dragonfly_twig/reference_angle.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Slim Comfort Band",
+        "kind": "metal"
+      },
+      {
+        "id": "floral_crown",
+        "label": "Dragonfly Wing Crown",
+        "kind": "metal"
+      },
+      {
+        "id": "micro_beads",
+        "label": "Milgrain & Prongs",
+        "kind": "metal"
+      },
+      {
+        "id": "gemstone_1",
+        "label": "Center Diamond",
+        "kind": "gem"
+      }
+    ],
+    "build_ms": 878.6,
+    "triangles": 24374,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.3696,
+    "volume_mm3": 69.19,
+    "mass_22k_g": 1.078,
+    "metal_density_g_cm3": 15.58,
+    "alloy_label": "18K Yellow Gold (Polished)",
+    "stone_count": 1,
+    "stone_carats": 0.012,
+    "stone_material": "sapphire",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.08,
+      20.74,
+      6.47
+    ],
+    "mfg_status": "WARN_REQUIRES_REVIEW",
+    "parameters": {
+      "size_system": "us",
+      "size_value": "7",
+      "scale_xy": 1.0,
+      "sheet_thickness_mm": 0.42,
+      "band_width_mm": 1.48,
+      "band_thickness_mm": 0.9,
+      "dome_height_mm": 1.08,
+      "edge_softness": 0.76,
+      "surface_roughness": 0.16,
+      "stone_mode": "default",
+      "stone_material": "sapphire",
+      "stone_size_mm": 1.85,
+      "metal_material": "gold_18k_yellow_polished"
+    },
+    "editable_parts": [
+      "shank",
+      "floral_crown",
+      "micro_beads",
+      "gemstones"
+    ],
+    "glb_url": "/showcase-assets/fl_19_dragonfly_twig/model.glb",
+    "stl_url": "/showcase-assets/fl_19_dragonfly_twig/castable.stl",
+    "obj_url": "/showcase-assets/fl_19_dragonfly_twig/model.obj",
+    "tmf_url": "/showcase-assets/fl_19_dragonfly_twig/model.3mf",
+    "step_url": "/showcase-assets/fl_19_dragonfly_twig/model.step",
+    "recipe_url": "/showcase-assets/fl_19_dragonfly_twig/recipe.json",
+    "bundle_url": "/showcase-assets/fl_19_dragonfly_twig/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/fl_19_dragonfly_twig/reference.jpg"
+  },
+  {
+    "id": "fl_20_crescent_flower",
+    "title": "Crescent Moon & Micro-Blossom (Celestial)",
+    "short": "Crescent Flower",
+    "family": "Romantic",
+    "verified_date": "2026-11-30",
+    "source_note": "Romantic \u00b7 Slender moon crescent cradling a tiny 5-petal gold flower & twinkling starlet beads",
+    "cam_preset": [
+      14.0,
+      22.0,
+      22.0
+    ],
+    "ref_views": [
+      {
+        "label": "Top Plan",
+        "url": "/showcase-assets/fl_20_crescent_flower/reference.jpg"
+      },
+      {
+        "label": "Side Profile",
+        "url": "/showcase-assets/fl_20_crescent_flower/reference_side.jpg"
+      },
+      {
+        "label": "3/4 Angle",
+        "url": "/showcase-assets/fl_20_crescent_flower/reference_angle.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Slim Comfort Band",
+        "kind": "metal"
+      },
+      {
+        "id": "floral_crown",
+        "label": "Crescent Flower Crown",
+        "kind": "metal"
+      },
+      {
+        "id": "petal_details",
+        "label": "Sculpted 3D Petals",
+        "kind": "metal"
+      },
+      {
+        "id": "micro_beads",
+        "label": "Milgrain & Prongs",
+        "kind": "metal"
+      },
+      {
+        "id": "gemstone_1",
+        "label": "Center Diamond",
+        "kind": "gem"
+      }
+    ],
+    "build_ms": 942.4,
+    "triangles": 24746,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.3696,
+    "volume_mm3": 76.02,
+    "mass_22k_g": 1.184,
+    "metal_density_g_cm3": 15.58,
+    "alloy_label": "18K Yellow Gold (Polished)",
+    "stone_count": 1,
+    "stone_carats": 0.01,
+    "stone_material": "diamond",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.08,
+      20.67,
+      7.38
+    ],
+    "mfg_status": "WARN_REQUIRES_REVIEW",
+    "parameters": {
+      "size_system": "us",
+      "size_value": "7",
+      "scale_xy": 1.0,
+      "sheet_thickness_mm": 0.42,
+      "band_width_mm": 1.5,
+      "band_thickness_mm": 0.9,
+      "dome_height_mm": 1.08,
+      "edge_softness": 0.76,
+      "surface_roughness": 0.16,
+      "stone_mode": "default",
+      "stone_material": "diamond",
+      "stone_size_mm": 1.85,
+      "metal_material": "gold_18k_yellow_polished"
+    },
+    "editable_parts": [
+      "shank",
+      "floral_crown",
+      "petal_details",
+      "micro_beads",
+      "gemstones"
+    ],
+    "glb_url": "/showcase-assets/fl_20_crescent_flower/model.glb",
+    "stl_url": "/showcase-assets/fl_20_crescent_flower/castable.stl",
+    "obj_url": "/showcase-assets/fl_20_crescent_flower/model.obj",
+    "tmf_url": "/showcase-assets/fl_20_crescent_flower/model.3mf",
+    "step_url": "/showcase-assets/fl_20_crescent_flower/model.step",
+    "recipe_url": "/showcase-assets/fl_20_crescent_flower/recipe.json",
+    "bundle_url": "/showcase-assets/fl_20_crescent_flower/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/fl_20_crescent_flower/reference.jpg"
+  },
+  {
+    "id": "fl_21_mughal_chameli",
+    "title": "Slim Mughal Chameli Flower (22K Emerald)",
+    "short": "Mughal Chameli",
+    "family": "Heritage",
+    "verified_date": "2026-11-30",
+    "source_note": "Heritage \u00b7 8-petal scalloped lotus-chameli with pierced jaali windows, granulation & emerald heart",
+    "cam_preset": [
+      14.0,
+      22.0,
+      22.0
+    ],
+    "ref_views": [
+      {
+        "label": "Top Plan",
+        "url": "/showcase-assets/fl_21_mughal_chameli/reference.jpg"
+      },
+      {
+        "label": "Side Profile",
+        "url": "/showcase-assets/fl_21_mughal_chameli/reference_side.jpg"
+      },
+      {
+        "label": "3/4 Angle",
+        "url": "/showcase-assets/fl_21_mughal_chameli/reference_angle.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Slim Comfort Band",
+        "kind": "metal"
+      },
+      {
+        "id": "floral_crown",
+        "label": "Mughal Chameli Crown",
+        "kind": "metal"
+      },
+      {
+        "id": "micro_beads",
+        "label": "Milgrain & Prongs",
+        "kind": "metal"
+      },
+      {
+        "id": "gemstone_1",
+        "label": "Center Diamond",
+        "kind": "gem"
+      }
+    ],
+    "build_ms": 1099.6,
+    "triangles": 29082,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.396,
+    "volume_mm3": 85.05,
+    "mass_22k_g": 1.51,
+    "metal_density_g_cm3": 17.75,
+    "alloy_label": "22K Yellow Gold (Polished)",
+    "stone_count": 1,
+    "stone_carats": 0.017,
+    "stone_material": "emerald",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.16,
+      21.01,
+      9.14
+    ],
+    "mfg_status": "WARN_REQUIRES_REVIEW",
+    "parameters": {
+      "size_system": "us",
+      "size_value": "7",
+      "scale_xy": 1.0,
+      "sheet_thickness_mm": 0.45,
+      "band_width_mm": 1.58,
+      "band_thickness_mm": 0.94,
+      "dome_height_mm": 1.22,
+      "edge_softness": 0.76,
+      "surface_roughness": 0.16,
+      "stone_mode": "default",
+      "stone_material": "emerald",
+      "stone_size_mm": 1.85,
+      "metal_material": "gold_22k_yellow_polished"
+    },
+    "editable_parts": [
+      "shank",
+      "floral_crown",
+      "micro_beads",
+      "gemstones"
+    ],
+    "glb_url": "/showcase-assets/fl_21_mughal_chameli/model.glb",
+    "stl_url": "/showcase-assets/fl_21_mughal_chameli/castable.stl",
+    "obj_url": "/showcase-assets/fl_21_mughal_chameli/model.obj",
+    "tmf_url": "/showcase-assets/fl_21_mughal_chameli/model.3mf",
+    "step_url": "/showcase-assets/fl_21_mughal_chameli/model.step",
+    "recipe_url": "/showcase-assets/fl_21_mughal_chameli/recipe.json",
+    "bundle_url": "/showcase-assets/fl_21_mughal_chameli/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/fl_21_mughal_chameli/reference.jpg"
+  },
+  {
+    "id": "fl_22_paisley_drop",
+    "title": "Petite Openwork Paisley Bud (Slim Mango)",
+    "short": "Paisley Bud",
+    "family": "Heritage",
+    "verified_date": "2026-11-30",
+    "source_note": "Heritage \u00b7 Graceful slender teardrop paisley frame with interior tiny vine scroll & open air voids",
+    "cam_preset": [
+      14.0,
+      22.0,
+      22.0
+    ],
+    "ref_views": [
+      {
+        "label": "Top Plan",
+        "url": "/showcase-assets/fl_22_paisley_drop/reference.jpg"
+      },
+      {
+        "label": "Side Profile",
+        "url": "/showcase-assets/fl_22_paisley_drop/reference_side.jpg"
+      },
+      {
+        "label": "3/4 Angle",
+        "url": "/showcase-assets/fl_22_paisley_drop/reference_angle.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Slim Comfort Band",
+        "kind": "metal"
+      },
+      {
+        "id": "floral_crown",
+        "label": "Paisley Bud Crown",
+        "kind": "metal"
+      },
+      {
+        "id": "micro_beads",
+        "label": "Milgrain & Prongs",
+        "kind": "metal"
+      },
+      {
+        "id": "gemstone_1",
+        "label": "Center Diamond",
+        "kind": "gem"
+      }
+    ],
+    "build_ms": 1009.8,
+    "triangles": 25814,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.3872,
+    "volume_mm3": 73.31,
+    "mass_22k_g": 1.301,
+    "metal_density_g_cm3": 17.75,
+    "alloy_label": "22K Yellow Gold (Polished)",
+    "stone_count": 1,
+    "stone_carats": 0.018,
+    "stone_material": "ruby",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.12,
+      20.92,
+      7.29
+    ],
+    "mfg_status": "WARN_REQUIRES_REVIEW",
+    "parameters": {
+      "size_system": "us",
+      "size_value": "7",
+      "scale_xy": 1.0,
+      "sheet_thickness_mm": 0.44,
+      "band_width_mm": 1.55,
+      "band_thickness_mm": 0.92,
+      "dome_height_mm": 1.15,
+      "edge_softness": 0.76,
+      "surface_roughness": 0.16,
+      "stone_mode": "default",
+      "stone_material": "ruby",
+      "stone_size_mm": 1.85,
+      "metal_material": "gold_22k_yellow_polished"
+    },
+    "editable_parts": [
+      "shank",
+      "floral_crown",
+      "micro_beads",
+      "gemstones"
+    ],
+    "glb_url": "/showcase-assets/fl_22_paisley_drop/model.glb",
+    "stl_url": "/showcase-assets/fl_22_paisley_drop/castable.stl",
+    "obj_url": "/showcase-assets/fl_22_paisley_drop/model.obj",
+    "tmf_url": "/showcase-assets/fl_22_paisley_drop/model.3mf",
+    "step_url": "/showcase-assets/fl_22_paisley_drop/model.step",
+    "recipe_url": "/showcase-assets/fl_22_paisley_drop/recipe.json",
+    "bundle_url": "/showcase-assets/fl_22_paisley_drop/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/fl_22_paisley_drop/reference.jpg"
+  },
+  {
+    "id": "fl_23_jaali_petal_oval",
+    "title": "Slim Pierced Jaali Navette (3-Floret Lattice)",
+    "short": "Jaali Navette",
+    "family": "Heritage",
+    "verified_date": "2026-11-30",
+    "source_note": "Heritage \u00b7 Pointed marquise filigree lattice with 3 tiny floral diamond nodes & open diamond cells",
+    "cam_preset": [
+      14.0,
+      22.0,
+      22.0
+    ],
+    "ref_views": [
+      {
+        "label": "Top Plan",
+        "url": "/showcase-assets/fl_23_jaali_petal_oval/reference.jpg"
+      },
+      {
+        "label": "Side Profile",
+        "url": "/showcase-assets/fl_23_jaali_petal_oval/reference_side.jpg"
+      },
+      {
+        "label": "3/4 Angle",
+        "url": "/showcase-assets/fl_23_jaali_petal_oval/reference_angle.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Slim Comfort Band",
+        "kind": "metal"
+      },
+      {
+        "id": "floral_crown",
+        "label": "Jaali Navette Crown",
+        "kind": "metal"
+      },
+      {
+        "id": "micro_beads",
+        "label": "Milgrain & Prongs",
+        "kind": "metal"
+      },
+      {
+        "id": "gemstone_1",
+        "label": "Stone #1",
+        "kind": "gem"
+      },
+      {
+        "id": "gemstone_2",
+        "label": "Stone #2",
+        "kind": "gem"
+      },
+      {
+        "id": "gemstone_3",
+        "label": "Stone #3",
+        "kind": "gem"
+      }
+    ],
+    "build_ms": 981.6,
+    "triangles": 25800,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.3872,
+    "volume_mm3": 79.45,
+    "mass_22k_g": 1.41,
+    "metal_density_g_cm3": 17.75,
+    "alloy_label": "22K Yellow Gold (Polished)",
+    "stone_count": 3,
+    "stone_carats": 0.025,
+    "stone_material": "diamond",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.12,
+      20.85,
+      4.95
+    ],
+    "mfg_status": "WARN_REQUIRES_REVIEW",
+    "parameters": {
+      "size_system": "us",
+      "size_value": "7",
+      "scale_xy": 1.0,
+      "sheet_thickness_mm": 0.44,
+      "band_width_mm": 1.58,
+      "band_thickness_mm": 0.92,
+      "dome_height_mm": 1.15,
+      "edge_softness": 0.76,
+      "surface_roughness": 0.16,
+      "stone_mode": "default",
+      "stone_material": "diamond",
+      "stone_size_mm": 1.85,
+      "metal_material": "gold_22k_yellow_polished"
+    },
+    "editable_parts": [
+      "shank",
+      "floral_crown",
+      "micro_beads",
+      "gemstones"
+    ],
+    "glb_url": "/showcase-assets/fl_23_jaali_petal_oval/model.glb",
+    "stl_url": "/showcase-assets/fl_23_jaali_petal_oval/castable.stl",
+    "obj_url": "/showcase-assets/fl_23_jaali_petal_oval/model.obj",
+    "tmf_url": "/showcase-assets/fl_23_jaali_petal_oval/model.3mf",
+    "step_url": "/showcase-assets/fl_23_jaali_petal_oval/model.step",
+    "recipe_url": "/showcase-assets/fl_23_jaali_petal_oval/recipe.json",
+    "bundle_url": "/showcase-assets/fl_23_jaali_petal_oval/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/fl_23_jaali_petal_oval/reference.jpg"
+  },
+  {
+    "id": "fl_24_persian_gul",
+    "title": "Persian Gul-e-Surkh Mini Rose (Spiral Petals)",
+    "short": "Persian Mini Rose",
+    "family": "Heritage",
+    "verified_date": "2026-11-30",
+    "source_note": "Heritage \u00b7 Layered slender spiral rosebud petals with delicate air gaps between tiers & low height",
+    "cam_preset": [
+      14.0,
+      22.0,
+      22.0
+    ],
+    "ref_views": [
+      {
+        "label": "Top Plan",
+        "url": "/showcase-assets/fl_24_persian_gul/reference.jpg"
+      },
+      {
+        "label": "Side Profile",
+        "url": "/showcase-assets/fl_24_persian_gul/reference_side.jpg"
+      },
+      {
+        "label": "3/4 Angle",
+        "url": "/showcase-assets/fl_24_persian_gul/reference_angle.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Slim Comfort Band",
+        "kind": "metal"
+      },
+      {
+        "id": "floral_crown",
+        "label": "Persian Mini Rose Crown",
+        "kind": "metal"
+      },
+      {
+        "id": "petal_details",
+        "label": "Sculpted 3D Petals",
+        "kind": "metal"
+      },
+      {
+        "id": "micro_beads",
+        "label": "Milgrain & Prongs",
+        "kind": "metal"
+      },
+      {
+        "id": "gemstone_1",
+        "label": "Center Diamond",
+        "kind": "gem"
+      }
+    ],
+    "build_ms": 1086.9,
+    "triangles": 28836,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.3872,
+    "volume_mm3": 82.27,
+    "mass_22k_g": 1.46,
+    "metal_density_g_cm3": 17.75,
+    "alloy_label": "22K Yellow Gold (Polished)",
+    "stone_count": 1,
+    "stone_carats": 0.016,
+    "stone_material": "ruby",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.12,
+      21.07,
+      7.54
+    ],
+    "mfg_status": "WARN_REQUIRES_REVIEW",
+    "parameters": {
+      "size_system": "us",
+      "size_value": "7",
+      "scale_xy": 1.0,
+      "sheet_thickness_mm": 0.44,
+      "band_width_mm": 1.55,
+      "band_thickness_mm": 0.92,
+      "dome_height_mm": 1.32,
+      "edge_softness": 0.76,
+      "surface_roughness": 0.16,
+      "stone_mode": "default",
+      "stone_material": "ruby",
+      "stone_size_mm": 1.85,
+      "metal_material": "gold_22k_yellow_polished"
+    },
+    "editable_parts": [
+      "shank",
+      "floral_crown",
+      "petal_details",
+      "micro_beads",
+      "gemstones"
+    ],
+    "glb_url": "/showcase-assets/fl_24_persian_gul/model.glb",
+    "stl_url": "/showcase-assets/fl_24_persian_gul/castable.stl",
+    "obj_url": "/showcase-assets/fl_24_persian_gul/model.obj",
+    "tmf_url": "/showcase-assets/fl_24_persian_gul/model.3mf",
+    "step_url": "/showcase-assets/fl_24_persian_gul/model.step",
+    "recipe_url": "/showcase-assets/fl_24_persian_gul/recipe.json",
+    "bundle_url": "/showcase-assets/fl_24_persian_gul/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/fl_24_persian_gul/reference.jpg"
+  },
+  {
+    "id": "fl_25_sunburst_mini",
+    "title": "Tiny 16-Ray Floral Sunlet (Petite 22K)",
+    "short": "Mini Floral Sunlet",
+    "family": "Heritage",
+    "verified_date": "2026-11-30",
+    "source_note": "Heritage \u00b7 Ultra-slim miniature sunburst flower with 16 open-spaced rays, tip beads & central gem",
+    "cam_preset": [
+      14.0,
+      22.0,
+      22.0
+    ],
+    "ref_views": [
+      {
+        "label": "Top Plan",
+        "url": "/showcase-assets/fl_25_sunburst_mini/reference.jpg"
+      },
+      {
+        "label": "Side Profile",
+        "url": "/showcase-assets/fl_25_sunburst_mini/reference_side.jpg"
+      },
+      {
+        "label": "3/4 Angle",
+        "url": "/showcase-assets/fl_25_sunburst_mini/reference_angle.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Slim Comfort Band",
+        "kind": "metal"
+      },
+      {
+        "id": "floral_crown",
+        "label": "Mini Floral Sunlet Crown",
+        "kind": "metal"
+      },
+      {
+        "id": "micro_beads",
+        "label": "Milgrain & Prongs",
+        "kind": "metal"
+      },
+      {
+        "id": "gemstone_1",
+        "label": "Center Diamond",
+        "kind": "gem"
+      }
+    ],
+    "build_ms": 1121.2,
+    "triangles": 35184,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.3872,
+    "volume_mm3": 80.02,
+    "mass_22k_g": 1.42,
+    "metal_density_g_cm3": 17.75,
+    "alloy_label": "22K Yellow Gold (Polished)",
+    "stone_count": 1,
+    "stone_carats": 0.023,
+    "stone_material": "diamond",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.12,
+      20.94,
+      9.32
+    ],
+    "mfg_status": "WARN_REQUIRES_REVIEW",
+    "parameters": {
+      "size_system": "us",
+      "size_value": "7",
+      "scale_xy": 1.0,
+      "sheet_thickness_mm": 0.44,
+      "band_width_mm": 1.55,
+      "band_thickness_mm": 0.92,
+      "dome_height_mm": 1.18,
+      "edge_softness": 0.76,
+      "surface_roughness": 0.16,
+      "stone_mode": "default",
+      "stone_material": "diamond",
+      "stone_size_mm": 1.85,
+      "metal_material": "gold_22k_yellow_polished"
+    },
+    "editable_parts": [
+      "shank",
+      "floral_crown",
+      "micro_beads",
+      "gemstones"
+    ],
+    "glb_url": "/showcase-assets/fl_25_sunburst_mini/model.glb",
+    "stl_url": "/showcase-assets/fl_25_sunburst_mini/castable.stl",
+    "obj_url": "/showcase-assets/fl_25_sunburst_mini/model.obj",
+    "tmf_url": "/showcase-assets/fl_25_sunburst_mini/model.3mf",
+    "step_url": "/showcase-assets/fl_25_sunburst_mini/model.step",
+    "recipe_url": "/showcase-assets/fl_25_sunburst_mini/recipe.json",
+    "bundle_url": "/showcase-assets/fl_25_sunburst_mini/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/fl_25_sunburst_mini/reference.jpg"
+  },
+  {
+    "id": "fl_26_calla_wrap",
+    "title": "Slim Calla-Lily Ribbon Wrap (Sculpted)",
+    "short": "Calla Ribbon",
+    "family": "Modern",
+    "verified_date": "2026-11-30",
+    "source_note": "Modern \u00b7 Fluid sculpted calla-lily ribbon curving softly around a tiny diamond stamen",
+    "cam_preset": [
+      14.0,
+      22.0,
+      22.0
+    ],
+    "ref_views": [
+      {
+        "label": "Top Plan",
+        "url": "/showcase-assets/fl_26_calla_wrap/reference.jpg"
+      },
+      {
+        "label": "Side Profile",
+        "url": "/showcase-assets/fl_26_calla_wrap/reference_side.jpg"
+      },
+      {
+        "label": "3/4 Angle",
+        "url": "/showcase-assets/fl_26_calla_wrap/reference_angle.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Slim Comfort Band",
+        "kind": "metal"
+      },
+      {
+        "id": "floral_crown",
+        "label": "Calla Ribbon Crown",
+        "kind": "metal"
+      },
+      {
+        "id": "petal_details",
+        "label": "Sculpted 3D Petals",
+        "kind": "metal"
+      },
+      {
+        "id": "micro_beads",
+        "label": "Milgrain & Prongs",
+        "kind": "metal"
+      },
+      {
+        "id": "gemstone_1",
+        "label": "Center Diamond",
+        "kind": "gem"
+      }
+    ],
+    "build_ms": 714.6,
+    "triangles": 14512,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.32,
+    "volume_mm3": 35.42,
+    "mass_22k_g": 0.552,
+    "metal_density_g_cm3": 15.58,
+    "alloy_label": "18K Yellow Gold (Polished)",
+    "stone_count": 1,
+    "stone_carats": 0.019,
+    "stone_material": "diamond",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      14.94,
+      15.27,
+      1.51
+    ],
+    "mfg_status": "WARN_REQUIRES_REVIEW",
+    "parameters": {
+      "size_system": "us",
+      "size_value": "7",
+      "scale_xy": 1.0,
+      "sheet_thickness_mm": 0.34,
+      "band_width_mm": 1.5,
+      "band_thickness_mm": 0.92,
+      "dome_height_mm": 1.25,
+      "edge_softness": 1.0,
+      "surface_roughness": 0.45,
+      "stone_mode": "default",
+      "stone_material": "diamond",
+      "stone_size_mm": 1.85,
+      "metal_material": "gold_18k_yellow_polished",
+      "part_transforms": {
+        "shank": {
+          "scale": 0.93,
+          "sx": 0.84,
+          "sy": 0.88,
+          "sz": 1,
+          "dy": 0,
+          "visible": true
+        },
+        "floral_crown": {
+          "scale": 1,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1,
+          "dy": 0,
+          "visible": true
+        },
+        "petal_details": {
+          "scale": 1,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1,
+          "dy": 0,
+          "visible": true
+        },
+        "micro_beads": {
+          "scale": 1,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1,
+          "dy": 0,
+          "visible": true
+        },
+        "gemstone_1": {
+          "scale": 1,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1,
+          "dy": 0,
+          "visible": true
+        }
+      }
+    },
+    "editable_parts": [
+      "shank",
+      "floral_crown",
+      "petal_details",
+      "micro_beads",
+      "gemstones"
+    ],
+    "glb_url": "/showcase-assets/fl_26_calla_wrap/model.glb",
+    "stl_url": "/showcase-assets/fl_26_calla_wrap/castable.stl",
+    "obj_url": "/showcase-assets/fl_26_calla_wrap/model.obj",
+    "tmf_url": "/showcase-assets/fl_26_calla_wrap/model.3mf",
+    "step_url": "/showcase-assets/fl_26_calla_wrap/model.step",
+    "recipe_url": "/showcase-assets/fl_26_calla_wrap/recipe.json",
+    "bundle_url": "/showcase-assets/fl_26_calla_wrap/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/fl_26_calla_wrap/reference.jpg"
+  },
+  {
+    "id": "fl_27_tulip_cathedral",
+    "title": "Petite Tulip Gallery Solitaire (Platinum)",
+    "short": "Tulip Cathedral",
+    "family": "Modern",
+    "verified_date": "2026-11-30",
+    "source_note": "Modern \u00b7 Classic slim tulip-petal open basket cradling a crisp diamond with airy cathedral arches",
+    "cam_preset": [
+      14.0,
+      22.0,
+      22.0
+    ],
+    "ref_views": [
+      {
+        "label": "Top Plan",
+        "url": "/showcase-assets/fl_27_tulip_cathedral/reference.jpg"
+      },
+      {
+        "label": "Side Profile",
+        "url": "/showcase-assets/fl_27_tulip_cathedral/reference_side.jpg"
+      },
+      {
+        "label": "3/4 Angle",
+        "url": "/showcase-assets/fl_27_tulip_cathedral/reference_angle.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Slim Comfort Band",
+        "kind": "metal"
+      },
+      {
+        "id": "floral_crown",
+        "label": "Tulip Cathedral Crown",
+        "kind": "metal"
+      },
+      {
+        "id": "petal_details",
+        "label": "Sculpted 3D Petals",
+        "kind": "metal"
+      },
+      {
+        "id": "micro_beads",
+        "label": "Milgrain & Prongs",
+        "kind": "metal"
+      },
+      {
+        "id": "gemstone_1",
+        "label": "Center Diamond",
+        "kind": "gem"
+      }
+    ],
+    "build_ms": 889.6,
+    "triangles": 24846,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.4048,
+    "volume_mm3": 73.8,
+    "mass_22k_g": 1.528,
+    "metal_density_g_cm3": 20.7,
+    "alloy_label": "Platinum 950 (Pt950/Ru Polished)",
+    "stone_count": 1,
+    "stone_carats": 0.035,
+    "stone_material": "diamond",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.16,
+      21.34,
+      5.42
+    ],
+    "mfg_status": "PASS",
+    "parameters": {
+      "size_system": "us",
+      "size_value": "7",
+      "scale_xy": 1.0,
+      "sheet_thickness_mm": 0.46,
+      "band_width_mm": 1.52,
+      "band_thickness_mm": 0.94,
+      "dome_height_mm": 1.45,
+      "edge_softness": 0.76,
+      "surface_roughness": 0.16,
+      "stone_mode": "default",
+      "stone_material": "diamond",
+      "stone_size_mm": 1.85,
+      "metal_material": "platinum_950_polished"
+    },
+    "editable_parts": [
+      "shank",
+      "floral_crown",
+      "petal_details",
+      "micro_beads",
+      "gemstones"
+    ],
+    "glb_url": "/showcase-assets/fl_27_tulip_cathedral/model.glb",
+    "stl_url": "/showcase-assets/fl_27_tulip_cathedral/castable.stl",
+    "obj_url": "/showcase-assets/fl_27_tulip_cathedral/model.obj",
+    "tmf_url": "/showcase-assets/fl_27_tulip_cathedral/model.3mf",
+    "step_url": "/showcase-assets/fl_27_tulip_cathedral/model.step",
+    "recipe_url": "/showcase-assets/fl_27_tulip_cathedral/recipe.json",
+    "bundle_url": "/showcase-assets/fl_27_tulip_cathedral/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/fl_27_tulip_cathedral/reference.jpg"
+  },
+  {
+    "id": "fl_28_peony_halo",
+    "title": "Scalloped Peony Micro-Cluster (3-Stone)",
+    "short": "Peony Cluster",
+    "family": "Modern",
+    "verified_date": "2026-11-30",
+    "source_note": "Modern \u00b7 7 ultra-thin overlapping scalloped peony petals framing a delicate 3-stone floral triad",
+    "cam_preset": [
+      14.0,
+      22.0,
+      22.0
+    ],
+    "ref_views": [
+      {
+        "label": "Top Plan",
+        "url": "/showcase-assets/fl_28_peony_halo/reference.jpg"
+      },
+      {
+        "label": "Side Profile",
+        "url": "/showcase-assets/fl_28_peony_halo/reference_side.jpg"
+      },
+      {
+        "label": "3/4 Angle",
+        "url": "/showcase-assets/fl_28_peony_halo/reference_angle.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Slim Comfort Band",
+        "kind": "metal"
+      },
+      {
+        "id": "floral_crown",
+        "label": "Peony Cluster Crown",
+        "kind": "metal"
+      },
+      {
+        "id": "petal_details",
+        "label": "Sculpted 3D Petals",
+        "kind": "metal"
+      },
+      {
+        "id": "micro_beads",
+        "label": "Milgrain & Prongs",
+        "kind": "metal"
+      },
+      {
+        "id": "gemstone_1",
+        "label": "Stone #1",
+        "kind": "gem"
+      },
+      {
+        "id": "gemstone_2",
+        "label": "Stone #2",
+        "kind": "gem"
+      },
+      {
+        "id": "gemstone_3",
+        "label": "Stone #3",
+        "kind": "gem"
+      }
+    ],
+    "build_ms": 1085.1,
+    "triangles": 28622,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.3872,
+    "volume_mm3": 78.65,
+    "mass_22k_g": 1.188,
+    "metal_density_g_cm3": 15.1,
+    "alloy_label": "18K Rose Gold (Polished)",
+    "stone_count": 3,
+    "stone_carats": 0.02,
+    "stone_material": "diamond",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.12,
+      20.79,
+      7.64
+    ],
+    "mfg_status": "WARN_REQUIRES_REVIEW",
+    "parameters": {
+      "size_system": "us",
+      "size_value": "7",
+      "scale_xy": 1.0,
+      "sheet_thickness_mm": 0.44,
+      "band_width_mm": 1.52,
+      "band_thickness_mm": 0.92,
+      "dome_height_mm": 1.2,
+      "edge_softness": 0.76,
+      "surface_roughness": 0.16,
+      "stone_mode": "default",
+      "stone_material": "diamond",
+      "stone_size_mm": 1.85,
+      "metal_material": "gold_18k_rose_polished"
+    },
+    "editable_parts": [
+      "shank",
+      "floral_crown",
+      "petal_details",
+      "micro_beads",
+      "gemstones"
+    ],
+    "glb_url": "/showcase-assets/fl_28_peony_halo/model.glb",
+    "stl_url": "/showcase-assets/fl_28_peony_halo/castable.stl",
+    "obj_url": "/showcase-assets/fl_28_peony_halo/model.obj",
+    "tmf_url": "/showcase-assets/fl_28_peony_halo/model.3mf",
+    "step_url": "/showcase-assets/fl_28_peony_halo/model.step",
+    "recipe_url": "/showcase-assets/fl_28_peony_halo/recipe.json",
+    "bundle_url": "/showcase-assets/fl_28_peony_halo/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/fl_28_peony_halo/reference.jpg"
+  },
+  {
+    "id": "fl_29_ginkgo_fan",
+    "title": "Whisper Ginkgo Fan Leaf (Twin Pleated)",
+    "short": "Ginkgo Fan",
+    "family": "Modern",
+    "verified_date": "2026-11-30",
+    "source_note": "Modern \u00b7 Delicate notched twin ginkgo fan leaves with pierced micro-veins & tiny stem diamond",
+    "cam_preset": [
+      14.0,
+      22.0,
+      22.0
+    ],
+    "ref_views": [
+      {
+        "label": "Top Plan",
+        "url": "/showcase-assets/fl_29_ginkgo_fan/reference.jpg"
+      },
+      {
+        "label": "Side Profile",
+        "url": "/showcase-assets/fl_29_ginkgo_fan/reference_side.jpg"
+      },
+      {
+        "label": "3/4 Angle",
+        "url": "/showcase-assets/fl_29_ginkgo_fan/reference_angle.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Slim Comfort Band",
+        "kind": "metal"
+      },
+      {
+        "id": "floral_crown",
+        "label": "Ginkgo Fan Crown",
+        "kind": "metal"
+      },
+      {
+        "id": "petal_details",
+        "label": "Sculpted 3D Petals",
+        "kind": "metal"
+      },
+      {
+        "id": "micro_beads",
+        "label": "Milgrain & Prongs",
+        "kind": "metal"
+      },
+      {
+        "id": "gemstone_1",
+        "label": "Center Diamond",
+        "kind": "gem"
+      }
+    ],
+    "build_ms": 814.4,
+    "triangles": 23048,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.3696,
+    "volume_mm3": 70.64,
+    "mass_22k_g": 1.101,
+    "metal_density_g_cm3": 15.58,
+    "alloy_label": "18K Yellow Gold (Polished)",
+    "stone_count": 1,
+    "stone_carats": 0.013,
+    "stone_material": "diamond",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.08,
+      20.7,
+      5.62
+    ],
+    "mfg_status": "WARN_REQUIRES_REVIEW",
+    "parameters": {
+      "size_system": "us",
+      "size_value": "7",
+      "scale_xy": 1.0,
+      "sheet_thickness_mm": 0.42,
+      "band_width_mm": 1.5,
+      "band_thickness_mm": 0.9,
+      "dome_height_mm": 1.05,
+      "edge_softness": 0.76,
+      "surface_roughness": 0.16,
+      "stone_mode": "default",
+      "stone_material": "diamond",
+      "stone_size_mm": 1.85,
+      "metal_material": "gold_18k_yellow_polished"
+    },
+    "editable_parts": [
+      "shank",
+      "floral_crown",
+      "petal_details",
+      "micro_beads",
+      "gemstones"
+    ],
+    "glb_url": "/showcase-assets/fl_29_ginkgo_fan/model.glb",
+    "stl_url": "/showcase-assets/fl_29_ginkgo_fan/castable.stl",
+    "obj_url": "/showcase-assets/fl_29_ginkgo_fan/model.obj",
+    "tmf_url": "/showcase-assets/fl_29_ginkgo_fan/model.3mf",
+    "step_url": "/showcase-assets/fl_29_ginkgo_fan/model.step",
+    "recipe_url": "/showcase-assets/fl_29_ginkgo_fan/recipe.json",
+    "bundle_url": "/showcase-assets/fl_29_ginkgo_fan/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/fl_29_ginkgo_fan/reference.jpg"
+  },
+  {
+    "id": "fl_30_infinity_floret",
+    "title": "Infinity Vine & Triple Floret (18K White)",
+    "short": "Infinity Floret",
+    "family": "Modern",
+    "verified_date": "2026-11-30",
+    "source_note": "Modern \u00b7 Braided ultra-slim infinity vine topped with 3 tiny graduated open-petal florets",
+    "cam_preset": [
+      14.0,
+      22.0,
+      22.0
+    ],
+    "ref_views": [
+      {
+        "label": "Top Plan",
+        "url": "/showcase-assets/fl_30_infinity_floret/reference.jpg"
+      },
+      {
+        "label": "Side Profile",
+        "url": "/showcase-assets/fl_30_infinity_floret/reference_side.jpg"
+      },
+      {
+        "label": "3/4 Angle",
+        "url": "/showcase-assets/fl_30_infinity_floret/reference_angle.jpg"
+      }
+    ],
+    "parts_meta": [
+      {
+        "id": "shank",
+        "label": "Slim Comfort Band",
+        "kind": "metal"
+      },
+      {
+        "id": "floral_crown",
+        "label": "Infinity Floret Crown",
+        "kind": "metal"
+      },
+      {
+        "id": "micro_beads",
+        "label": "Milgrain & Prongs",
+        "kind": "metal"
+      }
+    ],
+    "build_ms": 1580.5,
+    "triangles": 25908,
+    "qc_passed": true,
+    "castable_bodies": 1,
+    "wall_p5_mm": 0.32,
+    "volume_mm3": 70.65,
+    "mass_22k_g": 1.123,
+    "metal_density_g_cm3": 15.9,
+    "alloy_label": "18K White Gold \u2014 Pd Alloy (Polished)",
+    "stone_count": 0,
+    "stone_carats": 0,
+    "stone_material": "diamond",
+    "ring_size_us": 7.0,
+    "ring_size_eu": 54.4,
+    "inner_diameter_mm": 17.32,
+    "extents_mm": [
+      19.08,
+      20.66,
+      4.5
+    ],
+    "mfg_status": "WARN_REQUIRES_REVIEW",
+    "parameters": {
+      "size_system": "us",
+      "size_value": "7",
+      "scale_xy": 1.0,
+      "sheet_thickness_mm": 0.34,
+      "band_width_mm": 1.48,
+      "band_thickness_mm": 0.9,
+      "dome_height_mm": 1.05,
+      "edge_softness": 0.24,
+      "surface_roughness": 0.11,
+      "stone_mode": "default",
+      "stone_material": "diamond",
+      "stone_size_mm": 1.85,
+      "metal_material": "gold_18k_white_polished",
+      "part_transforms": {
+        "shank": {
+          "scale": 1,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1,
+          "dy": 0,
+          "visible": false
+        },
+        "floral_crown": {
+          "scale": 1,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1,
+          "dy": 0,
+          "visible": false
+        },
+        "micro_beads": {
+          "scale": 1,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1,
+          "dy": 0,
+          "visible": false
+        },
+        "gemstone_1": {
+          "scale": 1,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1,
+          "dy": 0,
+          "visible": false
+        },
+        "gemstone_2": {
+          "scale": 1,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1,
+          "dy": 0,
+          "visible": false
+        },
+        "gemstone_3": {
+          "scale": 1,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1,
+          "dy": 0,
+          "visible": false
+        }
+      }
+    },
+    "editable_parts": [
+      "shank",
+      "floral_crown",
+      "micro_beads"
+    ],
+    "glb_url": "/showcase-assets/fl_30_infinity_floret/model.glb",
+    "stl_url": "/showcase-assets/fl_30_infinity_floret/castable.stl",
+    "obj_url": "/showcase-assets/fl_30_infinity_floret/model.obj",
+    "tmf_url": "/showcase-assets/fl_30_infinity_floret/model.3mf",
+    "step_url": "/showcase-assets/fl_30_infinity_floret/model.step",
+    "recipe_url": "/showcase-assets/fl_30_infinity_floret/recipe.json",
+    "bundle_url": "/showcase-assets/fl_30_infinity_floret/editable_cad_bundle.zip",
+    "ref_url": "/showcase-assets/fl_30_infinity_floret/reference.jpg"
+  }
+]

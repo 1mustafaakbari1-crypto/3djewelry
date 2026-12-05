@@ -1,0 +1,105 @@
+{
+  "id": "fl_27_tulip_cathedral",
+  "title": "Petite Tulip Gallery Solitaire (Platinum)",
+  "short": "Tulip Cathedral",
+  "family": "Modern",
+  "verified_date": "2026-11-30",
+  "source_note": "Modern \u00b7 Classic slim tulip-petal open basket cradling a crisp diamond with airy cathedral arches",
+  "cam_preset": [
+    14.0,
+    22.0,
+    22.0
+  ],
+  "ref_views": [
+    {
+      "label": "Top Plan",
+      "url": "/showcase-assets/fl_27_tulip_cathedral/reference.jpg"
+    },
+    {
+      "label": "Side Profile",
+      "url": "/showcase-assets/fl_27_tulip_cathedral/reference_side.jpg"
+    },
+    {
+      "label": "3/4 Angle",
+      "url": "/showcase-assets/fl_27_tulip_cathedral/reference_angle.jpg"
+    }
+  ],
+  "parts_meta": [
+    {
+      "id": "shank",
+      "label": "Slim Comfort Band",
+      "kind": "metal"
+    },
+    {
+      "id": "floral_crown",
+      "label": "Tulip Cathedral Crown",
+      "kind": "metal"
+    },
+    {
+      "id": "petal_details",
+      "label": "Sculpted 3D Petals",
+      "kind": "metal"
+    },
+    {
+      "id": "micro_beads",
+      "label": "Milgrain & Prongs",
+      "kind": "metal"
+    },
+    {
+      "id": "gemstone_1",
+      "label": "Center Diamond",
+      "kind": "gem"
+    }
+  ],
+  "build_ms": 889.6,
+  "triangles": 24846,
+  "qc_passed": true,
+  "castable_bodies": 1,
+  "wall_p5_mm": 0.4048,
+  "volume_mm3": 73.8,
+  "mass_22k_g": 1.528,
+  "metal_density_g_cm3": 20.7,
+  "alloy_label": "Platinum 950 (Pt950/Ru Polished)",
+  "stone_count": 1,
+  "stone_carats": 0.035,
+  "stone_material": "diamond",
+  "ring_size_us": 7.0,
+  "ring_size_eu": 54.4,
+  "inner_diameter_mm": 17.32,
+  "extents_mm": [
+    19.16,
+    21.34,
+    5.42
+  ],
+  "mfg_status": "PASS",
+  "parameters": {
+    "size_system": "us",
+    "size_value": "7",
+    "scale_xy": 1.0,
+    "sheet_thickness_mm": 0.46,
+    "band_width_mm": 1.52,
+    "band_thickness_mm": 0.94,
+    "dome_height_mm": 1.45,
+    "edge_softness": 0.76,
+    "surface_roughness": 0.16,
+    "stone_mode": "default",
+    "stone_material": "diamond",
+    "stone_size_mm": 1.85,
+    "metal_material": "platinum_950_polished"
+  },
+  "editable_parts": [
+    "shank",
+    "floral_crown",
+    "petal_details",
+    "micro_beads",
+    "gemstones"
+  ],
+  "glb_url": "/showcase-assets/fl_27_tulip_cathedral/model.glb",
+  "stl_url": "/showcase-assets/fl_27_tulip_cathedral/castable.stl",
+  "obj_url": "/showcase-assets/fl_27_tulip_cathedral/model.obj",
+  "tmf_url": "/showcase-assets/fl_27_tulip_cathedral/model.3mf",
+  "step_url": "/showcase-assets/fl_27_tulip_cathedral/model.step",
+  "recipe_url": "/showcase-assets/fl_27_tulip_cathedral/recipe.json",
+  "bundle_url": "/showcase-assets/fl_27_tulip_cathedral/editable_cad_bundle.zip",
+  "ref_url": "/showcase-assets/fl_27_tulip_cathedral/reference.jpg"
+}

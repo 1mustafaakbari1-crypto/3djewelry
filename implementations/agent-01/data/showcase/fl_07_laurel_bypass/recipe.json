@@ -1,0 +1,99 @@
+{
+  "id": "fl_07_laurel_bypass",
+  "title": "Petite Laurel Twig Bypass (Tiny Solitaire)",
+  "short": "Laurel Bypass",
+  "family": "Vines",
+  "verified_date": "2026-11-30",
+  "source_note": "Vines \u00b7 Two opposing slender laurel twigs with tiny carved leaves embracing a petite center diamond",
+  "cam_preset": [
+    14.0,
+    22.0,
+    22.0
+  ],
+  "ref_views": [
+    {
+      "label": "Top Plan",
+      "url": "/showcase-assets/fl_07_laurel_bypass/reference.jpg"
+    },
+    {
+      "label": "Side Profile",
+      "url": "/showcase-assets/fl_07_laurel_bypass/reference_side.jpg"
+    },
+    {
+      "label": "3/4 Angle",
+      "url": "/showcase-assets/fl_07_laurel_bypass/reference_angle.jpg"
+    }
+  ],
+  "parts_meta": [
+    {
+      "id": "shank",
+      "label": "Slim Comfort Band",
+      "kind": "metal"
+    },
+    {
+      "id": "floral_crown",
+      "label": "Laurel Bypass Crown",
+      "kind": "metal"
+    },
+    {
+      "id": "micro_beads",
+      "label": "Milgrain & Prongs",
+      "kind": "metal"
+    },
+    {
+      "id": "gemstone_1",
+      "label": "Center Diamond",
+      "kind": "gem"
+    }
+  ],
+  "build_ms": 770.1,
+  "triangles": 22684,
+  "qc_passed": true,
+  "castable_bodies": 1,
+  "wall_p5_mm": 0.3872,
+  "volume_mm3": 70.47,
+  "mass_22k_g": 1.064,
+  "metal_density_g_cm3": 15.1,
+  "alloy_label": "18K Rose Gold (Polished)",
+  "stone_count": 1,
+  "stone_carats": 0.024,
+  "stone_material": "diamond",
+  "ring_size_us": 7.0,
+  "ring_size_eu": 54.4,
+  "inner_diameter_mm": 17.32,
+  "extents_mm": [
+    19.12,
+    20.85,
+    4.46
+  ],
+  "mfg_status": "WARN_REQUIRES_REVIEW",
+  "parameters": {
+    "size_system": "us",
+    "size_value": "7",
+    "scale_xy": 1.0,
+    "sheet_thickness_mm": 0.44,
+    "band_width_mm": 1.52,
+    "band_thickness_mm": 0.92,
+    "dome_height_mm": 1.05,
+    "edge_softness": 0.76,
+    "surface_roughness": 0.16,
+    "stone_mode": "default",
+    "stone_material": "diamond",
+    "stone_size_mm": 1.85,
+    "metal_material": "gold_18k_rose_polished"
+  },
+  "editable_parts": [
+    "shank",
+    "floral_crown",
+    "micro_beads",
+    "gemstones"
+  ],
+  "glb_url": "/showcase-assets/fl_07_laurel_bypass/model.glb",
+  "stl_url": "/showcase-assets/fl_07_laurel_bypass/castable.stl",
+  "obj_url": "/showcase-assets/fl_07_laurel_bypass/model.obj",
+  "tmf_url": "/showcase-assets/fl_07_laurel_bypass/model.3mf",
+  "step_url": "/showcase-assets/fl_07_laurel_bypass/model.step",
+  "recipe_url": "/showcase-assets/fl_07_laurel_bypass/recipe.json",
+  "bundle_url": "/showcase-assets/fl_07_laurel_bypass/editable_cad_bundle.zip",
+  "ref_url": "/showcase-assets/fl_07_laurel_bypass/reference.jpg"
+}

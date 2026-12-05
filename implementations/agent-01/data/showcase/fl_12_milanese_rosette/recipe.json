@@ -1,0 +1,99 @@
+{
+  "id": "fl_12_milanese_rosette",
+  "title": "Tiny Milanese 8-Petal Rosette (Open Lace)",
+  "short": "Milanese Rosette",
+  "family": "Clovers",
+  "verified_date": "2026-11-30",
+  "source_note": "Clovers \u00b7 Ultra-slim octagonal lace rosette with 8 pierced teardrop windows & sapphire bezel center",
+  "cam_preset": [
+    14.0,
+    22.0,
+    22.0
+  ],
+  "ref_views": [
+    {
+      "label": "Top Plan",
+      "url": "/showcase-assets/fl_12_milanese_rosette/reference.jpg"
+    },
+    {
+      "label": "Side Profile",
+      "url": "/showcase-assets/fl_12_milanese_rosette/reference_side.jpg"
+    },
+    {
+      "label": "3/4 Angle",
+      "url": "/showcase-assets/fl_12_milanese_rosette/reference_angle.jpg"
+    }
+  ],
+  "parts_meta": [
+    {
+      "id": "shank",
+      "label": "Slim Comfort Band",
+      "kind": "metal"
+    },
+    {
+      "id": "floral_crown",
+      "label": "Milanese Rosette Crown",
+      "kind": "metal"
+    },
+    {
+      "id": "micro_beads",
+      "label": "Milgrain & Prongs",
+      "kind": "metal"
+    },
+    {
+      "id": "gemstone_1",
+      "label": "Center Diamond",
+      "kind": "gem"
+    }
+  ],
+  "build_ms": 1203.1,
+  "triangles": 31206,
+  "qc_passed": true,
+  "castable_bodies": 1,
+  "wall_p5_mm": 0.3872,
+  "volume_mm3": 85.33,
+  "mass_22k_g": 1.357,
+  "metal_density_g_cm3": 15.9,
+  "alloy_label": "18K White Gold \u2014 Pd Alloy (Polished)",
+  "stone_count": 1,
+  "stone_carats": 0.022,
+  "stone_material": "sapphire",
+  "ring_size_us": 7.0,
+  "ring_size_eu": 54.4,
+  "inner_diameter_mm": 17.32,
+  "extents_mm": [
+    19.12,
+    20.87,
+    8.4
+  ],
+  "mfg_status": "WARN_REQUIRES_REVIEW",
+  "parameters": {
+    "size_system": "us",
+    "size_value": "7",
+    "scale_xy": 1.0,
+    "sheet_thickness_mm": 0.44,
+    "band_width_mm": 1.55,
+    "band_thickness_mm": 0.92,
+    "dome_height_mm": 1.12,
+    "edge_softness": 0.76,
+    "surface_roughness": 0.16,
+    "stone_mode": "default",
+    "stone_material": "sapphire",
+    "stone_size_mm": 1.85,
+    "metal_material": "gold_18k_white_polished"
+  },
+  "editable_parts": [
+    "shank",
+    "floral_crown",
+    "micro_beads",
+    "gemstones"
+  ],
+  "glb_url": "/showcase-assets/fl_12_milanese_rosette/model.glb",
+  "stl_url": "/showcase-assets/fl_12_milanese_rosette/castable.stl",
+  "obj_url": "/showcase-assets/fl_12_milanese_rosette/model.obj",
+  "tmf_url": "/showcase-assets/fl_12_milanese_rosette/model.3mf",
+  "step_url": "/showcase-assets/fl_12_milanese_rosette/model.step",
+  "recipe_url": "/showcase-assets/fl_12_milanese_rosette/recipe.json",
+  "bundle_url": "/showcase-assets/fl_12_milanese_rosette/editable_cad_bundle.zip",
+  "ref_url": "/showcase-assets/fl_12_milanese_rosette/reference.jpg"
+}

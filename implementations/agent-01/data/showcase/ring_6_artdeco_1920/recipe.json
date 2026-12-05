@@ -1,0 +1,111 @@
+{
+  "id": "ring_6_artdeco_1920",
+  "title": "Pre-2020 Heritage (c. 1920s) \u2014 Art Deco Old-Mine Diamond Filigree",
+  "short": "c. 1920s Art Deco",
+  "family": "Signature",
+  "verified_date": "Circa 1920s (Pre-2020)",
+  "source_note": "The Verma Group Estate Archive \u00b7 Circa 1920s \u00b7 18K White Gold \u00b7 0.35ct Old Mine Diamond",
+  "cam_preset": [
+    15.5,
+    19.0,
+    22.0
+  ],
+  "ref_views": [
+    {
+      "label": "Top View",
+      "url": "/showcase-assets/ring_6_artdeco_1920/reference.jpg"
+    },
+    {
+      "label": "Side Gallery",
+      "url": "/showcase-assets/ring_6_artdeco_1920/reference_side.jpg"
+    },
+    {
+      "label": "3/4 Profile",
+      "url": "/showcase-assets/ring_6_artdeco_1920/reference_angle.jpg"
+    }
+  ],
+  "parts_meta": [
+    {
+      "id": "shank",
+      "label": "Band / Shank",
+      "kind": "metal"
+    },
+    {
+      "id": "outer_cushion_frame",
+      "label": "Outer Cushion Frame",
+      "kind": "metal"
+    },
+    {
+      "id": "inner_box_bezel",
+      "label": "Inner Square Bezel",
+      "kind": "metal"
+    },
+    {
+      "id": "scroll_gallery",
+      "label": "Art Deco Scroll Gallery",
+      "kind": "metal"
+    },
+    {
+      "id": "bead_prongs",
+      "label": "8 Corner Bead Prongs",
+      "kind": "metal"
+    },
+    {
+      "id": "gemstone_1",
+      "label": "Center Diamond",
+      "kind": "gem"
+    }
+  ],
+  "build_ms": 3535.5,
+  "triangles": 104690,
+  "qc_passed": true,
+  "castable_bodies": 1,
+  "wall_p5_mm": 0.4224,
+  "volume_mm3": 165.86,
+  "mass_22k_g": 2.637,
+  "metal_density_g_cm3": 15.9,
+  "alloy_label": "18K White Gold \u2014 Pd Alloy (Polished)",
+  "stone_count": 1,
+  "stone_carats": 0.338,
+  "stone_material": "diamond",
+  "ring_size_us": 7.0,
+  "ring_size_eu": 54.4,
+  "inner_diameter_mm": 17.32,
+  "extents_mm": [
+    19.51,
+    23.3,
+    8.72
+  ],
+  "mfg_status": "PASS",
+  "parameters": {
+    "scale_xy": 1.0,
+    "sheet_thickness_mm": 0.48,
+    "band_width_mm": 1.65,
+    "band_thickness_mm": 1.1,
+    "dome_height_mm": 4.35,
+    "stone_mode": "default",
+    "stone_material": "diamond",
+    "stone_size_mm": 4.55,
+    "metal_material": "gold_18k_white_polished",
+    "size_system": "us",
+    "size_value": 7.0,
+    "edge_softness": 0.62,
+    "surface_roughness": 0.17
+  },
+  "editable_parts": [
+    "shank",
+    "outer_cushion_frame",
+    "inner_box_bezel",
+    "scroll_gallery",
+    "bead_prongs",
+    "gemstones"
+  ],
+  "glb_url": "/showcase-assets/ring_6_artdeco_1920/model.glb",
+  "stl_url": "/showcase-assets/ring_6_artdeco_1920/castable.stl",
+  "obj_url": "/showcase-assets/ring_6_artdeco_1920/model.obj",
+  "tmf_url": "/showcase-assets/ring_6_artdeco_1920/model.3mf",
+  "step_url": "/showcase-assets/ring_6_artdeco_1920/model.step",
+  "recipe_url": "/showcase-assets/ring_6_artdeco_1920/recipe.json",
+  "bundle_url": "/showcase-assets/ring_6_artdeco_1920/editable_cad_bundle.zip",
+  "ref_url": "/showcase-assets/ring_6_artdeco_1920/reference.jpg"
+}

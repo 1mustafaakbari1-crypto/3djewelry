@@ -6,7 +6,7 @@
 >
 > **Project Status: Archived / Did Not Meet Production Goldsmith Quality**
 >
-> This repository publishes **all source code, all 38 generated 3D ring models (`implementations/agent-01/data/showcase/`), web UI files, reference assets, cleaned user prompts, and technical specifications** produced during this session. The user evaluated the generated 3D ring models as looking like synthetic/plastic procedural OBJ meshes rather than true master-goldsmith 3D fine jewelry with authentic microscopic detail, and requested that all previous boilerplate be removed and all session files, models, prompts (cleaned of strong language), tools, languages, and libraries be published openly and hosted on a free public URL.
+> This repository publishes **all source code, all 38 generated 3D ring models (`implementations/agent-01/data/showcase/`), web UI files, reference assets, the user prompt archive, and technical specifications** produced during this session. The user evaluated the generated 3D ring models as looking like synthetic/plastic procedural OBJ meshes rather than true master-goldsmith 3D fine jewelry with authentic microscopic detail, and requested that all previous boilerplate be removed and all session files, models, prompts, tools, software, languages, and libraries be published openly and hosted on a free public URL. **Prompt archive:** after the user supplied the original chat text, `PROMPTS_AND_SESSION_LOG.md` was updated with the available user-authored prompts in their original wording; it excludes assistant replies and tool logs rather than presenting them as user prompts.
 
 ---
 
@@ -59,6 +59,8 @@
 ### Tools, Services & External CAD Software Targets
 - **Sandbox & Dev Tools:** Arena.ai Linux Sandbox (`bash`, file tools, background process preview server, `web_search`, `image_search`), Git, GitHub CLI (`gh`), Node.js `v22.22.3`
 - **Cloud Storage Connector:** Google Drive API connector (backup folder `Atelier3D_Production_Jewelry_CAD`)
+- **Blender:** Not used by the active ring-generation pipeline; models are produced by project code using Trimesh/Manifold3D and displayed in the browser with Three.js.
+- **Rust:** Researched as a potential future CAD-kernel option; no Rust code is currently part of the application and no Rust toolchain was available in the workspace. See [`RUST_CAD_RESEARCH.md`](RUST_CAD_RESEARCH.md) for the repository comparison, constraints and staged migration gates.
 - **External CAD / Rendering Software Researched & Targeted for Export:**
   - **MatrixGold 4 / Rhino 3D / RhinoArtisan** (`.obj` + `.mtl` grouped by component, `.step`)
   - **Blender / ZBrush / Maya / Cinema 4D / KeyShot** (`.obj` + `.mtl`, `.glb`)
@@ -73,7 +75,8 @@ All previous repository boilerplate (`AGENTS.md`, `CHANGELOG.md`, `CONTRIBUTING.
 
 ### Documentation & Prompt Archive
 - `README.md` — This complete project archive, stack specification, and post-mortem
-- `PROMPTS_AND_SESSION_LOG.md` — Cleaned chronological log of all user prompts, design requirements, feedback, and iterations
+- `PROMPTS_AND_SESSION_LOG.md` — Verbatim archive of the user prompts available in the supplied chat transcript, including the full initial engineering specification
+- `RUST_CAD_RESEARCH.md` — GitHub-based comparison of Rust CAD kernels and a benchmark-first decision not to undertake an unverified full rewrite
 
 ### Core Python CAD & Server Package (`implementations/agent-01/jewelforge/`)
 | File | Description |

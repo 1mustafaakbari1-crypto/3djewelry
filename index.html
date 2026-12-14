@@ -364,13 +364,15 @@
       const file = activeAngle === 'side' ? 'reference_side.jpg'
                  : activeAngle === 'angle' ? 'reference_angle.jpg'
                  : 'reference.jpg';
+      const modelPreview = currentRing.preview_url ? `.${currentRing.preview_url}` : `${BASE}/${rid}/reference.jpg`;
+      img.alt = `${currentRing.title || currentRing.id} reference or 3D model preview`;
       img.onerror = () => {
         img.onerror = null;
-        img.src = `${BASE}/${rid}/reference.jpg`;
+        img.src = modelPreview;
       };
       img.src = activeAngle === 'top' && currentRing.reference_image_url
         ? currentRing.reference_image_url
-        : `${BASE}/${rid}/${file}`;
+        : (currentRing.preview_url ? modelPreview : `${BASE}/${rid}/${file}`);
       img.style.cursor = currentRing.reference_image_url ? 'zoom-in' : 'default';
       img.onclick = currentRing.reference_image_url
         ? () => window.open(currentRing.reference_image_url, '_blank', 'noopener')
@@ -393,9 +395,9 @@
     function selectRing(ring) {
       currentRing = ring;
       activeAngle = 'top';
-      document.querySelectorAll('.card').forEach((el) => {
-        el.classList.toggle('active', el.dataset.id === ring.id);
-      });
+      const cards = [...document.querySelectorAll('.card')];
+      cards.forEach((el) => el.classList.toggle('active', el.dataset.id === ring.id));
+      cards.find((el) => el.dataset.id === ring.id)?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
 
       const hasMultiAngle = Boolean(ring.ref_side_url || ring.id.startsWith('fl_') || ring.id === 'ring_6_artdeco_1920');
       document.getElementById('angleTabs').style.display = hasMultiAngle ? 'flex' : 'none';
@@ -493,8 +495,10 @@
         const btn = document.createElement('button');
         btn.className = 'card' + (currentRing && currentRing.id === ring.id ? ' active' : '');
         btn.dataset.id = ring.id;
+        const thumbnail = ring.preview_url ? `.${ring.preview_url}`
+          : (ring.reference_image_url || `${BASE}/${ring.id}/reference.jpg`);
         btn.innerHTML = `
-          <img src="${ring.reference_image_url || `${BASE}/${ring.id}/reference.jpg`}" alt="${ring.short || ring.id}" loading="lazy" />
+          <img src="${thumbnail}" alt="${ring.short || ring.id}" loading="lazy" />
           <div class="cname">${ring.short || ring.id}</div>
           <div class="cmeta">${ring.family || 'Signature'}</div>
         `;
@@ -581,10 +585,11 @@
           },
           ref_side_url: r.ref_side_url || r.ref_views?.find((v) => /side/i.test(v.label))?.url || null,
         }));
+        const requestedId = new URLSearchParams(window.location.search).get('item');
+        if (requestedId?.startsWith('afghan50_')) activeFamily = 'Afghan Concepts';
         renderFamilies();
         renderShelf();
         if (rings.length) {
-          const requestedId = new URLSearchParams(window.location.search).get('item');
           const initial = rings.find((r) => r.id === requestedId)
             || rings.find((r) => r.id === 'ring_39_image21_flower_statement')
             || rings[0];

@@ -353,6 +353,11 @@ def test_showcase_v5_api_customize_and_reset():
     assert len(catalog_rings) == 38 and all(r["qc_passed"] for r in catalog_rings)
     concepts = [r for r in rings if r.get("concept_only")]
     assert len(concepts) == 50 and all(not r["qc_passed"] and not r["manufacturing_approved"] for r in concepts)
+    crown = next(r for r in concepts if r["category"] == "crown")
+    assert crown["preview_url"].endswith("/preview.jpg")
+    preview = client.get(crown["preview_url"])
+    assert preview.status_code == 200 and preview.headers["content-type"].startswith("image/jpeg")
+    assert preview.content[:2] == bytes((255, 216))
     image21 = next(r for r in rings if r["id"] == "ring_39_image21_flower_statement")
     assert image21["qc_passed"] is False
     assert image21["castable_bodies"] == 7

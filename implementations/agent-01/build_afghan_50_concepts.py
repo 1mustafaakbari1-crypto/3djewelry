@@ -271,6 +271,53 @@ def _build(entry: dict[str, Any]) -> tuple[trimesh.Trimesh, trimesh.Trimesh | No
     return mm, gm
 
 
+def _render_preview(metal: trimesh.Trimesh, gem: trimesh.Trimesh | None, path: Path) -> None:
+    """Render a small honest preview from the exported concept meshes (not a reference photo)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import numpy as np
+    from mpl_toolkits.mplot3d.art3d import Poly3DCollection
+
+    fig = plt.figure(figsize=(4.0, 3.0), dpi=100, facecolor="#111318")
+    ax = fig.add_subplot(111, projection="3d")
+    ax.set_facecolor("#111318")
+    meshes = [(metal, np.array([0.88, 0.62, 0.22]))]
+    if gem is not None:
+        meshes.append((gem, np.array([0.08, 0.45, 0.72])))
+    all_pts = []
+    light = np.array([0.35, 0.52, 0.78])
+    light /= np.linalg.norm(light)
+    for mesh, base_rgb in meshes:
+        # Viewer uses Y-up. Convert to Matplotlib's Z-up so the preview matches it.
+        verts = mesh.vertices[:, [0, 2, 1]]
+        all_pts.append(verts)
+        polys = verts[mesh.faces]
+        normals = mesh.face_normals[:, [0, 2, 1]]
+        diffuse = np.clip(normals @ light, 0.0, 1.0)
+        intensity = 0.36 + 0.64 * diffuse
+        facecolors = np.clip(base_rgb[None, :] * intensity[:, None] + 0.035, 0.0, 1.0)
+        collection = Poly3DCollection(polys, facecolors=facecolors, edgecolors="none",
+                                      linewidths=0.0, alpha=1.0)
+        collection.set_zsort("average")
+        ax.add_collection3d(collection)
+    points = np.concatenate(all_pts)
+    lo, hi = points.min(axis=0), points.max(axis=0)
+    center = (lo + hi) / 2
+    spans = np.maximum(hi - lo, 1.0)
+    radius = float(spans.max()) * 0.43
+    ax.set_xlim(center[0] - radius, center[0] + radius)
+    ax.set_ylim(center[1] - radius, center[1] + radius)
+    ax.set_zlim(center[2] - radius, center[2] + radius)
+    ax.set_box_aspect((1, 1, 1))
+    ax.view_init(elev=24, azim=-52)
+    ax.set_axis_off()
+    fig.subplots_adjust(left=0, right=1, bottom=0, top=1)
+    fig.savefig(path, dpi=100, format="jpeg", facecolor=fig.get_facecolor(),
+                pil_kwargs={"quality": 90, "optimize": True}, bbox_inches="tight", pad_inches=0.03)
+    plt.close(fig)
+
+
 def build_pack() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     # The crown replaces the unreferenced placeholder strata ring, keeping exactly 50.
@@ -285,6 +332,7 @@ def build_pack() -> None:
             "model_status":"UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
             "model_node":entry["id"],
             "model_url":f"/implementations/agent-01/data/showcase/afghan_current_50/{entry['id']}/model.glb",
+            "preview_url":f"/implementations/agent-01/data/showcase/afghan_current_50/{entry['id']}/preview.jpg",
             "view_url":entry["source_url"],
             "reference_image_url":entry.get("reference_image_url"),
             "qc_passed":False,
@@ -297,11 +345,15 @@ def build_pack() -> None:
         out_catalog.append(summary)
         item_dir = OUT / entry["id"]
         item_dir.mkdir(parents=True, exist_ok=True)
+        stale_preview = item_dir / "preview.png"
+        if stale_preview.exists():
+            stale_preview.unlink()
         item_scene = trimesh.Scene()
         item_scene.add_geometry(metal_mesh, node_name=f"{entry['id']}__metal", geom_name=f"{entry['id']}__metal")
         if gem_mesh is not None and len(gem_mesh.faces):
             item_scene.add_geometry(gem_mesh, node_name=f"{entry['id']}__gemstone", geom_name=f"{entry['id']}__gemstone")
         (item_dir / "model.glb").write_bytes(item_scene.export(file_type="glb"))
+        _render_preview(metal_mesh, gem_mesh, item_dir / "preview.jpg")
         (item_dir / "recipe.json").write_text(json.dumps(summary, indent=2)+"\n")
     (OUT / "catalog.json").write_text(json.dumps(out_catalog, indent=2)+"\n")
 
@@ -315,9 +367,12 @@ def build_pack() -> None:
             "id": entry["id"], "title": entry["title"],
             "short": f"AFG Concept {entry['id'].split('_')[1]} · {entry['category'].title()}",
             "family": "Afghan Concepts", "verified_date": "Reference verification pending",
+            "category": entry["category"], "gemstone": entry["gemstone"],
+            "metal": entry["metal"], "style": entry["style"],
             "source_note": entry["source_note"],
             "model_status": entry["model_status"], "source_url": entry["source_url"],
             "model_url": entry["model_url"], "model_node": entry["model_node"],
+            "preview_url": entry["preview_url"],
             "recipe_url": f"/implementations/agent-01/data/showcase/afghan_current_50/{entry['id']}/recipe.json",
             "reference_image_url": entry.get("reference_image_url"),
             "ref_views": [{"label":"Open candidate reference page", "url":entry["source_url"]}],

@@ -2,11 +2,11 @@
 
 > **Live Free Hosted 3D Viewer (GitHub Pages):** **[https://1mustafaakbari1-crypto.github.io/3djewelry/](https://1mustafaakbari1-crypto.github.io/3djewelry/)**
 >
-> **Published Source Code & All 38 3D Models (`.glb`, `.json`, 3-side renders):** **[https://github.com/1mustafaakbari1-crypto/3djewelry](https://github.com/1mustafaakbari1-crypto/3djewelry)**
+> **Source Code & Model Archive (38 original catalog models + Image 21 + 50 reference-led concept studies):** **[https://github.com/1mustafaakbari1-crypto/3djewelry](https://github.com/1mustafaakbari1-crypto/3djewelry)**
 >
 > **Project Status: Archived / Did Not Meet Production Goldsmith Quality**
 >
-> This repository publishes **all source code, all 38 generated 3D ring models (`implementations/agent-01/data/showcase/`), web UI files, reference assets, the user prompt archive, and technical specifications** produced during this session. The user evaluated the generated 3D ring models as looking like synthetic/plastic procedural OBJ meshes rather than true master-goldsmith 3D fine jewelry with authentic microscopic detail, and requested that all previous boilerplate be removed and all session files, models, prompts, tools, software, languages, and libraries be published openly and hosted on a free public URL. **Prompt archive:** after the user supplied the original chat text, `PROMPTS_AND_SESSION_LOG.md` was updated with the available user-authored prompts in their original wording; it excludes assistant replies and tool logs rather than presenting them as user prompts.
+> This repository publishes **all source code, the 38 original catalog ring models plus the Image 21 conceptual reconstruction (`implementations/agent-01/data/showcase/`), web UI files, reference assets, the user prompt archive, and technical specifications** produced during this session. The user evaluated the generated 3D ring models as looking like synthetic/plastic procedural OBJ meshes rather than true master-goldsmith 3D fine jewelry with authentic microscopic detail, and requested that all previous boilerplate be removed and all session files, models, prompts, tools, software, languages, and libraries be published openly and hosted on a free public URL. **Prompt archive:** after the user supplied the original chat text, `PROMPTS_AND_SESSION_LOG.md` was updated with the available user-authored prompts in their original wording; it excludes assistant replies and tool logs rather than presenting them as user prompts.
 
 ---
 
@@ -103,14 +103,29 @@ All previous repository boilerplate (`AGENTS.md`, `CHANGELOG.md`, `CONTRIBUTING.
 | `jewelforge/critic.py` | Multi-angle visual inspection sheet generator |
 | `jewelforge/projects.py` | Project version store |
 
+### Unified Jewelry Workspace
+- `web/portal.html` — single-origin hub linking the Archive, Atelier Viewer, CAD Studio, and Image 21 view
+- FastAPI routes: `/` hub, `/archive`, `/atelier`, and `/studio`; all app sections and their assets load from one server
+
 ### Web Studio Frontend & Reference Assets (`implementations/agent-01/web/`)
 - `web/showcase.html` — Two-window Atelier 3D Ring Studio UI (family filter bar, 3-side reference viewer, Three.js PBR viewport, 1×–10× macro loupe zoom dock, Surface/Parts/Sizing controls, Reset to Default, History & Backup, multi-channel Export & Workspace Saver)
 - `web/vendor/three-bundle.js` — Bundled Three.js `0.183.2` ESM library
 - `web/index.html`, `web/static/app.js`, `web/static/styles.css` — Engineering workbench frontend
 - `web/static/refs/*.jpg` — HD reference ring photos (`ring_0` through `ring_16`, including 3 views of `ring_6_artdeco_1920`)
 
+### Image 21 Ring Reconstruction
+- `implementations/agent-01/build_image21_flower_ring.py` — Reproducible procedural builder for the user-supplied floral statement-ring photo
+- `implementations/agent-01/data/showcase/ring_39_image21_flower_statement/` — Source image, editable grouped GLB and OBJ/MTL, recipe/provenance, three model renders, and comparison sheet (editable files are kept individually to avoid duplicate archive storage)
+- Status: **conceptual single-photo interpretation**, not a claim of exact reverse engineering or manufacturing approval. Scale, alloy, shank underside, and hidden construction are unknown; size 7 and five-flower layout are assumptions.
+- QA actually performed: GLB and OBJ reloaded; 6 GLB component groups and 99,424 source triangles; each component mesh is watertight. Manifold3D union produced a watertight mesh split into **7 disconnected bodies**. Inward-ray wall sampling (400 samples) measured p5 = **0.1973 mm**. This is a conceptual visual reconstruction only—not manufacturing-ready or approved for printing/casting; the detached details and thin features need redesign and qualified jeweler/foundry review.
+
+### Afghan Jewelry Concepts (50)
+- `implementations/agent-01/build_afghan_50_concepts.py` — reproducible parametric concept builder
+- `implementations/agent-01/data/showcase/afghan_current_50/` — 50 individual GLBs and recipes, with catalog and reference-status notes
+- All are exploratory concepts, not production CAD. Candidate product pages are marked unverified; the 50th placeholder ring was replaced by a higher-resolution Afghan wedding headpiece reference study. No 10 g weight or manufacturing status is claimed.
+
 ### Tests & Dependencies
-- `implementations/agent-01/tests/test_jewelforge.py` — 41 automated pytest checks covering CAD geometry, validation, multi-part OBJ+MTL exports, API routes, Reset, and downloads
+- `implementations/agent-01/tests/test_jewelforge.py` — 41 automated pytest checks covering original catalog CAD, concept flags, validation, multi-part OBJ+MTL exports, API routes, Reset, and downloads
 - `implementations/agent-01/requirements.txt` — Python dependency specification
 
 ---

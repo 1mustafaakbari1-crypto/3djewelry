@@ -57,7 +57,7 @@
         "kind": "gem"
       }
     ],
-    "build_ms": 3535.5,
+    "build_ms": 3595.0,
     "triangles": 104690,
     "qc_passed": true,
     "castable_bodies": 1,
@@ -298,7 +298,7 @@
         "kind": "metal"
       }
     ],
-    "build_ms": 2125.7,
+    "build_ms": 2247.6,
     "triangles": 36776,
     "qc_passed": true,
     "castable_bodies": 1,
@@ -597,7 +597,7 @@
         "kind": "gem"
       }
     ],
-    "build_ms": 2006.1,
+    "build_ms": 2024.1,
     "triangles": 40500,
     "qc_passed": true,
     "castable_bodies": 1,
@@ -1003,7 +1003,7 @@
         "kind": "gem"
       }
     ],
-    "build_ms": 913.0,
+    "build_ms": 895.6,
     "triangles": 29238,
     "qc_passed": true,
     "castable_bodies": 1,
@@ -3928,5 +3928,1479 @@
     "recipe_url": "/showcase-assets/fl_30_infinity_floret/recipe.json",
     "bundle_url": "/showcase-assets/fl_30_infinity_floret/editable_cad_bundle.zip",
     "ref_url": "/showcase-assets/fl_30_infinity_floret/reference.jpg"
+  },
+  {
+    "id": "ring_39_image21_flower_statement",
+    "title": "Image 21 \u2014 Layered Five-Flower Gold Statement Ring (Concept Reconstruction)",
+    "short": "Image 21 \u00b7 Flower Cluster",
+    "family": "Signature",
+    "verified_date": "User-provided image; date unknown",
+    "source_note": "Single oblique image \u00b7 5-flower interpretation \u00b7 US size 7 assumed \u00b7 alloy unknown",
+    "cam_preset": [
+      0.0,
+      18.0,
+      30.0
+    ],
+    "ref_views": [
+      {
+        "label": "Original Photo",
+        "url": "/showcase-assets/ring_39_image21_flower_statement/reference.jpg"
+      },
+      {
+        "label": "Model Side",
+        "url": "/showcase-assets/ring_39_image21_flower_statement/render_side.jpg"
+      },
+      {
+        "label": "Model 3/4",
+        "url": "/showcase-assets/ring_39_image21_flower_statement/render_angle.jpg"
+      }
+    ],
+    "ref_side_url": "/showcase-assets/ring_39_image21_flower_statement/render_side.jpg",
+    "parts_meta": [
+      {
+        "id": "comfort_shank",
+        "label": "Comfort Shank",
+        "kind": "metal"
+      },
+      {
+        "id": "layered_sculpted_petals",
+        "label": "Five Layered Flower Heads",
+        "kind": "metal"
+      },
+      {
+        "id": "open_center_collars",
+        "label": "Open Flower Centers",
+        "kind": "metal"
+      },
+      {
+        "id": "micro_granulation",
+        "label": "Micro Granulation",
+        "kind": "metal"
+      },
+      {
+        "id": "flowing_shoulder_vines",
+        "label": "Flowing Shoulder Vines",
+        "kind": "metal"
+      },
+      {
+        "id": "under_gallery_supports",
+        "label": "Under-Gallery Supports",
+        "kind": "metal"
+      }
+    ],
+    "triangles": 99424,
+    "qc_passed": false,
+    "castable_bodies": 7,
+    "wall_p5_mm": 0.1973,
+    "mass_22k_g": null,
+    "ring_size_us": 7,
+    "inner_diameter_mm": 17.32,
+    "editable_parts": true,
+    "model_status": "CONCEPTUAL_SINGLE_PHOTO_RECONSTRUCTION",
+    "glb_url": "./ring_39_image21_flower_statement/model.glb",
+    "recipe_url": "./ring_39_image21_flower_statement/recipe.json",
+    "ref_url": "./ring_39_image21_flower_statement/reference.jpg",
+    "mfg_status": "FAIL_DISCONNECTED_DETAILS_AND_THIN_WALLS",
+    "subtitle": "Concept reconstruction \u00b7 NOT manufacturing approved"
+  },
+  {
+    "id": "afghan50_01_bawar_beaded_necklace",
+    "title": "Bawar Beaded Necklace",
+    "short": "AFG Concept 01 \u00b7 Necklace",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/bawar-beaded-necklace",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_01_bawar_beaded_necklace/model.glb",
+    "model_node": "afghan50_01_bawar_beaded_necklace",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_01_bawar_beaded_necklace/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/bawar-beaded-necklace"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/bawar-beaded-necklace",
+    "triangles": 542,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_01_bawar_beaded_necklace/model.glb"
+  },
+  {
+    "id": "afghan50_02_atash_beaded_necklace",
+    "title": "Atash Beaded Necklace",
+    "short": "AFG Concept 02 \u00b7 Necklace",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/atash-beaded-necklace",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_02_atash_beaded_necklace/model.glb",
+    "model_node": "afghan50_02_atash_beaded_necklace",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_02_atash_beaded_necklace/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/atash-beaded-necklace"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/atash-beaded-necklace",
+    "triangles": 542,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_02_atash_beaded_necklace/model.glb"
+  },
+  {
+    "id": "afghan50_03_tilism_beaded_necklace",
+    "title": "Tilism Necklace",
+    "short": "AFG Concept 03 \u00b7 Necklace",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/tilism-beaded-necklace",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_03_tilism_beaded_necklace/model.glb",
+    "model_node": "afghan50_03_tilism_beaded_necklace",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_03_tilism_beaded_necklace/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/tilism-beaded-necklace"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/tilism-beaded-necklace",
+    "triangles": 542,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_03_tilism_beaded_necklace/model.glb"
+  },
+  {
+    "id": "afghan50_04_kochni_beaded_necklace",
+    "title": "Kochni Necklace",
+    "short": "AFG Concept 04 \u00b7 Necklace",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/kochni-beaded-necklace",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_04_kochni_beaded_necklace/model.glb",
+    "model_node": "afghan50_04_kochni_beaded_necklace",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_04_kochni_beaded_necklace/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/kochni-beaded-necklace"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/kochni-beaded-necklace",
+    "triangles": 542,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_04_kochni_beaded_necklace/model.glb"
+  },
+  {
+    "id": "afghan50_05_wassel_handmade_chain",
+    "title": "Wassel Handmade Chain Necklace",
+    "short": "AFG Concept 05 \u00b7 Necklace",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/wassel-handmade-chain-necklace",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_05_wassel_handmade_chain/model.glb",
+    "model_node": "afghan50_05_wassel_handmade_chain",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_05_wassel_handmade_chain/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/wassel-handmade-chain-necklace"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/wassel-handmade-chain-necklace",
+    "triangles": 542,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_05_wassel_handmade_chain/model.glb"
+  },
+  {
+    "id": "afghan50_06_carnelia_earrings",
+    "title": "Carnelia Earrings",
+    "short": "AFG Concept 06 \u00b7 Earrings",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/carnelia-earrings",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_06_carnelia_earrings/model.glb",
+    "model_node": "afghan50_06_carnelia_earrings",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_06_carnelia_earrings/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/carnelia-earrings"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/carnelia-earrings",
+    "triangles": 430,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_06_carnelia_earrings/model.glb"
+  },
+  {
+    "id": "afghan50_07_chasma_crescent_hoops",
+    "title": "Chasma Crescent Hoop Earrings",
+    "short": "AFG Concept 07 \u00b7 Earrings",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/chasma-crescent-hoop-earrings",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_07_chasma_crescent_hoops/model.glb",
+    "model_node": "afghan50_07_chasma_crescent_hoops",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_07_chasma_crescent_hoops/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/chasma-crescent-hoop-earrings"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/chasma-crescent-hoop-earrings",
+    "triangles": 430,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_07_chasma_crescent_hoops/model.glb"
+  },
+  {
+    "id": "afghan50_08_friya_drop_earrings",
+    "title": "Friya Drop Earrings",
+    "short": "AFG Concept 08 \u00b7 Earrings",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/friya-drop-earrings",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_08_friya_drop_earrings/model.glb",
+    "model_node": "afghan50_08_friya_drop_earrings",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_08_friya_drop_earrings/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/friya-drop-earrings"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/friya-drop-earrings",
+    "triangles": 430,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_08_friya_drop_earrings/model.glb"
+  },
+  {
+    "id": "afghan50_09_friya_ring",
+    "title": "Friya Ring",
+    "short": "AFG Concept 09 \u00b7 Ring",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/friya-ring",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_09_friya_ring/model.glb",
+    "model_node": "afghan50_09_friya_ring",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_09_friya_ring/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/friya-ring"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/friya-ring",
+    "triangles": 430,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_09_friya_ring/model.glb"
+  },
+  {
+    "id": "afghan50_10_lalai_ring",
+    "title": "Lalai Ring",
+    "short": "AFG Concept 10 \u00b7 Ring",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/lalai-ring",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_10_lalai_ring/model.glb",
+    "model_node": "afghan50_10_lalai_ring",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_10_lalai_ring/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/lalai-ring"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/lalai-ring",
+    "triangles": 430,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_10_lalai_ring/model.glb"
+  },
+  {
+    "id": "afghan50_11_carnelia_ring",
+    "title": "Carnelia Ring",
+    "short": "AFG Concept 11 \u00b7 Ring",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/carnelia-ring",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_11_carnelia_ring/model.glb",
+    "model_node": "afghan50_11_carnelia_ring",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_11_carnelia_ring/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/carnelia-ring"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/carnelia-ring",
+    "triangles": 430,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_11_carnelia_ring/model.glb"
+  },
+  {
+    "id": "afghan50_12_naan_scalloped_earrings",
+    "title": "Scalloped Naan Earrings",
+    "short": "AFG Concept 12 \u00b7 Earrings",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/naan-post-earrings",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_12_naan_scalloped_earrings/model.glb",
+    "model_node": "afghan50_12_naan_scalloped_earrings",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_12_naan_scalloped_earrings/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/naan-post-earrings"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/naan-post-earrings",
+    "triangles": 618,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_12_naan_scalloped_earrings/model.glb"
+  },
+  {
+    "id": "afghan50_13_naan_shell_earrings",
+    "title": "Shell Naan Earrings",
+    "short": "AFG Concept 13 \u00b7 Earrings",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/naan-drop-earrings-2",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_13_naan_shell_earrings/model.glb",
+    "model_node": "afghan50_13_naan_shell_earrings",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_13_naan_shell_earrings/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/naan-drop-earrings-2"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/naan-drop-earrings-2",
+    "triangles": 638,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_13_naan_shell_earrings/model.glb"
+  },
+  {
+    "id": "afghan50_14_naan_long_earrings",
+    "title": "Long Naan Earrings",
+    "short": "AFG Concept 14 \u00b7 Earrings",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/naan-drop-earrings-1",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_14_naan_long_earrings/model.glb",
+    "model_node": "afghan50_14_naan_long_earrings",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_14_naan_long_earrings/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/naan-drop-earrings-1"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/naan-drop-earrings-1",
+    "triangles": 620,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_14_naan_long_earrings/model.glb"
+  },
+  {
+    "id": "afghan50_15_naan_swirl_earrings",
+    "title": "Swirl Naan Earrings",
+    "short": "AFG Concept 15 \u00b7 Earrings",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/swirl-naan-post-earrings",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_15_naan_swirl_earrings/model.glb",
+    "model_node": "afghan50_15_naan_swirl_earrings",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_15_naan_swirl_earrings/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/swirl-naan-post-earrings"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/swirl-naan-post-earrings",
+    "triangles": 430,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_15_naan_swirl_earrings/model.glb"
+  },
+  {
+    "id": "afghan50_16_naan_long_pendant",
+    "title": "Long Naan Pendant",
+    "short": "AFG Concept 16 \u00b7 Necklace",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/naan-pendant-necklace",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_16_naan_long_pendant/model.glb",
+    "model_node": "afghan50_16_naan_long_pendant",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_16_naan_long_pendant/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/naan-pendant-necklace"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/naan-pendant-necklace",
+    "triangles": 620,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_16_naan_long_pendant/model.glb"
+  },
+  {
+    "id": "afghan50_17_naan_scalloped_pendant",
+    "title": "Scalloped Naan Pendant",
+    "short": "AFG Concept 17 \u00b7 Necklace",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/naan-scalloped-pendant-necklace",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_17_naan_scalloped_pendant/model.glb",
+    "model_node": "afghan50_17_naan_scalloped_pendant",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_17_naan_scalloped_pendant/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/naan-scalloped-pendant-necklace"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/naan-scalloped-pendant-necklace",
+    "triangles": 620,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_17_naan_scalloped_pendant/model.glb"
+  },
+  {
+    "id": "afghan50_18_mahtab_lapis_pendant",
+    "title": "Maht\u0101b Lapis Pendant",
+    "short": "AFG Concept 18 \u00b7 Necklace",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/the-cosmos-collection-mahtab-lapis-pendant",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_18_mahtab_lapis_pendant/model.glb",
+    "model_node": "afghan50_18_mahtab_lapis_pendant",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_18_mahtab_lapis_pendant/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/the-cosmos-collection-mahtab-lapis-pendant"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/the-cosmos-collection-mahtab-lapis-pendant",
+    "triangles": 542,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_18_mahtab_lapis_pendant/model.glb"
+  },
+  {
+    "id": "afghan50_19_charkh_hoops",
+    "title": "Charkh Hoop Earrings",
+    "short": "AFG Concept 19 \u00b7 Earrings",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/the-cosmos-collection-earrings-charkh-hoops",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_19_charkh_hoops/model.glb",
+    "model_node": "afghan50_19_charkh_hoops",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_19_charkh_hoops/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/the-cosmos-collection-earrings-charkh-hoops"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/the-cosmos-collection-earrings-charkh-hoops",
+    "triangles": 430,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_19_charkh_hoops/model.glb"
+  },
+  {
+    "id": "afghan50_20_malian_twist_earrings",
+    "title": "Malian Twist Earrings",
+    "short": "AFG Concept 20 \u00b7 Earrings",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/large-malian-earrings",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_20_malian_twist_earrings/model.glb",
+    "model_node": "afghan50_20_malian_twist_earrings",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_20_malian_twist_earrings/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/large-malian-earrings"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/large-malian-earrings",
+    "triangles": 430,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_20_malian_twist_earrings/model.glb"
+  },
+  {
+    "id": "afghan50_21_lapis_hoops",
+    "title": "Hoops with Lapis",
+    "short": "AFG Concept 21 \u00b7 Earrings",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/hoops-with-lapis",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_21_lapis_hoops/model.glb",
+    "model_node": "afghan50_21_lapis_hoops",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_21_lapis_hoops/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/hoops-with-lapis"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/hoops-with-lapis",
+    "triangles": 430,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_21_lapis_hoops/model.glb"
+  },
+  {
+    "id": "afghan50_22_stack_ring",
+    "title": "ISHKAR Stack Ring",
+    "short": "AFG Concept 22 \u00b7 Ring",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/ishkar-stack-ring",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_22_stack_ring/model.glb",
+    "model_node": "afghan50_22_stack_ring",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_22_stack_ring/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/ishkar-stack-ring"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/ishkar-stack-ring",
+    "triangles": 430,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_22_stack_ring/model.glb"
+  },
+  {
+    "id": "afghan50_23_mini_hoops",
+    "title": "Mini Hoops",
+    "short": "AFG Concept 23 \u00b7 Earrings",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/mini-hoops",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_23_mini_hoops/model.glb",
+    "model_node": "afghan50_23_mini_hoops",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_23_mini_hoops/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/mini-hoops"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/mini-hoops",
+    "triangles": 430,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_23_mini_hoops/model.glb"
+  },
+  {
+    "id": "afghan50_24_four_rivers_ring",
+    "title": "Four Rivers Ring",
+    "short": "AFG Concept 24 \u00b7 Ring",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/four-rivers-ring",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_24_four_rivers_ring/model.glb",
+    "model_node": "afghan50_24_four_rivers_ring",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_24_four_rivers_ring/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/four-rivers-ring"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/four-rivers-ring",
+    "triangles": 430,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_24_four_rivers_ring/model.glb"
+  },
+  {
+    "id": "afghan50_25_gold_band_lapis",
+    "title": "Gold Plated Band Lapis",
+    "short": "AFG Concept 25 \u00b7 Ring",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/gold-plated-band-lapis",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_25_gold_band_lapis/model.glb",
+    "model_node": "afghan50_25_gold_band_lapis",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_25_gold_band_lapis/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/gold-plated-band-lapis"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/gold-plated-band-lapis",
+    "triangles": 430,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_25_gold_band_lapis/model.glb"
+  },
+  {
+    "id": "afghan50_26_ishkar_pendant",
+    "title": "ISHKAR Pendant",
+    "short": "AFG Concept 26 \u00b7 Necklace",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/ishkar-pendant",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_26_ishkar_pendant/model.glb",
+    "model_node": "afghan50_26_ishkar_pendant",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_26_ishkar_pendant/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/ishkar-pendant"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/ishkar-pendant",
+    "triangles": 542,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_26_ishkar_pendant/model.glb"
+  },
+  {
+    "id": "afghan50_27_hewn_turquoise_pendant",
+    "title": "Hewn Turquoise Pendant",
+    "short": "AFG Concept 27 \u00b7 Necklace",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/hewn-bamiyan-turquoise-pendant",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_27_hewn_turquoise_pendant/model.glb",
+    "model_node": "afghan50_27_hewn_turquoise_pendant",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_27_hewn_turquoise_pendant/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/hewn-bamiyan-turquoise-pendant"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/hewn-bamiyan-turquoise-pendant",
+    "triangles": 620,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_27_hewn_turquoise_pendant/model.glb"
+  },
+  {
+    "id": "afghan50_28_hewn_lapis_pendant",
+    "title": "Hewn Lapis Pendant",
+    "short": "AFG Concept 28 \u00b7 Necklace",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/hewn-lapis-pendant",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_28_hewn_lapis_pendant/model.glb",
+    "model_node": "afghan50_28_hewn_lapis_pendant",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_28_hewn_lapis_pendant/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/hewn-lapis-pendant"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/hewn-lapis-pendant",
+    "triangles": 620,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_28_hewn_lapis_pendant/model.glb"
+  },
+  {
+    "id": "afghan50_29_asman_studs",
+    "title": "Small Asman Studs",
+    "short": "AFG Concept 29 \u00b7 Earrings",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/small-hoop-studs-with-lapis-lazuli",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_29_asman_studs/model.glb",
+    "model_node": "afghan50_29_asman_studs",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_29_asman_studs/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/small-hoop-studs-with-lapis-lazuli"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/small-hoop-studs-with-lapis-lazuli",
+    "triangles": 620,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_29_asman_studs/model.glb"
+  },
+  {
+    "id": "afghan50_30_chasma_pendant",
+    "title": "Chasma Drop Pendant",
+    "short": "AFG Concept 30 \u00b7 Necklace",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/lapis-lazuli-chasma-pendant",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_30_chasma_pendant/model.glb",
+    "model_node": "afghan50_30_chasma_pendant",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_30_chasma_pendant/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/lapis-lazuli-chasma-pendant"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/lapis-lazuli-chasma-pendant",
+    "triangles": 620,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_30_chasma_pendant/model.glb"
+  },
+  {
+    "id": "afghan50_31_lapis_tops",
+    "title": "ISHKAR Lapis Tops",
+    "short": "AFG Concept 31 \u00b7 Earrings",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/ishkar-lapis-tops",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_31_lapis_tops/model.glb",
+    "model_node": "afghan50_31_lapis_tops",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_31_lapis_tops/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/ishkar-lapis-tops"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/ishkar-lapis-tops",
+    "triangles": 620,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_31_lapis_tops/model.glb"
+  },
+  {
+    "id": "afghan50_32_silver_band_lapis",
+    "title": "Silver Band Lapis",
+    "short": "AFG Concept 32 \u00b7 Ring",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/silver-band-lapis",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_32_silver_band_lapis/model.glb",
+    "model_node": "afghan50_32_silver_band_lapis",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_32_silver_band_lapis/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/silver-band-lapis"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/silver-band-lapis",
+    "triangles": 620,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_32_silver_band_lapis/model.glb"
+  },
+  {
+    "id": "afghan50_33_bamiyan_tops",
+    "title": "Bamiyan Turquoise Tops",
+    "short": "AFG Concept 33 \u00b7 Earrings",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/bamiyan-turquoise-tops",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_33_bamiyan_tops/model.glb",
+    "model_node": "afghan50_33_bamiyan_tops",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_33_bamiyan_tops/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/bamiyan-turquoise-tops"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/bamiyan-turquoise-tops",
+    "triangles": 620,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_33_bamiyan_tops/model.glb"
+  },
+  {
+    "id": "afghan50_34_rabia_necklace",
+    "title": "Rabia Necklace",
+    "short": "AFG Concept 34 \u00b7 Necklace",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/rabia-necklace",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_34_rabia_necklace/model.glb",
+    "model_node": "afghan50_34_rabia_necklace",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_34_rabia_necklace/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/rabia-necklace"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/rabia-necklace",
+    "triangles": 542,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_34_rabia_necklace/model.glb"
+  },
+  {
+    "id": "afghan50_35_four_forests_ring",
+    "title": "Four Forests Ring",
+    "short": "AFG Concept 35 \u00b7 Ring",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/four-forests-ring",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_35_four_forests_ring/model.glb",
+    "model_node": "afghan50_35_four_forests_ring",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_35_four_forests_ring/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/four-forests-ring"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/four-forests-ring",
+    "triangles": 430,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_35_four_forests_ring/model.glb"
+  },
+  {
+    "id": "afghan50_36_gold_plated_bangle",
+    "title": "Gold Plated Bangle",
+    "short": "AFG Concept 36 \u00b7 Bracelet",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/gold-plated-bangle",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_36_gold_plated_bangle/model.glb",
+    "model_node": "afghan50_36_gold_plated_bangle",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_36_gold_plated_bangle/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/gold-plated-bangle"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/gold-plated-bangle",
+    "triangles": 620,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_36_gold_plated_bangle/model.glb"
+  },
+  {
+    "id": "afghan50_37_link_earring_lapis",
+    "title": "Link Earring with Lapis",
+    "short": "AFG Concept 37 \u00b7 Earrings",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/lapis-lazuli-link-earring",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_37_link_earring_lapis/model.glb",
+    "model_node": "afghan50_37_link_earring_lapis",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_37_link_earring_lapis/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/lapis-lazuli-link-earring"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/lapis-lazuli-link-earring",
+    "triangles": 620,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_37_link_earring_lapis/model.glb"
+  },
+  {
+    "id": "afghan50_38_nazo_earrings",
+    "title": "Nazo Earrings",
+    "short": "AFG Concept 38 \u00b7 Earrings",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/nazo-earrings",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_38_nazo_earrings/model.glb",
+    "model_node": "afghan50_38_nazo_earrings",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_38_nazo_earrings/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/nazo-earrings"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/nazo-earrings",
+    "triangles": 430,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_38_nazo_earrings/model.glb"
+  },
+  {
+    "id": "afghan50_39_zamen_studs",
+    "title": "Small Zamen Studs",
+    "short": "AFG Concept 39 \u00b7 Earrings",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/small-hoop-studs-with-bamiyan-turquoise",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_39_zamen_studs/model.glb",
+    "model_node": "afghan50_39_zamen_studs",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_39_zamen_studs/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/small-hoop-studs-with-bamiyan-turquoise"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/small-hoop-studs-with-bamiyan-turquoise",
+    "triangles": 620,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_39_zamen_studs/model.glb"
+  },
+  {
+    "id": "afghan50_40_lapis_cradle_studs",
+    "title": "Lapis Cradle Studs",
+    "short": "AFG Concept 40 \u00b7 Earrings",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/lapis-cradle-studs",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_40_lapis_cradle_studs/model.glb",
+    "model_node": "afghan50_40_lapis_cradle_studs",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_40_lapis_cradle_studs/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/lapis-cradle-studs"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/lapis-cradle-studs",
+    "triangles": 620,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_40_lapis_cradle_studs/model.glb"
+  },
+  {
+    "id": "afghan50_41_handmade_chain",
+    "title": "Handmade Chain",
+    "short": "AFG Concept 41 \u00b7 Necklace",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/handmade-chain",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_41_handmade_chain/model.glb",
+    "model_node": "afghan50_41_handmade_chain",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_41_handmade_chain/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/handmade-chain"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/handmade-chain",
+    "triangles": 620,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_41_handmade_chain/model.glb"
+  },
+  {
+    "id": "afghan50_42_bamiyan_cradle_studs",
+    "title": "Bamiyan Cradle Studs",
+    "short": "AFG Concept 42 \u00b7 Earrings",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/bamiyan-turquoise-cradle-studs",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_42_bamiyan_cradle_studs/model.glb",
+    "model_node": "afghan50_42_bamiyan_cradle_studs",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_42_bamiyan_cradle_studs/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/bamiyan-turquoise-cradle-studs"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/bamiyan-turquoise-cradle-studs",
+    "triangles": 620,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_42_bamiyan_cradle_studs/model.glb"
+  },
+  {
+    "id": "afghan50_43_lapis_singles_cufflinks",
+    "title": "Polished Lapis Singles Cufflinks",
+    "short": "AFG Concept 43 \u00b7 Cufflinks",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/polished-lapis-cufflinks-singles",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_43_lapis_singles_cufflinks/model.glb",
+    "model_node": "afghan50_43_lapis_singles_cufflinks",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_43_lapis_singles_cufflinks/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/polished-lapis-cufflinks-singles"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/polished-lapis-cufflinks-singles",
+    "triangles": 620,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_43_lapis_singles_cufflinks/model.glb"
+  },
+  {
+    "id": "afghan50_44_silver_bangle",
+    "title": "Silver Bangle",
+    "short": "AFG Concept 44 \u00b7 Bracelet",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/sterling-silver-bangle",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_44_silver_bangle/model.glb",
+    "model_node": "afghan50_44_silver_bangle",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_44_silver_bangle/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/sterling-silver-bangle"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/sterling-silver-bangle",
+    "triangles": 620,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_44_silver_bangle/model.glb"
+  },
+  {
+    "id": "afghan50_45_lapis_love_drops",
+    "title": "Lapis Love Drop Earrings",
+    "short": "AFG Concept 45 \u00b7 Earrings",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/lapis-love-drop-earrings",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_45_lapis_love_drops/model.glb",
+    "model_node": "afghan50_45_lapis_love_drops",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_45_lapis_love_drops/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/lapis-love-drop-earrings"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/lapis-love-drop-earrings",
+    "triangles": 620,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_45_lapis_love_drops/model.glb"
+  },
+  {
+    "id": "afghan50_46_malalai_earrings",
+    "title": "Malalai Earrings",
+    "short": "AFG Concept 46 \u00b7 Earrings",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/malalai-earrings",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_46_malalai_earrings/model.glb",
+    "model_node": "afghan50_46_malalai_earrings",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_46_malalai_earrings/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/malalai-earrings"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/malalai-earrings",
+    "triangles": 430,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_46_malalai_earrings/model.glb"
+  },
+  {
+    "id": "afghan50_47_lapis_double_cufflinks",
+    "title": "Lapis Doubles Cufflinks",
+    "short": "AFG Concept 47 \u00b7 Cufflinks",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/lapis-cufflinks-doubles",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_47_lapis_double_cufflinks/model.glb",
+    "model_node": "afghan50_47_lapis_double_cufflinks",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_47_lapis_double_cufflinks/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/lapis-cufflinks-doubles"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/lapis-cufflinks-doubles",
+    "triangles": 620,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_47_lapis_double_cufflinks/model.glb"
+  },
+  {
+    "id": "afghan50_48_foladi_studs",
+    "title": "Foladi Stud Earrings - Lapis",
+    "short": "AFG Concept 48 \u00b7 Earrings",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/lapis-lazuli-foladi-earrings",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_48_foladi_studs/model.glb",
+    "model_node": "afghan50_48_foladi_studs",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_48_foladi_studs/recipe.json",
+    "reference_image_url": null,
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/lapis-lazuli-foladi-earrings"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/lapis-lazuli-foladi-earrings",
+    "triangles": 620,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_48_foladi_studs/model.glb"
+  },
+  {
+    "id": "afghan50_49_snow_leopard_silver",
+    "title": "Snow Leopard Talisman Silver",
+    "short": "AFG Concept 49 \u00b7 Necklace",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.ishkar.com/products/sterling-silver-snow-leopard-talisman",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_49_snow_leopard_silver/model.glb",
+    "model_node": "afghan50_49_snow_leopard_silver",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_49_snow_leopard_silver/recipe.json",
+    "reference_image_url": "https://www.ishkar.com/cdn/shop/files/ISHKAR_Jewellery_Snow_Leopard_Pendant_Silver_Front.png?v=1758898302&width=1500",
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.ishkar.com/products/sterling-silver-snow-leopard-talisman"
+      }
+    ],
+    "reference_url": "https://www.ishkar.com/products/sterling-silver-snow-leopard-talisman",
+    "triangles": 542,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_49_snow_leopard_silver/model.glb"
+  },
+  {
+    "id": "afghan50_50_taj_bridal_headpiece",
+    "title": "Afghan Bridal Taj Headpiece \u2014 Reference Concept",
+    "short": "AFG Concept 50 \u00b7 Crown",
+    "family": "Afghan Concepts",
+    "verified_date": "Reference verification pending",
+    "source_note": "1080px image and listing titled Traditional Afghan Headpiece: Wedding Jewelry. The page notes a production partner in Islamabad; the actual maker/provenance and whether it depicts the precise crown silhouette are unverified. Model is a conceptual interpretation of the supplied crown search reference, not a reconstruction.",
+    "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+    "source_url": "https://www.etsy.com/listing/1169294880/traditional-afghani-headpiece-jewelry",
+    "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_50_taj_bridal_headpiece/model.glb",
+    "model_node": "afghan50_50_taj_bridal_headpiece",
+    "recipe_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_50_taj_bridal_headpiece/recipe.json",
+    "reference_image_url": "https://i.etsystatic.com/34305686/r/il/117b25/3732789441/il_1080xN.3732789441_q4wv.jpg",
+    "ref_views": [
+      {
+        "label": "Open candidate reference page",
+        "url": "https://www.etsy.com/listing/1169294880/traditional-afghani-headpiece-jewelry"
+      }
+    ],
+    "reference_url": "https://www.etsy.com/listing/1169294880/traditional-afghani-headpiece-jewelry",
+    "triangles": 17464,
+    "qc_passed": false,
+    "mass_22k_g": null,
+    "stone_count": null,
+    "concept_only": true,
+    "manufacturing_approved": false,
+    "model_pack_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_50_taj_bridal_headpiece/model.glb"
   }
 ]

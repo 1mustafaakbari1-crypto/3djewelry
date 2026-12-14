@@ -1,0 +1,7 @@
+# https://github.com/mikedh/trimesh
+
+newmtl 22K-yellow-gold-appearance
+Ka 0.40000000 0.40000000 0.40000000
+Kd 0.94509804 0.73725490 0.21176471
+Ks 0.40000000 0.40000000 0.40000000
+Ns 851.76681921

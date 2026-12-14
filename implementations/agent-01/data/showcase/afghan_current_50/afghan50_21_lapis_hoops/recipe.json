@@ -1,0 +1,24 @@
+{
+  "id": "afghan50_21_lapis_hoops",
+  "title": "Hoops with Lapis",
+  "handle": "hoops-with-lapis",
+  "category": "earrings",
+  "gemstone": "lapis_lazuli",
+  "metal": "gold_18k_yellow_polished",
+  "style": "hoop",
+  "source_url": "https://www.ishkar.com/products/hoops-with-lapis",
+  "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
+  "model_status": "UNVERIFIED_REFERENCE_ARCHETYPE_CONCEPT",
+  "model_node": "afghan50_21_lapis_hoops",
+  "model_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_21_lapis_hoops/model.glb",
+  "view_url": "https://www.ishkar.com/products/hoops-with-lapis",
+  "reference_image_url": null,
+  "qc_passed": false,
+  "manufacturing_approved": false,
+  "assumptions": [
+    "Visual archetype inferred from product page; not a photo-matched scan.",
+    "Exact scale, hidden geometry, alloy, setting construction and tolerances are unknown unless page-stated.",
+    "Not for manufacturing or stone-setting instructions."
+  ],
+  "triangles": 430
+}

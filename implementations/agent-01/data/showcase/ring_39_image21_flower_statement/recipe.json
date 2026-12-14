@@ -1,0 +1,69 @@
+{
+  "id": "ring_39_image21_flower_statement",
+  "title": "Image 21 \u2014 Layered Five-Flower Gold Statement Ring",
+  "model_status": "CONCEPTUAL_SINGLE_PHOTO_RECONSTRUCTION",
+  "provenance": {
+    "source": "User-provided image-21.png",
+    "observed": [
+      "yellow-gold appearance",
+      "broad connected floral cluster",
+      "multiple layered petals",
+      "open-looking flower centers",
+      "curved metal support visible below the crown"
+    ],
+    "inferred": [
+      "ring category",
+      "five-flower arrangement",
+      "US size 7 / 17.32 mm inner diameter",
+      "22K yellow-gold appearance",
+      "hidden shank and underside construction",
+      "all dimensions and wall thicknesses"
+    ],
+    "unknown": [
+      "actual alloy/purity",
+      "true scale",
+      "finger size",
+      "underside geometry",
+      "whether any centers contain stones",
+      "manufacturing intent"
+    ],
+    "source_image_resolution_px": [
+      424,
+      374
+    ]
+  },
+  "design_parameters": {
+    "assumed_size": "US 7 (17.32 mm bore)",
+    "assumed_material_appearance": "22K yellow gold (visual only; alloy not established)",
+    "ring_inner_radius_mm": 8.66,
+    "band_width_mm": 1.75,
+    "band_radial_thickness_mm": 1.05,
+    "flower_count": 5,
+    "construction": "separate editable GLB groups with open flower eyelets and underside support rails"
+  },
+  "modeling_notes": [
+    "Thickness rework thickens petal shells and removes fine relief ridges to reduce fragile, undersized features.",
+    "Re-run wall-thickness sampling on every revision; no manufacturing suitability is implied by this geometry adjustment."
+  ],
+  "mesh_report": {
+    "glb_bytes": 1797228,
+    "obj_bytes": 3739273,
+    "glb_geometries_after_reload": 6,
+    "obj_geometries_after_reload": 1,
+    "all_component_meshes_watertight": true,
+    "boolean_union_watertight": true,
+    "boolean_union_connected_bodies": 7,
+    "boolean_union_faces": 102240,
+    "wall_thickness_method": "inward_normal_raycast",
+    "wall_thickness_samples": 400,
+    "wall_thickness_p5_mm": 0.1973,
+    "manufacturing_release": "NOT APPROVED \u2014 local thin details fail production review; qualified jeweler / setter / foundry review required"
+  },
+  "limitations": [
+    "One low-resolution oblique photograph cannot establish exact 3D shape or dimensions.",
+    "This is a visual interpretation of the visible floral cluster, not a claim of 1:1 reverse engineering.",
+    "The inferred five-blossom arrangement, ring size, alloy appearance and underside need user confirmation.",
+    "The Boolean result is watertight but currently contains multiple disconnected bodies; sampled local wall thickness is also too low for production. The model is not print/casting-ready.",
+    "No printability, casting or stone-setting certification is claimed."
+  ]
+}

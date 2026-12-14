@@ -348,8 +348,14 @@ def test_showcase_v5_api_customize_and_reset():
     r_col = client.get("/api/showcase/collection")
     assert r_col.status_code == 200
     rings = r_col.json()["rings"]
-    assert len(rings) == 38
-    assert all(r["qc_passed"] for r in rings)
+    assert len(rings) == 89  # 38 legacy catalog models, Image 21, and 50 Afghan concepts
+    catalog_rings = [r for r in rings if not r.get("concept_only") and r["id"] != "ring_39_image21_flower_statement"]
+    assert len(catalog_rings) == 38 and all(r["qc_passed"] for r in catalog_rings)
+    concepts = [r for r in rings if r.get("concept_only")]
+    assert len(concepts) == 50 and all(not r["qc_passed"] and not r["manufacturing_approved"] for r in concepts)
+    image21 = next(r for r in rings if r["id"] == "ring_39_image21_flower_statement")
+    assert image21["qc_passed"] is False
+    assert image21["castable_bodies"] == 7
     artdeco = rings[0]
     assert artdeco["id"] == "ring_6_artdeco_1920"
     assert len(artdeco["ref_views"]) == 3
@@ -442,15 +448,18 @@ def test_direct_downloads_surface_controls_and_history_backup():
     assert "attachment" in r_bk.headers.get("content-disposition", "")
     assert client.delete(f"/api/showcase/history/{snap_id}").status_code == 200
 
-    # 5. UI cleanliness check (removed items stay gone; Craft Plan + Top Shelf stay live)
-    html = client.get("/").text
+    # 5. The central portal exposes each app; the atelier retains its workflow UI.
+    portal = client.get("/").text
+    assert "3D JEWELRY WORKSPACE" in portal
+    assert all(name in portal for name in ("Archive", "Atelier Viewer", "CAD Studio", "Image 21 Model"))
+    html = client.get("/atelier").text
     for banned in ("part-dot", "imgEnhancerBar", "btnEnhancePhoto", "sync-dot", "· Original"):
         assert banned not in html
     assert "shelfTrack" in html and "planDrawer" in html
 
 
 def test_photo_relief_prototype_and_iframe_safe_downloads():
-    """Verify 38-ring studio (8 signature rings + 30 new slim delicate florals with 3-side views),
+    """Verify the 38-ring CAD catalog, Image 21 prototype and 50 Afghan concepts,
     multi-app OBJ+MTL gold/non-gold exports, working Reset to Default, Macro Zoom, and iframe-safe downloads.
     """
     from fastapi.testclient import TestClient
@@ -464,7 +473,10 @@ def test_photo_relief_prototype_and_iframe_safe_downloads():
 
     client = TestClient(app)
     coll = client.get("/api/showcase/collection").json()
-    assert len(coll["rings"]) == 38
+    assert len(coll["rings"]) == 89
+    image21 = next(r for r in coll["rings"] if r["id"] == "ring_39_image21_flower_statement")
+    assert image21["qc_passed"] is False
+    assert image21["mfg_status"] == "FAIL_DISCONNECTED_DETAILS_AND_THIN_WALLS"
 
     # Verify all 30 floral rings have all 3 side views + compact GLB + QC pass
     floral_rings = [r for r in coll["rings"] if r["id"].startswith("fl_")]
@@ -507,7 +519,7 @@ def test_photo_relief_prototype_and_iframe_safe_downloads():
     assert r_top.status_code == 200
     assert "/api/showcase/download/ring_10_indian_jaali_dome/zip" in r_top.text
     assert "drive.google.com/uc?id=" in r_top.text
-    html = client.get("/").text
+    html = client.get("/atelier").text
     assert "zoomSlider" in html and "familyBar" in html and "mMtl" in html
 
 

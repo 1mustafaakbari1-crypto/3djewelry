@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>3D Jewelry Archive — Live Hosted Viewer (38 Models)</title>
+  <title>3D Jewelry Archive — Live Hosted Viewer (89 Models)</title>
   <style>
     :root {
       --bg: #0f1014;
@@ -155,7 +155,7 @@
   <header>
     <div class="brand">
       <h1>3D JEWELRY ARCHIVE · LIVE HOSTED VIEWER</h1>
-      <span>38 Static GLB Models · Free GitHub Pages Hosting</span>
+      <span>89 Static GLB Models · Unified 3D Jewelry Workspace</span>
     </div>
     <div class="top-links">
       <a href="https://github.com/1mustafaakbari1-crypto/3djewelry" target="_blank" rel="noopener">GitHub Repo &amp; Source Code</a>
@@ -187,6 +187,8 @@
       <div class="dl-group">
         <a id="dlGlb" class="dl-btn primary" download>Download 3D Model (.GLB)</a>
         <a id="dlRecipe" class="dl-btn" download>Download Parameters (.JSON)</a>
+        <a id="dlObj" class="dl-btn" download style="display:none">Download Editable Geometry (.OBJ)</a>
+        <a id="dlMtl" class="dl-btn" download style="display:none">Download Gold Material (.MTL)</a>
         <a id="dlDrive" class="dl-btn" target="_blank" rel="noopener">Download Full CAD ZIP (OBJ+MTL+STL) on Drive</a>
       </div>
       <div class="notice">
@@ -366,8 +368,24 @@
         img.onerror = null;
         img.src = `${BASE}/${rid}/reference.jpg`;
       };
-      img.src = `${BASE}/${rid}/${file}`;
-      document.querySelectorAll('#angleTabs button').forEach((b) => {
+      img.src = activeAngle === 'top' && currentRing.reference_image_url
+        ? currentRing.reference_image_url
+        : `${BASE}/${rid}/${file}`;
+      img.style.cursor = currentRing.reference_image_url ? 'zoom-in' : 'default';
+      img.onclick = currentRing.reference_image_url
+        ? () => window.open(currentRing.reference_image_url, '_blank', 'noopener')
+        : null;
+      const angleButtons = [...document.querySelectorAll('#angleTabs button')];
+      if (rid === 'ring_39_image21_flower_statement') {
+        angleButtons[0].textContent = 'Original Photo';
+        angleButtons[1].textContent = 'Model Side';
+        angleButtons[2].textContent = 'Model 3/4';
+      } else {
+        angleButtons[0].textContent = 'Top Plan';
+        angleButtons[1].textContent = 'Side Profile';
+        angleButtons[2].textContent = '3/4 Angle';
+      }
+      angleButtons.forEach((b) => {
         b.classList.toggle('active', b.dataset.angle === activeAngle);
       });
     }
@@ -384,7 +402,17 @@
       updateRefImage();
 
       document.getElementById('ringTitle').textContent = ring.title || ring.short || ring.id;
-      document.getElementById('ringDesc').textContent = ring.subtitle || ring.family || '';
+      const ringDesc = document.getElementById('ringDesc');
+      ringDesc.textContent = ring.subtitle || ring.family || '';
+      if (ring.source_url || ring.reference_url) {
+        const refLink = document.createElement('a');
+        refLink.href = ring.source_url || ring.reference_url;
+        refLink.target = '_blank';
+        refLink.rel = 'noopener';
+        refLink.textContent = 'Open candidate reference page ↗';
+        refLink.style.cssText = 'display:block;margin-top:6px;color:var(--gold);';
+        ringDesc.appendChild(refLink);
+      }
 
       const m = ring.metrics || {};
       const mass = m.mass_g != null ? `${Number(m.mass_g).toFixed(2)} g` : '—';
@@ -398,14 +426,25 @@
         <div class="metric">CAD QC<b>${qc}</b></div>
       `;
 
-      const glbPath = `${BASE}/${ring.id}/model.glb`;
+      const glbPath = ring.model_url ? `.${ring.model_url}` : `${BASE}/${ring.id}/model.glb`;
       const dlGlb = document.getElementById('dlGlb');
       dlGlb.href = glbPath;
       dlGlb.download = `${ring.id}.glb`;
 
       const dlRecipe = document.getElementById('dlRecipe');
-      dlRecipe.href = `${BASE}/${ring.id}/recipe.json`;
+      dlRecipe.href = ring.recipe_url ? `.${ring.recipe_url}` : `${BASE}/${ring.id}/recipe.json`;
       dlRecipe.download = `${ring.id}_recipe.json`;
+
+      const hasEditableObj = ring.id === 'ring_39_image21_flower_statement';
+      const dlObj = document.getElementById('dlObj');
+      const dlMtl = document.getElementById('dlMtl');
+      [dlObj, dlMtl].forEach((el) => { el.style.display = hasEditableObj ? 'block' : 'none'; });
+      if (hasEditableObj) {
+        dlObj.href = `${BASE}/${ring.id}/model.obj`;
+        dlObj.download = `${ring.id}.obj`;
+        dlMtl.href = `${BASE}/${ring.id}/model.mtl`;
+        dlMtl.download = `${ring.id}.mtl`;
+      }
 
       const dlDrive = document.getElementById('dlDrive');
       if (ring.id === 'ring_10_indian_jaali_dome') {
@@ -455,7 +494,7 @@
         btn.className = 'card' + (currentRing && currentRing.id === ring.id ? ' active' : '');
         btn.dataset.id = ring.id;
         btn.innerHTML = `
-          <img src="${BASE}/${ring.id}/reference.jpg" alt="${ring.short || ring.id}" loading="lazy" />
+          <img src="${ring.reference_image_url || `${BASE}/${ring.id}/reference.jpg`}" alt="${ring.short || ring.id}" loading="lazy" />
           <div class="cname">${ring.short || ring.id}</div>
           <div class="cmeta">${ring.family || 'Signature'}</div>
         `;
@@ -531,10 +570,26 @@
     fetch(`${BASE}/collection.json`)
       .then((r) => r.json())
       .then((data) => {
-        rings = data.rings || [];
+        const source = Array.isArray(data) ? data : (data.rings || []);
+        rings = source.map((r) => ({
+          ...r,
+          subtitle: r.subtitle || r.source_note || '',
+          metrics: r.metrics || {
+            mass_g: r.mass_22k_g ?? null,
+            triangles: r.triangles ?? null,
+            qc_passed: r.qc_passed ?? false,
+          },
+          ref_side_url: r.ref_side_url || r.ref_views?.find((v) => /side/i.test(v.label))?.url || null,
+        }));
         renderFamilies();
         renderShelf();
-        if (rings.length) selectRing(rings[0]);
+        if (rings.length) {
+          const requestedId = new URLSearchParams(window.location.search).get('item');
+          const initial = rings.find((r) => r.id === requestedId)
+            || rings.find((r) => r.id === 'ring_39_image21_flower_statement')
+            || rings[0];
+          selectRing(initial);
+        }
       })
       .catch((err) => {
         console.error(err);

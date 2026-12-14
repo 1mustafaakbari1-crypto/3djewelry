@@ -37,6 +37,7 @@ from jewelforge.critic import render_inspection_sheet, run_independent_critic_lo
 from jewelforge.projects import ProjectStore
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+ROOT_DIR = Path(__file__).resolve().parents[3]
 WEB_DIR = BASE_DIR / "web"
 DATA_DIR = BASE_DIR / "data" / "projects"
 
@@ -77,8 +78,11 @@ if (WEB_DIR / "vendor").exists():
     app.mount("/vendor", StaticFiles(directory=str(WEB_DIR / "vendor")), name="vendor")
 if (WEB_DIR / "static").exists():
     app.mount("/static", StaticFiles(directory=str(WEB_DIR / "static")), name="static")
+app.mount("/implementations/agent-01/web", StaticFiles(directory=str(WEB_DIR)), name="workspace-web-assets")
 SHOWCASE_DIR = BASE_DIR / "data" / "showcase"
 SHOWCASE_DIR.mkdir(parents=True, exist_ok=True)
+# Serve the static archive's relative asset paths under the same origin as the hub.
+app.mount("/implementations/agent-01/data/showcase", StaticFiles(directory=str(SHOWCASE_DIR)), name="archive-showcase-assets")
 WORKSPACE_EXPORTS_DIR = BASE_DIR.parent.parent / "exports"
 _EXPORT_BYTE_CACHE: "OrderedDict[Tuple[str, str, int], Tuple[bytes, str]]" = OrderedDict()
 _EXPORT_CACHE_MAX = 4
@@ -911,21 +915,27 @@ def _execute_and_persist_version(
 
 @app.get("/", response_class=HTMLResponse)
 def serve_index():
-    no_cache = {
-        "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
-        "Pragma": "no-cache",
-        "Expires": "0",
-    }
-    showcase = WEB_DIR / "showcase.html"
-    if showcase.exists() and (
-        (SHOWCASE_DIR / "collection.json").exists()
-        or (SHOWCASE_DIR / "marquise_filigree_ring.glb").exists()
-    ):
-        return HTMLResponse(showcase.read_text(encoding="utf-8"), headers=no_cache)
-    idx = WEB_DIR / "index.html"
-    if not idx.exists():
-        return HTMLResponse("<h1>JEWELFORGE INDUSTRIAL API Running</h1>", headers=no_cache)
-    return HTMLResponse(idx.read_text(encoding="utf-8"), headers=no_cache)
+    """Unified entry point for the archive, atelier, and parametric CAD studio."""
+    portal = WEB_DIR / "portal.html"
+    if portal.exists():
+        return HTMLResponse(portal.read_text(encoding="utf-8"), headers={"Cache-Control": "no-store"})
+    return HTMLResponse("<h1>JEWELFORGE INDUSTRIAL API Running</h1>")
+
+
+@app.get("/archive", response_class=HTMLResponse)
+def serve_archive():
+    archive = ROOT_DIR / "index.html"
+    if not archive.exists():
+        raise HTTPException(status_code=404, detail="Static jewelry archive not found")
+    return HTMLResponse(archive.read_text(encoding="utf-8"), headers={"Cache-Control": "no-store"})
+
+
+@app.get("/atelier", response_class=HTMLResponse)
+def serve_atelier():
+    atelier = WEB_DIR / "showcase.html"
+    if not atelier.exists():
+        raise HTTPException(status_code=404, detail="Atelier viewer not found")
+    return HTMLResponse(atelier.read_text(encoding="utf-8"), headers={"Cache-Control": "no-store"})
 
 
 @app.get("/studio", response_class=HTMLResponse)

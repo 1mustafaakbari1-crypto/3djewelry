@@ -586,7 +586,7 @@
           ref_side_url: r.ref_side_url || r.ref_views?.find((v) => /side/i.test(v.label))?.url || null,
         }));
         const requestedId = new URLSearchParams(window.location.search).get('item');
-        if (requestedId?.startsWith('afghan50_')) activeFamily = 'Afghan Concepts';
+        if (requestedId?.startsWith('afghan50_')) activeFamily = 'Afghan Heritage Luxe';
         renderFamilies();
         renderShelf();
         if (rings.length) {

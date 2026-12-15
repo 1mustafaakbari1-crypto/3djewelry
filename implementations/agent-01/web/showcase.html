@@ -1566,7 +1566,7 @@
         const f = it.family || (it.is_custom ? 'Uploaded' : 'Signature');
         counts[f] = (counts[f] || 0) + 1;
       });
-      const order = ['All', 'Blossoms', 'Vines', 'Clovers', 'Romantic', 'Heritage', 'Modern', 'Signature', 'Afghan Concepts', 'Uploaded'];
+      const order = ['All', 'Blossoms', 'Vines', 'Clovers', 'Romantic', 'Heritage', 'Modern', 'Signature', 'Afghan Heritage Luxe', 'Uploaded'];
       familyBar.innerHTML = '';
       order.forEach((fam) => {
         if (!counts[fam] && fam !== 'All') return;

@@ -121,8 +121,8 @@ All previous repository boilerplate (`AGENTS.md`, `CHANGELOG.md`, `CONTRIBUTING.
 
 ### Afghan Jewelry Concepts (50)
 - `implementations/agent-01/build_afghan_50_concepts.py` — reproducible parametric concept builder
-- `implementations/agent-01/data/showcase/afghan_current_50/` — 50 individual GLBs, recipes, and generated local 3D preview images, with catalog and reference-status notes
-- All are exploratory concepts, not production CAD. Candidate product pages are marked unverified; the 50th placeholder ring was replaced by a higher-resolution Afghan wedding headpiece reference study. No 10 g weight or manufacturing status is claimed.
+- `implementations/agent-01/data/showcase/afghan_current_50/` — 50 individual GLBs, recipes, and local three-quarter/front/side-profile studio renders, with catalog and reference-status notes
+- The collection direction blends Afghan heritage cues with modern luxury detailing. These are exploratory concepts, not product photographs or production CAD; candidate product pages remain unverified and no manufacturing readiness is claimed.
 
 ### Tests & Dependencies
 - `implementations/agent-01/tests/test_jewelforge.py` — 41 automated pytest checks covering original catalog CAD, concept flags, validation, multi-part OBJ+MTL exports, API routes, Reset, and downloads

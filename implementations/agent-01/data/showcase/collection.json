@@ -4006,8 +4006,8 @@
   {
     "id": "afghan50_01_bawar_beaded_necklace",
     "title": "Bawar Beaded Necklace",
-    "short": "AFG Concept 01 \u00b7 Necklace",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 01 \u00b7 Necklace",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "necklace",
     "gemstone": "lapis_lazuli",
@@ -4023,12 +4023,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/bawar-beaded-necklace"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_01_bawar_beaded_necklace/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_01_bawar_beaded_necklace/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_01_bawar_beaded_necklace/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/bawar-beaded-necklace",
-    "triangles": 542,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_01_bawar_beaded_necklace/preview.jpg",
+    "triangles": 3038,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -4039,8 +4047,8 @@
   {
     "id": "afghan50_02_atash_beaded_necklace",
     "title": "Atash Beaded Necklace",
-    "short": "AFG Concept 02 \u00b7 Necklace",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 02 \u00b7 Necklace",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "necklace",
     "gemstone": "agate",
@@ -4056,12 +4064,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/atash-beaded-necklace"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_02_atash_beaded_necklace/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_02_atash_beaded_necklace/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_02_atash_beaded_necklace/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/atash-beaded-necklace",
-    "triangles": 542,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_02_atash_beaded_necklace/preview.jpg",
+    "triangles": 3038,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -4072,8 +4088,8 @@
   {
     "id": "afghan50_03_tilism_beaded_necklace",
     "title": "Tilism Necklace",
-    "short": "AFG Concept 03 \u00b7 Necklace",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 03 \u00b7 Necklace",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "necklace",
     "gemstone": "lapis_lazuli",
@@ -4089,12 +4105,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/tilism-beaded-necklace"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_03_tilism_beaded_necklace/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_03_tilism_beaded_necklace/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_03_tilism_beaded_necklace/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/tilism-beaded-necklace",
-    "triangles": 542,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_03_tilism_beaded_necklace/preview.jpg",
+    "triangles": 3038,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -4105,8 +4129,8 @@
   {
     "id": "afghan50_04_kochni_beaded_necklace",
     "title": "Kochni Necklace",
-    "short": "AFG Concept 04 \u00b7 Necklace",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 04 \u00b7 Necklace",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "necklace",
     "gemstone": "lapis_lazuli",
@@ -4122,12 +4146,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/kochni-beaded-necklace"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_04_kochni_beaded_necklace/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_04_kochni_beaded_necklace/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_04_kochni_beaded_necklace/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/kochni-beaded-necklace",
-    "triangles": 542,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_04_kochni_beaded_necklace/preview.jpg",
+    "triangles": 3038,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -4138,8 +4170,8 @@
   {
     "id": "afghan50_05_wassel_handmade_chain",
     "title": "Wassel Handmade Chain Necklace",
-    "short": "AFG Concept 05 \u00b7 Necklace",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 05 \u00b7 Necklace",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "necklace",
     "gemstone": "lapis_lazuli",
@@ -4155,12 +4187,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/wassel-handmade-chain-necklace"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_05_wassel_handmade_chain/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_05_wassel_handmade_chain/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_05_wassel_handmade_chain/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/wassel-handmade-chain-necklace",
-    "triangles": 542,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_05_wassel_handmade_chain/preview.jpg",
+    "triangles": 3038,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -4171,8 +4211,8 @@
   {
     "id": "afghan50_06_carnelia_earrings",
     "title": "Carnelia Earrings",
-    "short": "AFG Concept 06 \u00b7 Earrings",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 06 \u00b7 Earrings",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "earrings",
     "gemstone": "carnelian",
@@ -4188,12 +4228,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/carnelia-earrings"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_06_carnelia_earrings/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_06_carnelia_earrings/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_06_carnelia_earrings/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/carnelia-earrings",
-    "triangles": 430,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_06_carnelia_earrings/preview.jpg",
+    "triangles": 3406,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -4204,8 +4252,8 @@
   {
     "id": "afghan50_07_chasma_crescent_hoops",
     "title": "Chasma Crescent Hoop Earrings",
-    "short": "AFG Concept 07 \u00b7 Earrings",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 07 \u00b7 Earrings",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "earrings",
     "gemstone": "lapis_lazuli",
@@ -4221,12 +4269,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/chasma-crescent-hoop-earrings"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_07_chasma_crescent_hoops/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_07_chasma_crescent_hoops/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_07_chasma_crescent_hoops/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/chasma-crescent-hoop-earrings",
-    "triangles": 430,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_07_chasma_crescent_hoops/preview.jpg",
+    "triangles": 3406,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -4237,8 +4293,8 @@
   {
     "id": "afghan50_08_friya_drop_earrings",
     "title": "Friya Drop Earrings",
-    "short": "AFG Concept 08 \u00b7 Earrings",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 08 \u00b7 Earrings",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "earrings",
     "gemstone": "lapis_lazuli",
@@ -4254,12 +4310,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/friya-drop-earrings"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_08_friya_drop_earrings/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_08_friya_drop_earrings/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_08_friya_drop_earrings/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/friya-drop-earrings",
-    "triangles": 430,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_08_friya_drop_earrings/preview.jpg",
+    "triangles": 3406,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -4270,8 +4334,8 @@
   {
     "id": "afghan50_09_friya_ring",
     "title": "Friya Ring",
-    "short": "AFG Concept 09 \u00b7 Ring",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 09 \u00b7 Ring",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "ring",
     "gemstone": "lapis_lazuli",
@@ -4287,11 +4351,19 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/friya-ring"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_09_friya_ring/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_09_friya_ring/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_09_friya_ring/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/friya-ring",
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_09_friya_ring/preview.jpg",
     "triangles": 430,
     "qc_passed": false,
     "mass_22k_g": null,
@@ -4303,8 +4375,8 @@
   {
     "id": "afghan50_10_lalai_ring",
     "title": "Lalai Ring",
-    "short": "AFG Concept 10 \u00b7 Ring",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 10 \u00b7 Ring",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "ring",
     "gemstone": "lapis_lazuli",
@@ -4320,12 +4392,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/lalai-ring"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_10_lalai_ring/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_10_lalai_ring/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_10_lalai_ring/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/lalai-ring",
-    "triangles": 430,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_10_lalai_ring/preview.jpg",
+    "triangles": 1558,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -4336,8 +4416,8 @@
   {
     "id": "afghan50_11_carnelia_ring",
     "title": "Carnelia Ring",
-    "short": "AFG Concept 11 \u00b7 Ring",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 11 \u00b7 Ring",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "ring",
     "gemstone": "carnelian",
@@ -4353,12 +4433,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/carnelia-ring"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_11_carnelia_ring/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_11_carnelia_ring/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_11_carnelia_ring/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/carnelia-ring",
-    "triangles": 430,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_11_carnelia_ring/preview.jpg",
+    "triangles": 1654,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -4369,11 +4457,11 @@
   {
     "id": "afghan50_12_naan_scalloped_earrings",
     "title": "Scalloped Naan Earrings",
-    "short": "AFG Concept 12 \u00b7 Earrings",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 12 \u00b7 Earrings",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "earrings",
-    "gemstone": "silver_925_polished",
+    "gemstone": "lapis_lazuli",
     "metal": "silver_925_polished",
     "style": "scallop",
     "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
@@ -4386,12 +4474,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/naan-post-earrings"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_12_naan_scalloped_earrings/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_12_naan_scalloped_earrings/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_12_naan_scalloped_earrings/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/naan-post-earrings",
-    "triangles": 618,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_12_naan_scalloped_earrings/preview.jpg",
+    "triangles": 620,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -4402,11 +4498,11 @@
   {
     "id": "afghan50_13_naan_shell_earrings",
     "title": "Shell Naan Earrings",
-    "short": "AFG Concept 13 \u00b7 Earrings",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 13 \u00b7 Earrings",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "earrings",
-    "gemstone": "silver_925_polished",
+    "gemstone": "lapis_lazuli",
     "metal": "silver_925_polished",
     "style": "shell",
     "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
@@ -4419,12 +4515,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/naan-drop-earrings-2"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_13_naan_shell_earrings/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_13_naan_shell_earrings/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_13_naan_shell_earrings/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/naan-drop-earrings-2",
-    "triangles": 638,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_13_naan_shell_earrings/preview.jpg",
+    "triangles": 620,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -4435,11 +4539,11 @@
   {
     "id": "afghan50_14_naan_long_earrings",
     "title": "Long Naan Earrings",
-    "short": "AFG Concept 14 \u00b7 Earrings",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 14 \u00b7 Earrings",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "earrings",
-    "gemstone": "silver_925_polished",
+    "gemstone": "lapis_lazuli",
     "metal": "silver_925_polished",
     "style": "long_drop",
     "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
@@ -4452,12 +4556,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/naan-drop-earrings-1"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_14_naan_long_earrings/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_14_naan_long_earrings/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_14_naan_long_earrings/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/naan-drop-earrings-1",
-    "triangles": 620,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_14_naan_long_earrings/preview.jpg",
+    "triangles": 3406,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -4468,11 +4580,11 @@
   {
     "id": "afghan50_15_naan_swirl_earrings",
     "title": "Swirl Naan Earrings",
-    "short": "AFG Concept 15 \u00b7 Earrings",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 15 \u00b7 Earrings",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "earrings",
-    "gemstone": "silver_925_polished",
+    "gemstone": "lapis_lazuli",
     "metal": "gold_18k_yellow_polished",
     "style": "swirl",
     "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
@@ -4485,12 +4597,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/swirl-naan-post-earrings"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_15_naan_swirl_earrings/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_15_naan_swirl_earrings/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_15_naan_swirl_earrings/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/swirl-naan-post-earrings",
-    "triangles": 430,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_15_naan_swirl_earrings/preview.jpg",
+    "triangles": 3406,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -4501,11 +4621,11 @@
   {
     "id": "afghan50_16_naan_long_pendant",
     "title": "Long Naan Pendant",
-    "short": "AFG Concept 16 \u00b7 Necklace",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 16 \u00b7 Necklace",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "necklace",
-    "gemstone": "silver_925_polished",
+    "gemstone": "lapis_lazuli",
     "metal": "silver_925_polished",
     "style": "long_drop",
     "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
@@ -4518,12 +4638,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/naan-pendant-necklace"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_16_naan_long_pendant/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_16_naan_long_pendant/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_16_naan_long_pendant/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/naan-pendant-necklace",
-    "triangles": 620,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_16_naan_long_pendant/preview.jpg",
+    "triangles": 3038,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -4534,11 +4662,11 @@
   {
     "id": "afghan50_17_naan_scalloped_pendant",
     "title": "Scalloped Naan Pendant",
-    "short": "AFG Concept 17 \u00b7 Necklace",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 17 \u00b7 Necklace",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "necklace",
-    "gemstone": "silver_925_polished",
+    "gemstone": "lapis_lazuli",
     "metal": "silver_925_polished",
     "style": "scallop",
     "source_note": "Candidate product URL only; page/product match and Afghan provenance have not been verified for this entry. Model is a generic archetype, not a reconstruction.",
@@ -4551,12 +4679,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/naan-scalloped-pendant-necklace"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_17_naan_scalloped_pendant/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_17_naan_scalloped_pendant/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_17_naan_scalloped_pendant/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/naan-scalloped-pendant-necklace",
-    "triangles": 620,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_17_naan_scalloped_pendant/preview.jpg",
+    "triangles": 3038,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -4567,8 +4703,8 @@
   {
     "id": "afghan50_18_mahtab_lapis_pendant",
     "title": "Maht\u0101b Lapis Pendant",
-    "short": "AFG Concept 18 \u00b7 Necklace",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 18 \u00b7 Necklace",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "necklace",
     "gemstone": "lapis_lazuli",
@@ -4584,12 +4720,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/the-cosmos-collection-mahtab-lapis-pendant"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_18_mahtab_lapis_pendant/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_18_mahtab_lapis_pendant/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_18_mahtab_lapis_pendant/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/the-cosmos-collection-mahtab-lapis-pendant",
-    "triangles": 542,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_18_mahtab_lapis_pendant/preview.jpg",
+    "triangles": 3038,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -4600,8 +4744,8 @@
   {
     "id": "afghan50_19_charkh_hoops",
     "title": "Charkh Hoop Earrings",
-    "short": "AFG Concept 19 \u00b7 Earrings",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 19 \u00b7 Earrings",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "earrings",
     "gemstone": "lapis_lazuli",
@@ -4617,12 +4761,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/the-cosmos-collection-earrings-charkh-hoops"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_19_charkh_hoops/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_19_charkh_hoops/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_19_charkh_hoops/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/the-cosmos-collection-earrings-charkh-hoops",
-    "triangles": 430,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_19_charkh_hoops/preview.jpg",
+    "triangles": 3406,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -4633,8 +4785,8 @@
   {
     "id": "afghan50_20_malian_twist_earrings",
     "title": "Malian Twist Earrings",
-    "short": "AFG Concept 20 \u00b7 Earrings",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 20 \u00b7 Earrings",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "earrings",
     "gemstone": "silver_925_polished",
@@ -4650,12 +4802,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/large-malian-earrings"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_20_malian_twist_earrings/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_20_malian_twist_earrings/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_20_malian_twist_earrings/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/large-malian-earrings",
-    "triangles": 430,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_20_malian_twist_earrings/preview.jpg",
+    "triangles": 3406,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -4666,8 +4826,8 @@
   {
     "id": "afghan50_21_lapis_hoops",
     "title": "Hoops with Lapis",
-    "short": "AFG Concept 21 \u00b7 Earrings",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 21 \u00b7 Earrings",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "earrings",
     "gemstone": "lapis_lazuli",
@@ -4683,12 +4843,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/hoops-with-lapis"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_21_lapis_hoops/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_21_lapis_hoops/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_21_lapis_hoops/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/hoops-with-lapis",
-    "triangles": 430,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_21_lapis_hoops/preview.jpg",
+    "triangles": 3406,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -4699,8 +4867,8 @@
   {
     "id": "afghan50_22_stack_ring",
     "title": "ISHKAR Stack Ring",
-    "short": "AFG Concept 22 \u00b7 Ring",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 22 \u00b7 Ring",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "ring",
     "gemstone": "lapis_lazuli",
@@ -4716,12 +4884,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/ishkar-stack-ring"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_22_stack_ring/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_22_stack_ring/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_22_stack_ring/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/ishkar-stack-ring",
-    "triangles": 430,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_22_stack_ring/preview.jpg",
+    "triangles": 622,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -4732,8 +4908,8 @@
   {
     "id": "afghan50_23_mini_hoops",
     "title": "Mini Hoops",
-    "short": "AFG Concept 23 \u00b7 Earrings",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 23 \u00b7 Earrings",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "earrings",
     "gemstone": "silver_925_polished",
@@ -4749,12 +4925,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/mini-hoops"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_23_mini_hoops/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_23_mini_hoops/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_23_mini_hoops/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/mini-hoops",
-    "triangles": 430,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_23_mini_hoops/preview.jpg",
+    "triangles": 3406,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -4765,8 +4949,8 @@
   {
     "id": "afghan50_24_four_rivers_ring",
     "title": "Four Rivers Ring",
-    "short": "AFG Concept 24 \u00b7 Ring",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 24 \u00b7 Ring",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "ring",
     "gemstone": "lapis_lazuli",
@@ -4782,12 +4966,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/four-rivers-ring"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_24_four_rivers_ring/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_24_four_rivers_ring/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_24_four_rivers_ring/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/four-rivers-ring",
-    "triangles": 430,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_24_four_rivers_ring/preview.jpg",
+    "triangles": 1536,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -4798,8 +4990,8 @@
   {
     "id": "afghan50_25_gold_band_lapis",
     "title": "Gold Plated Band Lapis",
-    "short": "AFG Concept 25 \u00b7 Ring",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 25 \u00b7 Ring",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "ring",
     "gemstone": "lapis_lazuli",
@@ -4815,12 +5007,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/gold-plated-band-lapis"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_25_gold_band_lapis/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_25_gold_band_lapis/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_25_gold_band_lapis/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/gold-plated-band-lapis",
-    "triangles": 430,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_25_gold_band_lapis/preview.jpg",
+    "triangles": 620,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -4831,8 +5031,8 @@
   {
     "id": "afghan50_26_ishkar_pendant",
     "title": "ISHKAR Pendant",
-    "short": "AFG Concept 26 \u00b7 Necklace",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 26 \u00b7 Necklace",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "necklace",
     "gemstone": "chrysocolla",
@@ -4848,12 +5048,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/ishkar-pendant"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_26_ishkar_pendant/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_26_ishkar_pendant/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_26_ishkar_pendant/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/ishkar-pendant",
-    "triangles": 542,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_26_ishkar_pendant/preview.jpg",
+    "triangles": 3038,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -4864,8 +5072,8 @@
   {
     "id": "afghan50_27_hewn_turquoise_pendant",
     "title": "Hewn Turquoise Pendant",
-    "short": "AFG Concept 27 \u00b7 Necklace",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 27 \u00b7 Necklace",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "necklace",
     "gemstone": "chrysocolla",
@@ -4881,12 +5089,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/hewn-bamiyan-turquoise-pendant"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_27_hewn_turquoise_pendant/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_27_hewn_turquoise_pendant/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_27_hewn_turquoise_pendant/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/hewn-bamiyan-turquoise-pendant",
-    "triangles": 620,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_27_hewn_turquoise_pendant/preview.jpg",
+    "triangles": 3116,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -4897,8 +5113,8 @@
   {
     "id": "afghan50_28_hewn_lapis_pendant",
     "title": "Hewn Lapis Pendant",
-    "short": "AFG Concept 28 \u00b7 Necklace",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 28 \u00b7 Necklace",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "necklace",
     "gemstone": "lapis_lazuli",
@@ -4914,12 +5130,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/hewn-lapis-pendant"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_28_hewn_lapis_pendant/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_28_hewn_lapis_pendant/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_28_hewn_lapis_pendant/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/hewn-lapis-pendant",
-    "triangles": 620,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_28_hewn_lapis_pendant/preview.jpg",
+    "triangles": 3116,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -4930,8 +5154,8 @@
   {
     "id": "afghan50_29_asman_studs",
     "title": "Small Asman Studs",
-    "short": "AFG Concept 29 \u00b7 Earrings",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 29 \u00b7 Earrings",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "earrings",
     "gemstone": "lapis_lazuli",
@@ -4947,11 +5171,19 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/small-hoop-studs-with-lapis-lazuli"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_29_asman_studs/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_29_asman_studs/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_29_asman_studs/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/small-hoop-studs-with-lapis-lazuli",
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_29_asman_studs/preview.jpg",
     "triangles": 620,
     "qc_passed": false,
     "mass_22k_g": null,
@@ -4963,8 +5195,8 @@
   {
     "id": "afghan50_30_chasma_pendant",
     "title": "Chasma Drop Pendant",
-    "short": "AFG Concept 30 \u00b7 Necklace",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 30 \u00b7 Necklace",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "necklace",
     "gemstone": "lapis_lazuli",
@@ -4980,12 +5212,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/lapis-lazuli-chasma-pendant"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_30_chasma_pendant/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_30_chasma_pendant/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_30_chasma_pendant/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/lapis-lazuli-chasma-pendant",
-    "triangles": 620,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_30_chasma_pendant/preview.jpg",
+    "triangles": 3116,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -4996,8 +5236,8 @@
   {
     "id": "afghan50_31_lapis_tops",
     "title": "ISHKAR Lapis Tops",
-    "short": "AFG Concept 31 \u00b7 Earrings",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 31 \u00b7 Earrings",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "earrings",
     "gemstone": "lapis_lazuli",
@@ -5013,11 +5253,19 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/ishkar-lapis-tops"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_31_lapis_tops/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_31_lapis_tops/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_31_lapis_tops/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/ishkar-lapis-tops",
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_31_lapis_tops/preview.jpg",
     "triangles": 620,
     "qc_passed": false,
     "mass_22k_g": null,
@@ -5029,8 +5277,8 @@
   {
     "id": "afghan50_32_silver_band_lapis",
     "title": "Silver Band Lapis",
-    "short": "AFG Concept 32 \u00b7 Ring",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 32 \u00b7 Ring",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "ring",
     "gemstone": "lapis_lazuli",
@@ -5046,11 +5294,19 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/silver-band-lapis"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_32_silver_band_lapis/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_32_silver_band_lapis/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_32_silver_band_lapis/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/silver-band-lapis",
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_32_silver_band_lapis/preview.jpg",
     "triangles": 620,
     "qc_passed": false,
     "mass_22k_g": null,
@@ -5062,8 +5318,8 @@
   {
     "id": "afghan50_33_bamiyan_tops",
     "title": "Bamiyan Turquoise Tops",
-    "short": "AFG Concept 33 \u00b7 Earrings",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 33 \u00b7 Earrings",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "earrings",
     "gemstone": "chrysocolla",
@@ -5079,11 +5335,19 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/bamiyan-turquoise-tops"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_33_bamiyan_tops/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_33_bamiyan_tops/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_33_bamiyan_tops/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/bamiyan-turquoise-tops",
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_33_bamiyan_tops/preview.jpg",
     "triangles": 620,
     "qc_passed": false,
     "mass_22k_g": null,
@@ -5095,8 +5359,8 @@
   {
     "id": "afghan50_34_rabia_necklace",
     "title": "Rabia Necklace",
-    "short": "AFG Concept 34 \u00b7 Necklace",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 34 \u00b7 Necklace",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "necklace",
     "gemstone": "lapis_lazuli",
@@ -5112,12 +5376,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/rabia-necklace"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_34_rabia_necklace/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_34_rabia_necklace/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_34_rabia_necklace/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/rabia-necklace",
-    "triangles": 542,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_34_rabia_necklace/preview.jpg",
+    "triangles": 3038,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -5128,8 +5400,8 @@
   {
     "id": "afghan50_35_four_forests_ring",
     "title": "Four Forests Ring",
-    "short": "AFG Concept 35 \u00b7 Ring",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 35 \u00b7 Ring",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "ring",
     "gemstone": "chrysocolla",
@@ -5145,12 +5417,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/four-forests-ring"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_35_four_forests_ring/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_35_four_forests_ring/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_35_four_forests_ring/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/four-forests-ring",
-    "triangles": 430,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_35_four_forests_ring/preview.jpg",
+    "triangles": 1654,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -5161,8 +5441,8 @@
   {
     "id": "afghan50_36_gold_plated_bangle",
     "title": "Gold Plated Bangle",
-    "short": "AFG Concept 36 \u00b7 Bracelet",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 36 \u00b7 Bracelet",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "bracelet",
     "gemstone": "lapis_lazuli",
@@ -5178,11 +5458,19 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/gold-plated-bangle"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_36_gold_plated_bangle/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_36_gold_plated_bangle/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_36_gold_plated_bangle/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/gold-plated-bangle",
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_36_gold_plated_bangle/preview.jpg",
     "triangles": 620,
     "qc_passed": false,
     "mass_22k_g": null,
@@ -5194,8 +5482,8 @@
   {
     "id": "afghan50_37_link_earring_lapis",
     "title": "Link Earring with Lapis",
-    "short": "AFG Concept 37 \u00b7 Earrings",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 37 \u00b7 Earrings",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "earrings",
     "gemstone": "lapis_lazuli",
@@ -5211,11 +5499,19 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/lapis-lazuli-link-earring"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_37_link_earring_lapis/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_37_link_earring_lapis/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_37_link_earring_lapis/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/lapis-lazuli-link-earring",
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_37_link_earring_lapis/preview.jpg",
     "triangles": 620,
     "qc_passed": false,
     "mass_22k_g": null,
@@ -5227,8 +5523,8 @@
   {
     "id": "afghan50_38_nazo_earrings",
     "title": "Nazo Earrings",
-    "short": "AFG Concept 38 \u00b7 Earrings",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 38 \u00b7 Earrings",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "earrings",
     "gemstone": "lapis_lazuli",
@@ -5244,12 +5540,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/nazo-earrings"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_38_nazo_earrings/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_38_nazo_earrings/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_38_nazo_earrings/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/nazo-earrings",
-    "triangles": 430,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_38_nazo_earrings/preview.jpg",
+    "triangles": 3406,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -5260,8 +5564,8 @@
   {
     "id": "afghan50_39_zamen_studs",
     "title": "Small Zamen Studs",
-    "short": "AFG Concept 39 \u00b7 Earrings",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 39 \u00b7 Earrings",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "earrings",
     "gemstone": "chrysocolla",
@@ -5277,11 +5581,19 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/small-hoop-studs-with-bamiyan-turquoise"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_39_zamen_studs/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_39_zamen_studs/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_39_zamen_studs/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/small-hoop-studs-with-bamiyan-turquoise",
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_39_zamen_studs/preview.jpg",
     "triangles": 620,
     "qc_passed": false,
     "mass_22k_g": null,
@@ -5293,8 +5605,8 @@
   {
     "id": "afghan50_40_lapis_cradle_studs",
     "title": "Lapis Cradle Studs",
-    "short": "AFG Concept 40 \u00b7 Earrings",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 40 \u00b7 Earrings",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "earrings",
     "gemstone": "lapis_lazuli",
@@ -5310,11 +5622,19 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/lapis-cradle-studs"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_40_lapis_cradle_studs/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_40_lapis_cradle_studs/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_40_lapis_cradle_studs/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/lapis-cradle-studs",
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_40_lapis_cradle_studs/preview.jpg",
     "triangles": 620,
     "qc_passed": false,
     "mass_22k_g": null,
@@ -5326,8 +5646,8 @@
   {
     "id": "afghan50_41_handmade_chain",
     "title": "Handmade Chain",
-    "short": "AFG Concept 41 \u00b7 Necklace",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 41 \u00b7 Necklace",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "necklace",
     "gemstone": "silver_925_polished",
@@ -5343,12 +5663,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/handmade-chain"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_41_handmade_chain/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_41_handmade_chain/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_41_handmade_chain/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/handmade-chain",
-    "triangles": 620,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_41_handmade_chain/preview.jpg",
+    "triangles": 3038,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -5359,8 +5687,8 @@
   {
     "id": "afghan50_42_bamiyan_cradle_studs",
     "title": "Bamiyan Cradle Studs",
-    "short": "AFG Concept 42 \u00b7 Earrings",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 42 \u00b7 Earrings",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "earrings",
     "gemstone": "chrysocolla",
@@ -5376,11 +5704,19 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/bamiyan-turquoise-cradle-studs"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_42_bamiyan_cradle_studs/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_42_bamiyan_cradle_studs/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_42_bamiyan_cradle_studs/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/bamiyan-turquoise-cradle-studs",
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_42_bamiyan_cradle_studs/preview.jpg",
     "triangles": 620,
     "qc_passed": false,
     "mass_22k_g": null,
@@ -5392,8 +5728,8 @@
   {
     "id": "afghan50_43_lapis_singles_cufflinks",
     "title": "Polished Lapis Singles Cufflinks",
-    "short": "AFG Concept 43 \u00b7 Cufflinks",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 43 \u00b7 Cufflinks",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "cufflinks",
     "gemstone": "lapis_lazuli",
@@ -5409,11 +5745,19 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/polished-lapis-cufflinks-singles"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_43_lapis_singles_cufflinks/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_43_lapis_singles_cufflinks/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_43_lapis_singles_cufflinks/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/polished-lapis-cufflinks-singles",
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_43_lapis_singles_cufflinks/preview.jpg",
     "triangles": 620,
     "qc_passed": false,
     "mass_22k_g": null,
@@ -5425,8 +5769,8 @@
   {
     "id": "afghan50_44_silver_bangle",
     "title": "Silver Bangle",
-    "short": "AFG Concept 44 \u00b7 Bracelet",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 44 \u00b7 Bracelet",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "bracelet",
     "gemstone": "lapis_lazuli",
@@ -5442,11 +5786,19 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/sterling-silver-bangle"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_44_silver_bangle/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_44_silver_bangle/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_44_silver_bangle/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/sterling-silver-bangle",
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_44_silver_bangle/preview.jpg",
     "triangles": 620,
     "qc_passed": false,
     "mass_22k_g": null,
@@ -5458,8 +5810,8 @@
   {
     "id": "afghan50_45_lapis_love_drops",
     "title": "Lapis Love Drop Earrings",
-    "short": "AFG Concept 45 \u00b7 Earrings",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 45 \u00b7 Earrings",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "earrings",
     "gemstone": "lapis_lazuli",
@@ -5475,11 +5827,19 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/lapis-love-drop-earrings"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_45_lapis_love_drops/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_45_lapis_love_drops/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_45_lapis_love_drops/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/lapis-love-drop-earrings",
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_45_lapis_love_drops/preview.jpg",
     "triangles": 620,
     "qc_passed": false,
     "mass_22k_g": null,
@@ -5491,8 +5851,8 @@
   {
     "id": "afghan50_46_malalai_earrings",
     "title": "Malalai Earrings",
-    "short": "AFG Concept 46 \u00b7 Earrings",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 46 \u00b7 Earrings",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "earrings",
     "gemstone": "lapis_lazuli",
@@ -5508,12 +5868,20 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/malalai-earrings"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_46_malalai_earrings/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_46_malalai_earrings/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_46_malalai_earrings/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/malalai-earrings",
-    "triangles": 430,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_46_malalai_earrings/preview.jpg",
+    "triangles": 3406,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -5524,8 +5892,8 @@
   {
     "id": "afghan50_47_lapis_double_cufflinks",
     "title": "Lapis Doubles Cufflinks",
-    "short": "AFG Concept 47 \u00b7 Cufflinks",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 47 \u00b7 Cufflinks",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "cufflinks",
     "gemstone": "lapis_lazuli",
@@ -5541,11 +5909,19 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/lapis-cufflinks-doubles"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_47_lapis_double_cufflinks/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_47_lapis_double_cufflinks/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_47_lapis_double_cufflinks/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/lapis-cufflinks-doubles",
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_47_lapis_double_cufflinks/preview.jpg",
     "triangles": 620,
     "qc_passed": false,
     "mass_22k_g": null,
@@ -5557,8 +5933,8 @@
   {
     "id": "afghan50_48_foladi_studs",
     "title": "Foladi Stud Earrings - Lapis",
-    "short": "AFG Concept 48 \u00b7 Earrings",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 48 \u00b7 Earrings",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "earrings",
     "gemstone": "lapis_lazuli",
@@ -5574,11 +5950,19 @@
     "reference_image_url": null,
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/lapis-lazuli-foladi-earrings"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_48_foladi_studs/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_48_foladi_studs/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_48_foladi_studs/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/lapis-lazuli-foladi-earrings",
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_48_foladi_studs/preview.jpg",
     "triangles": 620,
     "qc_passed": false,
     "mass_22k_g": null,
@@ -5590,8 +5974,8 @@
   {
     "id": "afghan50_49_snow_leopard_silver",
     "title": "Snow Leopard Talisman Silver",
-    "short": "AFG Concept 49 \u00b7 Necklace",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 49 \u00b7 Necklace",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "necklace",
     "gemstone": "emerald",
@@ -5607,12 +5991,20 @@
     "reference_image_url": "https://www.ishkar.com/cdn/shop/files/ISHKAR_Jewellery_Snow_Leopard_Pendant_Silver_Front.png?v=1758898302&width=1500",
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.ishkar.com/products/sterling-silver-snow-leopard-talisman"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_49_snow_leopard_silver/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_49_snow_leopard_silver/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_49_snow_leopard_silver/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.ishkar.com/products/sterling-silver-snow-leopard-talisman",
-    "triangles": 542,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_49_snow_leopard_silver/preview.jpg",
+    "triangles": 3038,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,
@@ -5623,8 +6015,8 @@
   {
     "id": "afghan50_50_taj_bridal_headpiece",
     "title": "Afghan Bridal Taj Headpiece \u2014 Reference Concept",
-    "short": "AFG Concept 50 \u00b7 Crown",
-    "family": "Afghan Concepts",
+    "short": "AFG Luxe Concept 50 \u00b7 Crown",
+    "family": "Afghan Heritage Luxe",
     "verified_date": "Reference verification pending",
     "category": "crown",
     "gemstone": "chrysocolla",
@@ -5640,12 +6032,20 @@
     "reference_image_url": "https://i.etsystatic.com/34305686/r/il/117b25/3732789441/il_1080xN.3732789441_q4wv.jpg",
     "ref_views": [
       {
-        "label": "Open candidate reference page",
-        "url": "https://www.etsy.com/listing/1169294880/traditional-afghani-headpiece-jewelry"
+        "label": "Three-quarter model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_50_taj_bridal_headpiece/preview.jpg"
+      },
+      {
+        "label": "Front model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_50_taj_bridal_headpiece/preview_front.jpg"
+      },
+      {
+        "label": "Side profile model view",
+        "url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_50_taj_bridal_headpiece/preview_side.jpg"
       }
     ],
-    "reference_url": "https://www.etsy.com/listing/1169294880/traditional-afghani-headpiece-jewelry",
-    "triangles": 17464,
+    "reference_url": "/implementations/agent-01/data/showcase/afghan_current_50/afghan50_50_taj_bridal_headpiece/preview.jpg",
+    "triangles": 35328,
     "qc_passed": false,
     "mass_22k_g": null,
     "stone_count": null,

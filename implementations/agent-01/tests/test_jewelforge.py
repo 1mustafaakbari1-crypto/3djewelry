@@ -363,7 +363,12 @@ def test_showcase_v5_api_customize_and_reset():
     concept = next(r for r in concepts if r["id"] == "afghan50_26_ishkar_pendant")
     assert concept["glb_url"] == concept["model_url"]
     assert concept["reference_url"] == concept["preview_url"]
-    assert concept["ref_views"] == [{"label": "3D concept render", "url": concept["preview_url"]}]
+    assert [v["label"] for v in concept["ref_views"]] == [
+        "Three-quarter model view", "Front model view", "Side profile model view"
+    ]
+    for view in concept["ref_views"]:
+        image = client.get(view["url"])
+        assert image.status_code == 200 and image.headers["content-type"].startswith("image/jpeg")
     model = client.get(concept["glb_url"])
     assert model.status_code == 200 and model.content[:4] == b"glTF"
     image21 = next(r for r in rings if r["id"] == "ring_39_image21_flower_statement")

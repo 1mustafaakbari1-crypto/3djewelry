@@ -332,7 +332,10 @@ def get_showcase_collection():
         if r.get("concept_only"):
             # Listing pages are not image sources. Prefer a direct reference photo
             # when present, and always keep the local concept render as fallback.
-            r["reference_url"] = image_url or preview_url
+            # Keep the curated Atelier reference pane on the crisp local studio
+            # renders; source-page/candidate photos remain linked separately and
+            # are not presented as verified product photography.
+            r["reference_url"] = preview_url or image_url
             r["ref_url"] = r["reference_url"]
             valid_views = [
                 view for view in r.get("ref_views", [])
@@ -340,8 +343,6 @@ def get_showcase_collection():
                     (".jpg", ".jpeg", ".png", ".webp", ".gif")
                 )
             ]
-            if image_url and not any(view.get("url") == image_url for view in valid_views):
-                valid_views.insert(0, {"label": "Reference photo", "url": image_url})
             if preview_url and not any(view.get("url") == preview_url for view in valid_views):
                 valid_views.append({"label": "3D concept render", "url": preview_url})
             r["ref_views"] = valid_views or ([{"label": "3D concept render", "url": preview_url}] if preview_url else [])

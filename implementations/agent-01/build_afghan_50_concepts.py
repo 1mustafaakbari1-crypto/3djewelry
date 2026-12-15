@@ -296,7 +296,7 @@ def _premium_finish(entry: dict[str, Any], metal: trimesh.Trimesh,
         # A fine, continuous chain gives pendant designs a complete presentation.
         lo, hi = metal.bounds
         chain = trimesh.creation.torus(major_radius=25.0, minor_radius=0.72,
-                                       major_sections=48, minor_sections=10)
+                                       major_sections=24, minor_sections=6)
         chain.apply_scale([1.0, 0.70, 1.0])
         chain.apply_translation([0.0, float(hi[1]) + 11.0, float(lo[2]) - 1.3])
         chain.visual = gold_material
@@ -307,12 +307,12 @@ def _premium_finish(entry: dict[str, Any], metal: trimesh.Trimesh,
             center = gem.bounding_box.centroid
             radius = max(float(gem.extents[0]), float(gem.extents[1])) * 0.53 + 1.35
             halo = trimesh.creation.torus(major_radius=radius, minor_radius=0.42,
-                                          major_sections=40, minor_sections=8)
+                                          major_sections=32, minor_sections=6)
             halo.apply_translation([center[0], center[1], float(gem.bounds[1][2]) + 0.28])
             halo.visual = gold_material
             added_metal.append(halo)
-            for i in range(8):
-                a = 2.0 * np.pi * i / 8
+            for i in range(6):
+                a = 2.0 * np.pi * i / 6
                 accent = orient_gemstone_y_up(create_gemstone_mesh("round_brilliant", 1.65))
                 accent.apply_transform(front_rotation)
                 accent.apply_translation([center[0] + radius * np.cos(a),
@@ -326,8 +326,11 @@ def _premium_finish(entry: dict[str, Any], metal: trimesh.Trimesh,
         d = 14.0 + (int(entry["id"].split("_")[1]) % 4) * 3.0
         center_sep, ring_r = d * 0.72, d / 2.0 - 1.1
         z_front = float(metal.bounds[1][2]) + 0.18
+        accent_angles = ((np.pi * 0.82, np.pi * 1.5, np.pi * 2.18)
+                         if style in {"drop", "long_drop", "pear"}
+                         else (np.pi * 0.82, np.pi * 2.18))
         for cx in (-center_sep, center_sep):
-            for a in (np.pi * 0.82, np.pi * 1.5, np.pi * 2.18):
+            for a in accent_angles:
                 x, y = cx + ring_r * np.cos(a), ring_r * np.sin(a)
                 accent_d = 3.5 if style in {"drop", "long_drop", "pear"} and abs(a - 1.5*np.pi) < 0.2 else 2.6
                 accent = orient_gemstone_y_up(create_gemstone_mesh("round_brilliant", accent_d))
@@ -451,9 +454,12 @@ def _render_preview(metal: trimesh.Trimesh, gem: trimesh.Trimesh | None, path: P
     center = (lo + hi) / 2
     radius = max(float((hi - lo).max()) * 0.40, 1.0)
 
-    for filename, elev, azim in ((path, 22, -52), (path.with_name("preview_front.jpg"), 5, -90),
-                                 (path.with_name("preview_side.jpg"), 5, 0)):
-        fig = plt.figure(figsize=(4.6, 4.6), dpi=104, facecolor="#11141b")
+    for filename, elev, azim, detail in ((path, 22, -52, "hero"),
+                                         (path.with_name("preview_front.jpg"), 5, -90, "detail"),
+                                         (path.with_name("preview_side.jpg"), 5, 0, "detail")):
+        dpi = 104 if detail == "hero" else 84
+        fig_size = 4.6 if detail == "hero" else 2.4
+        fig = plt.figure(figsize=(fig_size, fig_size), dpi=dpi, facecolor="#11141b")
         ax = fig.add_subplot(111, projection="3d", facecolor="#151923")
         for mesh, base_rgb, is_metal in meshes:
             # Viewer uses Y-up. Convert to Matplotlib's Z-up without changing geometry.
@@ -476,8 +482,9 @@ def _render_preview(metal: trimesh.Trimesh, gem: trimesh.Trimesh | None, path: P
         ax.view_init(elev=elev, azim=azim)
         ax.set_axis_off()
         fig.subplots_adjust(left=0, right=1, bottom=0, top=1)
-        fig.savefig(filename, dpi=104, format="jpeg", facecolor=fig.get_facecolor(),
-                    pil_kwargs={"quality": 88, "optimize": True}, bbox_inches="tight", pad_inches=0.02)
+        fig.savefig(filename, dpi=dpi, format="jpeg", facecolor=fig.get_facecolor(),
+                    pil_kwargs={"quality": 88 if detail == "hero" else 80, "optimize": True},
+                    bbox_inches="tight", pad_inches=0.02)
         plt.close(fig)
 
 

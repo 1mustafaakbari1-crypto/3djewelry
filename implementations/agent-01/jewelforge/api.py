@@ -321,6 +321,32 @@ def get_showcase_collection():
     rings = json.loads(cpath.read_text(encoding="utf-8"))
     for r in rings:
         rid = r.get("id", "")
+        # The Atelier consumes a compact viewer schema, while the archive catalog
+        # uses model_url/preview_url/title. Bridge those fields here so catalog
+        # concepts render exactly like the older hand-curated entries.
+        r.setdefault("name", r.get("short") or r.get("title") or rid)
+        if not r.get("glb_url"):
+            r["glb_url"] = r.get("model_url") or f"/showcase-assets/{rid}/model.glb"
+        preview_url = r.get("preview_url") or ""
+        image_url = r.get("reference_image_url") or ""
+        if r.get("concept_only"):
+            # Listing pages are not image sources. Prefer a direct reference photo
+            # when present, and always keep the local concept render as fallback.
+            r["reference_url"] = image_url or preview_url
+            r["ref_url"] = r["reference_url"]
+            valid_views = [
+                view for view in r.get("ref_views", [])
+                if str(view.get("url", "")).split("?", 1)[0].lower().endswith(
+                    (".jpg", ".jpeg", ".png", ".webp", ".gif")
+                )
+            ]
+            if image_url and not any(view.get("url") == image_url for view in valid_views):
+                valid_views.insert(0, {"label": "Reference photo", "url": image_url})
+            if preview_url and not any(view.get("url") == preview_url for view in valid_views):
+                valid_views.append({"label": "3D concept render", "url": preview_url})
+            r["ref_views"] = valid_views or ([{"label": "3D concept render", "url": preview_url}] if preview_url else [])
+        elif not r.get("reference_url"):
+            r["reference_url"] = r.get("ref_url") or image_url or preview_url
         glb_p = SHOWCASE_DIR / rid / "model.glb"
         if glb_p.exists():
             st = glb_p.stat()

@@ -358,6 +358,14 @@ def test_showcase_v5_api_customize_and_reset():
     preview = client.get(crown["preview_url"])
     assert preview.status_code == 200 and preview.headers["content-type"].startswith("image/jpeg")
     assert preview.content[:2] == bytes((255, 216))
+    # The Atelier viewer schema must bridge archive catalog field names and
+    # must never treat a product-listing webpage as if it were an image.
+    concept = next(r for r in concepts if r["id"] == "afghan50_26_ishkar_pendant")
+    assert concept["glb_url"] == concept["model_url"]
+    assert concept["reference_url"] == concept["preview_url"]
+    assert concept["ref_views"] == [{"label": "3D concept render", "url": concept["preview_url"]}]
+    model = client.get(concept["glb_url"])
+    assert model.status_code == 200 and model.content[:4] == b"glTF"
     image21 = next(r for r in rings if r["id"] == "ring_39_image21_flower_statement")
     assert image21["qc_passed"] is False
     assert image21["castable_bodies"] == 7

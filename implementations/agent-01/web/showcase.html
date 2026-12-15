@@ -1566,7 +1566,7 @@
         const f = it.family || (it.is_custom ? 'Uploaded' : 'Signature');
         counts[f] = (counts[f] || 0) + 1;
       });
-      const order = ['All', 'Blossoms', 'Vines', 'Clovers', 'Romantic', 'Heritage', 'Modern', 'Signature', 'Uploaded'];
+      const order = ['All', 'Blossoms', 'Vines', 'Clovers', 'Romantic', 'Heritage', 'Modern', 'Signature', 'Afghan Concepts', 'Uploaded'];
       familyBar.innerHTML = '';
       order.forEach((fam) => {
         if (!counts[fam] && fam !== 'All') return;
@@ -1592,8 +1592,8 @@
       filtered.forEach((item) => {
         const card = document.createElement('div');
         card.className = 'asset-card' + (activeItem && activeItem.id === item.id ? ' active' : '');
-        const refSrc = itemRefUrl(item);
-        const fallbackSrc = staticFallbackUrl(item.ref_url || item.reference_url, item.id);
+        const refSrc = item.preview_url || itemRefUrl(item);
+        const fallbackSrc = item.preview_url || staticFallbackUrl(item.ref_url || item.reference_url, item.id);
         const displayName = itemName(item);
         const thumbHtml = refSrc
           ? `<img src="${refSrc}" alt="${displayName}" loading="lazy" decoding="async" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src='${fallbackSrc}';}" />`
@@ -1829,12 +1829,12 @@
       origImg.style.transform = `translate(${imgPanX}px, ${imgPanY}px) scale(${imgZoom})`;
       if (activeViewMode !== 'all') document.getElementById('photoZoomPct').textContent = `${Math.round(imgZoom * 100)}%`;
     }
-    function setSinglePhotoView(url, label, ringId = null) {
+    function setSinglePhotoView(url, label, ringId = null, fallbackUrl = '') {
       activeViewMode = 'single';
       triGrid.classList.remove('active');
       origImg.style.display = 'block';
       origImg.dataset.fb = '0';
-      const fb = staticFallbackUrl(url, ringId || (activeItem && activeItem.id));
+      const fb = fallbackUrl || (activeItem && activeItem.preview_url) || staticFallbackUrl(url, ringId || (activeItem && activeItem.id));
       origImg.onerror = () => {
         if (origImg.dataset.fb !== '1' && fb) { origImg.dataset.fb = '1'; origImg.src = fb; }
       };
@@ -1864,7 +1864,7 @@
 
         views.forEach((v) => {
           const bustedUrl = withCacheBust(v.url);
-          const fbUrl = staticFallbackUrl(v.url, item.id);
+          const fbUrl = item.preview_url || staticFallbackUrl(v.url, item.id);
           const pill = document.createElement('button');
           pill.className = 'view-pill';
           pill.textContent = v.label;
@@ -1884,7 +1884,7 @@
         allBtn.click();
       } else {
         viewSwitcher.classList.remove('active');
-        setSinglePhotoView(item.reference_url || item.ref_url || '/static/refs/ring_6_artdeco_1920.jpg', itemName(item), item.id);
+        setSinglePhotoView(item.reference_url || item.ref_url || item.preview_url || '/static/refs/ring_6_artdeco_1920.jpg', itemName(item), item.id, item.preview_url || '');
       }
     }
 
@@ -2520,7 +2520,15 @@
       if (item.glb_url) {
         const ver = item.glb_ver || ASSET_VER;
         const sep = item.glb_url.includes('?') ? '&' : '?';
-        await loadGlb(`${item.glb_url}${sep}v=${ver}`, false);
+        try {
+          await loadGlb(`${item.glb_url}${sep}v=${ver}`, false);
+        } catch (err) {
+          console.error(`3D model failed to load for ${item.id}:`, err);
+          if (activeItem && activeItem.id === item.id) {
+            document.getElementById('loaderMsg').textContent = `Could not load 3D model: ${err.message || err}`;
+            document.getElementById('stageLoader').classList.remove('hidden');
+          }
+        }
       }
     }
 
